@@ -1,9 +1,7 @@
 // GET /api/videos -> { episodes: [...], shorts: [...] } newest first, straight from YouTube's public feeds.
 // Cached at the edge for 10 minutes so a new upload shows on the wall within minutes of going live.
-import { readFileSync } from 'node:fs';
 import { fetchChannelVideos } from '../lib/youtube.js';
-
-const site = JSON.parse(readFileSync(new URL('../content/site.json', import.meta.url), 'utf8'));
+import site from '../content/site.json' with { type: 'json' };
 const json = (body, status = 200, cache = 's-maxage=600, stale-while-revalidate=3600') =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache } });
 
