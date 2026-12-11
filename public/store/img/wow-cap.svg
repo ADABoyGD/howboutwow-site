@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 675" width="540" height="675">
+<defs><radialGradient id="g" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#1b3a6b"/><stop offset="1" stop-color="#050c18"/></radialGradient>
+<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9e2ee"/><stop offset="1" stop-color="#a9b5c6"/></linearGradient></defs>
+<rect width="540" height="675" fill="url(#g)"/>
+<path d="M60 0 L150 0 L80 675 L0 675Z M390 0 L480 0 L540 675 L460 675Z" fill="#fff" opacity=".05"/>
+<path d="M140 380 Q140 220 270 210 Q400 220 400 380Z" fill="url(#f)" stroke="#0a0f18" stroke-width="4"/>
+<path d="M120 380 Q270 360 470 400 Q470 440 380 440 Q270 420 140 410Z" fill="#0b1830" stroke="#0a0f18" stroke-width="4"/>
+<circle cx="270" cy="214" r="9" fill="#0b1830"/><text x="270" y="320" text-anchor="middle" font-family="Oswald,Arial Narrow,Impact,sans-serif" font-weight="700" font-size="44" fill="#3b82f6" letter-spacing="5">WOW</text>
+<text x="270" y="640" text-anchor="middle" font-family="Oswald,Arial Narrow,Impact,sans-serif" font-size="22" fill="#9fb0c8" letter-spacing="3">WOW CAP</text>
+</svg>

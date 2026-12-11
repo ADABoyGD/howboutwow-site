@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop</title>
+<meta name="description" content="Shop">
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+<a class="skip" href="#shop">Skip to products</a>
+<header class="site-head">
+  <a class="site-logo" href="/" data-site-home>Shop</a>
+  <nav>
+    <a href="/" data-site-home>Home</a>
+    <a href="." data-shop-home>Shop</a>
+  </nav>
+</header>
+<main id="shop"><p>Loading...</p></main>
+<footer class="site-foot">
+  <p id="tagline"></p>
+</footer>
+<script>
+// The storefront. Everything brand-specific comes from store/config.json (name, tagline, headline,
+// theme, sections) and store/catalog.json (products), served by /api/catalog.
+const BASE = location.pathname.startsWith('/store') ? '/store' : '';
+const params = new URLSearchParams(location.search);
+const brand = params.get('brand') || '';
+const brandQ = brand ? '?brand=' + brand : '';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = c => '$' + (c / 100).toFixed(2).replace(/\.00$/, '');
+const imgSrc = u => /^https?:/.test(u) ? u : `${BASE}/${u}`;
+const href = p => `${BASE}/product/${p.id}${brandQ}`;
+const buyable = p => p.variants.filter(v => v.available !== false);
+
+function card(p) {
+  const vs = buyable(p);
+  const v = vs[0] || p.variants[0];
+  const soon = !vs.length;
+  const action = soon ? '<button class="buy" type="button" disabled>Coming soon</button>'
+    : vs.length > 1 ? `<a class="buy" href="${href(p)}">Pick size and color</a>`
+    : `<button class="buy" type="button" data-add-sku="${esc(v.sku)}">Add to cart</button>`;
+  const alt = p.model ? `${p.model} wearing the ${p.title}` : p.title;
+  const img = p.images?.[0]
+    ? `<img src="${esc(imgSrc(p.images[0]))}" alt="${esc(alt)}" loading="lazy" width="540" height="675">`
+    : '<span class="no-photo" aria-hidden="true"></span>';
+  return `<li class="item"><a href="${href(p)}">${img}<span class="item-name">${esc(p.title)}</span></a>
+    <span class="item-price">${money(v.price_cents)}</span>${action}</li>`;
+}
+
+// Sections: config "sections" is a list of { "title", "collection", "blurb" } in display order.
+// Products whose collection has no section still show, grouped by "collection" (or "type"), after the named ones.
+function render(data, shop) {
+  const products = data.products.filter(p => !p.hidden);
+  const key = p => p.collection || p.type || 'Shop';
+  const named = data.store?.sections || [];
+  const leftover = [...new Set(products.map(key))].filter(c => !named.some(s => s.collection === c));
+  const order = [...named, ...leftover.map(c => ({ title: c, collection: c }))];
+  const headline = data.store?.headline
+    ? `<section class="hero"><h1>${esc(data.store.headline)}</h1>${data.store.subhead ? `<p>${esc(data.store.subhead)}</p>` : ''}</section>` : '';
+  shop.innerHTML = headline + (order.map((s, i) => {
+    const items = products.filter(p => key(p) === s.collection);
+    if (!items.length) return '';
+    return `<section class="dept" aria-labelledby="d${i}">
+      <h2 id="d${i}">${esc(s.title)}</h2>${s.blurb ? `<p class="dept-sub">${esc(s.blurb)}</p>` : ''}
+      <ul class="items">${items.map(card).join('')}</ul></section>`;
+  }).join('') || '<p>New gear is on the way.</p>');
+}
+
+fetch(BASE + '/api/catalog' + brandQ).then(r => r.json()).then(data => {
+  if (data.store && data.store.name) document.title = data.store.name;
+  const logo = document.querySelector('.site-logo');
+  if (logo && data.store) logo.textContent = data.store.name;
+  const tag = document.getElementById('tagline');
+  if (tag && data.store) tag.textContent = data.store.tagline || '';
+  render(data, document.getElementById('shop'));
+}).catch(() => { document.getElementById('shop').textContent = 'The shop did not load. Refresh the page to try again.'; });
+</script>
+<script src="cart.js" defer></script>
+<script>(function(){var s=document.createElement('script');s.src=(location.pathname.indexOf('/store')===0?'/store':'')+'/signup.js';s.defer=true;document.head.appendChild(s)})()</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body></html>

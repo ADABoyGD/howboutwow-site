@@ -1,0 +1,77 @@
+{
+  "name": "How Bout Wow",
+  "tagline": "Dallas Cowboys talk with Dawson & Newbear. Every day.",
+  "url": "https://www.howboutwow.com",
+  "youtube": {
+    "channel_id": "UClCkTxJP02PT3p3k-u56Lkw",
+    "handle": "@HowBoutWow",
+    "url": "https://www.youtube.com/@HowBoutWow",
+    "subscribe_url": "https://www.youtube.com/@HowBoutWow?sub_confirmation=1"
+  },
+  "logo": "https://static.wixstatic.com/media/f2d2ef_68b9a599691a4191bbdc55ab238ed505~mv2.png",
+  "hero_image": "https://static.wixstatic.com/media/f2d2ef_6f4537bf24404e4abc6d6ecde071b2de~mv2.jpg",
+  "socials": [
+    { "name": "YouTube", "url": "https://www.youtube.com/@HowBoutWow" },
+    { "name": "Spotify", "url": "https://open.spotify.com/show/0kFf9RC5SmrN94PYDxWMUc" },
+    { "name": "X", "url": "https://x.com/howboutwow" },
+    { "name": "Instagram", "url": "https://www.instagram.com/howboutwow/" },
+    { "name": "TikTok", "url": "https://www.tiktok.com/@howboutwowcowboys" },
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/company/howboutwow/about/" }
+  ],
+  "about": {
+    "title": "Why we're here",
+    "paragraphs": [
+      "The all-time leading rusher. Flanked by the dude you would start with if you were building the prototype in a quarterback lab and a man they called The Playmaker, the ultimate combination of smooth and strong and brash.",
+      "Their era was an aura.",
+      "We’re here to talk about how they get it back."
+    ]
+  },
+  "hosts": [
+    {
+      "name": "Gavin Dawson",
+      "slug": "gavin-dawson",
+      "line": "Will tweet for Dale Hansen apologies.",
+      "photo": "https://static.wixstatic.com/media/f2d2ef_ba1e7f426b7d42f4aa40c14a4e848957~mv2.jpg",
+      "bio": "Just a kid from the Vancouver, Washington news desk. Shimmied across state lines to The Fan in Portland, where he begrudgingly allowed Newbear to co-host Sports Saturday and sit next to him during the Trail Blazers Postgame Show. Attended more institutions of higher learning than Newbear has degrees from. Planted his stake in the DFW circa 2010. The 25-year radio vet and former Dallas Cowboys Postgame Show host is forever The General of GBAG Nation.",
+      "links": [
+        { "name": "Instagram", "url": "https://www.instagram.com/gbag_nation/" },
+        { "name": "X", "url": "https://x.com/gavindawson" },
+        { "name": "LinkedIn", "url": "https://www.linkedin.com/in/gavin-michael-dawson-373255b9/" },
+        { "name": "Facebook", "url": "https://www.facebook.com/gdawson" }
+      ]
+    },
+    {
+      "name": "Newbear Lesniewski",
+      "slug": "newbear-lesniewski",
+      "line": "Super jock & secret nerd, only reversed.",
+      "photo": "https://static.wixstatic.com/media/f2d2ef_3e841d74cde94ed29f04449e25d5e44a~mv2.png",
+      "bio": "Walked on at Kentucky, earned a football scholarship, and made Academic All-SEC. “Went pro” in journalism. Outkicked his coverage with a fellow former Wildcat who was much better at volleyball than he is at anything. Two decades in the content trenches at some of the world’s favorite brands (Nike, Oakley, Under Armour) and its best creative agencies (R/GA, AKQA, GREY). Sports Business Master of Science, Duquesne; Regents of Nebraska Scholar MFA, Fiction.",
+      "links": [
+        { "name": "Instagram", "url": "https://www.instagram.com/1newbear" },
+        { "name": "X", "url": "https://x.com/Newbear" },
+        { "name": "LinkedIn", "url": "https://www.linkedin.com/in/newbear/" },
+        { "name": "Facebook", "url": "https://www.facebook.com/newbear" }
+      ]
+    },
+    {
+      "name": "Brandon Wayman",
+      "slug": "brandon-wayman",
+      "line": "His bins have bins.",
+      "photo": "https://static.wixstatic.com/media/f2d2ef_88e6ce058ed24960bb45f48d38dcbe6b~mv2.jpg",
+      "bio": "Cut. Colored. Animated. Sound designed. With a client list that spans from Adobe to Jay-Z, you’re as likely to have seen this quadruple threat’s genre-defining work at your favorite artist’s latest show as you are to have been stopped in your social feeds. From hiding parental advisory mixtapes from mom and dad to fine-tuning mic-drop cuts of your favorite brand’s favorite spots, this dude’s superpower is actually project file organization.",
+      "links": [
+        { "name": "Instagram", "url": "https://www.instagram.com/getoutthewayman" },
+        { "name": "X", "url": "https://x.com/getoutthewayman" },
+        { "name": "LinkedIn", "url": "https://www.linkedin.com/in/brandonwayman" },
+        { "name": "Facebook", "url": "https://www.facebook.com/bpwayman" }
+      ]
+    }
+  ],
+  "sponsor": {
+    "name": "USA Energy Partners",
+    "line": "Business owners in Texas: get a free, no-obligation quote on your commercial electricity.",
+    "cta": "Email Chris at USA Energy Partners",
+    "url": "mailto:chris@usaenergypartners.com"
+  },
+  "team_up": "Interested in working together? We know teamwork makes the dream work. If some part of the content featured here has made you feel some kind of way, then we’re open to everything from collabs to sponsored sections. Fill out the form and we’ll get into it."
+}

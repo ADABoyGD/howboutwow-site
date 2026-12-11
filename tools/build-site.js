@@ -1,0 +1,262 @@
+#!/usr/bin/env node
+// Builds the How Bout Wow site into public/ from content/. No dependencies.  npm run build
+// content/site.json        hosts, socials, about, sponsor
+// content/posts/*.md       blog posts (frontmatter + markdown); episode recaps carry a `video` id
+// content/headlines/*.json the daily headlines, newest file wins the ticker
+// content/reels/*.json     reel picks: YouTube start/end on Gavin's own episodes
+// content/videos.json      fallback video list when YouTube can't be reached at build time
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { fetchChannelVideos } from '../lib/youtube.js';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const C = p => join(root, 'content', p);
+const OUT = join(root, 'public');
+const site = JSON.parse(readFileSync(C('site.json'), 'utf8'));
+const read = p => readFileSync(p, 'utf8');
+
+// ---------- helpers ----------
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const fmtDate = d => {
+  const t = new Date(d.length === 10 ? d + 'T12:00:00Z' : d);
+  return isNaN(t) ? '' : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' });
+};
+const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const write = (path, html) => { const f = join(OUT, path); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); };
+
+function frontmatter(text) {
+  const m = text.match(/^---\n([\s\S]*?)\n---\n?/);
+  if (!m) return { meta: {}, body: text };
+  const meta = {};
+  for (const line of m[1].split('\n')) {
+    const i = line.indexOf(':');
+    if (i < 1) continue;
+    const k = line.slice(0, i).trim(); let v = line.slice(i + 1).trim();
+    try { v = JSON.parse(v); } catch { v = v.replace(/^["']|["']$/g, ''); }
+    meta[k] = v;
+  }
+  return { meta, body: text.slice(m[0].length) };
+}
+
+// Small markdown: headings, paragraphs, lists, blockquotes, images, links, bold, italic, code, hr.
+function inline(s) {
+  let out = esc(s);
+  out = out.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, a, u) => `<img src="${u}" alt="${a}" loading="lazy">`);
+  out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
+    const ext = /^https?:/.test(u) && !u.includes('howboutwow.com');
+    return `<a href="${u}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`;
+  });
+  out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/__([^_]+)__/g, '<strong>$1</strong>');
+  out = out.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g, '$1<em>$2</em>').replace(/(^|[\s(])_([^_\n]+)_(?=[\s).,!?:;]|$)/g, '$1<em>$2</em>');
+  out = out.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\\([*_#\[\]])/g, '$1');
+  return out;
+}
+function markdown(md) {
+  const blocks = md.replace(/\r/g, '').split(/\n{2,}/);
+  const html = [];
+  for (let b of blocks) {
+    b = b.trim(); if (!b) continue;
+    const lines = b.split('\n');
+    let m;
+    if ((m = b.match(/^(#{1,6})\s+(.*)$/)) && lines.length === 1) { const n = Math.min(6, m[1].length + 1); html.push(`<h${n}>${inline(m[2])}</h${n}>`); continue; }
+    if (/^(-{3,}|\*{3,})$/.test(b)) { html.push('<hr>'); continue; }
+    if (lines.every(l => /^\s*[-*+]\s+/.test(l))) { html.push('<ul>' + lines.map(l => `<li>${inline(l.replace(/^\s*[-*+]\s+/, ''))}</li>`).join('') + '</ul>'); continue; }
+    if (lines.every(l => /^\s*\d+[.)]\s+/.test(l))) { html.push('<ol>' + lines.map(l => `<li>${inline(l.replace(/^\s*\d+[.)]\s+/, ''))}</li>`).join('') + '</ol>'); continue; }
+    if (lines.every(l => /^>\s?/.test(l))) { html.push(`<blockquote>${inline(lines.map(l => l.replace(/^>\s?/, '')).join(' '))}</blockquote>`); continue; }
+    if (/^!\[[^\]]*\]\([^)]+\)$/.test(b)) { html.push(`<figure>${inline(b)}</figure>`); continue; }
+    if (/^\(\s*\[?[^)]{0,80}\)$/.test(b) && b.length < 90) { html.push(`<p class="credit">${inline(b)}</p>`); continue; }
+    html.push(`<p>${lines.map(inline).join('<br>')}</p>`);
+  }
+  return html.join('\n');
+}
+
+// ---------- content ----------
+const posts = readdirSync(C('posts')).filter(f => f.endsWith('.md')).map(f => {
+  const { meta, body } = frontmatter(read(C('posts/' + f)));
+  const slug = meta.slug || f.replace(/\.md$/, '');
+  return { ...meta, slug, body, html: markdown(body), category: meta.category || 'news', date: String(meta.date || '') };
+}).filter(p => p.title && !p.draft).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+
+const dated = dir => existsSync(C(dir)) ? readdirSync(C(dir)).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse() : [];
+const headlineDays = dated('headlines').map(f => JSON.parse(read(C('headlines/' + f))));
+const headlines = headlineDays[0]?.headlines || [];
+const reels = dated('reels').flatMap(f => (JSON.parse(read(C('reels/' + f))).reels || []).map(r => ({ ...r, day: f.slice(0, 10) })))
+  .filter(r => r.videoId && r.status !== 'skip');
+
+let videos = { episodes: [], shorts: [], source: 'fallback' };
+try {
+  const live = await fetchChannelVideos(site.youtube.channel_id, { timeoutMs: 6000 });
+  if (live.episodes.length) videos = { ...live, source: 'youtube' };
+} catch (e) { console.log('YouTube feed not reachable at build time, using content/videos.json:', e.message); }
+if (!videos.episodes.length) videos.episodes = JSON.parse(read(C('videos.json'))).videos;
+const latest = videos.episodes[0];
+
+// ---------- layout ----------
+const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Reels'], ['/store/', 'Store'], ['/talent/', 'Talent'], ['/contact/', 'Team Up']];
+const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's headlines"><div class="ribbon-track">${
+  [...items, ...items].map((h, i) => `<a href="${esc(h.link || '/headlines/')}"${i >= items.length ? ' aria-hidden="true" tabindex="-1"' : ''}><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
+}</div></div>` : '';
+
+function page({ title, desc, path, body, og, bodyClass = '' }) {
+  const full = title ? `${title} | How Bout Wow` : 'How Bout Wow | Dallas Cowboys talk with Dawson & Newbear';
+  const url = site.url + path;
+  return `<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(full)}</title>
+<meta name="description" content="${esc(desc || site.tagline)}">
+<link rel="canonical" href="${esc(url)}">
+<meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc || site.tagline)}">
+<meta property="og:image" content="${esc(og || (latest ? `https://i.ytimg.com/vi/${latest.id}/maxresdefault.jpg` : site.hero_image))}">
+<meta property="og:url" content="${esc(url)}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${esc(site.logo)}">
+<link rel="alternate" type="application/rss+xml" title="How Bout Wow" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="${bodyClass}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="sky" aria-hidden="true"><span class="beam b1"></span><span class="beam b2"></span><span class="beam b3"></span><span class="beam b4"></span></div>
+<header class="top">
+  <a class="brand" href="/"><img src="${esc(site.logo)}" alt="" width="44" height="44"><span>HOW BOUT <em>WOW</em></span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">${NAV.map(([h, t]) => `<a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
+  <a class="sub" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe</a></nav>
+</header>
+${ticker(headlines)}
+<main id="main">${body}</main>
+<footer class="bottom">
+  <div class="crowd" aria-hidden="true"></div>
+  <div class="foot">
+    <div><a class="brand" href="/"><img src="${esc(site.logo)}" alt="" width="36" height="36"><span>HOW BOUT <em>WOW</em></span></a>
+    <p>${esc(site.tagline)}</p></div>
+    <form class="signup" data-signup><label for="foot-email">Get the daily Wow in your inbox</label>
+      <div><input id="foot-email" type="email" name="email" placeholder="you@email.com" required autocomplete="email"><button type="submit">Sign up</button></div>
+      <p class="signup-msg" role="status"></p></form>
+    <ul class="socials">${site.socials.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul>
+  </div>
+  <p class="fine">© ${new Date().getFullYear()} How Bout Wow. Independent fan show, not affiliated with the Dallas Cowboys or the NFL.</p>
+</footer>
+<script src="/js/site.js" defer></script>
+</body></html>`;
+}
+
+// ---------- pieces ----------
+const player = (v, { big = false, start, end } = {}) => {
+  const q = [start ? `start=${start}` : '', end ? `end=${end}` : ''].filter(Boolean).join('&');
+  return `<div class="screen${big ? ' jumbo' : ''}"><button class="yt" type="button" data-yt="${esc(v.id)}"${q ? ` data-q="${q}"` : ''} aria-label="Play ${esc(v.title)}">
+  <img src="${thumb(v.id)}" alt="" loading="${big ? 'eager' : 'lazy'}" width="480" height="360"><span class="play" aria-hidden="true"></span></button></div>`;
+};
+const wallTile = v => `<li class="tile">${player(v)}<p class="tile-title">${esc(v.title)}</p><p class="tile-date">${esc(fmtDate(v.published || ''))}</p></li>`;
+const postCard = p => `<li class="card"><a href="/blog/${p.slug}/">
+  ${p.video ? `<img src="${thumb(p.video)}" alt="" loading="lazy" width="480" height="360">` : p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : `<span class="card-mark" aria-hidden="true">WOW</span>`}
+  <span class="card-cat">${p.category === 'episode' ? 'Episode' : p.category === 'feature' ? 'Feature' : 'News'}</span>
+  <span class="card-title">${esc(p.title)}</span>
+  <span class="card-meta">${esc(p.author)} · ${esc(fmtDate(p.date))}</span></a></li>`;
+const headlineList = hs => `<ol class="heads">${hs.map(h => `<li><span class="tag">${esc(h.tag || 'Wow')}</span><a href="${esc(h.link || '#')}"><strong>${esc(h.title)}</strong></a><p>${esc(h.blurb || '')}</p></li>`).join('')}</ol>`;
+const reelTile = r => `<li class="reel">${player({ id: r.videoId, title: r.title }, { start: r.start, end: r.end })}
+  <p class="tile-title">${esc(r.title)}</p><p class="reel-cap">${esc(r.caption || '')}</p></li>`;
+const section = (cls, title, inner, more) => `<section class="band ${cls}"><div class="band-head"><h2>${title}</h2>${more ? `<a class="more" href="${more[0]}">${more[1]}</a>` : ''}</div>${inner}</section>`;
+const wallJson = `<script type="application/json" id="wall-seed">${JSON.stringify({ episodes: videos.episodes.slice(0, 24), shorts: videos.shorts.slice(0, 12) }).replace(/</g, '\\u003c')}</script>`;
+
+// ---------- pages ----------
+rmSync(join(OUT, 'blog'), { recursive: true, force: true });
+const ep = posts.filter(p => p.category === 'episode'), news = posts.filter(p => p.category !== 'feature'), features = posts.filter(p => p.category === 'feature');
+
+write('index.html', page({ path: '/', bodyClass: 'home', body: `
+<section class="stadium">
+  <div class="jumbotron"><div class="bezel"><p class="live"><span></span> Newest episode</p>
+    ${latest ? player(latest, { big: true }) : ''}
+    <h1 class="now">${esc(latest?.title || 'How Bout Wow')}</h1></div>
+    <div class="legs" aria-hidden="true"></div></div>
+  <div class="hero-copy"><p class="kicker">Dawson &amp; Newbear on the mic</p>
+    <h2>Every day we talk about the Cowboys getting back to the glory days.</h2>
+    <p><a class="btn" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe on YouTube</a> <a class="btn ghost" href="/watch/">Watch the wall</a></p></div>
+</section>
+${section('wall-band', 'The Video Wall', `<ul class="wall" data-wall="episodes" data-limit="8">${videos.episodes.slice(1, 9).map(wallTile).join('')}</ul>`, ['/watch/', 'Every episode'])}
+${headlines.length ? section('heads-band', "Today's Headlines", headlineList(headlines), ['/headlines/', 'All headlines']) : ''}
+${section('cards-band', 'Latest from the show', `<ul class="cards">${posts.slice(0, 6).map(postCard).join('')}</ul>`, ['/news/', 'More news'])}
+${reels.length ? section('reels-band', 'Reels', `<ul class="reels">${reels.slice(0, 4).map(reelTile).join('')}</ul>`, ['/reels/', 'All reels']) : ''}
+<section class="band shop-band"><div class="shop-promo"><p class="kicker">The Store</p><h2>Game day gear for the How Bout Wow crew.</h2><p>Original designs, printed to order.</p><a class="btn" href="/store/">Shop the drop</a></div></section>
+${section('hosts-band', 'The Crew', `<ul class="hosts">${site.hosts.map(h => `<li><a href="/talent/#${h.slug}"><img src="${esc(h.photo)}" alt="${esc(h.name)}" loading="lazy" width="240" height="240"><strong>${esc(h.name)}</strong><span>${esc(h.line)}</span></a></li>`).join('')}</ul>`, ['/talent/', 'Meet them'])}
+${site.sponsor ? `<section class="band sponsor"><p class="kicker">Brought to you by</p><p><strong>${esc(site.sponsor.name)}</strong>. ${esc(site.sponsor.line)} <a href="${esc(site.sponsor.url)}">${esc(site.sponsor.cta)}</a></p></section>` : ''}
+${wallJson}` }));
+
+write('watch/index.html', page({ title: 'Watch', path: '/watch/', desc: 'Every How Bout Wow episode on one wall, straight from YouTube.', body: `
+<header class="page-head"><p class="kicker">The Video Wall</p><h1>Every episode. Fresh off YouTube.</h1><p>New uploads land here on their own. Every play counts as a view on the How Bout Wow channel.</p></header>
+<section class="band"><ul class="wall big" data-wall="episodes" data-limit="24">${videos.episodes.slice(0, 24).map(wallTile).join('')}</ul></section>
+<section class="band"><div class="band-head"><h2>Shorts</h2><a class="more" href="${esc(site.youtube.url)}/shorts" target="_blank" rel="noopener">On YouTube</a></div>
+<ul class="wall shorts" data-wall="shorts" data-limit="12">${videos.shorts.slice(0, 12).map(wallTile).join('')}</ul></section>
+${wallJson}` }));
+
+const listPage = (path, title, kicker, intro, list) => write(path.slice(1) + 'index.html', page({ title, path, desc: intro, body: `
+<header class="page-head"><p class="kicker">${kicker}</p><h1>${title}</h1><p>${esc(intro)}</p></header>
+<section class="band"><ul class="cards">${list.map(postCard).join('')}</ul></section>` }));
+listPage('/news/', 'News', 'Latest', 'Breaking Cowboys news, episode recaps and takes from Dawson & Newbear.', news);
+listPage('/features/', 'Features', 'Long reads', 'The deep dives. Contracts, film, history and the moments in the making.', features);
+listPage('/blog/', 'The Blog', 'Everything', 'Every post on How Bout Wow, newest first.', posts);
+
+for (const p of posts) {
+  const idx = posts.indexOf(p);
+  const more = posts.filter(x => x !== p && x.category === p.category).slice(0, 3);
+  write(`blog/${p.slug}/index.html`, page({ title: p.title, path: `/blog/${p.slug}/`, desc: p.summary, og: p.video ? `https://i.ytimg.com/vi/${p.video}/maxresdefault.jpg` : p.image, body: `
+<article class="post">
+  <header><p class="kicker">${p.category === 'episode' ? 'Episode recap' : p.category === 'feature' ? 'Feature' : 'News'}</p><h1>${esc(p.title)}</h1>
+  <p class="byline">${esc(p.author)} · ${esc(fmtDate(p.date))}</p></header>
+  ${p.video ? player({ id: p.video, title: p.title }, { big: true }) : ''}
+  <div class="prose">${p.html}</div>
+  <p class="share"><a href="https://x.com/intent/post?url=${encodeURIComponent(site.url + '/blog/' + p.slug + '/')}&text=${encodeURIComponent(p.title)}" target="_blank" rel="noopener">Share on X</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(site.url + '/blog/' + p.slug + '/')}" target="_blank" rel="noopener">Share on Facebook</a></p>
+</article>
+${more.length ? section('cards-band', 'Keep reading', `<ul class="cards">${more.map(postCard).join('')}</ul>`) : ''}` }));
+  void idx;
+}
+
+write('headlines/index.html', page({ title: 'Headlines', path: '/headlines/', desc: 'The daily How Bout Wow headlines.', body: `
+<header class="page-head"><p class="kicker">Daily</p><h1>Headlines</h1><p>The day in Cowboys, straight off the show.</p></header>
+${headlineDays.map(d => section('heads-band', esc(fmtDate(d.date)), headlineList(d.headlines || []))).join('') || '<p class="band">Fresh headlines land every morning.</p>'}` }));
+
+write('reels/index.html', page({ title: 'Reels', path: '/reels/', desc: 'The best moments from How Bout Wow, cut short.', body: `
+<header class="page-head"><p class="kicker">Clips</p><h1>Reels</h1><p>The hottest takes from each episode. Tap to play the moment.</p></header>
+<section class="band"><ul class="reels">${reels.map(reelTile).join('')}</ul></section>
+<section class="band"><div class="band-head"><h2>Latest Shorts</h2></div><ul class="wall shorts" data-wall="shorts" data-limit="12">${videos.shorts.slice(0, 12).map(wallTile).join('')}</ul></section>
+${wallJson}` }));
+
+write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet Gavin Dawson, Newbear Lesniewski and Brandon Wayman.', body: `
+<header class="page-head"><p class="kicker">The Crew</p><h1>Talent</h1></header>
+<section class="band">${site.hosts.map(h => `<article class="bio" id="${h.slug}"><img src="${esc(h.photo)}" alt="${esc(h.name)}" loading="lazy" width="320" height="320">
+<div><h2>${esc(h.name)}</h2><p class="line">${esc(h.line)}</p><p>${esc(h.bio)}</p>
+<ul class="socials">${h.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a></li>`).join('')}</ul></div></article>`).join('')}</section>` }));
+
+write('about/index.html', page({ title: 'About', path: '/about/', desc: site.about.paragraphs[0], body: `
+<section class="about"><img src="${esc(site.hero_image)}" alt="Emmitt Smith, Troy Aikman and Michael Irvin" loading="eager">
+<div><p class="kicker">About</p><h1>${esc(site.about.title)}</h1>${site.about.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}
+<p><a class="btn" href="/talent/">Meet the crew</a></p></div></section>` }));
+
+write('contact/index.html', page({ title: 'Team Up', path: '/contact/', desc: "Let's team up. Collabs, sponsorships and everything in between.", body: `
+<header class="page-head"><p class="kicker">Contact</p><h1>Let's Team Up!</h1><p>${esc(site.team_up)}</p></header>
+<section class="band"><form class="contact" data-contact>
+<div class="row"><label>First name *<input name="first" required autocomplete="given-name"></label><label>Last name<input name="last" autocomplete="family-name"></label></div>
+<div class="row"><label>Email *<input type="email" name="email" required autocomplete="email"></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label></div>
+<label>Message<textarea name="message" rows="6"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit">Send</button><p class="contact-msg" role="status"></p></form></section>` }));
+
+write('404.html', page({ title: 'Not found', path: '/404', body: `<header class="page-head"><p class="kicker">Flag on the play</p><h1>That page fumbled.</h1><p><a class="btn" href="/">Back to the 50</a> <a class="btn ghost" href="/watch/">Watch the wall</a></p></header>` }));
+
+// ---------- feeds and data ----------
+mkdirSync(join(OUT, 'data'), { recursive: true });
+writeFileSync(join(OUT, 'data/videos.json'), JSON.stringify({ ...videos, built: new Date().toISOString() }));
+const rfc = d => new Date(d.length === 10 ? d + 'T12:00:00Z' : d).toUTCString();
+writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>How Bout Wow</title><link>${site.url}</link><description>${esc(site.tagline)}</description>
+${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/${p.slug}/</link><guid>${site.url}/blog/${p.slug}/</guid><pubDate>${rfc(p.date)}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}
+</channel></rss>`);
+const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/talent/', '/about/', '/contact/', '/store/', ...posts.map(p => `/blog/${p.slug}/`)];
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${site.url}${u}</loc></url>`).join('')}</urlset>`);
+
+console.log(`Built ${posts.length} posts, ${headlines.length} headlines today, ${reels.length} reels, ${videos.episodes.length} episodes (${videos.source}).`);

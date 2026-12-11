@@ -1,0 +1,90 @@
+{
+  "name": "HOW BOUT WOW",
+  "tagline": "Cowboys talk hits different. So does the gear.",
+  "headline": "Game day gear for the HowBoutWow crew.",
+  "subhead": "Printed to order and shipped to your door. Original art only.",
+  "currency": "usd",
+  "theme": {
+    "accent": "#3b82f6",
+    "ink": "#f4f7fb",
+    "paper": "#07111f",
+    "muted": "#9fb0c8",
+    "line": "#1d2d47"
+  },
+  "allowed_origins": [
+    "https://www.howboutwow.com",
+    "https://howboutwow.com"
+  ],
+  "sections": [
+    {
+      "title": "Game Day",
+      "collection": "Game Day",
+      "blurb": "The drop built around the next kickoff."
+    },
+    {
+      "title": "Hoodies",
+      "collection": "Hoodies",
+      "blurb": "Heavy, soft, made to live in."
+    },
+    {
+      "title": "Jackets",
+      "collection": "Jackets",
+      "blurb": "Layers with the logo on them."
+    },
+    {
+      "title": "Sweatsuits",
+      "collection": "Sweatsuits",
+      "blurb": "Matching sets and joggers."
+    },
+    {
+      "title": "Jerseys",
+      "collection": "Jerseys",
+      "blurb": "Game day, every day."
+    },
+    {
+      "title": "Hats",
+      "collection": "Hats",
+      "blurb": "Caps, truckers and beanies."
+    }
+  ],
+  "cart": {
+    "max_qty_per_item": 20,
+    "suggestions": 3
+  },
+  "checkout": {
+    "automatic_tax": false,
+    "promo_codes": false,
+    "stripe_code_box": false,
+    "codes": {}
+  },
+  "inventory": {
+    "low_stock_threshold": 5
+  },
+  "shipping": {
+    "countries": [
+      "US"
+    ],
+    "options": [
+      {
+        "label": "Standard",
+        "amount_cents": 800,
+        "min_days": 3,
+        "max_days": 7
+      }
+    ],
+    "free_over_cents": 0,
+    "free_label": ""
+  },
+  "default_fulfiller": "printify",
+  "fulfillers": {
+    "printify": {
+      "adapter": "printify",
+      "token_env": "PRINTIFY_TOKEN",
+      "shop_id_env": "PRINTIFY_SHOP_ID",
+      "send_to_production": false
+    },
+    "warehouse": {
+      "adapter": "manual"
+    }
+  }
+}

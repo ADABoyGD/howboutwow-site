@@ -1,0 +1,126 @@
+{
+  "buildCommand": "node tools/build-site.js",
+  "outputDirectory": "public",
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "{store,content}/**"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/post/:slug",
+      "destination": "/blog/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/blog-1",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/allpost/:path*",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/news-1",
+      "destination": "/news/",
+      "permanent": true
+    },
+    {
+      "source": "/podcast",
+      "destination": "/watch/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/store/api/:path*",
+      "destination": "/api/:path*"
+    },
+    {
+      "source": "/store/product/:id/",
+      "destination": "/api/product?id=:id"
+    },
+    {
+      "source": "/store/product/:id",
+      "destination": "/api/product?id=:id"
+    },
+    {
+      "source": "/store/buy/:sku/",
+      "destination": "/api/buy?sku=:sku"
+    },
+    {
+      "source": "/store/buy/:sku",
+      "destination": "/api/buy?sku=:sku"
+    },
+    {
+      "source": "/store/ship/:id/",
+      "destination": "/api/ship?id=:id"
+    },
+    {
+      "source": "/store/ship/:id",
+      "destination": "/api/ship?id=:id"
+    },
+    {
+      "source": "/store/unsubscribe/",
+      "destination": "/api/subscribe?action=unsubscribe"
+    },
+    {
+      "source": "/store/unsubscribe",
+      "destination": "/api/subscribe?action=unsubscribe"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/store/buy/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/store/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/store/ship/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/store/unsubscribe/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/data/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    }
+  ]
+}

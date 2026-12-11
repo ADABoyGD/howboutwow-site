@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    { "source": "/store", "destination": "https://YOUR-STORE-PROJECT.vercel.app/" },
+    { "source": "/store/", "destination": "https://YOUR-STORE-PROJECT.vercel.app/" },
+    { "source": "/store/product/:path*", "destination": "https://YOUR-STORE-PROJECT.vercel.app/product/:path*" },
+    { "source": "/store/buy/:sku", "destination": "https://YOUR-STORE-PROJECT.vercel.app/buy/:sku" },
+    { "source": "/store/cart", "destination": "https://YOUR-STORE-PROJECT.vercel.app/cart" },
+    { "source": "/store/cart/", "destination": "https://YOUR-STORE-PROJECT.vercel.app/cart/" },
+    { "source": "/store/confirmation", "destination": "https://YOUR-STORE-PROJECT.vercel.app/confirmation" },
+    { "source": "/store/confirmation/", "destination": "https://YOUR-STORE-PROJECT.vercel.app/confirmation/" },
+    { "source": "/store/api/:path*", "destination": "https://YOUR-STORE-PROJECT.vercel.app/api/:path*" },
+    { "source": "/store/cart.js", "destination": "https://YOUR-STORE-PROJECT.vercel.app/cart.js" },
+    { "source": "/store/store.css", "destination": "https://YOUR-STORE-PROJECT.vercel.app/store.css" },
+    { "source": "/store/signup.js", "destination": "https://YOUR-STORE-PROJECT.vercel.app/signup.js" },
+    { "source": "/store/unsubscribe", "destination": "https://YOUR-STORE-PROJECT.vercel.app/unsubscribe" },
+    { "source": "/store/admin", "destination": "https://YOUR-STORE-PROJECT.vercel.app/admin/" },
+    { "source": "/store/admin/", "destination": "https://YOUR-STORE-PROJECT.vercel.app/admin/" },
+    { "source": "/store/ship/:id", "destination": "https://YOUR-STORE-PROJECT.vercel.app/ship/:id" }
+  ]
+}

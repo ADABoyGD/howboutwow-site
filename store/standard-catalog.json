@@ -1,0 +1,14 @@
+{
+  "name": "standard catalog issue",
+  "aliases": ["standard catalog issue", "standard issue", "standard catalog", "add the standard catalog"],
+  "rule": "Expand to every item below from the one design. Named extras are added on top, not instead.",
+  "hoodie_weights": "light (6-8 oz) -> standard -> heavy (thick, premium)",
+  "items": [
+    { "key": "tee", "title": "Tee", "printify_target": "Unisex staple or softstyle tee", "notes": "S-2XL." },
+    { "key": "long-sleeve", "title": "Long Sleeve", "printify_target": "Unisex long sleeve tee", "notes": "S-2XL." },
+    { "key": "hoodie-light", "title": "Light Hoodie", "printify_target": "Lightweight fleece hoodie, 6-8 oz", "notes": "Thinnest of the three hoodies." },
+    { "key": "hoodie-standard", "title": "Hoodie", "printify_target": "Standard hooded sweatshirt (Gildan 18500 class)", "notes": "The everyday hoodie. Middle of the three." },
+    { "key": "hoodie-heavy", "title": "Heavyweight Hoodie", "printify_target": "Heavyweight / premium hoodie", "notes": "Thickest and priciest of the three." },
+    { "key": "cap", "title": "Cap", "printify_target": "Embroidered dad hat or structured snapback", "notes": "One size. Embroidery reads best with a simple logo." }
+  ]
+}

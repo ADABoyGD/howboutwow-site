@@ -1,0 +1,176 @@
+{
+  "products": [
+    {
+      "id": "wow-hoodie",
+      "title": "How Bout Wow Hoodie",
+      "brand": "How Bout Wow",
+      "type": "Apparel",
+      "collection": "Game Day",
+      "description": "Heavy fleece hoodie with HOW BOUT WOW across the chest. Built for cold Sundays and loud living rooms.",
+      "images": [
+        "img/wow-hoodie.svg"
+      ],
+      "tags": [
+        "hoodie",
+        "game day"
+      ],
+      "fulfiller": "printify",
+      "variants": [
+        {
+          "sku": "HBW-HOODIE-NAVY-S",
+          "title": "Navy / S",
+          "price_cents": 5900,
+          "active": false
+        },
+        {
+          "sku": "HBW-HOODIE-NAVY-M",
+          "title": "Navy / M",
+          "price_cents": 5900,
+          "active": false
+        },
+        {
+          "sku": "HBW-HOODIE-NAVY-L",
+          "title": "Navy / L",
+          "price_cents": 5900,
+          "active": false
+        },
+        {
+          "sku": "HBW-HOODIE-NAVY-XL",
+          "title": "Navy / XL",
+          "price_cents": 5900,
+          "active": false
+        },
+        {
+          "sku": "HBW-HOODIE-NAVY-2XL",
+          "title": "Navy / 2XL",
+          "price_cents": 5900,
+          "active": false
+        }
+      ],
+      "coming_soon": true
+    },
+    {
+      "id": "aura-tee",
+      "title": "Their Era Was An Aura Tee",
+      "brand": "How Bout Wow",
+      "type": "Apparel",
+      "collection": "Game Day",
+      "description": "Soft tee with the line that started it all. Their era was an aura. We're here to talk about how they get it back.",
+      "images": [
+        "img/aura-tee.svg"
+      ],
+      "tags": [
+        "tee",
+        "game day"
+      ],
+      "fulfiller": "printify",
+      "variants": [
+        {
+          "sku": "HBW-AURATEE-SILVER-S",
+          "title": "Silver / S",
+          "price_cents": 3200,
+          "active": false
+        },
+        {
+          "sku": "HBW-AURATEE-SILVER-M",
+          "title": "Silver / M",
+          "price_cents": 3200,
+          "active": false
+        },
+        {
+          "sku": "HBW-AURATEE-SILVER-L",
+          "title": "Silver / L",
+          "price_cents": 3200,
+          "active": false
+        },
+        {
+          "sku": "HBW-AURATEE-SILVER-XL",
+          "title": "Silver / XL",
+          "price_cents": 3200,
+          "active": false
+        },
+        {
+          "sku": "HBW-AURATEE-SILVER-2XL",
+          "title": "Silver / 2XL",
+          "price_cents": 3200,
+          "active": false
+        }
+      ],
+      "coming_soon": true
+    },
+    {
+      "id": "wow-cap",
+      "title": "WOW Cap",
+      "brand": "How Bout Wow",
+      "type": "Headwear",
+      "collection": "Game Day",
+      "description": "Structured cap with WOW on the front. One size fits the whole crew.",
+      "images": [
+        "img/wow-cap.svg"
+      ],
+      "tags": [
+        "hat",
+        "cap"
+      ],
+      "fulfiller": "printify",
+      "variants": [
+        {
+          "sku": "HBW-CAP-SILVER-ONESIZE",
+          "title": "Silver / One size",
+          "price_cents": 3000,
+          "active": false
+        }
+      ],
+      "coming_soon": true
+    },
+    {
+      "id": "bring-the-wow-crew",
+      "title": "Bring The Wow Crewneck",
+      "brand": "How Bout Wow",
+      "type": "Apparel",
+      "collection": "Game Day",
+      "description": "Royal crewneck sweatshirt. Bring the wow every week.",
+      "images": [
+        "img/bring-the-wow-crew.svg"
+      ],
+      "tags": [
+        "crewneck",
+        "sweatshirt"
+      ],
+      "fulfiller": "printify",
+      "variants": [
+        {
+          "sku": "HBW-CREW-ROYAL-S",
+          "title": "Royal / S",
+          "price_cents": 5200,
+          "active": false
+        },
+        {
+          "sku": "HBW-CREW-ROYAL-M",
+          "title": "Royal / M",
+          "price_cents": 5200,
+          "active": false
+        },
+        {
+          "sku": "HBW-CREW-ROYAL-L",
+          "title": "Royal / L",
+          "price_cents": 5200,
+          "active": false
+        },
+        {
+          "sku": "HBW-CREW-ROYAL-XL",
+          "title": "Royal / XL",
+          "price_cents": 5200,
+          "active": false
+        },
+        {
+          "sku": "HBW-CREW-ROYAL-2XL",
+          "title": "Royal / 2XL",
+          "price_cents": 5200,
+          "active": false
+        }
+      ],
+      "coming_soon": true
+    }
+  ]
+}

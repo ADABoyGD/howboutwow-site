@@ -1,0 +1,15 @@
+{
+  "name": "howboutwow-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node tools/build-site.js",
+    "check": "node tools/check-store.js",
+    "test": "STORE_DIR=test/fixtures/store ORDER_PREFIX=FP STORE_PUBLIC_BASE=https://www.fruitypuppy.com/store node --test test/*.test.js",
+    "dev": "node tools/dev.js",
+    "factory": "node tools/merch-factory.js"
+  },
+  "description": "How Bout Wow: the show's website with the stadium video wall, blog, daily headlines, reels and the merch store at /store. No dependencies."
+}
