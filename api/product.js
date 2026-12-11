@@ -72,6 +72,7 @@ export function GET(request) {
 ${suggestHtml}
 <footer class="site-foot"><a id="back" href="../">Back to shop</a>${brand ? '' : SOCIAL_HTML}</footer>
 <script>
+(() => {
 const BASE = location.pathname.startsWith('/store') ? '/store' : '';
 const brand = new URLSearchParams(location.search).get('brand') || '';
 const brandQ = brand ? '?brand=' + brand : '';
@@ -88,6 +89,7 @@ const s = document.createElement('script');
 s.src = BASE + '/cart.js';
 if (!new URLSearchParams(location.search).get('brand')) { const g = document.createElement('script'); g.src = BASE + '/signup.js'; g.defer = true; document.head.appendChild(g); }
 document.body.appendChild(s);
+})();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body></html>`;
