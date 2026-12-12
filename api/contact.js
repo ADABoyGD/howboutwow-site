@@ -1,3 +1,5 @@
+import { rateLimit } from '../lib/rate.js';
+
 // POST /api/contact  { first, last, email, phone, message, website (honeypot) }
 // Emails the message to CONTACT_TO through Resend. Needs RESEND_API_KEY, ORDER_EMAIL_FROM and CONTACT_TO
 // set in Vercel. Until they are, the form says so plainly instead of pretending it sent.
@@ -5,7 +7,9 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), { status
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clip = (s, n) => String(s ?? '').trim().slice(0, n);
 
-export async function POST(request) {
+export async function POST(request, { rateStore } = {}) {
+  const limited = await rateLimit(request, { limit: 5, name: 'contact', deps: { store: rateStore } });
+  if (limited) return limited;
   const raw = await request.text();
   if (raw.length > 8000) return json({ ok: false, error: 'That message is a bit long. Trim it and try again?' }, 413);
   let b; try { b = JSON.parse(raw || '{}'); } catch { return json({ ok: false, error: 'Something went sideways. Try again?' }, 400); }

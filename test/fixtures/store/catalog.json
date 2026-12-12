@@ -240,7 +240,8 @@
       ],
       "card_line": "Try Fruity Puppy Original",
       "button_label": "Get my free sample, $5 shipping",
-      "stripe_product_id": "fp_botanical_sample"
+      "stripe_product_id": "fp_botanical_sample",
+      "max_qty_per_order": 1
     },
     {
       "id": "fp-tee",
