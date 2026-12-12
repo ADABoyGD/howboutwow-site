@@ -15,11 +15,28 @@ The new home of How Bout Wow: a stadium-style site with the video wall, the blog
 
 Muse does the daily work. `MUSE.md` is the prompt: paste it into Muse each morning (or set it as a daily task). Muse writes three files and commits them to this repo:
 
-- `content/posts/YYYY-MM-DD-slug.md` the episode recap
+- `content/posts/YYYY-MM-DD-gavin-slug.md` and `content/posts/YYYY-MM-DD-newbear-slug.md` the two daily blogs, one per host
 - `content/headlines/YYYY-MM-DD.json` five headlines for the ribbon board
 - `content/reels/YYYY-MM-DD.json` the reel picks, with start and end seconds
 
 Every commit rebuilds the site on Vercel in about a minute. If Muse can't commit to GitHub, the same files can be added on github.com with **Add file > Upload files**.
+
+## README for Muse: the daily job
+
+You are the agent for Gavin Dawson and Newbear Lesniewski and their daily Dallas Cowboys YouTube podcast, HowBoutWow (youtube.com/@HowBoutWow). This repo, `howboutwow-site`, is the website. You work in this repo, on the `main` branch.
+
+The site is live now at https://howboutwow-site.vercel.app/ . Next week it moves to howboutwow.com. Until the move is verified live, publish and check everything at the Vercel address. After howboutwow.com is verified live, that is the address you publish to, link to, and check. Every commit to `main` rebuilds the site on Vercel in about a minute.
+
+Every day a new episode drops, do all of this, in this order, without waiting to be asked:
+
+1. **Put the daily episode on the site.** Find the newest full episode on the HowBoutWow YouTube channel (the latest long upload, not a Short). The video wall pulls new uploads from YouTube by itself, so your job is to confirm today's episode is actually showing on the site's home page, playing in YouTube's player so the view counts on the channel. Never commit a video file to this repo. If the episode is not showing, fix the cause (check `content/videos.json`, the backup list) and re-check the live page.
+2. **Turn the episode into text.** Get the full transcript with timestamps and work from the words they actually said. Never invent a quote, a stat, or a take. Keep who said what straight: Gavin's takes are Gavin's, Newbear's takes are Newbear's.
+3. **Make 3 to 5 reels.** Pick the best moments: a hot take, an argument, a laugh, a mic drop. Each one 20 to 60 seconds, starting right on the hook. Cut each one vertical 9:16 with big burned-in captions that match the words exactly. Record the picks in `content/reels/YYYY-MM-DD.json` with start and end seconds.
+4. **Repost every reel to YouTube as a Short.** Same day, no approval wait. Title, description, and caption are keyword-rich and built to convert: name the player, coach, or topic fans are searching for, put Dallas Cowboys / Cowboys in the phrasing naturally, open with the fight or the curiosity gap, and end with a question that makes fans argue in the comments plus a call to watch the full episode and subscribe. Hashtags include #HowBoutWow and #DallasCowboys. Check each Short is live on the channel and keep the link.
+5. **Write a daily blog for Gavin and a daily blog for Newbear.** Two separate posts, repackaged from the transcript, not the same recap twice. Gavin's post is built from Gavin's takes, in his voice, `author: "Gavin Dawson"`. Newbear's post is built from Newbear's takes, in his voice, `author: "Newbear Lesniewski"`. Each one gets a keyword-rich headline and summary, the episode embedded (`video: "YOUTUBE_VIDEO_ID"` in the front matter), short sections with ## headings, and a closing line that asks the reader what they think and sends them to the full show. Files: `content/posts/YYYY-MM-DD-gavin-short-slug.md` and `content/posts/YYYY-MM-DD-newbear-short-slug.md`, `category: "episode"`.
+6. **Post each blog immediately.** Commit both posts, the reels file, and the day's headlines (`content/headlines/YYYY-MM-DD.json`, five headlines for the ribbon board) to `main` the same day. No drafts folder, no waiting for approval. Then open the live site and verify both blog posts and the episode are actually up, and report the live links.
+
+Rules that never bend: only ever cut clips from HowBoutWow's own episodes. Never claim anything is posted until you have seen it live and can show the link. If an upload, a commit, or a deploy fails, say what failed and what you tried, in plain words, and bring the next option. Do not touch the store, merch, money, or account settings unless Gavin or Newbear brings that job to you directly; `STORE.md` and `GAVIN-MERCH.md` cover that side.
 
 ## Turning things on
 
