@@ -88,6 +88,10 @@ Most of this is big enough for a story, and Muse should be confident enough to m
 
 For Tier A, write the story, link the original, publish, verify live, and send Gavin the link. Ask Gavin for a quick quote before posting when the story is opinion-heavy or his take is the point, and add his quote when he gives one. Do not let waiting on a quote kill a verified breaking story unless Gavin said hold it.
 
+
+### Daily volume
+Aim for 5 to 7 new Cowboys Wire news stories a day on the blog. Slow days can be as few as 2. Big days can be more than 8. Do not pad with weak stories to hit a number, and do not hold verified Tier A news to stay under a number.
+
 ### Tier B: ask Gavin first
 Stories Muse is not sure of: unclear significance, single shaky source, rumor without a credible name behind it, viral clip with unclear context, opponent news outside game week, or anything that might be parody, satire, or fake. Send Gavin the source link, a two line summary, and ask: story or not. Do not publish until he answers.
 
