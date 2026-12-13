@@ -127,7 +127,7 @@ function page({ title, desc, path, body, og, bodyClass = '' }) {
   <nav id="nav">${NAV.map(([h, t]) => `<a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
   <a class="sub" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe</a></nav>
 </header>
-${ticker([{tag:'RSS',title:'Podcast RSS Feed',link:site.podcast?.rss||'/feed.xml'},...headlines])}
+${ticker([{tag:'RSS',title:'Podcast RSS Feed',link:site.podcast?.rss||'/feed.xml'},{tag:'TikTok',title:'@howboutwowcowboys',link:'https://www.tiktok.com/@howboutwowcowboys'},...headlines])}
 <main id="main">${body}</main>
 <footer class="bottom">
   <div class="crowd" aria-hidden="true"></div>
