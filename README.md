@@ -90,6 +90,10 @@ For Tier A, write the story, link the original, publish, verify live, and send G
 
 
 
+
+### Embed recent show when relevant
+If a recent How Bout Wow episode addresses the story topic, embed that show in the Cowboys News Feed story and cue it to the timestamp where Gavin and Newbear talk about it, using the episode transcript to find the exact start. Use YouTube embed with start time, label it clearly, like Watch Gavin and Newbear on this at 12:34. Never guess a timestamp, verify it in transcript or video.
+
 ### Byline
 Cowboys News Feed articles use byline "HBW Staff". Source is credited in the story and original post is linked. Gavin quotes are labeled Gavin Dawson inside the story. Daily episode blogs keep Gavin Dawson and Newbear Lesniewski bylines.
 
