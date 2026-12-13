@@ -193,3 +193,9 @@ input:focus, textarea:focus { outline: 2px solid var(--blue); border-color: tran
 .stadium{align-items:start}
 .hero-news{max-height:100%;overflow-y:auto;padding-right:4px}
 .hero-news .heads{grid-template-columns:1fr}
+.hero-news{font-size:.88rem}
+.hero-news .heads{gap:8px}
+.hero-news .heads li{padding:9px 12px}
+.hero-news .heads a{font-size:.98rem;margin:2px 0}
+.hero-news .heads p{font-size:.85rem;line-height:1.35}
+.hero-news .kicker{margin-bottom:8px}
