@@ -11,5 +11,8 @@
     "dev": "node tools/dev.js",
     "factory": "node tools/merch-factory.js"
   },
-  "description": "How Bout Wow: the show's website with the stadium video wall, blog, daily headlines, reels and the merch store at /store. No dependencies."
+  "description": "How Bout Wow: the show's website with the stadium video wall, blog, daily headlines, reels, howbout20-0, and the merch store at /store.",
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
 }

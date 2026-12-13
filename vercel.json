@@ -4,6 +4,9 @@
   "functions": {
     "api/*.js": {
       "includeFiles": "store/**"
+    },
+    "api/howbout20-0/**/*.js": {
+      "includeFiles": "data/howbout20/**"
     }
   },
   "redirects": [
@@ -176,6 +179,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/api/howbout20-0/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
         }
       ]
     }

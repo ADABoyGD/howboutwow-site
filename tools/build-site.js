@@ -95,12 +95,12 @@ if (!videos.episodes.length) videos.episodes = JSON.parse(read(C('videos.json'))
 const latest = videos.episodes[0];
 
 // ---------- layout ----------
-const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/82-0-leaderboard/', '82-0 Leaderboard'], ['/store/', 'Store'], ['/talent/', 'Talent']];
+const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/82-0-leaderboard/', '82-0 Leaderboard'], ['/howbout20-0/', 'HOWBOUT 20-0'], ['/store/', 'Store'], ['/talent/', 'Talent']];
 const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's headlines"><div class="ribbon-track">${
   [...items, ...items].map((h, i) => `<a href="${esc(h.link || '/headlines/')}"${i >= items.length ? ' aria-hidden="true" tabindex="-1"' : ''}><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
 }</div></div>` : '';
 
-function page({ title, desc, path, body, og, bodyClass = '' }) {
+function page({ title, desc, path, body, og, bodyClass = '', extraHead = '', fine }) {
   const full = title ? `${title} | How Bout Wow` : 'How Bout Wow | Dallas Cowboys talk with Dawson & Newbear';
   const url = site.url + path;
   return `<!doctype html>
@@ -117,6 +117,7 @@ function page({ title, desc, path, body, og, bodyClass = '' }) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
+${extraHead}
 </head>
 <body class="${bodyClass}">
 <a class="skip" href="#main">Skip to content</a>
@@ -139,7 +140,7 @@ ${ticker([{tag:'RSS',title:'Podcast RSS',link:site.podcast?.rss||'/feed.xml'},{t
       <p class="signup-msg" role="status"></p></form>
     <ul class="socials">${site.socials.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul>
   </div>
-  <p class="fine">© ${new Date().getFullYear()} How Bout Wow. Independent fan show, not affiliated with the Dallas Cowboys or the NFL.</p>
+  <p class="fine">${fine || `© ${new Date().getFullYear()} How Bout Wow. Independent fan show, not affiliated with the Dallas Cowboys or the NFL.`}</p>
 </footer>
 <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script src="/js/site.js" defer></script>
 </body></html>`;
@@ -238,6 +239,17 @@ write('82-0-leaderboard/index.html', page({ title: '82-0 Leaderboard', path: '/8
 <header class="page-head"><p class="kicker">HowBout82-0</p><h1>82-0 Leaderboard</h1><p>Top 10 coming soon.</p></header>
 <section class="band"><ol class="heads">${Array.from({length:10},(_,i)=>`<li><span class="tag">${i+1}</span><strong>Coming soon</strong></li>`).join('')}</ol></section>` }));
 
+write('howbout20-0/index.html', page({
+  title: 'howbout20-0',
+  path: '/howbout20-0/',
+  desc: 'Cowboys-only 20-0 roster game. Draft 8 slots, chase a perfect season, and hit the weekly board.',
+  bodyClass: 'howbout20',
+  extraHead: '<link rel="stylesheet" href="/css/howbout20.css">',
+  fine: `© ${new Date().getFullYear()} How Bout Wow. howbout20-0 is an unofficial fan game, not affiliated with the Dallas Cowboys or the NFL.`,
+  body: `<div id="howbout20" class="game" data-cards="/data/howbout20/cards.json"><p class="meta">Loading the 1966 to 2025 card book...</p></div>
+<script type="module" src="/js/howbout20.js"></script>`,
+}));
+
 write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet Gavin Dawson, Newbear Lesniewski and Brandon Wayman.', body: `
 <header class="page-head"><p class="kicker">The Crew</p><h1>Talent</h1></header>
 <section class="band">${site.hosts.map(h => `<article class="bio" id="${h.slug}"><img src="${esc(h.photo)}" alt="${esc(h.name)}" loading="lazy" width="320" height="320">
@@ -253,14 +265,15 @@ write('about/index.html', page({ title: 'About', path: '/about/', desc: site.abo
 write('404.html', page({ title: 'Not found', path: '/404', body: `<header class="page-head"><p class="kicker">Flag on the play</p><h1>That page fumbled.</h1><p><a class="btn" href="/">Back to the 50</a> <a class="btn ghost" href="/watch/">Watch the wall</a></p></header>` }));
 
 // ---------- feeds and data ----------
-mkdirSync(join(OUT, 'data'), { recursive: true });
+mkdirSync(join(OUT, 'data', 'howbout20'), { recursive: true });
+writeFileSync(join(OUT, 'data', 'howbout20', 'cards.json'), readFileSync(join(root, 'data', 'howbout20', 'cards.json')));
 writeFileSync(join(OUT, 'data/videos.json'), JSON.stringify({ ...videos, built: new Date().toISOString() }));
 const rfc = d => new Date(d.length === 10 ? d + 'T12:00:00Z' : d).toUTCString();
 writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>How Bout Wow</title><link>${site.url}</link><description>${esc(site.tagline)}</description>
 ${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/${p.slug}/</link><guid>${site.url}/blog/${p.slug}/</guid><pubDate>${rfc(p.date)}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}
 </channel></rss>`);
-const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/82-0-leaderboard/', '/talent/', '/about/', '/store/', ...posts.map(p => `/blog/${p.slug}/`)];
+const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/82-0-leaderboard/', '/howbout20-0/', '/talent/', '/about/', '/store/', ...posts.map(p => `/blog/${p.slug}/`)];
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${site.url}${u}</loc></url>`).join('')}</urlset>`);
 
