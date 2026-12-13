@@ -82,6 +82,7 @@ const posts = readdirSync(C('posts')).filter(f => f.endsWith('.md')).map(f => {
 const dated = dir => existsSync(C(dir)) ? readdirSync(C(dir)).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse() : [];
 const headlineDays = dated('headlines').map(f => JSON.parse(read(C('headlines/' + f))));
 const headlines = headlineDays[0]?.headlines || [];
+const top10 = existsSync(C('top10.json')) ? (JSON.parse(read(C('top10.json'))).tweets || []) : [];
 const reels = dated('reels').flatMap(f => (JSON.parse(read(C('reels/' + f))).reels || []).map(r => ({ ...r, day: f.slice(0, 10) })))
   .filter(r => r.videoId && r.status !== 'skip');
 
@@ -177,6 +178,7 @@ write('index.html', page({ path: '/', bodyClass: 'home', body: `
     <p><a class="btn" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe on YouTube</a> <a class="btn ghost" href="/watch/">Watch the wall</a></p></div>
 </section>
 ${section('wall-band', 'The Video Wall', `<ul class="wall" data-wall="episodes" data-limit="8">${videos.episodes.slice(1, 9).map(wallTile).join('')}</ul>`, ['/watch/', 'Every episode'])}
+${top10.length ? `<section class="band"><aside class="top10-box" aria-label="Cowboys Twitter Top 10"><div class="top10-head"><h2>Buzzing on Social</h2><span>Cowboys Twitter Top 10</span></div><div class="top10-scroll"><ol class="top10-list">${top10.map(t=>`<li><span class="top10-rank">${t.rank}</span><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.text)}</a><div class="top10-meta">@${esc(t.handle)} · ${t.engagement} engagement</div></li>`).join('')}</ol></div></aside></section>` : ''}
 ${headlines.length ? section('heads-band', "Today's Headlines", headlineList(headlines), ['/headlines/', 'All headlines']) : ''}
 ${section('cards-band', 'Latest from the show', `<ul class="cards">${posts.slice(0, 6).map(postCard).join('')}</ul>`, ['/news/', 'More news'])}
 ${reels.length ? section('reels-band', 'Show Highlights', `<ul class="reels">${reels.slice(0, 4).map(reelTile).join('')}</ul>`, ['/reels/', 'All show highlights']) : ''}
