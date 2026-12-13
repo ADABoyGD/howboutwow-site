@@ -9,9 +9,9 @@ summary: "Brad Sham says members of the offensive staff pushed for different gam
 
 It's the bye week, and Gavin has done a 180. After Brad Sham said on the Cowboys postgame show that members of the offensive staff pushed for a different approach to game prep against the Seahawks, Dawson is done waiting. Fire the head coach now.
 
-## Find out if Clayton Adams can call plays
+## Find out if Klayton Adams can call plays
 
-The firing is coming anyway. So use the last games to learn something. The league loves Clayton Adams for his run schemes. Gavin wants to know if he can call a game, and if that means bringing back motion and a deeper call sheet than inside zone for two and a half yards.
+The firing is coming anyway. So use the last games to learn something. The league loves Klayton Adams for his run schemes. Gavin wants to know if he can call a game, and if that means bringing back motion and a deeper call sheet than inside zone for two and a half yards.
 
 ## The reasons don't add up
 
