@@ -95,7 +95,7 @@ if (!videos.episodes.length) videos.episodes = JSON.parse(read(C('videos.json'))
 const latest = videos.episodes[0];
 
 // ---------- layout ----------
-const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/82-0-leaderboard/', '82-0 Leaderboard'], ['/store/', 'Store'], ['/talent/', 'Talent']];
+const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/store/', 'Store'], ['/talent/', 'Talent']];
 const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's headlines"><div class="ribbon-track">${
   [...items, ...items].map((h, i) => `<a href="${esc(h.link || '/headlines/')}"${i >= items.length ? ' aria-hidden="true" tabindex="-1"' : ''}><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
 }</div></div>` : '';
