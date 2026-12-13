@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 675" width="540" height="675">
-<defs><radialGradient id="g" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#1b3a6b"/><stop offset="1" stop-color="#050c18"/></radialGradient>
-<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9e2ee"/><stop offset="1" stop-color="#aeb9c9"/></linearGradient></defs>
-<rect width="540" height="675" fill="url(#g)"/>
-<path d="M60 0 L150 0 L80 675 L0 675Z M390 0 L480 0 L540 675 L460 675Z" fill="#fff" opacity=".05"/>
-<path d="M200 110 Q270 150 340 110 L450 160 L410 260 L380 245 L380 560 L160 560 L160 245 L130 260 L90 160Z" fill="url(#f)" stroke="#0a0f18" stroke-width="4"/>
-<path d="M225 112 Q270 145 315 112" fill="none" stroke="#0a0f18" stroke-width="5"/><text x="270" y="300" text-anchor="middle" font-family="Oswald,Arial Narrow,Impact,sans-serif" font-weight="700" font-size="30" fill="#0a1a33" letter-spacing="3">THEIR ERA WAS</text><text x="270" y="370" text-anchor="middle" font-family="Oswald,Arial Narrow,Impact,sans-serif" font-weight="700" font-size="82" fill="#102a52" letter-spacing="4">AN AURA</text>
-<text x="270" y="640" text-anchor="middle" font-family="Oswald,Arial Narrow,Impact,sans-serif" font-size="22" fill="#9fb0c8" letter-spacing="3">AURA TEE</text>
-</svg>

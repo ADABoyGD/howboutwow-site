@@ -31,6 +31,15 @@ export async function GET(request) {
   const options = buyable.length > 1 ? buyable.map((v) => `<option value="${esc(v.sku)}">${esc(v.title)} ($${(v.price_cents / 100).toFixed(2)})</option>`).join('') : '';
   const firstBuy = buyable[0] || first;
 
+  // Coming-soon pieces have no buyable variants yet, so list the colors and sizes that will be offered.
+  const optParts = variants.map((v) => String(v.title || '').split(' / '));
+  const uniq = (xs) => [...new Set(xs.filter(Boolean))];
+  const soonColors = uniq(optParts.map((x) => x.length > 1 ? x[0] : ''));
+  const soonSizes = uniq(optParts.map((x) => x.length > 1 ? x[1] : x[0]));
+  const soonOptions = product.coming_soon && variants.length
+    ? `<p class="muted soon-options">${soonColors.length ? `Color: ${esc(soonColors.join(', '))}<br>` : ''}${soonSizes.length > 1 || soonColors.length ? 'Sizes' : 'Size'}: ${esc(soonSizes.join(', '))}</p>`
+    : '';
+
   const chart = product.size_chart;
   const chartHtml = chart && chart.rows && chart.rows.length
     ? `<section class="size-chart"><h2>${esc(chart.title || 'Size chart')}</h2><p class="muted">${esc(chart.note || '')}</p><table><thead><tr>${chart.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${chart.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`
@@ -67,7 +76,7 @@ export async function GET(request) {
     <p class="desc">${esc(product.description || '')}</p>
     <p class="price">${price}</p>
     ${options ? `<label>Option <select id="sku">${options}</select></label>` : ''}
-    ${product.coming_soon ? '<p class="stock-out">Coming soon. Not for sale yet.</p><button class="add" type="button" disabled>Coming soon</button>' : product.draft ? '<p class="stock-out">Coming soon.</p><button class="add" type="button" disabled>Coming soon</button>' : soldOut ? '<p class="stock-out">Out of stock right now</p><button class="add" type="button" disabled>Out of stock</button>' : sub ? `<a class="add join" data-buy-sku="${esc(firstBuy.sku || '')}" href="../buy/${esc(encodeURIComponent(firstBuy.sku || ''))}">Subscribe</a><p class="muted">$${(firstBuy.price_cents / 100).toFixed(2)} charged when you join, then every ${esc(sub.interval || 'month')}. ${sub.cancel_email ? `To cancel, email <a href="mailto:${esc(sub.cancel_email)}?subject=Cancel%20my%20subscription">${esc(sub.cancel_email)}</a>. No further charges after you cancel.` : ''}</p>` : `<button class="add" data-add-sku="${esc(firstBuy.sku || '')}">${esc(product.button_label || 'Add to cart')}</button>`}
+    ${product.coming_soon ? soonOptions + '<p class="stock-out">Coming soon. Checkout opens when the first drop goes live.</p><button class="add" type="button" disabled>Coming soon</button>' : product.draft ? '<p class="stock-out">Coming soon.</p><button class="add" type="button" disabled>Coming soon</button>' : soldOut ? '<p class="stock-out">Out of stock right now</p><button class="add" type="button" disabled>Out of stock</button>' : sub ? `<a class="add join" data-buy-sku="${esc(firstBuy.sku || '')}" href="../buy/${esc(encodeURIComponent(firstBuy.sku || ''))}">Subscribe</a><p class="muted">$${(firstBuy.price_cents / 100).toFixed(2)} charged when you join, then every ${esc(sub.interval || 'month')}. ${sub.cancel_email ? `To cancel, email <a href="mailto:${esc(sub.cancel_email)}?subject=Cancel%20my%20subscription">${esc(sub.cancel_email)}</a>. No further charges after you cancel.` : ''}</p>` : `<button class="add" data-add-sku="${esc(firstBuy.sku || '')}">${esc(product.button_label || 'Add to cart')}</button>`}
     ${chartHtml}
   </div>
 </main>

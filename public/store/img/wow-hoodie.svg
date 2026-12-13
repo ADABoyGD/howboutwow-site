@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 675" width="540" height="675">
-<defs><radialGradient id="g" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#1b3a6b"/><stop offset="1" stop-color="#050c18"/></radialGradient>
-<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3f63"/><stop offset="1" stop-color="#14223a"/></linearGradient></defs>
-<rect width="540" height="675" fill="url(#g)"/>
-<path d="M60 0 L150 0 L80 675 L0 675Z M390 0 L480 0 L540 675 L460 675Z" fill="#fff" opacity=".05"/>
-<path d="M190 120 Q270 70 350 120 L440 170 L480 430 L420 440 L400 300 L400 560 L140 560 L140 300 L120 440 L60 430 L100 170Z" fill="url(#f)" stroke="#0a0f18" stroke-width="4"/>
-<path d="M215 118 Q270 200 325 118" fill="none" stroke="#0a0f18" stroke-width="5"/><path d="M205 470 L335 470 L320 540 L220 540Z" fill="#000" opacity=".18"/><text x="270" y="300" text-anchor="middle" font-family="Oswald,Arial Narrow,Impact,sans-serif" font-weight="700" font-size="52" fill="#f4f7fb" letter-spacing="2">HOW BOUT</text><text x="270" y="362" text-anchor="middle" font-family="Oswald,Arial Narrow,Impact,sans-serif" font-weight="700" font-size="74" fill="#3b82f6" letter-spacing="6">WOW</text>
-<text x="270" y="640" text-anchor="middle" font-family="Oswald,Arial Narrow,Impact,sans-serif" font-size="22" fill="#9fb0c8" letter-spacing="3">HOW BOUT WOW HOODIE</text>
-</svg>

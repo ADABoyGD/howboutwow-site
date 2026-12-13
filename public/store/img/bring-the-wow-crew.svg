@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 675" width="540" height="675">
-<defs><radialGradient id="g" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#1b3a6b"/><stop offset="1" stop-color="#050c18"/></radialGradient>
-<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a7a"/><stop offset="1" stop-color="#0a2350"/></linearGradient></defs>
-<rect width="540" height="675" fill="url(#g)"/>
-<path d="M60 0 L150 0 L80 675 L0 675Z M390 0 L480 0 L540 675 L460 675Z" fill="#fff" opacity=".05"/>
-<path d="M195 115 Q270 150 345 115 L440 160 L470 460 L410 470 L395 290 L395 560 L145 560 L145 290 L130 470 L70 460 L100 160Z" fill="url(#f)" stroke="#0a0f18" stroke-width="4"/>
-<path d="M222 118 Q270 150 318 118" fill="none" stroke="#0a0f18" stroke-width="6"/><rect x="145" y="530" width="250" height="30" fill="#000" opacity=".2"/><text x="270" y="280" text-anchor="middle" font-family="Oswald,Arial Narrow,Impact,sans-serif" font-weight="700" font-size="30" fill="#f4f7fb" letter-spacing="4">BRING THE</text><text x="270" y="350" text-anchor="middle" font-family="Oswald,Arial Narrow,Impact,sans-serif" font-weight="700" font-size="80" fill="#f4f7fb" letter-spacing="8">WOW</text><rect x="185" y="372" width="170" height="6" fill="#3b82f6"/>
-<text x="270" y="640" text-anchor="middle" font-family="Oswald,Arial Narrow,Impact,sans-serif" font-size="22" fill="#9fb0c8" letter-spacing="3">BRING THE WOW CREWNECK</text>
-</svg>

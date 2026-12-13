@@ -1,176 +1,629 @@
 {
   "products": [
     {
-      "id": "wow-hoodie",
-      "title": "How Bout Wow Hoodie",
       "brand": "How Bout Wow",
-      "type": "Apparel",
-      "collection": "Game Day",
-      "description": "Heavy fleece hoodie with HOW BOUT WOW across the chest. Built for cold Sundays and loud living rooms.",
-      "images": [
-        "img/wow-hoodie.svg"
-      ],
-      "tags": [
-        "hoodie",
-        "game day"
-      ],
       "fulfiller": "printify",
-      "variants": [
-        {
-          "sku": "HBW-HOODIE-NAVY-S",
-          "title": "Navy / S",
-          "price_cents": 5900,
-          "active": false
-        },
-        {
-          "sku": "HBW-HOODIE-NAVY-M",
-          "title": "Navy / M",
-          "price_cents": 5900,
-          "active": false
-        },
-        {
-          "sku": "HBW-HOODIE-NAVY-L",
-          "title": "Navy / L",
-          "price_cents": 5900,
-          "active": false
-        },
-        {
-          "sku": "HBW-HOODIE-NAVY-XL",
-          "title": "Navy / XL",
-          "price_cents": 5900,
-          "active": false
-        },
-        {
-          "sku": "HBW-HOODIE-NAVY-2XL",
-          "title": "Navy / 2XL",
-          "price_cents": 5900,
-          "active": false
-        }
-      ],
-      "coming_soon": true
-    },
-    {
-      "id": "aura-tee",
-      "title": "Their Era Was An Aura Tee",
-      "brand": "How Bout Wow",
+      "coming_soon": true,
+      "id": "wow-tee",
+      "title": "How Bout Wow Tee",
       "type": "Apparel",
-      "collection": "Game Day",
-      "description": "Soft tee with the line that started it all. Their era was an aura. We're here to talk about how they get it back.",
+      "collection": "Tees",
+      "description": "The show name, big on the chest: HOW BOUT in white, WOW in blue, straight off the site header. Soft, lightweight cotton jersey that fits true to size.",
       "images": [
-        "img/aura-tee.svg"
+        "img/wow-tee.jpg"
       ],
       "tags": [
         "tee",
-        "game day"
+        "wordmark"
       ],
+      "pairs": [
+        "wow-hoodie",
+        "wow-cap",
+        "wow-mug"
+      ],
+      "size_chart": {
+        "title": "Size chart (inches, Bella+Canvas 3001)",
+        "note": "Unisex fit. Body width laid flat and body length, from the blank maker's published chart.",
+        "headers": [
+          "Size",
+          "Width",
+          "Length"
+        ],
+        "rows": [
+          [
+            "S",
+            "18",
+            "28"
+          ],
+          [
+            "M",
+            "20",
+            "29"
+          ],
+          [
+            "L",
+            "22",
+            "30"
+          ],
+          [
+            "XL",
+            "24",
+            "31"
+          ],
+          [
+            "2XL",
+            "26",
+            "32"
+          ]
+        ]
+      },
+      "art": {
+        "file": "store/art/hbw-wordmark-dark.png",
+        "placement": "front, chest"
+      },
+      "printify": {
+        "blueprint_id": 12,
+        "blank": "Bella+Canvas 3001 Unisex Jersey Short Sleeve Tee",
+        "base_cost_max_cents": 1385,
+        "base_cost_note": "S-XL 1129, 2XL 1385",
+        "provider": "Printify Choice",
+        "print_provider_id": 99,
+        "cost_source": "Printify catalog, Printify Choice (provider 99): variant cost read 2026-12-13 from live draft products on the same blueprint and provider in the reference store (merch bot account). Recheck on Gavin's own Printify plan before going live."
+      },
+      "variants": [
+        {
+          "sku": "HBW-WOWTEE-NAVY-S",
+          "title": "Navy / S",
+          "price_cents": 1799,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
+        },
+        {
+          "sku": "HBW-WOWTEE-NAVY-M",
+          "title": "Navy / M",
+          "price_cents": 1799,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
+        },
+        {
+          "sku": "HBW-WOWTEE-NAVY-L",
+          "title": "Navy / L",
+          "price_cents": 1799,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
+        },
+        {
+          "sku": "HBW-WOWTEE-NAVY-XL",
+          "title": "Navy / XL",
+          "price_cents": 1799,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
+        },
+        {
+          "sku": "HBW-WOWTEE-NAVY-2XL",
+          "title": "Navy / 2XL",
+          "price_cents": 1799,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
+        }
+      ]
+    },
+    {
+      "brand": "How Bout Wow",
       "fulfiller": "printify",
+      "coming_soon": true,
+      "id": "aura-tee",
+      "title": "Their Era Was An Aura Tee",
+      "type": "Apparel",
+      "collection": "Tees",
+      "description": "The line that started it all. Their era was an aura. We're here to talk about how they get it back. Navy and blue print on a silver tee.",
+      "images": [
+        "img/aura-tee.jpg"
+      ],
+      "tags": [
+        "tee",
+        "catchphrase"
+      ],
+      "pairs": [
+        "wow-tee",
+        "bring-the-wow-crew"
+      ],
+      "size_chart": {
+        "title": "Size chart (inches, Bella+Canvas 3001)",
+        "note": "Unisex fit. Body width laid flat and body length, from the blank maker's published chart.",
+        "headers": [
+          "Size",
+          "Width",
+          "Length"
+        ],
+        "rows": [
+          [
+            "S",
+            "18",
+            "28"
+          ],
+          [
+            "M",
+            "20",
+            "29"
+          ],
+          [
+            "L",
+            "22",
+            "30"
+          ],
+          [
+            "XL",
+            "24",
+            "31"
+          ],
+          [
+            "2XL",
+            "26",
+            "32"
+          ]
+        ]
+      },
+      "art": {
+        "file": "store/art/hbw-aura.png",
+        "placement": "front, chest"
+      },
+      "printify": {
+        "blueprint_id": 12,
+        "blank": "Bella+Canvas 3001 Unisex Jersey Short Sleeve Tee",
+        "base_cost_max_cents": 1385,
+        "base_cost_note": "S-XL 1129, 2XL 1385",
+        "provider": "Printify Choice",
+        "print_provider_id": 99,
+        "cost_source": "Printify catalog, Printify Choice (provider 99): variant cost read 2026-12-13 from live draft products on the same blueprint and provider in the reference store (merch bot account). Recheck on Gavin's own Printify plan before going live."
+      },
       "variants": [
         {
           "sku": "HBW-AURATEE-SILVER-S",
           "title": "Silver / S",
-          "price_cents": 3200,
-          "active": false
+          "price_cents": 1799,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
         },
         {
           "sku": "HBW-AURATEE-SILVER-M",
           "title": "Silver / M",
-          "price_cents": 3200,
-          "active": false
+          "price_cents": 1799,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
         },
         {
           "sku": "HBW-AURATEE-SILVER-L",
           "title": "Silver / L",
-          "price_cents": 3200,
-          "active": false
+          "price_cents": 1799,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
         },
         {
           "sku": "HBW-AURATEE-SILVER-XL",
           "title": "Silver / XL",
-          "price_cents": 3200,
-          "active": false
+          "price_cents": 1799,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
         },
         {
           "sku": "HBW-AURATEE-SILVER-2XL",
           "title": "Silver / 2XL",
-          "price_cents": 3200,
-          "active": false
+          "price_cents": 1799,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
         }
-      ],
-      "coming_soon": true
+      ]
     },
     {
-      "id": "wow-cap",
-      "title": "WOW Cap",
       "brand": "How Bout Wow",
-      "type": "Headwear",
-      "collection": "Game Day",
-      "description": "Structured cap with WOW on the front. One size fits the whole crew.",
+      "fulfiller": "printify",
+      "coming_soon": true,
+      "id": "wow-hoodie",
+      "title": "How Bout Wow Hoodie",
+      "type": "Apparel",
+      "collection": "Hoodies & Crews",
+      "description": "HOW BOUT WOW across the chest of a navy pullover. Midweight cotton-poly fleece with a kangaroo pocket. Built for cold Sundays and loud living rooms.",
       "images": [
-        "img/wow-cap.svg"
+        "img/wow-hoodie.jpg"
       ],
       "tags": [
-        "hat",
-        "cap"
+        "hoodie",
+        "wordmark"
       ],
-      "fulfiller": "printify",
+      "pairs": [
+        "wow-tee",
+        "wow-cap",
+        "bring-the-wow-crew"
+      ],
+      "size_chart": {
+        "title": "Size chart (inches, Gildan 18500)",
+        "note": "Unisex fit. Body width laid flat and body length, from the blank maker's published chart.",
+        "headers": [
+          "Size",
+          "Width",
+          "Length"
+        ],
+        "rows": [
+          [
+            "S",
+            "20",
+            "27"
+          ],
+          [
+            "M",
+            "22",
+            "28"
+          ],
+          [
+            "L",
+            "24",
+            "29"
+          ],
+          [
+            "XL",
+            "26",
+            "30"
+          ],
+          [
+            "2XL",
+            "28",
+            "31"
+          ]
+        ]
+      },
+      "art": {
+        "file": "store/art/hbw-wordmark-dark.png",
+        "placement": "front, chest"
+      },
+      "printify": {
+        "blueprint_id": 77,
+        "blank": "Gildan 18500 Unisex Heavy Blend Hooded Sweatshirt",
+        "base_cost_max_cents": 2389,
+        "base_cost_note": "S-XL 2158, 2XL 2389",
+        "provider": "Printify Choice",
+        "print_provider_id": 99,
+        "cost_source": "Printify catalog, Printify Choice (provider 99): variant cost read 2026-12-13 from live draft products on the same blueprint and provider in the reference store (merch bot account). Recheck on Gavin's own Printify plan before going live."
+      },
       "variants": [
         {
-          "sku": "HBW-CAP-SILVER-ONESIZE",
-          "title": "Silver / One size",
-          "price_cents": 3000,
-          "active": false
+          "sku": "HBW-HOODIE-NAVY-S",
+          "title": "Navy / S",
+          "price_cents": 2999,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
+        },
+        {
+          "sku": "HBW-HOODIE-NAVY-M",
+          "title": "Navy / M",
+          "price_cents": 2999,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
+        },
+        {
+          "sku": "HBW-HOODIE-NAVY-L",
+          "title": "Navy / L",
+          "price_cents": 2999,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
+        },
+        {
+          "sku": "HBW-HOODIE-NAVY-XL",
+          "title": "Navy / XL",
+          "price_cents": 2999,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
+        },
+        {
+          "sku": "HBW-HOODIE-NAVY-2XL",
+          "title": "Navy / 2XL",
+          "price_cents": 2999,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
         }
-      ],
-      "coming_soon": true
+      ]
     },
     {
+      "brand": "How Bout Wow",
+      "fulfiller": "printify",
+      "coming_soon": true,
       "id": "bring-the-wow-crew",
       "title": "Bring The Wow Crewneck",
-      "brand": "How Bout Wow",
       "type": "Apparel",
-      "collection": "Game Day",
-      "description": "Royal crewneck sweatshirt. Bring the wow every week.",
+      "collection": "Hoodies & Crews",
+      "description": "Bring the wow. Navy print with a blue underline on a heather grey crewneck. Midweight cotton-poly fleece, ribbed cuffs and waist.",
       "images": [
-        "img/bring-the-wow-crew.svg"
+        "img/bring-the-wow-crew.jpg"
       ],
       "tags": [
         "crewneck",
         "sweatshirt"
       ],
-      "fulfiller": "printify",
+      "pairs": [
+        "wow-hoodie",
+        "aura-tee"
+      ],
+      "size_chart": {
+        "title": "Size chart (inches, Gildan 18000)",
+        "note": "Unisex fit. Body width laid flat and body length, from the blank maker's published chart.",
+        "headers": [
+          "Size",
+          "Width",
+          "Length"
+        ],
+        "rows": [
+          [
+            "S",
+            "20",
+            "27"
+          ],
+          [
+            "M",
+            "22",
+            "28"
+          ],
+          [
+            "L",
+            "24",
+            "29"
+          ],
+          [
+            "XL",
+            "26",
+            "30"
+          ],
+          [
+            "2XL",
+            "28",
+            "31"
+          ]
+        ]
+      },
+      "art": {
+        "file": "store/art/hbw-bring-the-wow.png",
+        "placement": "front, chest"
+      },
+      "printify": {
+        "blueprint_id": 49,
+        "blank": "Gildan 18000 Unisex Heavy Blend Crewneck Sweatshirt",
+        "base_cost_max_cents": 2063,
+        "base_cost_note": "S-XL 1787, 2XL 2063",
+        "provider": "Printify Choice",
+        "print_provider_id": 99,
+        "cost_source": "Printify catalog, Printify Choice (provider 99): variant cost read 2026-12-13 from live draft products on the same blueprint and provider in the reference store (merch bot account). Recheck on Gavin's own Printify plan before going live."
+      },
       "variants": [
         {
-          "sku": "HBW-CREW-ROYAL-S",
-          "title": "Royal / S",
-          "price_cents": 5200,
-          "active": false
+          "sku": "HBW-CREW-SPORTGREY-S",
+          "title": "Sport Grey / S",
+          "price_cents": 2599,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
         },
         {
-          "sku": "HBW-CREW-ROYAL-M",
-          "title": "Royal / M",
-          "price_cents": 5200,
-          "active": false
+          "sku": "HBW-CREW-SPORTGREY-M",
+          "title": "Sport Grey / M",
+          "price_cents": 2599,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
         },
         {
-          "sku": "HBW-CREW-ROYAL-L",
-          "title": "Royal / L",
-          "price_cents": 5200,
-          "active": false
+          "sku": "HBW-CREW-SPORTGREY-L",
+          "title": "Sport Grey / L",
+          "price_cents": 2599,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
         },
         {
-          "sku": "HBW-CREW-ROYAL-XL",
-          "title": "Royal / XL",
-          "price_cents": 5200,
-          "active": false
+          "sku": "HBW-CREW-SPORTGREY-XL",
+          "title": "Sport Grey / XL",
+          "price_cents": 2599,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
         },
         {
-          "sku": "HBW-CREW-ROYAL-2XL",
-          "title": "Royal / 2XL",
-          "price_cents": 5200,
-          "active": false
+          "sku": "HBW-CREW-SPORTGREY-2XL",
+          "title": "Sport Grey / 2XL",
+          "price_cents": 2599,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
         }
+      ]
+    },
+    {
+      "brand": "How Bout Wow",
+      "fulfiller": "printify",
+      "coming_soon": true,
+      "id": "wow-cap",
+      "title": "WOW Dad Cap",
+      "type": "Headwear",
+      "collection": "Hats",
+      "description": "WOW embroidered in white on a navy dad cap. Soft cotton twill, curved brim, adjustable strap. One size fits the whole crew.",
+      "images": [
+        "img/wow-cap.jpg"
       ],
-      "coming_soon": true
+      "tags": [
+        "hat",
+        "cap",
+        "embroidered"
+      ],
+      "pairs": [
+        "wow-tee",
+        "wow-hoodie"
+      ],
+      "art": {
+        "file": "store/art/hbw-wow-cap-embroidery.png",
+        "placement": "front panel, embroidery"
+      },
+      "printify": {
+        "blueprint_id": 1447,
+        "blank": "Yupoong 6245CM Classic Dad Cap",
+        "base_cost_max_cents": 2136,
+        "base_cost_note": "one size 2136",
+        "provider": "Printify Choice",
+        "print_provider_id": 99,
+        "cost_source": "Printify catalog, Printify Choice (provider 99): variant cost read 2026-12-13 from live draft products on the same blueprint and provider in the reference store (merch bot account). Recheck on Gavin's own Printify plan before going live."
+      },
+      "variants": [
+        {
+          "sku": "HBW-CAP-NAVY-ONESIZE",
+          "title": "Navy / One size",
+          "price_cents": 2699,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
+        }
+      ]
+    },
+    {
+      "brand": "How Bout Wow",
+      "fulfiller": "printify",
+      "coming_soon": true,
+      "id": "wow-mug",
+      "title": "How Bout Wow Mug",
+      "type": "Drinkware",
+      "collection": "Extras",
+      "description": "Morning show fuel. 11 oz white ceramic mug with a navy handle and inside, HOW BOUT WOW printed on both sides.",
+      "images": [
+        "img/wow-mug.jpg"
+      ],
+      "tags": [
+        "mug"
+      ],
+      "pairs": [
+        "wow-tee",
+        "badge-sticker"
+      ],
+      "art": {
+        "file": "store/art/hbw-mug-wrap.png",
+        "placement": "wrap, both sides"
+      },
+      "printify": {
+        "blueprint_id": 635,
+        "blank": "Accent Coffee Mug 11oz",
+        "base_cost_max_cents": 640,
+        "base_cost_note": "11oz 640",
+        "provider": "Printify Choice",
+        "print_provider_id": 99,
+        "cost_source": "Printify catalog, Printify Choice (provider 99): variant cost read 2026-12-13 from live draft products on the same blueprint and provider in the reference store (merch bot account). Recheck on Gavin's own Printify plan before going live."
+      },
+      "variants": [
+        {
+          "sku": "HBW-MUG-NAVY-11OZ",
+          "title": "Navy accent / 11 oz",
+          "price_cents": 899,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
+        }
+      ]
+    },
+    {
+      "brand": "How Bout Wow",
+      "fulfiller": "printify",
+      "coming_soon": true,
+      "id": "badge-sticker",
+      "title": "How Bout Wow Podcast Sticker",
+      "type": "Accessories",
+      "collection": "Extras",
+      "description": "The podcast badge as a 4 inch kiss-cut sticker: football, mic and hat over HOWBOUTWOW PODCAST. Laptop, cooler, truck window.",
+      "images": [
+        "img/badge-sticker.jpg"
+      ],
+      "tags": [
+        "sticker"
+      ],
+      "pairs": [
+        "wow-mug",
+        "wow-tote"
+      ],
+      "art": {
+        "file": "store/art/hbw-badge-sticker.png",
+        "placement": "full sticker, 4 x 4 in"
+      },
+      "printify": {
+        "blueprint_id": 400,
+        "blank": "Kiss-Cut Stickers",
+        "base_cost_max_cents": 200,
+        "base_cost_note": "4x4 in 200",
+        "provider": "Printify Choice",
+        "print_provider_id": 99,
+        "cost_source": "Printify catalog, Printify Choice (provider 99): variant cost read 2026-12-13 from live draft products on the same blueprint and provider in the reference store (merch bot account). Recheck on Gavin's own Printify plan before going live."
+      },
+      "variants": [
+        {
+          "sku": "HBW-STICKER-WHITE-4IN",
+          "title": "4 x 4 in",
+          "price_cents": 299,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
+        }
+      ]
+    },
+    {
+      "brand": "How Bout Wow",
+      "fulfiller": "printify",
+      "coming_soon": true,
+      "id": "wow-tote",
+      "title": "How Bout Wow Tote",
+      "type": "Accessories",
+      "collection": "Extras",
+      "description": "Natural cotton canvas tote, 15 x 16 inches, with HOW BOUT WOW on the front. Groceries, tailgate supplies, whatever.",
+      "images": [
+        "img/wow-tote.jpg"
+      ],
+      "tags": [
+        "tote",
+        "bag"
+      ],
+      "pairs": [
+        "wow-mug",
+        "badge-sticker"
+      ],
+      "art": {
+        "file": "store/art/hbw-wordmark-light.png",
+        "placement": "front"
+      },
+      "printify": {
+        "blueprint_id": 1313,
+        "blank": "Liberty Bags OAD113 Cotton Canvas Tote Bag",
+        "base_cost_max_cents": 967,
+        "base_cost_note": "15x16 in 967",
+        "provider": "Printify Choice",
+        "print_provider_id": 99,
+        "cost_source": "Printify catalog, Printify Choice (provider 99): variant cost read 2026-12-13 from live draft products on the same blueprint and provider in the reference store (merch bot account). Recheck on Gavin's own Printify plan before going live."
+      },
+      "variants": [
+        {
+          "sku": "HBW-TOTE-NATURAL-15X16",
+          "title": "Natural / 15 x 16 in",
+          "price_cents": 1299,
+          "active": false,
+          "printify_product_id": null,
+          "printify_variant_id": null
+        }
+      ]
     }
   ]
 }

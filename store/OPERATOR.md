@@ -111,3 +111,20 @@ Codes live in `config.json` under `checkout.codes`, keyed by the code in upper c
 pointing at a Stripe promotion code id (`promotion_code`). Set `checkout.promo_codes: true` to show the cart's
 promo field. `/store/buy/<SKU>?code=<code>` pre-fills it. Discounts never touch shipping. Creating the Stripe
 coupon and promotion code is a Stripe settings change, so it waits for the owner.
+
+## Goods live status
+
+| SKU (first variant) | Piece | Printify draft | Price | Photo | State | Date | Note |
+|---|---|---|---|---|---|---|---|
+| HBW-WOWTEE-NAVY-S | How Bout Wow Tee | no | $17.99 | concept mockup | Coming soon | 2026-12-13 | Bella+Canvas 3001, Printify Choice, max base $13.85 |
+| HBW-AURATEE-SILVER-S | Their Era Was An Aura Tee | no | $17.99 | concept mockup | Coming soon | 2026-12-13 | Bella+Canvas 3001, max base $13.85 |
+| HBW-HOODIE-NAVY-S | How Bout Wow Hoodie | no | $29.99 | concept mockup | Coming soon | 2026-12-13 | Gildan 18500, max base $23.89 |
+| HBW-CREW-SPORTGREY-S | Bring The Wow Crewneck | no | $25.99 | concept mockup | Coming soon | 2026-12-13 | Gildan 18000, max base $20.63 |
+| HBW-CAP-NAVY-ONESIZE | WOW Dad Cap | no | $26.99 | concept mockup | Coming soon | 2026-12-13 | Yupoong 6245CM, base $21.36 |
+| HBW-MUG-NAVY-11OZ | How Bout Wow Mug | no | $8.99 | concept mockup | Coming soon | 2026-12-13 | Accent mug 11 oz, base $6.40 |
+| HBW-STICKER-WHITE-4IN | How Bout Wow Podcast Sticker | no | $2.99 | concept mockup | Coming soon | 2026-12-13 | Kiss-cut 4 in, base $2.00; star-free logo |
+| HBW-TOTE-NATURAL-15X16 | How Bout Wow Tote | no | $12.99 | concept mockup | Coming soon | 2026-12-13 | Liberty Bags OAD113, base $9.67 |
+| (none) | GBAG Nation Tee | no | n/a | concept mockup | On hold | 2026-12-13 | Name ownership unconfirmed (105.3 The Fan) |
+
+Base costs were read from the Printify catalog (Printify Choice) on 2026-12-13 through another store's account. Re-read
+them from Gavin's own Printify products before going live; if his plan's costs differ, reprice by the rule.
