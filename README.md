@@ -91,6 +91,10 @@ For Tier A, write the story, link the original, publish, verify live, and send G
 
 
 
+
+### Tweet breaking stories
+When a Cowboys News Feed story breaks and is live on the website, tweet it from @gavindawson with headline, short hook, and link to our story. Credit original source in story, link original there. Posting needs X user-context OAuth for @gavindawson, bearer token alone is read only. Do not tweet until story URL is verified live. No em dashes, no emojis unless Gavin changes rule.
+
 ### Embed recent show when relevant
 If a recent How Bout Wow episode addresses the story topic, embed that show in the Cowboys News Feed story and cue it to the timestamp where Gavin and Newbear talk about it, using the episode transcript to find the exact start. Use YouTube embed with start time, label it clearly, like Watch Gavin and Newbear on this at 12:34. Never guess a timestamp, verify it in transcript or video.
 
