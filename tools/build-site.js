@@ -94,7 +94,7 @@ if (!videos.episodes.length) videos.episodes = JSON.parse(read(C('videos.json'))
 const latest = videos.episodes[0];
 
 // ---------- layout ----------
-const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Reels'], ['/store/', 'Store'], ['/talent/', 'Talent'], ['/contact/', 'Team Up']];
+const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/store/', 'Store'], ['/talent/', 'Talent'], ['/contact/', 'Team Up']];
 const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's headlines"><div class="ribbon-track">${
   [...items, ...items].map((h, i) => `<a href="${esc(h.link || '/headlines/')}"${i >= items.length ? ' aria-hidden="true" tabindex="-1"' : ''}><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
 }</div></div>` : '';
@@ -179,7 +179,7 @@ write('index.html', page({ path: '/', bodyClass: 'home', body: `
 ${section('wall-band', 'The Video Wall', `<ul class="wall" data-wall="episodes" data-limit="8">${videos.episodes.slice(1, 9).map(wallTile).join('')}</ul>`, ['/watch/', 'Every episode'])}
 ${headlines.length ? section('heads-band', "Today's Headlines", headlineList(headlines), ['/headlines/', 'All headlines']) : ''}
 ${section('cards-band', 'Latest from the show', `<ul class="cards">${posts.slice(0, 6).map(postCard).join('')}</ul>`, ['/news/', 'More news'])}
-${reels.length ? section('reels-band', 'Reels', `<ul class="reels">${reels.slice(0, 4).map(reelTile).join('')}</ul>`, ['/reels/', 'All reels']) : ''}
+${reels.length ? section('reels-band', 'Show Highlights', `<ul class="reels">${reels.slice(0, 4).map(reelTile).join('')}</ul>`, ['/reels/', 'All show highlights']) : ''}
 <section class="band shop-band"><div class="shop-promo"><p class="kicker">The Store</p><h2>Game day gear for the How Bout Wow crew.</h2><p>Original designs, printed to order.</p><a class="btn" href="/store/">Shop the drop</a></div></section>
 ${section('hosts-band', 'The Crew', `<ul class="hosts">${site.hosts.map(h => `<li><a href="/talent/#${h.slug}"><img src="${esc(h.photo)}" alt="${esc(h.name)}" loading="lazy" width="240" height="240"><strong>${esc(h.name)}</strong><span>${esc(h.line)}</span></a></li>`).join('')}</ul>`, ['/talent/', 'Meet them'])}
 ${site.sponsor ? `<section class="band sponsor"><p class="kicker">Brought to you by</p><p><strong>${esc(site.sponsor.name)}</strong>. ${esc(site.sponsor.line)} <a href="${esc(site.sponsor.url)}">${esc(site.sponsor.cta)}</a></p></section>` : ''}
@@ -219,10 +219,15 @@ write('headlines/index.html', page({ title: 'Headlines', path: '/headlines/', de
 <header class="page-head"><p class="kicker">Daily</p><h1>Headlines</h1><p>The day in Cowboys, straight off the show.</p></header>
 ${headlineDays.map(d => section('heads-band', esc(fmtDate(d.date)), headlineList(d.headlines || []))).join('') || '<p class="band">Fresh headlines land every morning.</p>'}` }));
 
-write('reels/index.html', page({ title: 'Reels', path: '/reels/', desc: 'The best moments from How Bout Wow, cut short.', body: `
-<header class="page-head"><p class="kicker">Clips</p><h1>Reels</h1><p>The hottest takes from each episode. Tap to play the moment.</p></header>
+write('reels/index.html', page({ title: 'Show Highlights', path: '/reels/', desc: 'The best moments from How Bout Wow episodes.', body: `
+<header class="page-head"><p class="kicker">Clips</p><h1>Show Highlights</h1><p>The hottest takes from each episode. Tap to play the moment.</p></header>
 <section class="band"><ul class="reels">${reels.map(reelTile).join('')}</ul></section>
 <section class="band"><div class="band-head"><h2>Latest Shorts</h2></div><ul class="wall shorts" data-wall="shorts" data-limit="12">${videos.shorts.slice(0, 12).map(wallTile).join('')}</ul></section>
+${wallJson}` }));
+
+write('shorts/index.html', page({ title: 'Shorts', path: '/shorts/', desc: 'How Bout Wow vertical Shorts.', body: `
+<header class="page-head"><p class="kicker">Vertical</p><h1>Shorts</h1><p>The 9:16 cuts from the show. Tap to play.</p></header>
+<section class="band"><ul class="wall shorts" data-wall="shorts" data-limit="24">${videos.shorts.slice(0, 24).map(wallTile).join('')}</ul></section>
 ${wallJson}` }));
 
 write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet Gavin Dawson, Newbear Lesniewski and Brandon Wayman.', body: `
@@ -255,7 +260,7 @@ writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>How Bout Wow</title><link>${site.url}</link><description>${esc(site.tagline)}</description>
 ${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/${p.slug}/</link><guid>${site.url}/blog/${p.slug}/</guid><pubDate>${rfc(p.date)}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}
 </channel></rss>`);
-const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/talent/', '/about/', '/contact/', '/store/', ...posts.map(p => `/blog/${p.slug}/`)];
+const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/talent/', '/about/', '/contact/', '/store/', ...posts.map(p => `/blog/${p.slug}/`)];
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${site.url}${u}</loc></url>`).join('')}</urlset>`);
 
