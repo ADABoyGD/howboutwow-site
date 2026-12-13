@@ -114,17 +114,23 @@ coupon and promotion code is a Stripe settings change, so it waits for the owner
 
 ## Goods live status
 
-| SKU (first variant) | Piece | Printify draft | Price | Photo | State | Date | Note |
+| SKU (first variant) | Piece | Printify draft | Price | Photo | State | Section | Note |
 |---|---|---|---|---|---|---|---|
-| HBW-WOWTEE-NAVY-S | How Bout Wow Tee | no | $17.99 | concept mockup | Coming soon | 2026-12-13 | Bella+Canvas 3001, Printify Choice, max base $13.85 |
-| HBW-AURATEE-SILVER-S | Their Era Was An Aura Tee | no | $17.99 | concept mockup | Coming soon | 2026-12-13 | Bella+Canvas 3001, max base $13.85 |
-| HBW-HOODIE-NAVY-S | How Bout Wow Hoodie | no | $29.99 | concept mockup | Coming soon | 2026-12-13 | Gildan 18500, max base $23.89 |
-| HBW-CREW-SPORTGREY-S | Bring The Wow Crewneck | no | $25.99 | concept mockup | Coming soon | 2026-12-13 | Gildan 18000, max base $20.63 |
-| HBW-CAP-NAVY-ONESIZE | WOW Dad Cap | no | $26.99 | concept mockup | Coming soon | 2026-12-13 | Yupoong 6245CM, base $21.36 |
-| HBW-MUG-NAVY-11OZ | How Bout Wow Mug | no | $8.99 | concept mockup | Coming soon | 2026-12-13 | Accent mug 11 oz, base $6.40 |
-| HBW-STICKER-WHITE-4IN | How Bout Wow Podcast Sticker | no | $2.99 | concept mockup | Coming soon | 2026-12-13 | Kiss-cut 4 in, base $2.00; star-free logo |
-| HBW-TOTE-NATURAL-15X16 | How Bout Wow Tote | no | $12.99 | concept mockup | Coming soon | 2026-12-13 | Liberty Bags OAD113, base $9.67 |
-| (none) | GBAG Nation Tee | no | n/a | concept mockup | On hold | 2026-12-13 | Name ownership unconfirmed (105.3 The Fan) |
+| HBW-JERSEYTEE-NAVY-S | Game Day Jersey Tee | no | $17.99 | concept mockup | Coming soon | Game Day | Bella+Canvas 3001 Unisex Jersey Short Sleeve Tee, Printify Choice, max base $13.85 |
+| HBW-SUNDAYLS-ATHLETICHEATHER-S | Sunday Ritual Long Sleeve | no | $26.99 | concept mockup | Coming soon | Game Day | Bella+Canvas 3501 Unisex Jersey Long Sleeve Tee, Printify Choice, max base $21.25 |
+| HBW-GAMEDAYHOODIE-BLACK-S | Game Day Hoodie | no | $29.99 | concept mockup | Coming soon | Game Day | Gildan 18500 Unisex Heavy Blend Hooded Sweatshirt, Printify Choice, max base $23.89 |
+| HBW-FIRSTDOWNHLS-HEATHERNAVY-S | First Down Hooded Long Sleeve | no | $28.99 | concept mockup | Coming soon | Game Day | Bella+Canvas 3512 Unisex Hooded Long Sleeve Tee, Printify Choice, max base $22.99 |
+| HBW-BEANIE-NAVY-ONESIZE | How Bout Wow Cuffed Beanie | no | $19.99 | concept mockup | Coming soon | Game Day | Yupoong 1501KC Classic Cuffed Beanie (Embroidery), Printify Choice, max base $15.26 |
+| HBW-COOLER-WHITE-LUNCH | Tailgate Cooler Bag | no | $30.99 | concept mockup | Coming soon | Game Day | Polyester Lunch Bag (insulated), Printify Choice, max base $24.60 |
+| HBW-TOTE-NATURAL-15X16 | Game Day Tote | no | $12.99 | concept mockup | Coming soon | Game Day | Liberty Bags OAD113 Cotton Canvas Tote Bag, Printify Choice, max base $9.67 |
+| HBW-POSTER-MATTE-8X10 | Sunday Ritual Poster | no | $10.99 | concept mockup | Coming soon | Game Day | Matte Vertical Posters, Printify Choice, max base $8.25 |
+| HBW-WOWTEE-NAVY-S | How Bout Wow Tee | no | $17.99 | concept mockup | Coming soon | The Show | Bella+Canvas 3001 Unisex Jersey Short Sleeve Tee, Printify Choice, max base $13.85 |
+| HBW-AURATEE-SILVER-S | Their Era Was An Aura Tee | no | $17.99 | concept mockup | Coming soon | The Show | Bella+Canvas 3001 Unisex Jersey Short Sleeve Tee, Printify Choice, max base $13.85 |
+| HBW-HOODIE-NAVY-S | How Bout Wow Hoodie | no | $29.99 | concept mockup | Coming soon | The Show | Gildan 18500 Unisex Heavy Blend Hooded Sweatshirt, Printify Choice, max base $23.89 |
+| HBW-CREW-SPORTGREY-S | Bring The Wow Crewneck | no | $25.99 | concept mockup | Coming soon | The Show | Gildan 18000 Unisex Heavy Blend Crewneck Sweatshirt, Printify Choice, max base $20.63 |
+| HBW-CAP-NAVY-ONESIZE | WOW Dad Cap | no | $26.99 | concept mockup | Coming soon | The Show | Yupoong 6245CM Classic Dad Cap, Printify Choice, max base $21.36 |
+| HBW-MUG-NAVY-11OZ | How Bout Wow Mug | no | $8.99 | concept mockup | Coming soon | Extras | Accent Coffee Mug 11oz, Printify Choice, max base $6.40 |
+| HBW-STICKER-WHITE-4IN | How Bout Wow Podcast Sticker | no | $2.99 | concept mockup | Coming soon | Extras | Kiss-Cut Stickers, Printify Choice, max base $2.00 |
+| (none) | GBAG Nation Tee | no | n/a | concept mockup | On hold | n/a | Name ownership unconfirmed (105.3 The Fan) |
 
-Base costs were read from the Printify catalog (Printify Choice) on 2026-12-13 through another store's account. Re-read
-them from Gavin's own Printify products before going live; if his plan's costs differ, reprice by the rule.
+Updated 2026-12-13 (second drop, football fans). Base costs were read from the Printify catalog (Printify Choice) on 2026-12-13 through another store's account, from live drafts on the same blueprint and provider. Colors or sizes not in those drafts (Navy, Heather Navy, Athletic Heather) are assumed to cost the same; each product's `printify.base_cost_note` says so. Re-read them from Gavin's own Printify products before going live; if his plan's costs differ, reprice by the rule. Considered and skipped because they could not be priced live or ship too dear: stadium/sherpa blanket, garage flag, can koozie, 20 oz tumbler (Printify first-item shipping about $20.79), throw pillow (about $12.79 shipping), crew socks (about $11.89).

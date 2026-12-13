@@ -2,7 +2,7 @@
   "name": "HOW BOUT WOW",
   "tagline": "Cowboys talk hits different. So does the gear.",
   "headline": "Game day gear for the HowBoutWow crew.",
-  "subhead": "Printed to order and shipped to your door. Original art only. The first drop opens soon.",
+  "subhead": "Jersey tees, hoodies, beanies and tailgate gear, plus the show on a shirt. Printed to order and shipped to your door. Original art only. The first drops open soon.",
   "currency": "usd",
   "theme": {
     "accent": "#3b82f6",
@@ -17,24 +17,19 @@
   ],
   "sections": [
     {
-      "title": "Tees",
-      "collection": "Tees",
-      "blurb": "The show on a shirt."
+      "title": "Game Day",
+      "collection": "Game Day",
+      "blurb": "Kickoff, tailgate, watch party and the cold walk to your seat."
     },
     {
-      "title": "Hoodies & Crews",
-      "collection": "Hoodies & Crews",
-      "blurb": "Heavy, soft, made to live in."
-    },
-    {
-      "title": "Hats",
-      "collection": "Hats",
-      "blurb": "One size fits the whole crew."
+      "title": "The Show",
+      "collection": "The Show",
+      "blurb": "The podcast on a shirt."
     },
     {
       "title": "Extras",
       "collection": "Extras",
-      "blurb": "Mug, sticker and tote."
+      "blurb": "Mug and sticker."
     }
   ],
   "cart": {
