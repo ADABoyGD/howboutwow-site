@@ -141,7 +141,7 @@ ${ticker(headlines)}
   </div>
   <p class="fine">© ${new Date().getFullYear()} How Bout Wow. Independent fan show, not affiliated with the Dallas Cowboys or the NFL.</p>
 </footer>
-<script src="/js/site.js" defer></script>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script src="/js/site.js" defer></script>
 </body></html>`;
 }
 
@@ -160,6 +160,8 @@ const postCard = p => `<li class="card"><a href="/blog/${p.slug}/">
 const headlineList = hs => `<ol class="heads">${hs.map(h => `<li><span class="tag">${esc(h.tag || 'Wow')}</span><a href="${esc(h.link || '#')}"><strong>${esc(h.title)}</strong></a><p>${esc(h.blurb || '')}</p></li>`).join('')}</ol>`;
 const reelTile = r => `<li class="reel">${player({ id: r.videoId, title: r.title }, { start: r.start, end: r.end })}
   <p class="tile-title">${esc(r.title)}</p><p class="reel-cap">${esc(r.caption || '')}</p></li>`;
+const tweetEmbed = (url, text='') => `<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><p>${esc(text)}</p><a href="${esc(url)}">View on X</a></blockquote>`;
+const embedTweetsInHtml = html => html.replace(/<p><a href="(https:\/\/(?:x|twitter)\.com\/[^"]+\/status\/\d+[^"]*)"[^>]*>[^<]*<\/a><\/p>/g, (m,url)=>tweetEmbed(url));
 const section = (cls, title, inner, more) => `<section class="band ${cls}"><div class="band-head"><h2>${title}</h2>${more ? `<a class="more" href="${more[0]}">${more[1]}</a>` : ''}</div>${inner}</section>`;
 const wallJson = `<script type="application/json" id="wall-seed">${JSON.stringify({ episodes: videos.episodes.slice(0, 24), shorts: videos.shorts.slice(0, 12) }).replace(/</g, '\\u003c')}</script>`;
 
@@ -178,7 +180,7 @@ write('index.html', page({ path: '/', bodyClass: 'home', body: `
     <p><a class="btn" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe on YouTube</a> <a class="btn ghost" href="/watch/">Watch the wall</a></p></div>
 </section>
 ${section('wall-band', 'The Video Wall', `<ul class="wall" data-wall="episodes" data-limit="8">${videos.episodes.slice(1, 9).map(wallTile).join('')}</ul>`, ['/watch/', 'Every episode'])}
-${top10.length ? `<section class="band"><aside class="top10-box" aria-label="Cowboys Twitter Top 10"><div class="top10-head"><h2>Cowboys Twitter Live Top 10</h2></div><div class="top10-scroll"><ol class="top10-list">${top10.map(t=>`<li><span class="top10-rank">${t.rank}</span><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.text)}</a><div class="top10-meta">@${esc(t.handle)} · ${t.engagement} engagement</div></li>`).join('')}</ol></div></aside></section>` : ''}
+${top10.length ? `<section class="band"><aside class="top10-box" aria-label="Cowboys Twitter Top 10"><div class="top10-head"><h2>Cowboys Twitter Live Top 10</h2></div><div class="top10-scroll"><ol class="top10-list">${top10.map(t=>`<li><span class="top10-rank">${t.rank}</span>${tweetEmbed(t.url,t.text)}<div class="top10-meta">@${esc(t.handle)} · ${t.engagement} engagement</div></li>`).join('')}</ol></div></aside></section>` : ''}
 ${headlines.length ? section('heads-band', "Today's Headlines", headlineList(headlines), ['/headlines/', 'All headlines']) : ''}
 ${section('cards-band', 'Latest from the show', `<ul class="cards">${posts.slice(0, 6).map(postCard).join('')}</ul>`, ['/news/', 'More news'])}
 ${reels.length ? section('reels-band', 'Show Highlights', `<ul class="reels">${reels.slice(0, 4).map(reelTile).join('')}</ul>`, ['/reels/', 'All show highlights']) : ''}
@@ -209,7 +211,7 @@ for (const p of posts) {
   <header><p class="kicker">${p.category === 'episode' ? 'Episode recap' : p.category === 'feature' ? 'Feature' : 'News'}</p><h1>${esc(p.title)}</h1>
   <p class="byline">${esc(p.author)} · ${esc(fmtDate(p.date))}</p></header>
   ${p.video ? player({ id: p.video, title: p.title }, { big: true }) : ''}
-  <div class="prose">${p.html}</div>
+  <div class="prose">${embedTweetsInHtml(p.html)}${p.tweet ? tweetEmbed(p.tweet) : ''}</div>
   <p class="share"><a href="https://x.com/intent/post?url=${encodeURIComponent(site.url + '/blog/' + p.slug + '/')}&text=${encodeURIComponent(p.title)}" target="_blank" rel="noopener">Share on X</a>
   <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(site.url + '/blog/' + p.slug + '/')}" target="_blank" rel="noopener">Share on Facebook</a></p>
 </article>
