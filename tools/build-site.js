@@ -164,7 +164,7 @@ const wallJson = `<script type="application/json" id="wall-seed">${JSON.stringif
 
 // ---------- pages ----------
 rmSync(join(OUT, 'blog'), { recursive: true, force: true });
-const ep = posts.filter(p => p.category === 'episode'), news = posts.filter(p => p.category !== 'feature'), features = posts.filter(p => p.category === 'feature');
+const ep = posts.filter(p => p.category === 'episode'), news = posts.filter(p => p.category === 'news'), features = posts.filter(p => p.category === 'feature');
 
 write('index.html', page({ path: '/', bodyClass: 'home', body: `
 <section class="stadium">
@@ -195,7 +195,7 @@ ${wallJson}` }));
 const listPage = (path, title, kicker, intro, list) => write(path.slice(1) + 'index.html', page({ title, path, desc: intro, body: `
 <header class="page-head"><p class="kicker">${kicker}</p><h1>${title}</h1><p>${esc(intro)}</p></header>
 <section class="band"><ul class="cards">${list.map(postCard).join('')}</ul></section>` }));
-listPage('/news/', 'News', 'Latest', 'Breaking Cowboys news, episode recaps and takes from Dawson & Newbear.', news);
+listPage('/news/', 'News', 'Cowboys News Feed', 'Cowboys news stories only, created through the Twitter workflow. Video is embedded inside each story.', news);
 listPage('/features/', 'Features', 'Long reads', 'The deep dives. Contracts, film, history and the moments in the making.', features);
 listPage('/blog/', 'The Blog', 'Everything', 'Every post on How Bout Wow, newest first.', posts);
 
