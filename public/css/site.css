@@ -179,16 +179,22 @@ input:focus, textarea:focus { outline: 2px solid var(--blue); border-color: tran
 .socials a:hover { border-color: var(--blue); color: #fff; }
 .fine { text-align: center; color: #5d6f8a; font-size: .8rem; padding: 0 16px 22px; margin: 0; }
 
-/* Cowboys Twitter Top 10 sidebar */
+/* Cowboys Twitter Top 10: two cards per row on desktop and tablet, one column on a narrow phone */
 .top10-box{border:2px solid #26406b;border-radius:16px;background:rgba(10,26,51,.85);overflow:hidden}
 .top10-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 .top10-head h2{margin:0}
-.top10-scroll{max-height:420px;overflow-y:auto;padding:8px 18px;scrollbar-width:thin}
-.top10-list{list-style:none;margin:0;padding:0}
-.top10-list li{padding:12px 0;border-bottom:1px solid var(--line)}
+.top10-scroll{padding:8px 18px 16px}
+.top10-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;align-items:start}
+.top10-list li{min-width:0;padding:12px 0;border-bottom:1px solid var(--line)}
 .top10-list a{color:#fff;text-decoration:none}
 .top10-rank{color:var(--led);font-weight:800;margin-right:8px}
 .top10-meta{color:var(--muted);font-size:.85rem}
+/* The widget sizes itself from the blockquote. Stretch that to the cell, then leave the rendered iframe alone. */
+.top10-list blockquote.twitter-tweet{display:block;width:100%;max-width:100%;margin:8px 0}
+@media (max-width: 720px){
+  .top10-list{grid-template-columns:minmax(0,1fr)}
+  .top10-scroll{padding-left:12px;padding-right:12px}
+}
 
 .stadium{align-items:start}
 .hero-news{max-height:100%;overflow-y:auto;padding-right:4px}
