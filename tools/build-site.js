@@ -176,8 +176,7 @@ write('index.html', page({ path: '/', bodyClass: 'home', body: `
     <h1 class="now">${esc(latest?.title || 'How Bout Wow')}</h1></div>
     <div class="legs" aria-hidden="true"></div></div>
   <div class="hero-copy hero-news"><p class="kicker">Cowboys News Feed</p>
-    <h2>Latest News</h2>
-    <ul class="heads">${news.slice(0,5).map(p=>`<li><a href="/blog/${p.slug}/"><strong>${esc(p.title)}</strong></a><p>${esc(p.summary||'')}</p></li>`).join('')}</ul>
+    <ul class="heads">${news.slice(0,5).map(p=>`<li><a href="/blog/${p.slug}/"><strong>${esc(p.title)}</strong></a><p>${esc((p.summary||'').slice(0,90))}</p></li>`).join('')}</ul>
     <p><a class="btn" href="/news/">All news</a> <a class="btn ghost" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe</a></p></div>
 </section>
 ${section('wall-band', 'The Video Wall', `<ul class="wall" data-wall="episodes" data-limit="8">${videos.episodes.slice(1, 9).map(wallTile).join('')}</ul>`, ['/watch/', 'Every episode'])}
