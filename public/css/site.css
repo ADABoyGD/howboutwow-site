@@ -201,3 +201,4 @@ input:focus, textarea:focus { outline: 2px solid var(--blue); border-color: tran
 .hero-news .kicker{margin-bottom:8px}
 .top10-list{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 @media(max-width:760px){.top10-list{grid-template-columns:1fr}}
+.top10-scroll{max-height:900px}
