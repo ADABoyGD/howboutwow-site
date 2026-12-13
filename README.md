@@ -70,7 +70,7 @@ Independent fan show, not affiliated with the Dallas Cowboys or the NFL. All art
 
 ## Cowboys Wire: breaking news protocol
 
-Gavin set this protocol Dec 12, 2026. Scan Cowboys Twitter through the official X API every 15 minutes from 6am to 11pm CT and once an hour overnight. Sources are Gavin's X List https://x.com/i/lists/979143890430132224 plus core accounts @toddarcher, @jonmachota, @JoeJHoyt, @calvinwatkins, @NickHarrisFWST, @SlaterNFL, @clarencehilljr, national insiders @AdamSchefter, @RapSheet, @TomPelissero, @DMRussini, @Schultz_Report on Cowboys matches only, and context @WerderEdNFL, @BobbyBeltTX, @BryanBroaddus, @tommy_yarrish.
+Gavin set this protocol Dec 12, 2026. Scan Cowboys Twitter through the official X API every 15 minutes from 6am to 11pm CT and once an hour overnight. Sources are Gavin's X List https://x.com/i/lists/979143890430132224 plus core accounts @toddarcher, @jonmachota, @JoeJHoyt, @calvinwatkins, @NickHarrisFWST, @SlaterNFL, @clarencehilljr, @JosinaAnderson, national insiders @AdamSchefter, @RapSheet, @TomPelissero, @DMRussini, @Schultz_Report on Cowboys matches only, and context @WerderEdNFL, @BobbyBeltTX, @BryanBroaddus, @tommy_yarrish.
 
 ### Always doublecheck the source
 There are many parody, satire, and fake news accounts. Before any story: confirm the exact handle matches the real reporter or account, check it is not a parody or lookalike, and look for a second credible source or the original report on big claims. Never blog a screenshot alone. Link the original post by the newsmaker or influencer. Write the blog post in our own words, credit the source, never invent a quote, stat, or take. No em dashes, no emojis.
