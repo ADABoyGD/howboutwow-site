@@ -95,7 +95,7 @@ if (!videos.episodes.length) videos.episodes = JSON.parse(read(C('videos.json'))
 const latest = videos.episodes[0];
 
 // ---------- layout ----------
-const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/store/', 'Store'], ['/talent/', 'Talent']];
+const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/82-0-leaderboard/', '82-0 Leaderboard'], ['/store/', 'Store'], ['/talent/', 'Talent']];
 const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's headlines"><div class="ribbon-track">${
   [...items, ...items].map((h, i) => `<a href="${esc(h.link || '/headlines/')}"${i >= items.length ? ' aria-hidden="true" tabindex="-1"' : ''}><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
 }</div></div>` : '';
@@ -234,6 +234,10 @@ write('shorts/index.html', page({ title: 'Shorts', path: '/shorts/', desc: 'How 
 <section class="band"><ul class="wall shorts" data-wall="shorts" data-limit="24">${videos.shorts.slice(0, 24).map(wallTile).join('')}</ul></section>
 ${wallJson}` }));
 
+write('82-0-leaderboard/index.html', page({ title: '82-0 Leaderboard', path: '/82-0-leaderboard/', desc: 'HowBout82-0 top 10 leaderboard.', body: `
+<header class="page-head"><p class="kicker">HowBout82-0</p><h1>82-0 Leaderboard</h1><p>Top 10 coming soon.</p></header>
+<section class="band"><ol class="heads">${Array.from({length:10},(_,i)=>`<li><span class="tag">${i+1}</span><strong>Coming soon</strong></li>`).join('')}</ol></section>` }));
+
 write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet Gavin Dawson, Newbear Lesniewski and Brandon Wayman.', body: `
 <header class="page-head"><p class="kicker">The Crew</p><h1>Talent</h1></header>
 <section class="band">${site.hosts.map(h => `<article class="bio" id="${h.slug}"><img src="${esc(h.photo)}" alt="${esc(h.name)}" loading="lazy" width="320" height="320">
@@ -256,7 +260,7 @@ writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>How Bout Wow</title><link>${site.url}</link><description>${esc(site.tagline)}</description>
 ${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/${p.slug}/</link><guid>${site.url}/blog/${p.slug}/</guid><pubDate>${rfc(p.date)}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}
 </channel></rss>`);
-const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/talent/', '/about/', '/store/', ...posts.map(p => `/blog/${p.slug}/`)];
+const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/82-0-leaderboard/', '/talent/', '/about/', '/store/', ...posts.map(p => `/blog/${p.slug}/`)];
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${site.url}${u}</loc></url>`).join('')}</urlset>`);
 
