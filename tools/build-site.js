@@ -94,7 +94,7 @@ if (!videos.episodes.length) videos.episodes = JSON.parse(read(C('videos.json'))
 const latest = videos.episodes[0];
 
 // ---------- layout ----------
-const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/store/', 'Store'], ['/talent/', 'Talent'], ['/contact/', 'Team Up']];
+const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/store/', 'Store'], ['/talent/', 'Talent']];
 const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's headlines"><div class="ribbon-track">${
   [...items, ...items].map((h, i) => `<a href="${esc(h.link || '/headlines/')}"${i >= items.length ? ' aria-hidden="true" tabindex="-1"' : ''}><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
 }</div></div>` : '';
@@ -241,14 +241,6 @@ write('about/index.html', page({ title: 'About', path: '/about/', desc: site.abo
 <div><p class="kicker">About</p><h1>${esc(site.about.title)}</h1>${site.about.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}
 <p><a class="btn" href="/talent/">Meet the crew</a></p></div></section>` }));
 
-write('contact/index.html', page({ title: 'Team Up', path: '/contact/', desc: "Let's team up. Collabs, sponsorships and everything in between.", body: `
-<header class="page-head"><p class="kicker">Contact</p><h1>Let's Team Up!</h1><p>${esc(site.team_up)}</p></header>
-<section class="band"><form class="contact" data-contact>
-<div class="row"><label>First name *<input name="first" required autocomplete="given-name"></label><label>Last name<input name="last" autocomplete="family-name"></label></div>
-<div class="row"><label>Email *<input type="email" name="email" required autocomplete="email"></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label></div>
-<label>Message<textarea name="message" rows="6"></textarea></label>
-<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="btn" type="submit">Send</button><p class="contact-msg" role="status"></p></form></section>` }));
 
 write('404.html', page({ title: 'Not found', path: '/404', body: `<header class="page-head"><p class="kicker">Flag on the play</p><h1>That page fumbled.</h1><p><a class="btn" href="/">Back to the 50</a> <a class="btn ghost" href="/watch/">Watch the wall</a></p></header>` }));
 
@@ -260,7 +252,7 @@ writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>How Bout Wow</title><link>${site.url}</link><description>${esc(site.tagline)}</description>
 ${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/${p.slug}/</link><guid>${site.url}/blog/${p.slug}/</guid><pubDate>${rfc(p.date)}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}
 </channel></rss>`);
-const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/talent/', '/about/', '/contact/', '/store/', ...posts.map(p => `/blog/${p.slug}/`)];
+const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/talent/', '/about/', '/store/', ...posts.map(p => `/blog/${p.slug}/`)];
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${site.url}${u}</loc></url>`).join('')}</urlset>`);
 
