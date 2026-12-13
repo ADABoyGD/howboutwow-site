@@ -181,7 +181,6 @@ write('index.html', page({ path: '/', bodyClass: 'home', body: `
 </section>
 ${section('wall-band', 'The Video Wall', `<ul class="wall" data-wall="episodes" data-limit="8">${videos.episodes.slice(1, 9).map(wallTile).join('')}</ul>`, ['/watch/', 'Every episode'])}
 ${top10.length ? `<section class="band"><aside class="top10-box" aria-label="Cowboys Twitter Top 10"><div class="top10-head"><h2>Cowboys Twitter Live Top 10</h2></div><div class="top10-scroll"><ol class="top10-list">${top10.map(t=>`<li><span class="top10-rank">${t.rank}</span>${tweetEmbed(t.url,t.text)}<div class="top10-meta">@${esc(t.handle)} · ${t.engagement} engagement</div></li>`).join('')}</ol></div></aside></section>` : ''}
-${headlines.length ? section('heads-band', "Today's Headlines", headlineList(headlines), ['/headlines/', 'All headlines']) : ''}
 ${reels.length ? section('reels-band', 'Show Highlights', `<ul class="reels">${reels.slice(0, 4).map(reelTile).join('')}</ul>`, ['/reels/', 'All show highlights']) : ''}
 <section class="band shop-band"><div class="shop-promo"><p class="kicker">The Store</p><h2>Game day gear for the How Bout Wow crew.</h2><p>Original designs, printed to order.</p><a class="btn" href="/store/">Shop the drop</a></div></section>
 ${section('hosts-band', 'The Crew', `<ul class="hosts">${site.hosts.map(h => `<li><a href="/talent/#${h.slug}"><img src="${esc(h.photo)}" alt="${esc(h.name)}" loading="lazy" width="240" height="240"><strong>${esc(h.name)}</strong><span>${esc(h.line)}</span></a></li>`).join('')}</ul>`, ['/talent/', 'Meet them'])}
