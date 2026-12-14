@@ -642,3 +642,24 @@ Before starting a run, players pick **2 Wild Cards** from an 8-card menu (1 use 
 - **Weekly 20-0 Tracking:** Track each email's total points, total runs, and verified 20-0 wins bucketed by week (Monday to Sunday, America/Chicago time) for weekly merch giveaways.
 - **Server-Side Verification:** Because real merch is on the line, issue a signed/verifiable run seed from a Vercel API route and verify the player's 8 picks, 2 Wild Cards, and 20-0 simulation result on the server before recording points or a 20-0 win.
 - **Public vs Private Data:** Public Weekly Leaderboard shows only display names/handles, 20-0 count, and points (never email addresses). Provide a protected admin/export route (gated by an env secret) so Gavin can export weekly winner emails and stats. Support a clean Postgres/Supabase persistence layer via env vars with an automatic in-memory/local fallback when DB env vars are not yet set so Vercel preview deployments work immediately out of the box.
+
+## 12. Elite boss pool (verified Dec 14, 2026)
+
+Records below were checked against Pro Football Reference team pages and the Super Bowl / championship box scores. Anything that could not be checked was left out. The seven Cowboys heartbreak bosses stay in the gauntlet at their old ratings. Twelve all-time teams were added. Each run still draws one boss per round. Divisional elites are rated 88 to 91, NFC Championship elites 92 to 93, Super Bowl elites 94 to 97.
+
+| Boss | Round | Rating | Record used in the scouting note |
+| --- | --- | --- | --- |
+| 2022 49ers | Divisional | 90 | 13-4, beat Dallas 19-12 in the divisional round, lost the NFC Championship 7-31 at Philadelphia (164 yards, 3 turnovers) |
+| 1966 Packers | Divisional | 91 | 12-2, beat Dallas 34-27 for the NFL title (Dallas rushed for 187), won Super Bowl I 35-10. Defense led the NFL in points allowed (163). |
+| 1970 Colts | NFC Championship | 92 | 11-2-1, won Super Bowl V 16-13 over Dallas. Baltimore turned it over 7 times. Jim O'Brien kicked a 32-yard field goal. |
+| 2019 Chiefs | NFC Championship | 92 | 12-4, 451 points (5th), 308 allowed (7th), won Super Bowl LIV 31-20 |
+| 1967 Packers | NFC Championship | 93 | 9-4-1, beat Dallas 21-17 for the NFL title. Bart Starr was sacked 8 times and scored the winner on a 1-yard rush. Won Super Bowl II 33-14. |
+| 1991 Redskins | NFC Championship | 93 | 14-2 under Joe Gibbs, 485 points (1st), 224 allowed (2nd), won Super Bowl XXVI 37-24 |
+| 2007 Patriots | Super Bowl | 94 | 16-0, 589 points (1st), 274 allowed (4th), lost Super Bowl XLII 14-17 |
+| 1989 49ers | Super Bowl | 95 | 14-2 under George Seifert, 442 points (1st), lost 21-17 to Green Bay with 4 turnovers and 71 rushing yards, won Super Bowl XXIV 55-10 |
+| 1984 49ers | Super Bowl | 95 | 15-1 under Bill Walsh, defense led the NFL in points allowed (227), only loss 20-17 to Pittsburgh (175 rush yards), won Super Bowl XIX 38-16 |
+| 2013 Seahawks | Super Bowl | 95 | 13-3, first in points allowed (231), lost 17-10 to Arizona on 192 yards, won Super Bowl XLVIII 43-8 (Denver rushed for 27) |
+| 1985 Bears | Super Bowl | 96 | 15-1, defense led the NFL in points allowed (198), only loss 38-24 at Miami, blanked Dallas 44-0, won Super Bowl XX 46-10 |
+| 1972 Dolphins | Super Bowl | 97 | 14-0, then 17-0, led the NFL in points scored and points allowed, won Super Bowl VII 14-7 (184 rush yards, 69 pass yards) |
+
+Heartbreak bosses that stay: 2007 Giants (Divisional 88), 2014 Packers (Divisional 89), 2016 Packers (Divisional 88), 1981 49ers (NFC Championship 90), 1994 49ers (NFC Championship 91), 1975 Steelers (Super Bowl 90, Super Bowl X was 21-17), 1978 Steelers (Super Bowl 91, Super Bowl XIII was 35-31). Each boss has a matchup vulnerability and a counter. The post-game note shows the one your roster actually hit.

@@ -2,7 +2,7 @@ import { afterEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CARDS, SLOTS, cardById, fits } from '../lib/howbout20/data.js';
-import { chicagoDate, derivePlan, evaluate, resolveRoster, scoreRun, simulate, synergy, teamReport, weekKey } from '../lib/howbout20/engine.js';
+import { BOSSES, bossDelta, chicagoDate, derivePlan, evaluate, resolveRoster, scoreRun, simulate, synergy, teamReport, weekKey } from '../lib/howbout20/engine.js';
 import { adminExport, issueSeed, publicBoard, submitRun } from '../lib/howbout20/http.js';
 import { resetStore } from '../lib/howbout20/storage.js';
 import { POST as seedRoute } from '../api/howbout20-0/seed.js';
@@ -297,6 +297,27 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.ok(median >= 6);
     assert.ok(median <= 15);
     assert.ok(perfects / wins.length < 0.2);
+  });
+
+  it('keeps heartbreak bosses and adds 12 elite teams with both matchup edges', () => {
+    const heartbreak = ['2007-giants', '2014-packers', '2016-packers', '1981-49ers', '1994-49ers', '1975-steelers', '1978-steelers'];
+    for (const id of heartbreak) assert.ok(BOSSES.some((boss) => boss.id === id && boss.elite === false));
+    const elites = BOSSES.filter((boss) => boss.elite);
+    assert.equal(elites.length, 12);
+    const shell = (rating) => Object.fromEntries(SLOTS.map((slot) => [slot.id, { name: slot.label, rating }]));
+    for (const boss of elites) {
+      if (boss.round === 'Divisional') assert.ok(boss.rating >= 88 && boss.rating <= 91, boss.id);
+      if (boss.round === 'NFC Championship') assert.ok(boss.rating >= 92 && boss.rating <= 93, boss.id);
+      if (boss.round === 'Super Bowl') assert.ok(boss.rating >= 94 && boss.rating <= 97, boss.id);
+      assert.ok(boss.record && boss.scout && boss.vulnerability && boss.counter, boss.id);
+      assert.equal(`${boss.record}${boss.scout}${boss.vulnerability}${boss.counter}`.includes('\u2014'), false);
+      assert.equal(bossDelta(boss, shell(94)).edge, 'vulnerability', boss.id);
+      assert.equal(bossDelta(boss, shell(70)).edge, 'counter', boss.id);
+      assert.equal(bossDelta(boss, shell(80)).edge, 'none', boss.id);
+    }
+    assert.match(BOSSES.find((boss) => boss.id === '1972-dolphins').record, /17-0/);
+    assert.match(BOSSES.find((boss) => boss.id === '1967-packers').record, /21-17/);
+    assert.match(BOSSES.find((boss) => boss.id === '1985-bears').scout, /38-24/);
   });
 
   it('links HOWBOUT 20-0 from the site nav and ships the data pack without an em dash', () => {

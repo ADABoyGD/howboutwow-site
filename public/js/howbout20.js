@@ -174,7 +174,7 @@ if (root) {
         </div>
         <button class="primary" type="button" data-act="start" ${state.wildcards.length !== 2 || state.busy ? 'disabled' : ''}>${state.busy ? 'Shuffling the reel' : 'Start the draft'}</button>
       </section>`;
-    if (state.phase === 'draft' && state.plan && state.busy) return `<section class="stack panel"><h2>Checking the roster</h2><p class="meta">The server is grading the eight picks, the Target Season, and the heartbreak bosses.</p></section>`;
+    if (state.phase === 'draft' && state.plan && state.busy) return `<section class="stack panel"><h2>Checking the roster</h2><p class="meta">The server is grading the eight picks, the Target Season, and the playoff bosses.</p></section>`;
     if (state.phase === 'draft' && state.plan) return draftView(slate);
     if (state.phase === 'result') return resultView(slate);
     if (state.phase === 'board') return `
@@ -192,8 +192,8 @@ if (root) {
       <section class="rules stack panel">
         <h2>Rules</h2>
         <p>Eight slots: QB, RB, WR, WR/TE, OL Anchor, Front 7, Secondary, Head Coach. Six season spins and two Cowboys bucket spins. One pick per spin unless you brought Double Dip.</p>
-        <p>Before the run, pick 2 Wild Cards. Each can be used once. 20-0 means 17-0 and three playoff wins against a heartbreak boss. 10 wins gets you into the gauntlet.</p>
-        <p>Triplets chemistry covers Aikman, Emmitt, and Irvin, plus the other Cowboys trios who shared a window. Doomsday stacks the 1970s front and secondary. A Target Season slate and three heartbreak bosses decide the rest. The scouting note after the run tells you what broke.</p>
+        <p>Before the run, pick 2 Wild Cards. Each can be used once. 20-0 means 17-0 and three playoff wins. 10 wins gets you into the gauntlet.</p>
+        <p>Triplets chemistry covers Aikman, Emmitt, and Irvin, plus the other Cowboys trios who shared a window. Doomsday stacks the 1970s front and secondary. A Target Season slate sets the regular season. The gauntlet mixes Cowboys heartbreak bosses with all-time greats. Divisional ratings sit in the high 80s. The NFC Championship is tougher. A Super Bowl can be an elite team in the mid 90s. The scouting note after the game tells you the vulnerability or the counter you found.</p>
         <p>Unlimited runs are free. The daily uses one shared seed for the America/Chicago date. Points and 20-0 wins are checked on the server. The public board never shows emails.</p>
         <p>Unofficial fan game. Not affiliated with the Dallas Cowboys or the NFL.</p>
       </section>`;
@@ -285,7 +285,7 @@ if (root) {
       </section>`;
     const sim = graded.sim;
     const bosses = sim.bosses?.length
-      ? `<ul class="boss-list">${sim.bosses.map((boss) => `<li>${boss.win ? 'Beat' : 'Lost to'} the ${esc(boss.name)} in the ${esc(boss.round)}${boss.rematch ? ' (rematch)' : ''}.</li>`).join('')}</ul>`
+      ? `<ul class="boss-list">${sim.bosses.map((boss) => `<li>${boss.win ? 'Beat' : 'Lost to'} the ${esc(boss.name)} in the ${esc(boss.round)}${boss.rematch ? ' (rematch)' : ''}.${boss.record ? ` <span class="meta">${esc(boss.record)}.</span>` : ''}${boss.scout ? ` <span class="meta">Scout: ${esc(boss.scout)}</span>` : ''}${boss.edge === 'vulnerability' ? ` <span class="meta">Vulnerability: ${esc(boss.vulnerability || boss.matchup)}</span>` : ''}${boss.edge === 'counter' ? ` <span class="meta">Counter: ${esc(boss.counter || boss.matchup)}</span>` : ''}</li>`).join('')}</ul>`
       : '<p>Missed the gauntlet.</p>';
     const dots = (sim.games || []).map((game) => `<li class="${game.win ? 'win' : 'loss'}"></li>`).join('');
     const best = graded.bestSim ? `<p>Best possible from these spins: ${esc(graded.bestSim.wins)}-${esc(graded.bestSim.losses)}, ${esc(graded.bestSim.tier)}.${esc(bestGap(graded))}</p>` : '';
