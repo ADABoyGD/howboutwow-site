@@ -327,7 +327,7 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.match(src, /\/howbout20-0\/', 'HOWBOUT 20-0'/);
     assert.match(src, /howbout20-0\/index\.html/);
     assert.match(src, /extraHead/);
-    assert.match(src, /howbout20\.css\?v=7/);
+    assert.match(src, /howbout20\.css\?v=8/);
     const client = readFileSync(new URL('../public/js/howbout20.js', import.meta.url), 'utf8');
     assert.equal(client.includes('Pick 2 Wild Cards'), false);
     assert.equal(client.includes('☆'), false);
@@ -338,6 +338,10 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.match(client, /Schedule difficulty/);
     assert.match(client, /level \$\{rank\} of 4/);
     assert.match(client, /Board points already include schedule difficulty/);
+    assert.match(client, /Best possible from these rounds/);
+    assert.match(client, /players and seasons that would have done it/);
+    assert.match(client, /Instead of your/);
+    assert.equal(client.includes('Different slots:'), false);
     for (const label of ['Soft','Tough','Brutal','Legendary']) assert.match(client, new RegExp(label));
     assert.match(client, /Draft 8 Cowboys, simulate the season, faceoff with legendary playoff opponents and see if you can return this franchise to glory\./);
     assert.match(client, /data-act="reroll"/);
