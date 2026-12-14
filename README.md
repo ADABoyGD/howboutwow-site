@@ -619,12 +619,12 @@ These decisions supersede earlier open questions and Wix-only hosting notes in S
 
 ### 11.2 Pre-Game Pick-2 Wild Card Loadout
 Before starting a run, players pick **2 Wild Cards** from an 8-card menu (1 use each per run):
-1. **Set the Season:** Override one spin and choose any Cowboys season (1966 to 2025).
+1. **Set the Season:** Override one spin and choose any Cowboys season (1966 to 2025). The reel is a sample of that year. Legend seasons use the same rare odds as a normal spin.
 2. **Audible:** Re-spin the current reel once before locking in a pick.
-3. **Alpha Season:** Upgrade any drafted player on your board to their single best Cowboys season ever (lets players intentionally draft a legend in a trap year like 1989 Irvin or 2000 Aikman and transform him into his peak card).
+3. **Alpha Season:** Try to upgrade any drafted player toward their best Cowboys season (a trap year like 1989 Irvin or 2000 Aikman can still be the card you draft). A legend peak is rolled at the same rare odds as a legend on a reel. It is not guaranteed, and each legend already on the roster halves that chance.
 4. **Jerry Pick:** At the end of the draft, swap one player on your roster for a fresh random spin at that same position.
 5. **Double Dip:** Draft two players from one single spin (for stacked years like 1977, 1992, 1995, or 2007).
-6. **Ring of Honor:** Turn one spin into a guaranteed Cowboys Ring of Honor pool.
+6. **Ring of Honor:** Turn one spin into a Cowboys Ring of Honor pool. Legend seasons in that pool use the same rare odds. It does not hand you a legend.
 7. **Position Call:** Pick one open slot on your board and spin three random Cowboys seasons at that exact position.
 8. **Coach's Challenge:** If you lose a Playoff Boss game, force one rematch to try to save your 20-0 run.
 
@@ -663,3 +663,9 @@ Records below were checked against Pro Football Reference team pages and the Sup
 | 1972 Dolphins | Super Bowl | 97 | 14-0, then 17-0, led the NFL in points scored and points allowed, won Super Bowl VII 14-7 (184 rush yards, 69 pass yards) |
 
 Heartbreak bosses that stay: 2007 Giants (Divisional 88), 2014 Packers (Divisional 89), 2016 Packers (Divisional 88), 1981 49ers (NFC Championship 90), 1994 49ers (NFC Championship 91), 1975 Steelers (Super Bowl 90, Super Bowl X was 21-17), 1978 Steelers (Super Bowl 91, Super Bowl XIII was 35-31). Each boss has a matchup vulnerability and a counter. The post-game note shows the one your roster actually hit.
+
+## 13. Legend seasons (uncapped, rare)
+
+A legend season is a card whose tier is Legend. The book has no Hall of Fame field. Pro Bowl and All-Pro honors are missing on famous peak years (1995 Emmitt Smith has an empty honors list), so those honors cannot define the pool. Tier Legend is the tag that already marks the peak seasons. Ring of Honor is a separate bucket: a Ring of Honor player in a quiet year is not a legend season.
+
+Each reel keeps a real option at every position in that pool (a non-legend at that spot, plus a second player when the pool has one) so the draft can finish. One extra card is a legend with probability 0.42 when the roster has no legend yet. A position whose only cards are legends can also show one at that same probability. Each legend already drafted halves that probability. Nothing rejects a fourth or a sixth legend. Alpha Season, Ring of Honor, and Set the Season use that same probability, so those Wild Cards do not guarantee a legend. The browser asks the server for the current reel only. Future spins are not in the seed payload.
