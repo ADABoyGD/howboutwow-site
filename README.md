@@ -622,8 +622,8 @@ No pre-game loadout and no lifelines. Every player gets 8 spins, 6 season spins 
 ### 11.4 Triplets & Doomsday Synergies
 - Confirmed in v1: pairing a QB, RB, and WR/TE who played together in Dallas (Aikman/Emmitt/Irvin, Staubach/Dorsett/Pearson, Romo/Murray/Dez, Dak/Zeke/CeeDee) awards a capped **Triplets Bonus**, alongside defensive era stacks like **Doomsday**.
 
-### 11.5 Email Gate, Points, & Server-Verified Weekly 20-0 Merch Leaderboard
-- **Email Gate:** Players enter an email address (plus an optional display name or X handle for the public leaderboard) before playing. Persist locally in the browser so returning players do not have to re-enter it every run.
+### 11.5 Email Last, Points, & Server-Verified Weekly 20-0 Merch Leaderboard
+- **Email last:** Players play first with the rules visible at the start. After the draft, email is the last step before posting to the board. Copy explains the email makes the run eligible for the weekly leaderboard and prizes, stays private, and is never shown publicly. A display name or X handle is what the public board shows. Persist locally in the browser so returning players see it prefilled at that final step.
 - **Points System:** Every completed run awards points based on regular-season wins, playoff wins, and a major bonus for hitting 20-0, encouraging repeat play all week.
 - **Weekly 20-0 Tracking:** Track each email's total points, total runs, and verified 20-0 wins bucketed by week (Monday to Sunday, America/Chicago time) for weekly merch giveaways.
 - **Server-Side Verification:** Because real merch is on the line, issue a signed/verifiable run seed from a Vercel API route and verify the player's 8 picks and 20-0 simulation result on the server before recording points or a 20-0 win.
