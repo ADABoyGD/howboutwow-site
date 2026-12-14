@@ -159,7 +159,7 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.equal(first.ok && second.ok, true);
     assert.equal(second.sim.wins, first.sim.wins);
     assert.equal(second.sim.playoffWins, first.sim.playoffWins);
-    assert.equal(second.sim.points, scoreRun(first.sim.wins, first.sim.playoffWins, first.sim.perfect));
+    assert.equal(second.sim.points, scoreRun(first.sim.wins, first.sim.playoffWins, first.sim.perfect, first.sim.bosses, first.sim.champion));
     assert.ok(first.best);
   });
 
@@ -327,9 +327,14 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.match(src, /\/howbout20-0\/', 'HOWBOUT 20-0'/);
     assert.match(src, /howbout20-0\/index\.html/);
     assert.match(src, /extraHead/);
-    assert.match(src, /howbout20\.css\?v=2/);
+    assert.match(src, /howbout20\.css\?v=3/);
     const client = readFileSync(new URL('../public/js/howbout20.js', import.meta.url), 'utf8');
     assert.equal(client.includes('Pick 2 Wild Cards'), false);
+    assert.match(client, /Draft 8 Cowboys, simulate the season, faceoff with legendary playoff opponents and see if you can return this franchise to glory\./);
+    assert.match(client, /data-act="reroll"/);
+    assert.equal(client.includes('Scouting note:'), false);
+    assert.equal(client.includes('Playoff path'), false);
+    assert.equal(client.includes('Points:'), false);
     assert.equal(client.includes('data-act="wild"'), false);
     const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
     assert.match(readme, /## howbout20-0 Data Pack/);
@@ -348,5 +353,42 @@ describe('howbout20-0', { concurrency: false }, () => {
       assert.equal(text.includes('\u2014'), false, `${file} has an em dash`);
       assert.equal(text.includes('\u2013'), false, `${file} has an en dash`);
     }
+  });
+
+  it('gives one server checked Reroll and rejects a bad reroll index', () => {
+    let plan; let actions;
+    for (let index = 1; index < 60 && !actions; index += 1) {
+      plan = derivePlan(`reroll-${index}`, 'unlimited');
+      const open = new Set(SLOTS.map((slot) => slot.id));
+      const used = new Set(); const picks = [];
+      for (const spin of plan.spins) {
+        const ids = shownReel(plan, spin.index, heldBefore(picks, spin.index), spin.index === 0);
+        let best = null;
+        for (const id of ids) { const item = cardById(id); if (!item || used.has(item.playerId)) continue; const slot = SLOTS.find((e)=>open.has(e.id)&&fits(item,e.id)); if (slot && (!best || item.rating > best.rating)) best = {id:item.id,slot:slot.id,rating:item.rating,playerId:item.playerId}; }
+        if (!best) break;
+        picks.push({spinIndex:spin.index,cardId:best.id,slot:best.slot}); open.delete(best.slot); used.add(best.playerId);
+      }
+      if (picks.length === 8) actions = { picks, rerollSpinIndex: 0 };
+    }
+    assert.ok(actions);
+    assert.equal(resolveRoster(plan, actions).ok, true);
+    assert.equal(resolveRoster(plan, { ...actions, rerollSpinIndex: 99 }).ok, false);
+    assert.notDeepEqual(shownReel(plan, 0, 0, true), shownReel(plan, 0, 0, false));
+  });
+
+  it('can crown a champion without 20-0 and pays far more for legendary difficulty', () => {
+    const weakPath = [
+      {round:'Wild Card',rating:62,win:true},{round:'Divisional',rating:74,win:true},
+      {round:'NFC Championship',rating:80,win:true},{round:'Super Bowl',rating:83,win:true}];
+    const legendPath = [
+      {round:'Divisional',rating:90,win:true},{round:'NFC Championship',rating:93,win:true},{round:'Super Bowl',rating:96,win:true}];
+    const weakPerfect = [
+      {round:'Divisional',rating:74,win:true},{round:'NFC Championship',rating:80,win:true},{round:'Super Bowl',rating:83,win:true}];
+    assert.ok(scoreRun(12,4,false,weakPath,true) > 0);
+    assert.ok(scoreRun(17,3,true,legendPath,true) > scoreRun(17,3,true,weakPerfect,true) + 300);
+    let weakDraws = [0,0,0,0]; let trials = 0;
+    for (let i=0;i<600;i+=1) { const plan=derivePlan(`weak-${i}`,'unlimited'); trials+=1; plan.bossIds.forEach((id,g)=>{ if(BOSSES.find(b=>b.id===id)?.weak) weakDraws[g]+=1; }); }
+    assert.ok(weakDraws[0]/trials > 0.4); assert.ok(weakDraws[1]/trials > 0.15 && weakDraws[1]/trials < 0.4);
+    assert.ok(weakDraws[2]/trials < 0.18); assert.ok(weakDraws[3]/trials < 0.15);
   });
 });
