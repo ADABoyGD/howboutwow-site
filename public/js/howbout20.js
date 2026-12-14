@@ -31,7 +31,7 @@ if (root) {
   };
 
   const state = {
-    phase: 'gate',
+    phase: 'lobby',
     profile: null,
     email: '',
     displayName: '',
@@ -103,29 +103,29 @@ if (root) {
   }
 
   function view(slate) {
-    if (state.phase === 'gate') return `
+    if (state.phase === 'email') return `
       <form class="stack panel" data-act="save-profile">
-        <h2>Email gate</h2>
-        <p class="meta">An email keeps your weekly points honest. A display name or X handle is what the public board shows.</p>
+        <p class="kicker">Last step</p>
+        <h2>Post your run to the board</h2>
+        <p class="meta">Add your email to make this run eligible for the weekly leaderboard and prizes. Your email stays private and is never shown on the public board. A display name or X handle is what other players see.</p>
         <label class="field">Email<input data-field="email" value="${esc(state.email)}" type="email" required autocomplete="email" maxlength="120"></label>
         <label class="field">Display name or X handle<input data-field="displayName" value="${esc(state.displayName)}" maxlength="24" placeholder="@handle"></label>
-        <button class="primary" type="submit">Save and play</button>
+        <button class="primary" type="submit" ${state.busy ? 'disabled' : ''}>${state.busy ? 'Posting your run' : 'Post to the board'}</button>
       </form>`;
-    if (state.phase === 'lobby' && state.profile) return `
+    if (state.phase === 'lobby') return `
       <section class="stack start-panel panel">
         <p class="kicker">Same rules for everybody</p>
         <h2>Draft 8. Chase 20-0.</h2>
-        <p class="meta">Playing as ${esc(state.profile.displayName || state.profile.email)}. Daily streak: ${esc(state.streak)}.</p>
         <div class="rule-strip" aria-label="Game rules">
           <span><strong>8</strong> spins</span><span><strong>1</strong> pick each</span><span><strong>1966-2025</strong> Cowboys</span><span><strong>3</strong> playoff bosses</span>
         </div>
-        <p class="start-copy">Six season spins, two Cowboys bucket spins, eight roster slots. No loadout, no lifelines, no second chances. Build the best team from the reels you get, survive the injury roll, then run the gauntlet.</p>
+        <p class="start-copy">Six season spins, two Cowboys bucket spins, eight roster slots. One pick per spin and you only see the current reel. Legend seasons are rare. Build the best team from the reels you get, survive the injury roll, then win 17 regular season games and three playoff games to go 20-0.</p>
+        <p class="meta">Play first. Email is the last step, after the draft, and it makes your run eligible for the weekly leaderboard and prizes.</p>
         <div class="mode-grid" role="group" aria-label="Choose a mode">
           <button class="${state.mode === 'unlimited' ? 'mode-card selected' : 'mode-card'}" type="button" data-act="mode" data-mode="unlimited"><strong>Unlimited</strong><span>Fresh spins. No play cap.</span></button>
           <button class="${state.mode === 'daily' ? 'mode-card selected' : 'mode-card'}" type="button" data-act="mode" data-mode="daily"><strong>Daily challenge</strong><span>Shared daily ${dailyNumber(chicagoToday())}, America/Chicago.</span></button>
         </div>
         <button class="primary start-button" type="button" data-act="start" ${state.busy ? 'disabled' : ''}>${state.busy ? 'Shuffling the reel' : 'Start the draft'}</button>
-        <button class="ghost" type="button" data-act="clear-profile">Use a different email</button>
       </section>`;
     if (state.phase === 'draft' && state.plan && state.busy) return `<section class="stack panel"><h2>Checking the roster</h2><p class="meta">The server is grading the eight picks, the Target Season, and the playoff bosses.</p></section>`;
     if (state.phase === 'draft' && state.plan) return draftView(slate);
@@ -148,7 +148,7 @@ if (root) {
         <p>Eight slots: QB, RB, WR, WR/TE, OL Anchor, Front 7, Secondary, Head Coach. Six season spins and two Cowboys bucket spins. One pick per spin. You only see the current reel. Legend seasons are rare, and each one you draft makes the next one rarer.</p>
         <p>Everybody plays the same rules. No loadout and no lifelines. 20-0 means 17-0 and three playoff wins. 10 wins gets you into the gauntlet.</p>
         <p>Triplets chemistry covers Aikman, Emmitt, and Irvin, plus the other Cowboys trios who shared a window. Doomsday stacks the 1970s front and secondary. A Target Season slate sets the regular season. The gauntlet mixes Cowboys heartbreak bosses with all-time greats. Divisional ratings sit in the high 80s. The NFC Championship is tougher. A Super Bowl can be an elite team in the mid 90s. The scouting note after the game tells you the vulnerability or the counter you found.</p>
-        <p>Unlimited runs are free. The daily uses one shared seed for the America/Chicago date. Points and 20-0 wins are checked on the server. The public board never shows emails.</p>
+        <p>Unlimited runs are free. The daily uses one shared seed for the America/Chicago date. Points and 20-0 wins are checked on the server. Email is the last step after the draft. Adding it makes your run eligible for the weekly leaderboard and prizes. The public board never shows emails.</p>
         <p>Unofficial fan game. Not affiliated with the Dallas Cowboys or the NFL.</p>
       </section>`;
     return '';
@@ -247,7 +247,6 @@ if (root) {
     return {
       token: state.token,
       mode: state.mode,
-      email: state.profile.email,
       recentSeasons: state.recent.seasons,
       recentCardIds: state.recent.cards,
       spinIndex: state.spinIndex,
@@ -295,7 +294,7 @@ if (root) {
   }
 
   async function startRun() {
-    if (!state.profile || state.busy) return;
+    if (state.busy) return;
     state.busy = true;
     state.error = '';
     render();
@@ -305,7 +304,6 @@ if (root) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           mode: state.mode,
-              email: state.profile.email,
           recentSeasons: state.recent.seasons,
           recentCardIds: state.recent.cards,
         }),
@@ -326,6 +324,7 @@ if (root) {
       state.spinning = true;
       state.graded = null;
       state.savedNote = '';
+      state.emailReady = false;
       state.phase = 'draft';
     } catch {
       state.error = 'The run could not start.';
@@ -335,7 +334,7 @@ if (root) {
   }
 
   async function finish(extra = {}) {
-    if (!state.plan || !state.profile || state.busy) return;
+    if (!state.plan || state.busy) return;
     state.busy = true;
     state.error = '';
     render();
@@ -347,6 +346,7 @@ if (root) {
         state.injuryChecked = true;
         if (check.ok && checkBody.injury) { state.injury = checkBody.injury; state.busy = false; state.phase = 'injury'; render(); return; }
       }
+      if (!state.emailReady) { state.busy = false; state.phase = 'email'; render(); return; }
       actions.injuryReplacementId = state.injuryReplacementId;
       const response = await fetch('/api/howbout20-0/submit', {
         method: 'POST',
@@ -497,25 +497,25 @@ if (root) {
     if (!button || button.disabled) return;
     const act = button.dataset.act;
     if (act === 'skip') { state.spinning = false; render(); return; }
-    if (act === 'play') { state.phase = state.profile ? 'lobby' : 'gate'; state.error = ''; render(); return; }
+    if (act === 'play') { state.phase = 'lobby'; state.error = ''; render(); return; }
     if (act === 'rules') { state.phase = 'rules'; state.error = ''; render(); return; }
     if (act === 'board') { await loadBoard(); return; }
     if (act === 'mode') { state.mode = button.dataset.mode; state.phase = 'lobby'; render(); return; }
     if (act === 'clear-profile') {
       localStorage.removeItem(PROFILE_KEY);
       state.profile = null;
-      state.phase = 'gate';
+      state.phase = 'lobby';
       render();
       return;
     }
     if (act === 'start') { await startRun(); return; }
     if (act === 'pick') { await take(button.dataset.card, button.dataset.slot); return; }
-    if (act === 'replay') { state.phase = state.profile ? 'lobby' : 'gate'; state.error = ''; state.graded = null; render(); return; }
+    if (act === 'replay') { state.phase = 'lobby'; state.error = ''; state.graded = null; render(); return; }
     if (act === 'injury-pick') { state.injuryReplacementId = button.dataset.card; state.phase = 'draft'; await finish(); return; }
     if (act === 'share') { await share(); return; }
   }
 
-  function onSubmit(event) {
+  async function onSubmit(event) {
     const form = event.target.closest('[data-act="save-profile"]');
     if (!form) return;
     event.preventDefault();
@@ -530,21 +530,21 @@ if (root) {
     state.profile = { email, displayName: state.displayName.trim() };
     localStorage.setItem(PROFILE_KEY, JSON.stringify(state.profile));
     state.error = '';
-    state.phase = 'lobby';
-    render();
+    state.emailReady = true;
+    state.phase = 'draft';
+    await finish();
   }
 
   root.addEventListener('click', (event) => { void onClick(event); });
   root.addEventListener('input', onField);
   root.addEventListener('change', onField);
-  root.addEventListener('submit', onSubmit);
+  root.addEventListener('submit', (event) => { void onSubmit(event); });
 
   const stored = readJson(PROFILE_KEY, null);
   if (stored?.email) {
     state.profile = { email: String(stored.email), displayName: String(stored.displayName || '') };
     state.email = state.profile.email;
     state.displayName = state.profile.displayName;
-    state.phase = 'lobby';
   }
   state.recent = readJson(RECENT_KEY, { seasons: [], cards: [] });
   state.streak = Number(readJson(STREAK_KEY, {}).count) || 0;
