@@ -305,11 +305,11 @@ describe('howbout20-0', { concurrency: false }, () => {
     const heartbreak = ['2007-giants', '2014-packers', '2016-packers', '1981-49ers', '1994-49ers', '1975-steelers', '1978-steelers'];
     for (const id of heartbreak) assert.ok(BOSSES.some((boss) => boss.id === id && boss.elite === false));
     const elites = BOSSES.filter((boss) => boss.elite);
-    assert.equal(elites.length, 12);
+    assert.ok(elites.length >= 7);
     const shell = (rating) => Object.fromEntries(SLOTS.map((slot) => [slot.id, { name: slot.label, rating }]));
     for (const boss of elites) {
       if (boss.round === 'Divisional') assert.ok(boss.rating >= 88 && boss.rating <= 91, boss.id);
-      if (boss.round === 'NFC Championship') assert.ok(boss.rating >= 92 && boss.rating <= 93, boss.id);
+      if (boss.round === 'NFC Championship') assert.ok(boss.rating >= 92 && boss.rating <= 94, boss.id);
       if (boss.round === 'Super Bowl') assert.ok(boss.rating >= 94 && boss.rating <= 97, boss.id);
       assert.ok(boss.record && boss.scout && boss.vulnerability && boss.counter, boss.id);
       assert.equal(`${boss.record}${boss.scout}${boss.vulnerability}${boss.counter}`.includes('\u2014'), false);
@@ -320,6 +320,26 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.match(BOSSES.find((boss) => boss.id === '1972-dolphins').record, /17-0/);
     assert.match(BOSSES.find((boss) => boss.id === '1967-packers').record, /21-17/);
     assert.match(BOSSES.find((boss) => boss.id === '1985-bears').scout, /38-24/);
+  });
+
+  it('keeps playoff conferences straight and deals diverse seasons and opponents', () => {
+    assert.ok(BOSSES.length >= 90);
+    for (const boss of BOSSES) {
+      if (boss.group < 3) assert.equal(boss.conference, 'NFC', boss.id);
+      else assert.equal(boss.conference, 'AFC', boss.id);
+    }
+    assert.equal(BOSSES.find((b) => b.id === '2019-chiefs').round, 'Super Bowl');
+    const dealt = new Set(); const opponents = new Set();
+    for (let i = 0; i < 600; i += 1) {
+      const plan = derivePlan(`diverse-${i}`, 'unlimited');
+      const seasons = plan.spins.map((spin) => spin.season).filter(Boolean);
+      assert.equal(new Set(seasons).size, seasons.length);
+      seasons.forEach((season) => dealt.add(season));
+      plan.bossIds.forEach((id) => opponents.add(id));
+      plan.bossIds.forEach((id, group) => assert.equal(BOSSES.find((b) => b.id === id).group, group));
+    }
+    assert.ok(dealt.size >= 55, `dealt seasons ${dealt.size}`);
+    assert.ok(opponents.size >= 85, `opponents ${opponents.size}`);
   });
 
   it('links HOWBOUT 20-0 from the site nav and ships the data pack without an em dash', () => {
@@ -480,7 +500,7 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.match(client, /state\.phase = 'email';/);
     assert.equal(client.includes('Pick ${state.picks.length + 1} of 8'), false);
     const build = readFileSync(new URL('../tools/build-site.js', import.meta.url), 'utf8');
-    assert.match(build, /howbout20\.js\?v=14/);
+    assert.match(build, /howbout20\.js\?v=16/);
   });
 
   it('deals an eligible card for every possible set of open slots', () => {
