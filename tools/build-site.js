@@ -238,7 +238,7 @@ write('82-0-leaderboard/index.html', page({ title: '82-0 Leaderboard', path: '/8
 <header class="page-head"><p class="kicker">HowBout82-0</p><h1>82-0 Leaderboard</h1><p>Top 10 coming soon.</p></header>
 <section class="band"><ol class="heads">${Array.from({length:10},(_,i)=>`<li><span class="tag">${i+1}</span><strong>Coming soon</strong></li>`).join('')}</ol></section>` }));
 
-write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet Gavin Dawson, Newbear Lesniewski and Brandon Wayman.', body: `
+write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet Gavin Dawson and Newbear Lesniewski.', body: `
 <header class="page-head"><p class="kicker">The Crew</p><h1>Talent</h1></header>
 <section class="band">${site.hosts.map(h => `<article class="bio" id="${h.slug}"><img src="${esc(h.photo)}" alt="${esc(h.name)}" loading="lazy" width="320" height="320">
 <div><h2>${esc(h.name)}</h2><p class="line">${esc(h.line)}</p><p>${esc(h.bio)}</p>
