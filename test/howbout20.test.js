@@ -335,6 +335,8 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.match(client, /Draft 8 Cowboys, simulate the season, faceoff with legendary playoff opponents and see if you can return this franchise to glory\./);
     assert.match(client, /data-act="reroll"/);
     assert.equal(client.includes('Scouting note:'), false);
+    assert.equal(client.includes('esc(sim.note)'), false);
+    assert.equal(client.includes('<p class="kicker">${esc(slate'), false);
     assert.equal(client.includes('Playoff path'), false);
     assert.equal(client.includes('Points:'), false);
     assert.equal(client.includes('data-act="wild"'), false);
