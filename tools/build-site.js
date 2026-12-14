@@ -77,7 +77,7 @@ const posts = readdirSync(C('posts')).filter(f => f.endsWith('.md')).map(f => {
   const { meta, body } = frontmatter(read(C('posts/' + f)));
   const slug = meta.slug || f.replace(/\.md$/, '');
   return { ...meta, slug, body, html: markdown(body), category: meta.category || 'news', date: String(meta.date || '') };
-}).filter(p => p.title && !p.draft).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+}).filter(p => p.title && !p.draft).sort((a, b) => String(b.published || b.date).localeCompare(String(a.published || a.date)) || a.title.localeCompare(b.title));
 
 const dated = dir => existsSync(C(dir)) ? readdirSync(C(dir)).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse() : [];
 const headlineDays = dated('headlines').map(f => JSON.parse(read(C('headlines/' + f))));
