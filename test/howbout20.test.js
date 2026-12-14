@@ -327,9 +327,11 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.match(src, /\/howbout20-0\/', 'HOWBOUT 20-0'/);
     assert.match(src, /howbout20-0\/index\.html/);
     assert.match(src, /extraHead/);
-    assert.match(src, /howbout20\.css\?v=3/);
+    assert.match(src, /howbout20\.css\?v=4/);
     const client = readFileSync(new URL('../public/js/howbout20.js', import.meta.url), 'utf8');
     assert.equal(client.includes('Pick 2 Wild Cards'), false);
+    assert.equal(client.includes('☆'), false);
+    assert.match(client, /aria-label="\$\{count\} stars"/);
     assert.match(client, /Draft 8 Cowboys, simulate the season, faceoff with legendary playoff opponents and see if you can return this franchise to glory\./);
     assert.match(client, /data-act="reroll"/);
     assert.equal(client.includes('Scouting note:'), false);
