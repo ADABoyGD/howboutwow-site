@@ -95,17 +95,18 @@ if (!videos.episodes.length) videos.episodes = JSON.parse(read(C('videos.json'))
 const latest = videos.episodes[0];
 
 // ---------- layout ----------
-const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/store/', 'Store'], ['/talent/', 'Talent']];
+const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/store/', 'Store'], ['/talent/', 'Talent'], ['/howbouthoward/', 'HowBoutHoward']];
 const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's headlines"><div class="ribbon-track">${
   [...items, ...items].map((h, i) => `<a href="${esc(h.link || '/headlines/')}"${i >= items.length ? ' aria-hidden="true" tabindex="-1"' : ''}><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
 }</div></div>` : '';
 
-// The voice agent (ElevenLabs). Set voice_agent.agent_id in content/site.json; remove it to turn the agent off.
+// Howard, the HowBoutHoward voice agent (ElevenLabs). Set voice_agent.agent_id in content/site.json; remove it to turn Howard off.
+// The chat window goes only on pages built with voice: true (the home page and /howbouthoward/).
 const voiceAgent = site.voice_agent?.agent_id
   ? `\n<elevenlabs-convai agent-id="${esc(site.voice_agent.agent_id)}"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>`
   : '';
 
-function page({ title, desc, path, body, og, bodyClass = '' }) {
+function page({ title, desc, path, body, og, bodyClass = '', voice = false }) {
   const full = title ? `${title} | How Bout Wow` : 'How Bout Wow | Dallas Cowboys talk with Dawson & Newbear';
   const url = site.url + path;
   return `<!doctype html>
@@ -146,7 +147,7 @@ ${ticker([{tag:'RSS',title:'Podcast RSS',link:site.podcast?.rss||'/feed.xml'},{t
   </div>
   <p class="fine">© ${new Date().getFullYear()} How Bout Wow. Independent fan show, not affiliated with the Dallas Cowboys or the NFL.</p>
 </footer>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script src="/js/site.js" defer></script>${voiceAgent}
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script src="/js/site.js" defer></script>${voice ? voiceAgent : ''}
 </body></html>`;
 }
 
@@ -174,7 +175,7 @@ const wallJson = `<script type="application/json" id="wall-seed">${JSON.stringif
 rmSync(join(OUT, 'blog'), { recursive: true, force: true });
 const ep = posts.filter(p => p.category === 'episode'), news = posts.filter(p => p.category === 'news'), features = posts.filter(p => p.category === 'feature');
 
-write('index.html', page({ path: '/', bodyClass: 'home', body: `
+write('index.html', page({ path: '/', bodyClass: 'home', voice: true, body: `
 <section class="stadium">
   <div class="jumbotron"><div class="bezel"><p class="live"><span></span> Newest episode</p>
     ${latest ? player(latest, { big: true }) : ''}
@@ -255,6 +256,31 @@ write('about/index.html', page({ title: 'About', path: '/about/', desc: site.abo
 <p><a class="btn" href="/talent/">Meet the crew</a></p></div></section>` }));
 
 
+// ---------- HowBoutHoward ----------
+// Art slots for Howard's page. Drop Muse's animated art into public/howbouthoward/art/ using these names
+// (any of .mp4, .webm, .gif, .webp, .png, .jpg). A slot with no file shows a plain placeholder.
+const HOWARD_ART = [
+  ['hero', 'Howard in the broadcast booth'],
+  ['scene-1', 'Scene one'],
+  ['scene-2', 'Scene two'],
+  ['scene-3', 'Scene three'],
+];
+const howardArt = (name, label) => {
+  const ext = ['mp4', 'webm', 'gif', 'webp', 'png', 'jpg'].find(e => existsSync(join(OUT, `howbouthoward/art/${name}.${e}`)));
+  if (!ext) return `<div class="howard-slot howard-ph" role="img" aria-label="${esc(label)}, art coming soon"><span>${esc(label)}</span></div>`;
+  const src = `/howbouthoward/art/${name}.${ext}`;
+  return /^(mp4|webm)$/.test(ext)
+    ? `<video class="howard-slot" src="${src}" autoplay muted loop playsinline aria-label="${esc(label)}"></video>`
+    : `<img class="howard-slot" src="${src}" alt="${esc(label)}">`;
+};
+write('howbouthoward/index.html', page({ title: 'HowBoutHoward', path: '/howbouthoward/', bodyClass: 'howard', voice: true,
+  desc: 'Talk Cowboys out loud with Howard, the How Bout Wow broadcaster.', body: `
+<header class="page-head"><p class="kicker">HowBoutHoward</p><h1>Talk Cowboys with Howard.</h1>
+<p>Howard is the How Bout Wow broadcaster: Cowboys history, the 2026 season, Gavin and Newbear, and Dallas sports, called from the booth. Tap <strong>Talk to Howard</strong> in the corner, allow your microphone, and ask him anything. You can type, too.</p></header>
+<section class="band howard-stage">${howardArt(...HOWARD_ART[0])}</section>
+<section class="band"><ul class="howard-scenes">${HOWARD_ART.slice(1).map(a => `<li>${howardArt(...a)}</li>`).join('')}</ul></section>
+<p class="band fine">Howard is an AI voice, not a real person. How Bout Wow is an independent fan show, not affiliated with the Dallas Cowboys or the NFL.</p>` }));
+
 write('404.html', page({ title: 'Not found', path: '/404', body: `<header class="page-head"><p class="kicker">Flag on the play</p><h1>That page fumbled.</h1><p><a class="btn" href="/">Back to the 50</a> <a class="btn ghost" href="/watch/">Watch the wall</a></p></header>` }));
 
 // ---------- feeds and data ----------
@@ -278,7 +304,7 @@ writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>How Bout Wow</title><link>${site.url}</link><description>${esc(site.tagline)}</description>
 ${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/${p.slug}/</link><guid>${site.url}/blog/${p.slug}/</guid><pubDate>${rfc(p.date)}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}
 </channel></rss>`);
-const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/82-0-leaderboard/', '/talent/', '/about/', '/store/', ...posts.map(p => `/blog/${p.slug}/`)];
+const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/82-0-leaderboard/', '/talent/', '/about/', '/store/', '/howbouthoward/', ...posts.map(p => `/blog/${p.slug}/`)];
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${site.url}${u}</loc></url>`).join('')}</urlset>`);
 

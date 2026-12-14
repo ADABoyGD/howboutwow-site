@@ -202,3 +202,10 @@ input:focus, textarea:focus { outline: 2px solid var(--blue); border-color: tran
 .top10-list{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 @media(max-width:760px){.top10-list{grid-template-columns:1fr}}
 .top10-scroll{max-height:900px}
+
+/* HowBoutHoward: art slots for Howard's page. Real art drops into public/howbouthoward/art/. */
+.howard-slot { display: block; width: 100%; border-radius: var(--radius); border: 1px solid var(--line); background: var(--navy2); object-fit: cover; }
+.howard-stage .howard-slot { aspect-ratio: 16 / 9; }
+.howard-scenes { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.howard-scenes .howard-slot { aspect-ratio: 1 / 1; }
+.howard-ph { display: grid; place-items: center; color: var(--muted); font-family: var(--display); text-transform: uppercase; letter-spacing: .04em; background: repeating-linear-gradient(135deg, var(--navy) 0 14px, var(--navy2) 14px 28px); }
