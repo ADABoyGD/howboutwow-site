@@ -1,6 +1,7 @@
 ---
 title: "Cowboys First Round Pick From the Packers Sits at No. 16 Overall"
 date: "2026-12-14"
+published: "2026-12-14T09:45:37-06:00"
 author: "HBW Staff"
 category: "news"
 summary: "Nick Harris reports the first round pick Dallas holds via Green Bay currently sits at No. 16 overall after Sunday night."
