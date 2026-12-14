@@ -73,11 +73,12 @@ function markdown(md) {
 }
 
 // ---------- content ----------
+const postTime = p => { const v = String(p.published || p.date || ''); const t = Date.parse(v.length === 10 ? v + 'T06:00:00Z' : v); return isNaN(t) ? 0 : t; };
 const posts = readdirSync(C('posts')).filter(f => f.endsWith('.md')).map(f => {
   const { meta, body } = frontmatter(read(C('posts/' + f)));
   const slug = meta.slug || f.replace(/\.md$/, '');
   return { ...meta, slug, body, html: markdown(body), category: meta.category || 'news', date: String(meta.date || '') };
-}).filter(p => p.title && !p.draft).sort((a, b) => String(b.published || b.date).localeCompare(String(a.published || a.date)) || a.title.localeCompare(b.title));
+}).filter(p => p.title && !p.draft).sort((a, b) => postTime(b) - postTime(a) || a.title.localeCompare(b.title));
 
 const dated = dir => existsSync(C(dir)) ? readdirSync(C(dir)).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse() : [];
 const headlineDays = dated('headlines').map(f => JSON.parse(read(C('headlines/' + f))));
@@ -343,7 +344,7 @@ writeFileSync(join(OUT, 'data/wow-brief.json'), JSON.stringify({
 const rfc = d => new Date(d.length === 10 ? d + 'T12:00:00Z' : d).toUTCString();
 writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>How Bout Wow</title><link>${site.url}</link><description>${esc(site.tagline)}</description>
-${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/${p.slug}/</link><guid>${site.url}/blog/${p.slug}/</guid><pubDate>${rfc(p.date)}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}
+${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/${p.slug}/</link><guid>${site.url}/blog/${p.slug}/</guid><pubDate>${rfc(String(p.published || p.date))}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}
 </channel></rss>`);
 const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/howbout20-0/', '/talent/', '/about/', '/store/', '/howbouthoward/', ...posts.map(p => `/blog/${p.slug}/`)];
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
