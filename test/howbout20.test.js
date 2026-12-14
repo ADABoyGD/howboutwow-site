@@ -164,7 +164,7 @@ describe('howbout20-0', { concurrency: false }, () => {
   });
 
   it('records a verified run, hides emails, and gates the admin export', async () => {
-    let issued = await issueSeed({ mode: 'unlimited', email: 'fan@howboutwow.com' });
+    let issued = await issueSeed({ mode: 'unlimited' });
     assert.equal(issued.body.plan.spins, undefined);
     assert.equal(JSON.stringify(issued.body.plan).includes('cardIds'), false);
     assert.ok(issued.body.reel.cardIds.length >= 3);
@@ -172,7 +172,7 @@ describe('howbout20-0', { concurrency: false }, () => {
     let plan = derivePlan(openPayload(issued.body.token).seed, 'unlimited');
     let actions = issued.status === 200 ? greedy(plan) : null;
     for (let attempt = 0; attempt < 8 && !actions; attempt += 1) {
-      issued = await issueSeed({ mode: 'unlimited', email: 'fan@howboutwow.com' });
+      issued = await issueSeed({ mode: 'unlimited' });
       plan = derivePlan(openPayload(issued.body.token).seed, 'unlimited');
       actions = issued.status === 200 ? greedy(plan) : null;
     }
@@ -224,7 +224,7 @@ describe('howbout20-0', { concurrency: false }, () => {
     const route = await seedRoute(new Request('http://localhost/api/howbout20-0/seed', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ email: 'fan@howboutwow.com', mode: 'daily' }),
+      body: JSON.stringify({ mode: 'daily' }),
     }));
     assert.equal(route.status, 200);
     const daily = await route.json();
