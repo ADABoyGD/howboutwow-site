@@ -115,6 +115,7 @@ if (root) {
         <label class="field">Email<input data-field="email" value="${esc(state.email)}" type="email" required autocomplete="email" maxlength="120"></label>
         <label class="field">Display name or X handle<input data-field="displayName" value="${esc(state.displayName)}" maxlength="24" placeholder="@handle"></label>
         <button class="primary" type="submit" ${state.busy ? 'disabled' : ''}>${state.busy ? 'Posting your run' : 'Post to the board'}</button>
+        <button class="ghost" type="button" data-act="replay" ${state.busy ? 'disabled' : ''}>Restart run</button>
       </form>`;
     if (state.phase === 'lobby') return `
       <section class="stack start-panel panel">
@@ -128,7 +129,7 @@ if (root) {
         <p class="meta">Fresh rounds every run. Play as much as you want and keep chasing 20-0.</p>
         <button class="primary start-button" type="button" data-act="start" ${state.busy ? 'disabled' : ''}>${state.busy ? 'Shuffling the reel' : 'Start the draft'}</button>
       </section>`;
-    if (state.phase === 'draft' && state.plan && state.busy) return `<section class="stack panel"><h2>Checking the roster</h2><p class="meta">The server is grading the eight picks, the Target Season, and the playoff bosses.</p></section>`;
+    if (state.phase === 'draft' && state.plan && state.picks.length >= 8) return `<section class="stack panel"><h2>Checking the roster</h2><p class="meta">Eight picks are in. The server is grading the roster and the playoff bosses.</p></section>`;
     if (state.phase === 'draft' && state.plan) return draftView(slate);
     if (state.phase === 'injury') return injuryView();
     if (state.phase === 'result') return resultView(slate);
@@ -174,14 +175,14 @@ if (root) {
                 <span class="tier">${stars(item)}</span>
                 <span class="meta">${esc(item.statLine)}</span>
                 <div class="chip-row">
-                  ${SLOTS.filter((slot) => open.includes(slot.id) && fits(item, slot.id)).map((slot) => `<button class="chip" type="button" data-act="pick" data-card="${esc(item.id)}" data-slot="${esc(slot.id)}">${esc(slot.label)}</button>`).join('')}
+                  ${SLOTS.filter((slot) => open.includes(slot.id) && fits(item, slot.id)).map((slot) => `<button class="chip" type="button" data-act="pick" data-card="${esc(item.id)}" data-slot="${esc(slot.id)}" ${state.busy ? 'disabled' : ''}>${esc(slot.label)}</button>`).join('')}
                 </div>
               </div>`).join('')}
           </div>
           <div class="dock chip-row">
-            <span class="dock-note">Pick ${state.picks.length + 1} of 8. One pick from this reel.</span>
+            <span class="dock-note">${state.busy ? 'Loading the next round.' : `Pick ${Math.min(state.picks.length + 1, 8)} of 8. One pick from this reel.`}</span>
             <button class="ghost" type="button" data-act="reroll" ${state.rerollSpinIndex !== null || state.busy ? 'disabled' : ''}>${state.rerollSpinIndex !== null ? 'Reroll used' : 'Reroll'}</button>
-            <button class="ghost" type="button" data-act="replay">Restart run</button>
+            <button class="ghost" type="button" data-act="replay" ${state.busy ? 'disabled' : ''}>Restart run</button>
           </div>
         </div>
         <div class="slot-grid">${slotCards(open)}</div>
@@ -266,6 +267,10 @@ if (root) {
       state.error = body.error || 'The reel did not open.';
       return false;
     }
+    if (!body.reel || body.reel.index !== state.spinIndex || !Array.isArray(body.reel.cardIds)) {
+      state.error = 'The reel got out of sync. Try that pick again.';
+      return false;
+    }
     state.reel = body.reel;
     return true;
   }
@@ -279,16 +284,32 @@ if (root) {
     if (state.busy) return;
     const card = cardById(cardId);
     const open = openSlots();
-    if (!state.plan || !state.reel || !card || usedPlayers().has(card.playerId) || !fits(card, slot) || !open.includes(slot)) return;
+    if (!state.plan || !state.reel || state.reel.index !== state.spinIndex || state.spinIndex !== state.picks.length || state.picks.length >= 8) return;
+    if (!card || usedPlayers().has(card.playerId) || !fits(card, slot) || !open.includes(slot)) return;
     if (!(state.reel.cardIds || []).includes(card.id)) return;
+    const previousPicks = state.picks;
+    const previousSpinIndex = state.spinIndex;
+    const previousReel = state.reel;
+    state.busy = true;
+    state.error = '';
     state.picks = [...state.picks, { spinIndex: state.spinIndex, cardId: card.id, slot }];
     if (state.picks.length >= 8) {
+      state.busy = false;
       await afterDraftAdvance();
       return;
     }
     state.spinIndex += 1;
     state.spinning = true;
-    await loadReel();
+    render();
+    const ok = await loadReel();
+    state.busy = false;
+    if (!ok) {
+      // Do not leave a stale reel on screen for the next round. Roll the
+      // pick back so the player can retry from a known state.
+      state.picks = previousPicks;
+      state.spinIndex = previousSpinIndex;
+      state.reel = previousReel;
+    }
     render();
   }
 
@@ -342,6 +363,14 @@ if (root) {
       if (!state.injuryReplacementId && !state.injuryChecked) {
         const check = await fetch('/api/howbout20-0/injury', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: state.token, actions }) });
         const checkBody = await check.json();
+        if (!check.ok) {
+          state.busy = false;
+          state.emailReady = false;
+          state.phase = 'email';
+          state.error = checkBody.error || 'The server rejected the roster.';
+          render();
+          return;
+        }
         state.injuryChecked = true;
         if (check.ok && checkBody.injury) { state.injury = checkBody.injury; state.busy = false; state.phase = 'injury'; render(); return; }
       }
@@ -364,6 +393,8 @@ if (root) {
       state.busy = false;
       if (!response.ok) {
         state.error = body.error || 'The server rejected the roster.';
+        state.emailReady = false;
+        state.phase = 'email';
         render();
         return;
       }
@@ -390,6 +421,10 @@ if (root) {
     } catch {
       state.busy = false;
       state.error = 'The server rejected the roster.';
+      if (state.picks.length >= 8) {
+        state.emailReady = false;
+        state.phase = 'email';
+      }
     }
     render();
   }
@@ -510,17 +545,25 @@ if (root) {
       return;
     }
     if (act === 'start') { await startRun(); return; }
-    if (act === 'pick') { await take(button.dataset.card, button.dataset.slot); return; }
+    if (act === 'pick') { if (!state.busy) await take(button.dataset.card, button.dataset.slot); return; }
     if (act === 'reroll') {
-      if (state.rerollSpinIndex !== null || state.busy) return;
+      if (state.rerollSpinIndex !== null || state.busy || state.picks.length >= 8 || state.spinIndex !== state.picks.length) return;
+      const previousReel = state.reel;
+      state.busy = true;
+      state.error = '';
       state.rerollSpinIndex = state.spinIndex;
       state.spinning = true;
+      render();
       const ok = await loadReel();
-      if (!ok) state.rerollSpinIndex = null;
+      state.busy = false;
+      if (!ok) {
+        state.rerollSpinIndex = null;
+        state.reel = previousReel;
+      }
       render();
       return;
     }
-    if (act === 'replay') { state.phase = 'lobby'; state.error = ''; state.graded = null; render(); return; }
+    if (act === 'replay') { if (state.busy) return; state.phase = 'lobby'; state.error = ''; state.graded = null; render(); return; }
     if (act === 'injury-pick') { state.injuryReplacementId = button.dataset.card; state.phase = 'draft'; await finish(); return; }
     if (act === 'share') { await share(); return; }
   }
