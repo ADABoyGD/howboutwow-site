@@ -94,7 +94,7 @@ if (root) {
     const nearTop = state.phase === 'draft' || state.phase === 'result';
     root.innerHTML = `
       <div class="game-top">
-        <div class="game-brand"><img src="/img/howbout20-logo.webp" alt="HOWBOUT 20-0 logo" width="72" height="72"><div><p class="kicker">Cowboys only</p><h1>HOWBOUT 20-0</h1></div></div>
+        <div class="game-brand"><img src="/img/howbout20-logo.webp?v=official1" alt="HOWBOUT 20-0 official logo" width="96" height="96"><div><p class="kicker">Cowboys only</p><h1>HOWBOUT 20-0</h1></div></div>
         <div class="chip-row">
           <button class="ghost" type="button" data-act="play">Play</button>
           <button class="ghost" type="button" data-act="board">Board</button>
@@ -484,6 +484,9 @@ if (root) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     try { await document.fonts?.load('700 92px Oswald'); } catch { /* draw with the fallback face */ }
+    const logo = new Image();
+    logo.src = '/img/howbout20-logo.webp?v=official1';
+    try { await logo.decode(); } catch { /* share card still works without the logo */ }
     ctx.fillStyle = '#050c18';
     ctx.fillRect(0, 0, 1080, 1350);
     ctx.save();
@@ -506,6 +509,7 @@ if (root) {
     ctx.fillText(`${graded.sim.wins}-${graded.sim.losses}`, 64, 168);
     ctx.font = '600 36px Oswald, sans-serif';
     ctx.fillText(graded.sim.tier, 460, 156);
+    if (logo.complete && logo.naturalWidth) ctx.drawImage(logo, 812, 18, 204, 204);
     ctx.font = '28px Inter, sans-serif';
     SLOTS.forEach((slot, index) => {
       const item = graded.roster[slot.id];
