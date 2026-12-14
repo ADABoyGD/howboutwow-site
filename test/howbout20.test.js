@@ -405,6 +405,23 @@ describe('howbout20-0', { concurrency: false }, () => {
     }
   });
 
+  it('keeps dealing reels after a rerolled round is drafted', async () => {
+    const seed = await issueSeed({});
+    assert.equal(seed.status, 200);
+    const token = seed.body.token;
+    const rerolled = await issueReel({ token, spinIndex: 0, picks: [], passes: [], rerollSpinIndex: 0 });
+    assert.equal(rerolled.status, 200);
+    const first = card(rerolled.body.reel.cardIds[0]);
+    const picks = [{ spinIndex: 0, cardId: first.id, slot: first.slots[0] }];
+    // The client keeps sending rerollSpinIndex on later requests. That must
+    // not be rejected as "already drafted" and strand the player.
+    const next = await issueReel({ token, spinIndex: 1, picks, passes: [], rerollSpinIndex: 0 });
+    assert.equal(next.status, 200, next.body.error);
+    assert.equal(next.body.reel.index, 1);
+    const eligible = next.body.reel.cardIds.map((id) => cardById(id)).filter((item) => item && item.playerId !== first.playerId && item.slots.some((slot) => slot !== first.slots[0]));
+    assert.ok(eligible.length >= 1);
+  });
+
   it('deals an eligible card for every possible set of open slots', () => {
     const plan = derivePlan('deadend-subsets', 'unlimited');
     for (let mask = 1; mask < 256; mask += 1) {
