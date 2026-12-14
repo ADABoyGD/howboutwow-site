@@ -1,6 +1,7 @@
 ---
 title: "Rams QB Matthew Stafford Is Playing Through an Elbow Injury Before Cowboys Trip to Los Angeles"
 date: "2026-12-14"
+published: "2026-12-14T09:45:35-06:00"
 author: "HBW Staff"
 category: "news"
 summary: "Ian Rapoport reports Rams quarterback Matthew Stafford is dealing with a UCL sprain in his throwing elbow. Dallas goes to Los Angeles on Dec. 20."
