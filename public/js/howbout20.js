@@ -147,7 +147,7 @@ if (root) {
     if (state.phase === 'rules') return `
       <section class="rules stack panel">
         <h2>Rules</h2>
-        <p>Eight slots: QB, RB, WR, WR/TE, OL Anchor, Front 7, Secondary, Head Coach. Six season rounds and two Cowboys bucket rounds. One pick per round, plus one Reroll for the whole run. You only see the current reel. Legend seasons are uncommon, and each one you draft makes the next one rarer.</p>
+        <p>Eight slots: QB, RB, WR, WR/TE, OL Anchor, Front 7, Secondary, Head Coach. Six season rounds and two Cowboys bucket rounds. One pick per round, plus one Reroll for the whole run. You only see the current reel. Legend seasons are uncommon, and each one you draft makes the next one rarer. Stars stay hidden while you are choosing. They show on your roster after you make the pick.</p>
         <p>Everybody plays the same rules, including the one Reroll. 20-0 means 17-0 and three playoff wins. 10 wins gets you into the playoffs. 14 wins earns a bye. You can win the Super Bowl without going 20-0.</p>
         <p>Playoff opponents are simulated fresh every run. Weak historic teams show up most in the Wild Card round, less in the Divisional round, and rarely in the conference title game or Super Bowl. Beating tougher teams earns more leaderboard points. A 20-0 run against legendary opponents is worth far more than a soft path.</p>
         <p>One play style for everybody. Fresh rounds every run, no play cap, play as much as you want to try to win. Points and 20-0 wins are checked on the server. Email is the last step after the draft. Adding it makes your run eligible for the weekly leaderboard and prizes. The public board never shows emails.</p>
@@ -170,9 +170,8 @@ if (root) {
           </button>
           <div class="player-list">
             ${pool.map((item) => `
-              <div class="player ${item.rating >= 90 ? 'legend' : ''}">
+              <div class="player">
                 <strong>${esc(item.season)} ${esc(item.name)}</strong>
-                <span class="tier">${stars(item)}</span>
                 <span class="meta">${esc(item.statLine)}</span>
                 <div class="chip-row">
                   ${SLOTS.filter((slot) => open.includes(slot.id) && fits(item, slot.id)).map((slot) => `<button class="chip" type="button" data-act="pick" data-card="${esc(item.id)}" data-slot="${esc(slot.id)}" ${state.busy ? 'disabled' : ''}>${esc(slot.label)}</button>`).join('')}
@@ -202,7 +201,7 @@ if (root) {
   function injuryView() {
     const injury = state.injury;
     const options = (injury?.optionIds ?? []).map((id)=>cardById(id)).filter(Boolean);
-    return `<section class="stack panel"><p class="kicker">Week ${esc(injury?.week)} injury</p><h2>${esc(injury?.season)} ${esc(injury?.name)} is down</h2><p>${esc(injury?.note)}</p><p class="meta">Pick a real Cowboys backup season. The rest of the run rides with him.</p><div class="player-list">${options.map((item)=>`<div class="player"><strong>${esc(item.season)} ${esc(item.name)}</strong><span class="tier">${stars(item)}</span><span class="meta">${esc(item.statLine)} Starts: ${esc(item.starts)}.</span><button class="chip" type="button" data-act="injury-pick" data-card="${esc(item.id)}">Ride ${esc(item.name)}</button></div>`).join('')}</div></section>`;
+    return `<section class="stack panel"><p class="kicker">Week ${esc(injury?.week)} injury</p><h2>${esc(injury?.season)} ${esc(injury?.name)} is down</h2><p>${esc(injury?.note)}</p><p class="meta">Pick a real Cowboys backup season. The rest of the run rides with him.</p><div class="player-list">${options.map((item)=>`<div class="player"><strong>${esc(item.season)} ${esc(item.name)}</strong><span class="meta">${esc(item.statLine)} Starts: ${esc(item.starts)}.</span><button class="chip" type="button" data-act="injury-pick" data-card="${esc(item.id)}">Ride ${esc(item.name)}</button></div>`).join('')}</div></section>`;
   }
   function resultView(slate) {
     const graded = state.graded;
