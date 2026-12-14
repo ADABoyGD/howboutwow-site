@@ -59,7 +59,7 @@ if (root) {
   function fits(card, slot) { return card.slots.includes(slot); }
   function stars(card) {
     const count = card.rating >= 90 ? 5 : card.rating >= 82 ? 4 : card.rating >= 72 ? 3 : card.rating >= 60 ? 2 : 1;
-    return `<span class="stars" aria-label="${count} of 5 stars">${'★'.repeat(count)}${'☆'.repeat(5-count)}</span>`;
+    return `<span class="stars" aria-label="${count} stars">${'★'.repeat(count)}</span>`;
   }
   function chicagoToday() {
     const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
