@@ -101,10 +101,22 @@ const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's 
 }</div></div>` : '';
 
 // Howard, the HowBoutHoward voice agent (ElevenLabs). Set voice_agent.agent_id in content/site.json; remove it to turn Howard off.
-// The chat window goes only on pages built with voice: true (the home page and /howbouthoward/).
-const voiceAgent = site.voice_agent?.agent_id
-  ? `\n<elevenlabs-convai agent-id="${esc(site.voice_agent.agent_id)}"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>`
-  : '';
+// The talk panel is ours (public/js/howard.js): one Talk to Howard button, a status line, a transcript and a typing box.
+// The home page gets it as a small corner window; /howbouthoward/ shows it big on the page.
+const HOWARD_ID = site.voice_agent?.agent_id || '';
+const MIC_SVG = '<svg class="hp-mic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>';
+const howardPanel = (id, big = false) => HOWARD_ID ? `<section class="howard-panel${big ? ' hp-big' : ''}" data-howard data-agent="${esc(HOWARD_ID)}" data-state="idle" aria-label="Talk to Howard">
+<button class="hp-talk" type="button" aria-pressed="false">${MIC_SVG}<span class="hp-talk-label">Talk to Howard</span></button>
+<p class="hp-status" role="status" aria-live="polite">Tap the button, allow your microphone, and start talking.</p>
+<ol class="hp-log" hidden></ol>
+<form class="hp-type"><label class="sr" for="${id}">Or type to Howard</label><input id="${id}" type="text" autocomplete="off" maxlength="500" placeholder="Or type to Howard"><button type="submit">Send</button></form>
+</section>` : '';
+const howardDock = HOWARD_ID ? `<div class="howard-dock">
+<button class="hp-open" type="button">${MIC_SVG}<span>Talk to Howard</span></button>
+<div class="hp-window" hidden role="dialog" aria-label="Howard"><div class="hp-bar"><a href="/howbouthoward/">HowBoutHoward</a><button class="hp-close" type="button" aria-label="Close and hang up">&times;</button></div>
+${howardPanel('hp-dock-input')}
+</div></div>` : '';
+const howardScript = HOWARD_ID ? '<script src="/js/howard.js" defer></script>' : '';
 
 function page({ title, desc, path, body, og, bodyClass = '', voice = false }) {
   const full = title ? `${title} | How Bout Wow` : 'How Bout Wow | Dallas Cowboys talk with Dawson & Newbear';
@@ -147,7 +159,7 @@ ${ticker([{tag:'RSS',title:'Podcast RSS',link:site.podcast?.rss||'/feed.xml'},{t
   </div>
   <p class="fine">© ${new Date().getFullYear()} How Bout Wow. Independent fan show, not affiliated with the Dallas Cowboys or the NFL.</p>
 </footer>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script src="/js/site.js" defer></script>${voice ? voiceAgent : ''}
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script src="/js/site.js" defer></script>${voice === 'dock' ? howardDock : ''}${voice ? howardScript : ''}
 </body></html>`;
 }
 
@@ -175,7 +187,7 @@ const wallJson = `<script type="application/json" id="wall-seed">${JSON.stringif
 rmSync(join(OUT, 'blog'), { recursive: true, force: true });
 const ep = posts.filter(p => p.category === 'episode'), news = posts.filter(p => p.category === 'news'), features = posts.filter(p => p.category === 'feature');
 
-write('index.html', page({ path: '/', bodyClass: 'home', voice: true, body: `
+write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', body: `
 <section class="stadium">
   <div class="jumbotron"><div class="bezel"><p class="live"><span></span> Newest episode</p>
     ${latest ? player(latest, { big: true }) : ''}
@@ -273,11 +285,11 @@ const howardArt = (name, label) => {
     ? `<video class="howard-slot" src="${src}" autoplay muted loop playsinline aria-label="${esc(label)}"></video>`
     : `<img class="howard-slot" src="${src}" alt="${esc(label)}">`;
 };
-write('howbouthoward/index.html', page({ title: 'HowBoutHoward', path: '/howbouthoward/', bodyClass: 'howard', voice: true,
+write('howbouthoward/index.html', page({ title: 'HowBoutHoward', path: '/howbouthoward/', bodyClass: 'howard', voice: 'page',
   desc: 'Talk Cowboys out loud with Howard, the How Bout Wow broadcaster.', body: `
 <header class="page-head"><p class="kicker">HowBoutHoward</p><h1>Talk Cowboys with Howard.</h1>
-<p>Howard is the How Bout Wow broadcaster: Cowboys history, the 2026 season, Gavin and Newbear, and Dallas sports, called from the booth. Tap <strong>Talk to Howard</strong> in the corner, allow your microphone, and ask him anything. You can type, too.</p></header>
-<section class="band howard-stage">${howardArt(...HOWARD_ART[0])}</section>
+<p>Howard is the How Bout Wow broadcaster: Cowboys history, the 2026 season, Gavin and Newbear, and Dallas sports, called from the booth. Tap <strong>Talk to Howard</strong>, allow your microphone, and ask him anything. Tap <strong>Hang up</strong> when you're done. Rather type? Use the box under the button.</p></header>
+<section class="band howard-stage">${howardArt(...HOWARD_ART[0])}${howardPanel('hp-page-input', true)}</section>
 <section class="band"><ul class="howard-scenes">${HOWARD_ART.slice(1).map(a => `<li>${howardArt(...a)}</li>`).join('')}</ul></section>
 <p class="band fine">Howard is an AI voice, not a real person. How Bout Wow is an independent fan show, not affiliated with the Dallas Cowboys or the NFL.</p>` }));
 
