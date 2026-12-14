@@ -276,7 +276,7 @@ write('howbout20-0/index.html', page({
   extraHead: '<link rel="stylesheet" href="/css/howbout20.css?v=4">',
   fine: `© ${new Date().getFullYear()} How Bout Wow. howbout20-0 is an unofficial fan game, not affiliated with the Dallas Cowboys or the NFL.`,
   body: `<div id="howbout20" class="game" data-cards="/data/howbout20/cards.json"><p class="meta">Loading the 1966 to 2025 card book...</p></div>
-<script type="module" src="/js/howbout20.js?v=9"></script>`,
+<script type="module" src="/js/howbout20.js?v=10"></script>`,
 }));
 
 write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet Gavin Dawson and Newbear Lesniewski.', body: `
