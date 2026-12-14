@@ -611,16 +611,8 @@ These decisions supersede earlier open questions and Wix-only hosting notes in S
 - Build `howbout20-0` directly into the Vercel site on a new branch and open a pull request (do not push to `main`).
 - Match the existing repo's framework, styling, Cowboys navy/silver aesthetic, and navigation so `/howbout20-0` (or the repo's cleanest route structure) feels native to howboutwow.com.
 
-### 11.2 Pre-Game Pick-2 Wild Card Loadout
-Before starting a run, players pick **2 Wild Cards** from an 8-card menu (1 use each per run):
-1. **Set the Season:** Override one spin and choose any Cowboys season (1966 to 2025). The reel is a sample of that year. Legend seasons use the same rare odds as a normal spin.
-2. **Audible:** Re-spin the current reel once before locking in a pick.
-3. **Alpha Season:** Try to upgrade any drafted player toward their best Cowboys season (a trap year like 1989 Irvin or 2000 Aikman can still be the card you draft). A legend peak is rolled at the same rare odds as a legend on a reel. It is not guaranteed, and each legend already on the roster halves that chance.
-4. **Jerry Pick:** At the end of the draft, swap one player on your roster for a fresh random spin at that same position.
-5. **Double Dip:** Draft two players from one single spin (for stacked years like 1977, 1992, 1995, or 2007).
-6. **Ring of Honor:** Turn one spin into a Cowboys Ring of Honor pool. Legend seasons in that pool use the same rare odds. It does not hand you a legend.
-7. **Position Call:** Pick one open slot on your board and spin three random Cowboys seasons at that exact position.
-8. **Coach's Challenge:** If you lose a Playoff Boss game, force one rematch to try to save your 20-0 run.
+### 11.2 Same rules for everybody (updated Dec 14, 2026)
+No pre-game loadout and no lifelines. Every player gets 8 spins, 6 season spins and 2 Cowboys bucket spins, and makes exactly 1 pick from each spin to fill the 8 roster slots. Legend rarity, the injury roll, Target Season slates, chemistry, and the playoff bosses apply the same way to every run.
 
 ### 11.3 Target Season & Playoff Boss Matchup Vulnerabilities
 - Every run drops the player's drafted squad into a specific **Target Season Slate** (e.g., 1978 Ground-and-Pound, 1995 Balanced Dynasty, 2007 Pass-Rush Gauntlet, 2014 Air Raid, 2023 Modern Shootout) plus the 3-game **Heartbreak Playoff Boss Gauntlet** (Divisional, NFC Championship, Super Bowl).
@@ -634,7 +626,7 @@ Before starting a run, players pick **2 Wild Cards** from an 8-card menu (1 use 
 - **Email Gate:** Players enter an email address (plus an optional display name or X handle for the public leaderboard) before playing. Persist locally in the browser so returning players do not have to re-enter it every run.
 - **Points System:** Every completed run awards points based on regular-season wins, playoff wins, and a major bonus for hitting 20-0, encouraging repeat play all week.
 - **Weekly 20-0 Tracking:** Track each email's total points, total runs, and verified 20-0 wins bucketed by week (Monday to Sunday, America/Chicago time) for weekly merch giveaways.
-- **Server-Side Verification:** Because real merch is on the line, issue a signed/verifiable run seed from a Vercel API route and verify the player's 8 picks, 2 Wild Cards, and 20-0 simulation result on the server before recording points or a 20-0 win.
+- **Server-Side Verification:** Because real merch is on the line, issue a signed/verifiable run seed from a Vercel API route and verify the player's 8 picks and 20-0 simulation result on the server before recording points or a 20-0 win.
 - **Public vs Private Data:** Public Weekly Leaderboard shows only display names/handles, 20-0 count, and points (never email addresses). Provide a protected admin/export route (gated by an env secret) so Gavin can export weekly winner emails and stats. Support a clean Postgres/Supabase persistence layer via env vars with an automatic in-memory/local fallback when DB env vars are not yet set so Vercel preview deployments work immediately out of the box.
 
 ## 12. Elite boss pool (verified Dec 14, 2026)
@@ -662,4 +654,9 @@ Heartbreak bosses that stay: 2007 Giants (Divisional 88), 2014 Packers (Division
 
 A legend season is a card whose tier is Legend. The book has no Hall of Fame field. Pro Bowl and All-Pro honors are missing on famous peak years (1995 Emmitt Smith has an empty honors list), so those honors cannot define the pool. Tier Legend is the tag that already marks the peak seasons. Ring of Honor is a separate bucket: a Ring of Honor player in a quiet year is not a legend season.
 
-Each reel keeps a real option at every position in that pool (a non-legend at that spot, plus a second player when the pool has one) so the draft can finish. One extra card is a legend with probability 0.42 when the roster has no legend yet. A position whose only cards are legends can also show one at that same probability. Each legend already drafted halves that probability. Nothing rejects a fourth or a sixth legend. Alpha Season, Ring of Honor, and Set the Season use that same probability, so those Wild Cards do not guarantee a legend. The browser asks the server for the current reel only. Future spins are not in the seed payload.
+Each reel keeps a real option at every position in that pool (a non-legend at that spot, plus a second player when the pool has one) so the draft can finish. One extra card is a legend with probability 0.42 when the roster has no legend yet. A position whose only cards are legends can also show one at that same probability. Each legend already drafted halves that probability. Nothing rejects a fourth or a sixth legend. Trap seasons stay in the pool, including 1989 Irvin. The browser asks the server for the current reel only. Future spins are not in the seed payload.
+
+
+## 14. No-loadout calibration (Dec 14, 2026)
+
+Wild Cards were removed at Gavin's direction. The regular-season schedule was eased and boss games use a wider luck divisor than regular-season games. In 10,000 attempted runs per strategy, completed legal drafts finished at these rates: random median 6 wins and 0.01 percent 20-0, typical top-rated pick median 14 wins and 1.10 percent 20-0, sharp scarcity-aware pick median 14 wins and 1.34 percent 20-0. Four or more legends landed in 0.23 percent of typical and sharp runs.
