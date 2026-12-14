@@ -106,6 +106,23 @@ if (root) {
     if (nearTop) window.scrollTo(0, 0);
   }
 
+  const DIFFICULTY_LEVELS = [
+    ['Soft', 'Easiest path. Weaker playoff opponents, fewer leaderboard points.'],
+    ['Tough', 'Solid playoff opponents. More points than a Soft path.'],
+    ['Brutal', 'Strong playoff opponents. Big points for wins.'],
+    ['Legendary', 'Hardest path. Historic great teams and the most points.'],
+  ];
+  function difficultyGuide(current = '') {
+    const rank = DIFFICULTY_LEVELS.findIndex(([label]) => label === current) + 1;
+    return `<section class="difficulty-guide" aria-label="Schedule difficulty scale">
+      <h3>Schedule difficulty${current ? `: ${esc(current)}${rank ? `, level ${rank} of 4` : ''}` : ''}</h3>
+      <p>Difficulty ranks how hard your path was, from easiest to hardest. It is based mostly on the strength of your playoff opponents, with the regular season schedule counting for a smaller part. Beating tougher teams earns more leaderboard points. A 20-0 run on a Legendary path is worth far more than 20-0 on a Soft path.</p>
+      <ol class="difficulty-scale">
+        ${DIFFICULTY_LEVELS.map(([label, note], index) => `<li class="${label === current ? 'current' : ''}"${label === current ? ' aria-current="true"' : ''}><strong>${index + 1}. ${label}</strong><span>${note}</span></li>`).join('')}
+      </ol>
+    </section>`;
+  }
+
   function view(slate) {
     if (state.phase === 'email') return `
       <form class="stack panel" data-act="save-profile">
@@ -143,6 +160,8 @@ if (root) {
             ${state.board.length ? state.board.map((row) => `<tr><td>${esc(row.displayName)}</td><td>${esc(row.perfects)}</td><td>${esc(row.points)}</td><td>${esc(row.runs)}</td></tr>`).join('') : '<tr><td colspan="4">No verified runs yet this week.</td></tr>'}
           </tbody>
         </table>
+        <p class="meta">Board points already include schedule difficulty, so the same record can be worth different points. Tougher playoff wins and a 20-0 finish earn more.</p>
+        ${difficultyGuide()}
       </section>`;
     if (state.phase === 'rules') return `
       <section class="rules stack panel">
@@ -150,6 +169,7 @@ if (root) {
         <p>Eight slots: QB, RB, WR, WR/TE, OL Anchor, Front 7, Secondary, Head Coach. Six season rounds and two Cowboys bucket rounds. One pick per round, plus one Reroll for the whole run. You only see the current reel. Legend seasons are uncommon, and each one you draft makes the next one rarer. Stars stay hidden while you are choosing. They show on your roster after you make the pick. Legendary seasons glow orange on the draft board.</p>
         <p>Everybody plays the same rules, including the one Reroll. 20-0 means 17-0 and three playoff wins. 10 wins gets you into the playoffs. 14 wins earns a bye. You can win the Super Bowl without going 20-0.</p>
         <p>Playoff opponents are simulated fresh every run. Weak historic teams show up most in the Wild Card round, less in the Divisional round, and rarely in the conference title game or Super Bowl. Beating tougher teams earns more leaderboard points. A 20-0 run against legendary opponents is worth far more than a soft path.</p>
+        ${difficultyGuide()}
         <p>One play style for everybody. Fresh rounds every run, no play cap, play as much as you want to try to win. Points and 20-0 wins are checked on the server. Email is the last step after the draft. Adding it makes your run eligible for the weekly leaderboard and prizes. The public board never shows emails.</p>
         <p>Unofficial fan game. Not affiliated with the Dallas Cowboys or the NFL.</p>
       </section>`;
@@ -224,7 +244,7 @@ if (root) {
         ${dots ? `<ol class="dots" aria-label="Regular season">${dots}</ol>` : ''}
         ${sim.nearMiss ? `<p>${esc(sim.nearMiss)}</p>` : ''}${sim.injury ? `<p>${esc(sim.injury.shareLine)}</p>` : ''}
         ${bosses}
-        ${sim.difficulty ? `<p>Difficulty: ${esc(sim.difficulty.label)}.</p>` : ''}
+        ${sim.difficulty ? difficultyGuide(sim.difficulty.label) : ''}
         ${sim.synergy >= 4 && sim.synergyNames?.length ? `<p>Chemistry bonus: ${esc(sim.synergyNames.join(', '))}.</p>` : ''}
         ${best}
         <p class="${state.savedNote.startsWith('Verified') ? 'error' : 'ok'}">${esc(state.savedNote)}</p>
