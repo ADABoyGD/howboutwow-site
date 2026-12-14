@@ -100,7 +100,7 @@ const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's 
   [...items, ...items].map((h, i) => `<a href="${esc(h.link || '/headlines/')}"${i >= items.length ? ' aria-hidden="true" tabindex="-1"' : ''}><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
 }</div></div>` : '';
 
-function page({ title, desc, path, body, og, bodyClass = '' }) {
+function page({ title, desc, path, body, og, bodyClass = '', extraHead = '', fine }) {
   const full = title ? `${title} | How Bout Wow` : 'How Bout Wow | Dallas Cowboys talk with Dawson & Newbear';
   const url = site.url + path;
   return `<!doctype html>
@@ -116,7 +116,7 @@ function page({ title, desc, path, body, og, bodyClass = '' }) {
 <link rel="alternate" type="application/rss+xml" title="How Bout Wow" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css">${extraHead}
 </head>
 <body class="${bodyClass}">
 <a class="skip" href="#main">Skip to content</a>
@@ -139,7 +139,7 @@ ${ticker([{tag:'RSS',title:'Podcast RSS',link:site.podcast?.rss||'/feed.xml'},{t
       <p class="signup-msg" role="status"></p></form>
     <ul class="socials">${site.socials.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul>
   </div>
-  <p class="fine">© ${new Date().getFullYear()} How Bout Wow. Independent fan show, not affiliated with the Dallas Cowboys or the NFL.</p>
+  <p class="fine">${esc(fine || `© ${new Date().getFullYear()} How Bout Wow. Independent fan show, not affiliated with the Dallas Cowboys or the NFL.`)}</p>
 </footer>
 <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script src="/js/site.js" defer></script>
 </body></html>`;
@@ -244,10 +244,10 @@ write('howbout20-0/index.html', page({
   desc: 'Cowboys-only 20-0 roster game. Draft 8 slots, chase a perfect season, and hit the weekly board.',
   bodyClass: 'howbout20',
   og: 'https://howboutwow.com/img/howbout20-logo.png',
-  extraHead: '<link rel="stylesheet" href="/css/howbout20.css"><link rel="icon" href="/img/howbout20-logo.png">',
+  extraHead: '<link rel="stylesheet" href="/css/howbout20.css?v=2">',
   fine: `© ${new Date().getFullYear()} How Bout Wow. howbout20-0 is an unofficial fan game, not affiliated with the Dallas Cowboys or the NFL.`,
   body: `<div id="howbout20" class="game" data-cards="/data/howbout20/cards.json"><p class="meta">Loading the 1966 to 2025 card book...</p></div>
-<script type="module" src="/js/howbout20.js"></script>`,
+<script type="module" src="/js/howbout20.js?v=2"></script>`,
 }));
 
 write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet Gavin Dawson and Newbear Lesniewski.', body: `
