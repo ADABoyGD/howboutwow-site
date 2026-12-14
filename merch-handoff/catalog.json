@@ -1,0 +1,967 @@
+{
+  "products": [
+    {
+      "brand": "How Bout Wow",
+      "fulfiller": "printify",
+      "coming_soon": true,
+      "id": "how-bout-wow-tee",
+      "title": "How Bout Wow Tee",
+      "type": "Apparel",
+      "collection": "The Show",
+      "description": "The original HOWBOUTWOW PODCAST badge, football, mic and cowboy hat included, on a soft Bella+Canvas jersey tee. Unisex fit, about 8 inches wide across the upper chest. Printed to order and shipped to your door.",
+      "images": [
+        "img/how-bout-wow-tee-1.jpg",
+        "img/how-bout-wow-tee-2.jpg",
+        "img/how-bout-wow-tee-3.jpg",
+        "img/how-bout-wow-tee-4.jpg"
+      ],
+      "tags": [
+        "tee",
+        "show logo"
+      ],
+      "pairs": [
+        "how-bout-wow-hoodie",
+        "how-bout-wow-rope-snapback",
+        "how-bout-wow-pint-glass"
+      ],
+      "size_chart": {
+        "title": "Size chart (inches, Bella+Canvas 3001)",
+        "note": "Garment measurements from the manufacturer's size guide, converted to inches. Allow about 1 inch of variance.",
+        "headers": [
+          "Size",
+          "Width",
+          "Length",
+          "Sleeve length"
+        ],
+        "rows": [
+          [
+            "S",
+            "18",
+            "28",
+            "9"
+          ],
+          [
+            "M",
+            "20",
+            "29",
+            "9.25"
+          ],
+          [
+            "L",
+            "22",
+            "30",
+            "9.5"
+          ],
+          [
+            "XL",
+            "24",
+            "31",
+            "9.75"
+          ],
+          [
+            "2XL",
+            "26",
+            "32",
+            "10"
+          ]
+        ]
+      },
+      "art": {
+        "file": "store/art/hbw-logo-hires-transparent.png",
+        "placement": "front, centered on the upper chest, about 8 in wide"
+      },
+      "printify": {
+        "blueprint_id": 12,
+        "blank": "Bella+Canvas 3001 Unisex Jersey Short Sleeve Tee",
+        "base_cost_max_cents": 1385,
+        "base_cost_note": "By size (cents): S 1129, M 1129, L 1129, XL 1129, 2XL 1385; max across enabled colors/sizes 1385",
+        "provider": "Printify Choice",
+        "print_provider_id": 99,
+        "print_method": "DTG front print",
+        "printify_product_id": "6b1f646ae6d0fa6e2e072eeb",
+        "cost_source": "Real per-variant cost read from the created Printify product 6b1f646ae6d0fa6e2e072eeb (shop 30119460) on 2026-12-13. Recheck before going live."
+      },
+      "variants": [
+        {
+          "sku": "HBW-TEE-NAVY-S",
+          "title": "Navy / S",
+          "price_cents": 2699,
+          "active": false,
+          "printify_product_id": "6b1f646ae6d0fa6e2e072eeb",
+          "printify_variant_id": 18396
+        },
+        {
+          "sku": "HBW-TEE-NAVY-M",
+          "title": "Navy / M",
+          "price_cents": 2699,
+          "active": false,
+          "printify_product_id": "6b1f646ae6d0fa6e2e072eeb",
+          "printify_variant_id": 18397
+        },
+        {
+          "sku": "HBW-TEE-NAVY-L",
+          "title": "Navy / L",
+          "price_cents": 2699,
+          "active": false,
+          "printify_product_id": "6b1f646ae6d0fa6e2e072eeb",
+          "printify_variant_id": 18398
+        },
+        {
+          "sku": "HBW-TEE-NAVY-XL",
+          "title": "Navy / XL",
+          "price_cents": 2699,
+          "active": false,
+          "printify_product_id": "6b1f646ae6d0fa6e2e072eeb",
+          "printify_variant_id": 18399
+        },
+        {
+          "sku": "HBW-TEE-NAVY-2XL",
+          "title": "Navy / 2XL",
+          "price_cents": 2699,
+          "active": false,
+          "printify_product_id": "6b1f646ae6d0fa6e2e072eeb",
+          "printify_variant_id": 18400
+        },
+        {
+          "sku": "HBW-TEE-ATHLETICHEATHER-S",
+          "title": "Athletic Heather / S",
+          "price_cents": 2699,
+          "active": false,
+          "printify_product_id": "6b1f646ae6d0fa6e2e072eeb",
+          "printify_variant_id": 18076
+        },
+        {
+          "sku": "HBW-TEE-ATHLETICHEATHER-M",
+          "title": "Athletic Heather / M",
+          "price_cents": 2699,
+          "active": false,
+          "printify_product_id": "6b1f646ae6d0fa6e2e072eeb",
+          "printify_variant_id": 18077
+        },
+        {
+          "sku": "HBW-TEE-ATHLETICHEATHER-L",
+          "title": "Athletic Heather / L",
+          "price_cents": 2699,
+          "active": false,
+          "printify_product_id": "6b1f646ae6d0fa6e2e072eeb",
+          "printify_variant_id": 18078
+        },
+        {
+          "sku": "HBW-TEE-ATHLETICHEATHER-XL",
+          "title": "Athletic Heather / XL",
+          "price_cents": 2699,
+          "active": false,
+          "printify_product_id": "6b1f646ae6d0fa6e2e072eeb",
+          "printify_variant_id": 18079
+        },
+        {
+          "sku": "HBW-TEE-ATHLETICHEATHER-2XL",
+          "title": "Athletic Heather / 2XL",
+          "price_cents": 2699,
+          "active": false,
+          "printify_product_id": "6b1f646ae6d0fa6e2e072eeb",
+          "printify_variant_id": 18080
+        }
+      ],
+      "printify_shipping": {
+        "first_cents": 495,
+        "additional_cents": 240,
+        "source": "Printify catalog shipping profile (standard method), Printify Choice, US, read 2026-12-13. Economy profile is 399/209."
+      },
+      "design_copy": [
+        "HOWBOUTWOW PODCAST"
+      ]
+    },
+    {
+      "brand": "How Bout Wow",
+      "fulfiller": "printify",
+      "coming_soon": true,
+      "id": "how-bout-wow-long-sleeve",
+      "title": "How Bout Wow Long Sleeve",
+      "type": "Apparel",
+      "collection": "The Show",
+      "description": "The original HOWBOUTWOW PODCAST badge on a soft Bella+Canvas jersey long sleeve. Unisex fit, about 8 inches wide across the upper chest. Printed to order and shipped to your door.",
+      "images": [
+        "img/how-bout-wow-long-sleeve-1.jpg",
+        "img/how-bout-wow-long-sleeve-2.jpg"
+      ],
+      "tags": [
+        "long sleeve",
+        "show logo"
+      ],
+      "pairs": [
+        "how-bout-wow-tee",
+        "how-bout-wow-rope-snapback",
+        "how-bout-wow-decal"
+      ],
+      "size_chart": {
+        "title": "Size chart (inches, Bella+Canvas 3501)",
+        "note": "Garment measurements from the manufacturer's size guide, converted to inches. Allow about 1 inch of variance.",
+        "headers": [
+          "Size",
+          "Width",
+          "Length",
+          "Sleeve length"
+        ],
+        "rows": [
+          [
+            "S",
+            "18",
+            "28",
+            "27"
+          ],
+          [
+            "M",
+            "20",
+            "29",
+            "27.25"
+          ],
+          [
+            "L",
+            "22",
+            "30",
+            "27.5"
+          ],
+          [
+            "XL",
+            "24",
+            "31",
+            "28"
+          ],
+          [
+            "2XL",
+            "26",
+            "32",
+            "28.25"
+          ]
+        ]
+      },
+      "art": {
+        "file": "store/art/hbw-logo-hires-transparent.png",
+        "placement": "front, centered on the upper chest, about 8 in wide"
+      },
+      "printify": {
+        "blueprint_id": 41,
+        "blank": "Bella+Canvas 3501 Unisex Jersey Long Sleeve Tee",
+        "base_cost_max_cents": 2125,
+        "base_cost_note": "By size (cents): S 1843, M 1843, L 1843, XL 1843, 2XL 2125; max across enabled colors/sizes 2125",
+        "provider": "Printify Choice",
+        "print_provider_id": 99,
+        "print_method": "DTG front print",
+        "printify_product_id": "6b1f646d3c9a0fc42a0bf2a3",
+        "cost_source": "Real per-variant cost read from the created Printify product 6b1f646d3c9a0fc42a0bf2a3 (shop 30119460) on 2026-12-13. Recheck before going live."
+      },
+      "variants": [
+        {
+          "sku": "HBW-LS-NAVY-S",
+          "title": "Navy / S",
+          "price_cents": 4099,
+          "active": false,
+          "printify_product_id": "6b1f646d3c9a0fc42a0bf2a3",
+          "printify_variant_id": 25048
+        },
+        {
+          "sku": "HBW-LS-NAVY-M",
+          "title": "Navy / M",
+          "price_cents": 4099,
+          "active": false,
+          "printify_product_id": "6b1f646d3c9a0fc42a0bf2a3",
+          "printify_variant_id": 25047
+        },
+        {
+          "sku": "HBW-LS-NAVY-L",
+          "title": "Navy / L",
+          "price_cents": 4099,
+          "active": false,
+          "printify_product_id": "6b1f646d3c9a0fc42a0bf2a3",
+          "printify_variant_id": 25046
+        },
+        {
+          "sku": "HBW-LS-NAVY-XL",
+          "title": "Navy / XL",
+          "price_cents": 4099,
+          "active": false,
+          "printify_product_id": "6b1f646d3c9a0fc42a0bf2a3",
+          "printify_variant_id": 25049
+        },
+        {
+          "sku": "HBW-LS-NAVY-2XL",
+          "title": "Navy / 2XL",
+          "price_cents": 4099,
+          "active": false,
+          "printify_product_id": "6b1f646d3c9a0fc42a0bf2a3",
+          "printify_variant_id": 25050
+        },
+        {
+          "sku": "HBW-LS-ATHLETICHEATHER-S",
+          "title": "Athletic Heather / S",
+          "price_cents": 4099,
+          "active": false,
+          "printify_product_id": "6b1f646d3c9a0fc42a0bf2a3",
+          "printify_variant_id": 24993
+        },
+        {
+          "sku": "HBW-LS-ATHLETICHEATHER-M",
+          "title": "Athletic Heather / M",
+          "price_cents": 4099,
+          "active": false,
+          "printify_product_id": "6b1f646d3c9a0fc42a0bf2a3",
+          "printify_variant_id": 24992
+        },
+        {
+          "sku": "HBW-LS-ATHLETICHEATHER-L",
+          "title": "Athletic Heather / L",
+          "price_cents": 4099,
+          "active": false,
+          "printify_product_id": "6b1f646d3c9a0fc42a0bf2a3",
+          "printify_variant_id": 24991
+        },
+        {
+          "sku": "HBW-LS-ATHLETICHEATHER-XL",
+          "title": "Athletic Heather / XL",
+          "price_cents": 4099,
+          "active": false,
+          "printify_product_id": "6b1f646d3c9a0fc42a0bf2a3",
+          "printify_variant_id": 24994
+        },
+        {
+          "sku": "HBW-LS-ATHLETICHEATHER-2XL",
+          "title": "Athletic Heather / 2XL",
+          "price_cents": 4099,
+          "active": false,
+          "printify_product_id": "6b1f646d3c9a0fc42a0bf2a3",
+          "printify_variant_id": 24995
+        }
+      ],
+      "printify_shipping": {
+        "first_cents": 495,
+        "additional_cents": 240,
+        "source": "Printify catalog shipping profile (standard method), Printify Choice, US, read 2026-12-13. Economy profile is 399/209."
+      },
+      "design_copy": [
+        "HOWBOUTWOW PODCAST"
+      ]
+    },
+    {
+      "brand": "How Bout Wow",
+      "fulfiller": "printify",
+      "coming_soon": true,
+      "id": "how-bout-wow-polo",
+      "title": "How Bout Wow Polo",
+      "type": "Apparel",
+      "collection": "The Show",
+      "description": "The HOWBOUTWOW PODCAST badge embroidered on the left chest (about 3.5 inches) of a Port Authority Silk Touch polo. Easy-care, holds its shape. Made to order and shipped to your door.",
+      "images": [
+        "img/how-bout-wow-polo-1.jpg",
+        "img/how-bout-wow-polo-2.jpg",
+        "img/how-bout-wow-polo-3.jpg",
+        "img/how-bout-wow-polo-4.jpg"
+      ],
+      "tags": [
+        "polo",
+        "show logo",
+        "embroidered"
+      ],
+      "pairs": [
+        "how-bout-wow-rope-snapback",
+        "how-bout-wow-tee",
+        "how-bout-wow-pint-glass"
+      ],
+      "size_chart": {
+        "title": "Size chart (inches, Port Authority K500)",
+        "note": "Garment measurements from the manufacturer's size guide, converted to inches. Allow about 1 inch of variance.",
+        "headers": [
+          "Size",
+          "Width",
+          "Length",
+          "Sleeve length from center back"
+        ],
+        "rows": [
+          [
+            "S",
+            "20.5",
+            "29",
+            "20"
+          ],
+          [
+            "M",
+            "21.5",
+            "30",
+            "20.75"
+          ],
+          [
+            "L",
+            "23.5",
+            "31",
+            "21"
+          ],
+          [
+            "XL",
+            "25.5",
+            "32",
+            "22"
+          ],
+          [
+            "2XL",
+            "27",
+            "33",
+            "22.5"
+          ]
+        ]
+      },
+      "art": {
+        "file": "store/art/hbw-logo-hires-transparent.png",
+        "placement": "left chest, about 3.5 in wide"
+      },
+      "printify": {
+        "blueprint_id": 1730,
+        "blank": "Port Authority K500 Silk Touch Polo (embroidery)",
+        "base_cost_max_cents": 2488,
+        "base_cost_note": "By size (cents): S 2302, M 2302, L 2302, XL 2302, 2XL 2488; max across enabled colors/sizes 2488",
+        "provider": "Printify Choice",
+        "print_provider_id": 99,
+        "print_method": "Embroidery, left chest",
+        "printify_product_id": "6b1f646ea186780c070a2f10",
+        "cost_source": "Real per-variant cost read from the created Printify product 6b1f646ea186780c070a2f10 (shop 30119460) on 2026-12-13. Recheck before going live."
+      },
+      "variants": [
+        {
+          "sku": "HBW-POLO-NAVY-S",
+          "title": "Navy / S",
+          "price_cents": 4799,
+          "active": false,
+          "printify_product_id": "6b1f646ea186780c070a2f10",
+          "printify_variant_id": 118273
+        },
+        {
+          "sku": "HBW-POLO-NAVY-M",
+          "title": "Navy / M",
+          "price_cents": 4799,
+          "active": false,
+          "printify_product_id": "6b1f646ea186780c070a2f10",
+          "printify_variant_id": 118279
+        },
+        {
+          "sku": "HBW-POLO-NAVY-L",
+          "title": "Navy / L",
+          "price_cents": 4799,
+          "active": false,
+          "printify_product_id": "6b1f646ea186780c070a2f10",
+          "printify_variant_id": 118285
+        },
+        {
+          "sku": "HBW-POLO-NAVY-XL",
+          "title": "Navy / XL",
+          "price_cents": 4799,
+          "active": false,
+          "printify_product_id": "6b1f646ea186780c070a2f10",
+          "printify_variant_id": 118291
+        },
+        {
+          "sku": "HBW-POLO-NAVY-2XL",
+          "title": "Navy / 2XL",
+          "price_cents": 4799,
+          "active": false,
+          "printify_product_id": "6b1f646ea186780c070a2f10",
+          "printify_variant_id": 118297
+        },
+        {
+          "sku": "HBW-POLO-WHITE-S",
+          "title": "White / S",
+          "price_cents": 4799,
+          "active": false,
+          "printify_product_id": "6b1f646ea186780c070a2f10",
+          "printify_variant_id": 118277
+        },
+        {
+          "sku": "HBW-POLO-WHITE-M",
+          "title": "White / M",
+          "price_cents": 4799,
+          "active": false,
+          "printify_product_id": "6b1f646ea186780c070a2f10",
+          "printify_variant_id": 118283
+        },
+        {
+          "sku": "HBW-POLO-WHITE-L",
+          "title": "White / L",
+          "price_cents": 4799,
+          "active": false,
+          "printify_product_id": "6b1f646ea186780c070a2f10",
+          "printify_variant_id": 118289
+        },
+        {
+          "sku": "HBW-POLO-WHITE-XL",
+          "title": "White / XL",
+          "price_cents": 4799,
+          "active": false,
+          "printify_product_id": "6b1f646ea186780c070a2f10",
+          "printify_variant_id": 118295
+        },
+        {
+          "sku": "HBW-POLO-WHITE-2XL",
+          "title": "White / 2XL",
+          "price_cents": 4799,
+          "active": false,
+          "printify_product_id": "6b1f646ea186780c070a2f10",
+          "printify_variant_id": 118301
+        },
+        {
+          "sku": "HBW-POLO-COOLGREY-S",
+          "title": "Cool Grey / S",
+          "price_cents": 4799,
+          "active": false,
+          "printify_product_id": "6b1f646ea186780c070a2f10",
+          "printify_variant_id": 118320
+        },
+        {
+          "sku": "HBW-POLO-COOLGREY-M",
+          "title": "Cool Grey / M",
+          "price_cents": 4799,
+          "active": false,
+          "printify_product_id": "6b1f646ea186780c070a2f10",
+          "printify_variant_id": 118321
+        },
+        {
+          "sku": "HBW-POLO-COOLGREY-L",
+          "title": "Cool Grey / L",
+          "price_cents": 4799,
+          "active": false,
+          "printify_product_id": "6b1f646ea186780c070a2f10",
+          "printify_variant_id": 118322
+        },
+        {
+          "sku": "HBW-POLO-COOLGREY-XL",
+          "title": "Cool Grey / XL",
+          "price_cents": 4799,
+          "active": false,
+          "printify_product_id": "6b1f646ea186780c070a2f10",
+          "printify_variant_id": 118323
+        },
+        {
+          "sku": "HBW-POLO-COOLGREY-2XL",
+          "title": "Cool Grey / 2XL",
+          "price_cents": 4799,
+          "active": false,
+          "printify_product_id": "6b1f646ea186780c070a2f10",
+          "printify_variant_id": 118324
+        }
+      ],
+      "printify_shipping": {
+        "first_cents": 495,
+        "additional_cents": 240,
+        "source": "Printify catalog shipping profile (standard method), Printify Choice, US, read 2026-12-13. Economy profile is 399/209."
+      },
+      "design_copy": [
+        "HOWBOUTWOW PODCAST"
+      ]
+    },
+    {
+      "brand": "How Bout Wow",
+      "fulfiller": "printify",
+      "coming_soon": true,
+      "id": "how-bout-wow-hoodie",
+      "title": "How Bout Wow Hoodie",
+      "type": "Apparel",
+      "collection": "The Show",
+      "description": "The original HOWBOUTWOW PODCAST badge, about 8 inches wide on the chest above the pouch pocket, on a Gildan Heavy Blend hooded sweatshirt. Warm, soft fleece. Printed to order and shipped to your door.",
+      "images": [
+        "img/how-bout-wow-hoodie-1.jpg",
+        "img/how-bout-wow-hoodie-2.jpg",
+        "img/how-bout-wow-hoodie-3.jpg",
+        "img/how-bout-wow-hoodie-4.jpg"
+      ],
+      "tags": [
+        "hoodie",
+        "show logo"
+      ],
+      "pairs": [
+        "how-bout-wow-tee",
+        "how-bout-wow-rope-snapback",
+        "how-bout-wow-decal"
+      ],
+      "size_chart": {
+        "title": "Size chart (inches, Gildan 18500)",
+        "note": "Garment measurements from the manufacturer's size guide, converted to inches. Allow about 1 inch of variance.",
+        "headers": [
+          "Size",
+          "Width",
+          "Length",
+          "Sleeve length from center back"
+        ],
+        "rows": [
+          [
+            "S",
+            "20",
+            "27.25",
+            "33.5"
+          ],
+          [
+            "M",
+            "22",
+            "28",
+            "34.5"
+          ],
+          [
+            "L",
+            "24",
+            "29.25",
+            "35.5"
+          ],
+          [
+            "XL",
+            "26",
+            "30",
+            "36.5"
+          ],
+          [
+            "2XL",
+            "28",
+            "31",
+            "37.5"
+          ]
+        ]
+      },
+      "art": {
+        "file": "store/art/hbw-logo-hires-transparent.png",
+        "placement": "front, about 8 in wide, centered above the pouch pocket"
+      },
+      "printify": {
+        "blueprint_id": 77,
+        "blank": "Gildan 18500 Unisex Heavy Blend Hooded Sweatshirt",
+        "base_cost_max_cents": 2389,
+        "base_cost_note": "By size (cents): S 2158, M 2158, L 2158, XL 2158, 2XL 2389; max across enabled colors/sizes 2389",
+        "provider": "Printify Choice",
+        "print_provider_id": 99,
+        "print_method": "DTG front print",
+        "printify_product_id": "6b1f6472e6d0fa6e2e072efb",
+        "cost_source": "Real per-variant cost read from the created Printify product 6b1f6472e6d0fa6e2e072efb (shop 30119460) on 2026-12-13. Recheck before going live."
+      },
+      "variants": [
+        {
+          "sku": "HBW-HOODIE-NAVY-S",
+          "title": "Navy / S",
+          "price_cents": 5999,
+          "active": false,
+          "printify_product_id": "6b1f6472e6d0fa6e2e072efb",
+          "printify_variant_id": 32894
+        },
+        {
+          "sku": "HBW-HOODIE-NAVY-M",
+          "title": "Navy / M",
+          "price_cents": 5999,
+          "active": false,
+          "printify_product_id": "6b1f6472e6d0fa6e2e072efb",
+          "printify_variant_id": 32895
+        },
+        {
+          "sku": "HBW-HOODIE-NAVY-L",
+          "title": "Navy / L",
+          "price_cents": 5999,
+          "active": false,
+          "printify_product_id": "6b1f6472e6d0fa6e2e072efb",
+          "printify_variant_id": 32896
+        },
+        {
+          "sku": "HBW-HOODIE-NAVY-XL",
+          "title": "Navy / XL",
+          "price_cents": 5999,
+          "active": false,
+          "printify_product_id": "6b1f6472e6d0fa6e2e072efb",
+          "printify_variant_id": 32897
+        },
+        {
+          "sku": "HBW-HOODIE-NAVY-2XL",
+          "title": "Navy / 2XL",
+          "price_cents": 5999,
+          "active": false,
+          "printify_product_id": "6b1f6472e6d0fa6e2e072efb",
+          "printify_variant_id": 32898
+        },
+        {
+          "sku": "HBW-HOODIE-BLACK-S",
+          "title": "Black / S",
+          "price_cents": 5999,
+          "active": false,
+          "printify_product_id": "6b1f6472e6d0fa6e2e072efb",
+          "printify_variant_id": 32918
+        },
+        {
+          "sku": "HBW-HOODIE-BLACK-M",
+          "title": "Black / M",
+          "price_cents": 5999,
+          "active": false,
+          "printify_product_id": "6b1f6472e6d0fa6e2e072efb",
+          "printify_variant_id": 32919
+        },
+        {
+          "sku": "HBW-HOODIE-BLACK-L",
+          "title": "Black / L",
+          "price_cents": 5999,
+          "active": false,
+          "printify_product_id": "6b1f6472e6d0fa6e2e072efb",
+          "printify_variant_id": 32920
+        },
+        {
+          "sku": "HBW-HOODIE-BLACK-XL",
+          "title": "Black / XL",
+          "price_cents": 5999,
+          "active": false,
+          "printify_product_id": "6b1f6472e6d0fa6e2e072efb",
+          "printify_variant_id": 32921
+        },
+        {
+          "sku": "HBW-HOODIE-BLACK-2XL",
+          "title": "Black / 2XL",
+          "price_cents": 5999,
+          "active": false,
+          "printify_product_id": "6b1f6472e6d0fa6e2e072efb",
+          "printify_variant_id": 32922
+        }
+      ],
+      "printify_shipping": {
+        "first_cents": 879,
+        "additional_cents": 209,
+        "source": "Printify catalog shipping profile (standard method), Printify Choice, US, read 2026-12-13. Economy profile is 739/209."
+      },
+      "design_copy": [
+        "HOWBOUTWOW PODCAST"
+      ]
+    },
+    {
+      "brand": "How Bout Wow",
+      "fulfiller": "printify",
+      "coming_soon": true,
+      "id": "how-bout-wow-pint-glass",
+      "title": "How Bout Wow Pint Glass",
+      "type": "Drinkware",
+      "collection": "Extras",
+      "description": "A 16 oz pint glass with the HOWBOUTWOW PODCAST badge (about 3 inches wide) near the top. Hand wash only. Not dishwasher or microwave safe.",
+      "images": [
+        "img/how-bout-wow-pint-glass-1.jpg"
+      ],
+      "tags": [
+        "pint glass",
+        "drinkware",
+        "show logo"
+      ],
+      "pairs": [
+        "how-bout-wow-decal",
+        "how-bout-wow-tee",
+        "how-bout-wow-rope-snapback"
+      ],
+      "size_chart": {
+        "title": "Glass dimensions (inches, 16 oz pint)",
+        "note": "Measurements from the manufacturer size guide, converted to inches.",
+        "headers": [
+          "Size",
+          "Height",
+          "Top diameter",
+          "Base diameter"
+        ],
+        "rows": [
+          [
+            "16 oz",
+            "5.85",
+            "3.4",
+            "2.4"
+          ]
+        ]
+      },
+      "art": {
+        "file": "store/art/hbw-logo-hires-transparent.png",
+        "placement": "front, about 3 in wide in the top third of the glass"
+      },
+      "printify": {
+        "blueprint_id": 633,
+        "blank": "16oz Pint Glass",
+        "base_cost_max_cents": 1059,
+        "base_cost_note": "1059",
+        "provider": "Chill",
+        "print_provider_id": 86,
+        "print_method": "UV print",
+        "printify_product_id": "6b1f64749450a9b2f40f2a52",
+        "cost_source": "Real per-variant cost read from the created Printify product 6b1f64749450a9b2f40f2a52 (shop 30119460) on 2026-12-13. Recheck before going live."
+      },
+      "variants": [
+        {
+          "sku": "HBW-PINT-16OZ",
+          "title": "16 oz",
+          "price_cents": 1399,
+          "active": false,
+          "printify_product_id": "6b1f64749450a9b2f40f2a52",
+          "printify_variant_id": 72174
+        }
+      ],
+      "printify_shipping": {
+        "first_cents": 989,
+        "additional_cents": 399,
+        "source": "Printify catalog shipping profile (standard method), Chill, US, read 2026-12-13. Economy profile is 939/299."
+      },
+      "design_copy": [
+        "HOWBOUTWOW PODCAST"
+      ]
+    },
+    {
+      "brand": "How Bout Wow",
+      "fulfiller": "printify",
+      "coming_soon": true,
+      "id": "how-bout-wow-rope-snapback",
+      "title": "How Bout Wow Rope Snapback",
+      "type": "Headwear",
+      "collection": "The Show",
+      "description": "A high-profile five-panel rope snapback in navy with a white rope along the brim and the HOWBOUTWOW PODCAST badge centered on the front. Cotton twill, adjustable snapback.",
+      "images": [
+        "img/how-bout-wow-rope-snapback-1.jpg"
+      ],
+      "tags": [
+        "hat",
+        "snapback",
+        "rope cap",
+        "show logo"
+      ],
+      "pairs": [
+        "how-bout-wow-tee",
+        "how-bout-wow-decal",
+        "how-bout-wow-pint-glass"
+      ],
+      "size_chart": {
+        "title": "Cap measurements (inches, Port Authority C962)",
+        "note": "One size, adjustable snapback (7 positions). Measurements converted to inches.",
+        "headers": [
+          "Size",
+          "Bill length",
+          "Crown height",
+          "Front panel width"
+        ],
+        "rows": [
+          [
+            "One size",
+            "2.5",
+            "6.6",
+            "7.6"
+          ]
+        ]
+      },
+      "art": {
+        "file": "store/art/hbw-logo-hires-transparent.png",
+        "placement": "front crown, centered, about 3 in wide (print area is 4.5 x 2.35 in)"
+      },
+      "printify": {
+        "blueprint_id": 5238,
+        "blank": "Port Authority C962 Snapback Five-Panel Rope Cap, Navy/White",
+        "base_cost_max_cents": 1525,
+        "base_cost_note": "1525",
+        "provider": "Fulfill Engine",
+        "print_provider_id": 217,
+        "print_method": "DTF print, front",
+        "printify_product_id": "6b1f64756006e6251c0df431",
+        "cost_source": "Real per-variant cost read from the created Printify product 6b1f64756006e6251c0df431 (shop 30119460) on 2026-12-13. Recheck before going live."
+      },
+      "variants": [
+        {
+          "sku": "HBW-CAP-NAVYWHITE",
+          "title": "Navy / White",
+          "price_cents": 2999,
+          "active": false,
+          "printify_product_id": "6b1f64756006e6251c0df431",
+          "printify_variant_id": 243069
+        }
+      ],
+      "printify_shipping": {
+        "first_cents": 499,
+        "additional_cents": 219,
+        "source": "Printify catalog shipping profile (standard method), Fulfill Engine, US, read 2026-12-13. Economy profile is 459/209."
+      },
+      "design_copy": [
+        "HOWBOUTWOW PODCAST"
+      ]
+    },
+    {
+      "brand": "How Bout Wow",
+      "fulfiller": "printify",
+      "coming_soon": true,
+      "id": "how-bout-wow-decal",
+      "title": "How Bout Wow Decal",
+      "type": "Accessories",
+      "collection": "Extras",
+      "description": "The podcast badge as a kiss-cut white satin vinyl decal. Two sizes: 4 inch for laptops and 5 inch for a truck or SUV back window. Peel, stick, done.",
+      "images": [
+        "img/how-bout-wow-decal-1.jpg",
+        "img/how-bout-wow-decal-2.jpg",
+        "img/how-bout-wow-decal-3.jpg"
+      ],
+      "tags": [
+        "decal",
+        "sticker",
+        "show logo"
+      ],
+      "pairs": [
+        "how-bout-wow-tee",
+        "how-bout-wow-pint-glass",
+        "how-bout-wow-rope-snapback"
+      ],
+      "size_chart": {
+        "title": "Decal sizes (inches)",
+        "note": "Logo width fills the sheet width: 4 in on the 4 x 6 sheet, 5 in on the 6 x 8 sheet.",
+        "headers": [
+          "Product size",
+          "Sheet",
+          "Logo width"
+        ],
+        "rows": [
+          [
+            "Laptop",
+            "4 x 6 in",
+            "4 in"
+          ],
+          [
+            "Back window",
+            "6 x 8 in",
+            "5 in"
+          ]
+        ]
+      },
+      "art": {
+        "file": "store/art/hbw-logo-hires-transparent.png",
+        "placement": "badge fills the sheet width: 4 in (laptop size) and 5 in (back window size)"
+      },
+      "printify": {
+        "blueprint_id": 1268,
+        "blank": "Kiss-Cut Vinyl Decals (Satin white vinyl)",
+        "base_cost_max_cents": 424,
+        "base_cost_note": "4 x 6 in sheet (laptop) 214, 6 x 8 in sheet (back window) 424",
+        "provider": "Printify Choice",
+        "print_provider_id": 99,
+        "print_method": "Print + kiss-cut",
+        "printify_product_id": "6b1f64779450a9b2f40f2a56",
+        "cost_source": "Real per-variant cost read from the created Printify product 6b1f64779450a9b2f40f2a56 (shop 30119460) on 2026-12-13. Recheck before going live."
+      },
+      "variants": [
+        {
+          "sku": "HBW-DECAL-LAPTOP-4IN",
+          "title": "Laptop, 4 in",
+          "price_cents": 999,
+          "active": false,
+          "printify_product_id": "6b1f64779450a9b2f40f2a56",
+          "printify_variant_id": 95744
+        },
+        {
+          "sku": "HBW-DECAL-WINDOW-5IN",
+          "title": "Back window, 5 in",
+          "price_cents": 999,
+          "active": false,
+          "printify_product_id": "6b1f64779450a9b2f40f2a56",
+          "printify_variant_id": 95745
+        }
+      ],
+      "printify_shipping": {
+        "first_cents": 489,
+        "additional_cents": 9,
+        "source": "Printify catalog shipping profile (standard method), Printify Choice, US, read 2026-12-13. Economy profile is 489/9."
+      },
+      "design_copy": [
+        "HOWBOUTWOW PODCAST"
+      ]
+    }
+  ]
+}
