@@ -38,7 +38,7 @@ if (root) {
     mode: 'unlimited',
     plan: null,
     reel: null,
-    passes: [],
+    passes: [], rerollSpinIndex: null,
     token: '', injury: null, injuryReplacementId: undefined,
     recent: { seasons: [], cards: [] },
     spinIndex: 0,
@@ -57,6 +57,10 @@ if (root) {
 
   function cardById(id) { return state.byId.get(id); }
   function fits(card, slot) { return card.slots.includes(slot); }
+  function stars(card) {
+    const count = card.rating >= 90 ? 5 : card.rating >= 82 ? 4 : card.rating >= 72 ? 3 : card.rating >= 60 ? 2 : 1;
+    return `<span class="stars" aria-label="${count} of 5 stars">${'★'.repeat(count)}${'☆'.repeat(5-count)}</span>`;
+  }
   function chicagoToday() {
     const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
     const value = Object.fromEntries(parts.map((part) => [part.type, part.value]));
@@ -117,9 +121,9 @@ if (root) {
         <p class="kicker">Same rules for everybody</p>
         <h2>Draft 8. Chase 20-0.</h2>
         <div class="rule-strip" aria-label="Game rules">
-          <span><strong>8</strong> spins</span><span><strong>1</strong> pick each</span><span><strong>1966-2025</strong> Cowboys</span><span><strong>3</strong> playoff bosses</span>
+          <span><strong>8</strong> spins</span><span><strong>1</strong> pick each</span><span><strong>1966-2025</strong> Cowboys</span><span><strong>1</strong> Reroll</span><span><strong>3</strong> playoff wins for 20-0</span>
         </div>
-        <p class="start-copy">Six season spins, two Cowboys bucket spins, eight roster slots. One pick per spin and you only see the current reel. Legend seasons are rare. Build the best team from the reels you get, survive the injury roll, then win 17 regular season games and three playoff games to go 20-0.</p>
+        <p class="start-copy">Draft 8 Cowboys, simulate the season, faceoff with legendary playoff opponents and see if you can return this franchise to glory.</p>
         <p class="meta">Play first. Email is the last step, after the draft, and it makes your run eligible for the weekly leaderboard and prizes.</p>
         <p class="meta">Fresh spins every run. Play as much as you want and keep chasing 20-0.</p>
         <button class="primary start-button" type="button" data-act="start" ${state.busy ? 'disabled' : ''}>${state.busy ? 'Shuffling the reel' : 'Start the draft'}</button>
@@ -142,9 +146,9 @@ if (root) {
     if (state.phase === 'rules') return `
       <section class="rules stack panel">
         <h2>Rules</h2>
-        <p>Eight slots: QB, RB, WR, WR/TE, OL Anchor, Front 7, Secondary, Head Coach. Six season spins and two Cowboys bucket spins. One pick per spin. You only see the current reel. Legend seasons are rare, and each one you draft makes the next one rarer.</p>
-        <p>Everybody plays the same rules. No loadout and no lifelines. 20-0 means 17-0 and three playoff wins. 10 wins gets you into the gauntlet.</p>
-        <p>Triplets chemistry covers Aikman, Emmitt, and Irvin, plus the other Cowboys trios who shared a window. Doomsday stacks the 1970s front and secondary. A Target Season slate sets the regular season. The gauntlet mixes Cowboys heartbreak bosses with all-time greats. Divisional ratings sit in the high 80s. The NFC Championship is tougher. A Super Bowl can be an elite team in the mid 90s. The scouting note after the game tells you the vulnerability or the counter you found.</p>
+        <p>Eight slots: QB, RB, WR, WR/TE, OL Anchor, Front 7, Secondary, Head Coach. Six season spins and two Cowboys bucket spins. One pick per spin, plus one Reroll for the whole run. You only see the current reel. Legend seasons are uncommon, and each one you draft makes the next one rarer.</p>
+        <p>Everybody plays the same rules, including the one Reroll. 20-0 means 17-0 and three playoff wins. 10 wins gets you into the playoffs. 14 wins earns a bye. You can win the Super Bowl without going 20-0.</p>
+        <p>Playoff opponents are simulated fresh every run. Weak historic teams show up most in the Wild Card round, less in the Divisional round, and rarely in the conference title game or Super Bowl. Beating tougher teams earns more leaderboard points. A 20-0 run against legendary opponents is worth far more than a soft path.</p>
         <p>One play style for everybody. Fresh spins every run, no play cap, play as much as you want to try to win. Points and 20-0 wins are checked on the server. Email is the last step after the draft. Adding it makes your run eligible for the weekly leaderboard and prizes. The public board never shows emails.</p>
         <p>Unofficial fan game. Not affiliated with the Dallas Cowboys or the NFL.</p>
       </section>`;
@@ -165,9 +169,9 @@ if (root) {
           </button>
           <div class="player-list">
             ${pool.map((item) => `
-              <div class="player ${esc(item.tier || '').toLowerCase()}">
+              <div class="player ${item.rating >= 90 ? 'legend' : ''}">
                 <strong>${esc(item.season)} ${esc(item.name)}</strong>
-                <span class="tier">${esc(item.tier)} · ${esc(item.rating)}</span>
+                <span class="tier">${stars(item)}</span>
                 <span class="meta">${esc(item.statLine)}</span>
                 <div class="chip-row">
                   ${SLOTS.filter((slot) => open.includes(slot.id) && fits(item, slot.id)).map((slot) => `<button class="chip" type="button" data-act="pick" data-card="${esc(item.id)}" data-slot="${esc(slot.id)}">${esc(slot.label)}</button>`).join('')}
@@ -176,6 +180,7 @@ if (root) {
           </div>
           <div class="dock chip-row">
             <span class="dock-note">Pick ${state.picks.length + 1} of 8. One pick from this reel.</span>
+            <button class="ghost" type="button" data-act="reroll" ${state.rerollSpinIndex !== null || state.busy ? 'disabled' : ''}>${state.rerollSpinIndex !== null ? 'Reroll used' : 'Reroll'}</button>
             <button class="ghost" type="button" data-act="replay">Restart run</button>
           </div>
         </div>
@@ -189,14 +194,14 @@ if (root) {
       const item = roster ? roster[slot.id] : pick ? cardById(pick.cardId) : undefined;
       const best = state.graded?.best?.[slot.id];
       const bestNote = best && item && best.id !== item.id ? ` Best: ${best.season} ${best.name}` : '';
-      return `<div class="${!roster && open.includes(slot.id) ? 'slot ready' : 'slot'}"><span class="tier">${esc(slot.label)}</span><strong>${item ? `${esc(item.season)} ${esc(item.name)}` : 'Open'}</strong><span class="meta">${item ? esc(item.statLine) + esc(bestNote) : esc(slot.hint)}</span></div>`;
+      return `<div class="${!roster && open.includes(slot.id) ? 'slot ready' : 'slot'}"><span class="tier">${esc(slot.label)}</span><strong>${item ? `${esc(item.season)} ${esc(item.name)}` : 'Open'}</strong><span class="meta">${item ? stars(item) + ' ' + esc(item.statLine) + esc(bestNote) : esc(slot.hint)}</span></div>`;
     }).join('');
   }
 
   function injuryView() {
     const injury = state.injury;
     const options = (injury?.optionIds ?? []).map((id)=>cardById(id)).filter(Boolean);
-    return `<section class="stack panel"><p class="kicker">Week ${esc(injury?.week)} injury</p><h2>${esc(injury?.season)} ${esc(injury?.name)} is down</h2><p>${esc(injury?.note)}</p><p class="meta">Pick a real Cowboys backup season. The rest of the run rides with him.</p><div class="player-list">${options.map((item)=>`<div class="player"><strong>${esc(item.season)} ${esc(item.name)}</strong><span class="tier">${esc(item.rating)}</span><span class="meta">${esc(item.statLine)} Starts: ${esc(item.starts)}.</span><button class="chip" type="button" data-act="injury-pick" data-card="${esc(item.id)}">Ride ${esc(item.name)}</button></div>`).join('')}</div></section>`;
+    return `<section class="stack panel"><p class="kicker">Week ${esc(injury?.week)} injury</p><h2>${esc(injury?.season)} ${esc(injury?.name)} is down</h2><p>${esc(injury?.note)}</p><p class="meta">Pick a real Cowboys backup season. The rest of the run rides with him.</p><div class="player-list">${options.map((item)=>`<div class="player"><strong>${esc(item.season)} ${esc(item.name)}</strong><span class="tier">${stars(item)}</span><span class="meta">${esc(item.statLine)} Starts: ${esc(item.starts)}.</span><button class="chip" type="button" data-act="injury-pick" data-card="${esc(item.id)}">Ride ${esc(item.name)}</button></div>`).join('')}</div></section>`;
   }
   function resultView(slate) {
     const graded = state.graded;
@@ -208,8 +213,8 @@ if (root) {
       </section>`;
     const sim = graded.sim;
     const bosses = sim.bosses?.length
-      ? `<ul class="boss-list">${sim.bosses.map((boss) => `<li>${boss.win ? 'Beat' : 'Lost to'} the ${esc(boss.name)} in the ${esc(boss.round)}.${boss.record ? ` <span class="meta">${esc(boss.record)}.</span>` : ''}${boss.scout ? ` <span class="meta">Scout: ${esc(boss.scout)}</span>` : ''}${boss.edge === 'vulnerability' ? ` <span class="meta">Vulnerability: ${esc(boss.vulnerability || boss.matchup)}</span>` : ''}${boss.edge === 'counter' ? ` <span class="meta">Counter: ${esc(boss.counter || boss.matchup)}</span>` : ''}</li>`).join('')}</ul>`
-      : '<p>Missed the gauntlet.</p>';
+      ? `<ul class="boss-list">${sim.bosses.map((boss) => `<li>${esc(boss.round)}: ${boss.win ? 'Beat' : 'Lost to'} the ${esc(boss.name)}, ${esc(boss.cowboysScore)}-${esc(boss.opponentScore)}.</li>`).join('')}</ul>`
+      : '<p>Missed the playoffs.</p>';
     const dots = (sim.games || []).map((game) => `<li class="${game.win ? 'win' : 'loss'}"></li>`).join('');
     const best = graded.bestSim ? `<p>Best possible from these spins: ${esc(graded.bestSim.wins)}-${esc(graded.bestSim.losses)}, ${esc(graded.bestSim.tier)}.${esc(bestGap(graded))}</p>` : '';
     return `
@@ -218,12 +223,11 @@ if (root) {
         <p class="record">${esc(sim.wins)}-${esc(sim.losses)}</p>
         <h2>${esc(sim.tier)}</h2>
         ${dots ? `<ol class="dots" aria-label="Regular season">${dots}</ol>` : ''}
-        <p class="note">Scouting note: ${esc(sim.note)}</p>
+        <p class="note">${esc(sim.note)}</p>
         ${sim.nearMiss ? `<p>${esc(sim.nearMiss)}</p>` : ''}${sim.injury ? `<p>${esc(sim.injury.shareLine)}</p>` : ''}
-        <p>Playoff path</p>
         ${bosses}
-        <p>Weakest link: ${esc(sim.weakestName)} at ${esc(sim.weakestSlot)}.</p>
-        <p>Points: ${esc(sim.points)}. ${sim.synergyNames?.length ? `Chemistry: ${esc(sim.synergyNames.join(', '))}.` : 'No chemistry bonus.'}</p>
+        ${sim.difficulty ? `<p>Difficulty: ${esc(sim.difficulty.label)}.</p>` : ''}
+        ${sim.synergy >= 4 && sim.synergyNames?.length ? `<p>Chemistry bonus: ${esc(sim.synergyNames.join(', '))}.</p>` : ''}
         ${best}
         <p class="${state.savedNote.startsWith('Verified') ? 'error' : 'ok'}">${esc(state.savedNote)}</p>
         <div class="chip-row">
@@ -248,7 +252,7 @@ if (root) {
       recentCardIds: state.recent.cards,
       spinIndex: state.spinIndex,
       picks: state.picks,
-      passes: state.passes,
+      passes: state.passes, rerollSpinIndex: state.rerollSpinIndex,
       ...extra,
     };
   }
@@ -316,7 +320,7 @@ if (root) {
       state.reel = body.reel;
       state.token = body.token; state.injury = null; state.injuryReplacementId = undefined; state.injuryChecked = false;
       state.spinIndex = 0;
-      state.passes = [];
+      state.passes = []; state.rerollSpinIndex = null;
       state.picks = [];
       state.spinning = true;
       state.graded = null;
@@ -335,7 +339,7 @@ if (root) {
     state.busy = true;
     state.error = '';
     render();
-    const actions = { picks: state.picks };
+    const actions = { picks: state.picks, rerollSpinIndex: state.rerollSpinIndex };
     try {
       if (!state.injuryReplacementId && !state.injuryChecked) {
         const check = await fetch('/api/howbout20-0/injury', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: state.token, actions }) });
@@ -410,6 +414,8 @@ if (root) {
     const boss = graded.sim.bosses?.[graded.sim.bosses.length - 1];
     const ending = graded.sim.perfect
       ? 'I went 20-0.'
+      : graded.sim.champion
+        ? `I went ${graded.sim.wins}-${graded.sim.losses} and won the Super Bowl.`
       : boss && !boss.win
         ? `I went ${graded.sim.wins}-${graded.sim.losses} and lost the ${boss.round} to the ${boss.name}.`
         : `I went ${graded.sim.wins}-${graded.sim.losses}.`;
@@ -461,7 +467,7 @@ if (root) {
     ctx.fillStyle = '#d9e2ee';
     ctx.font = '24px Inter, sans-serif';
     ctx.fillText(path, 64, 980);
-    ctx.fillText(`Weak link: ${graded.sim.weakestName}`, 64, 1024);
+    ctx.fillText(`Difficulty: ${graded.sim.difficulty?.label || 'Tough'}`, 64, 1024);
     if (graded.bestSim) ctx.fillText(`Best possible ${graded.bestSim.wins}-${graded.bestSim.losses}`, 64, 1068);
     
     ctx.fillText(String(graded.sim.injury?.shareLine || graded.sim.note || '').slice(0, 90), 64, 1180);
@@ -507,6 +513,15 @@ if (root) {
     }
     if (act === 'start') { await startRun(); return; }
     if (act === 'pick') { await take(button.dataset.card, button.dataset.slot); return; }
+    if (act === 'reroll') {
+      if (state.rerollSpinIndex !== null || state.busy) return;
+      state.rerollSpinIndex = state.spinIndex;
+      state.spinning = true;
+      const ok = await loadReel();
+      if (!ok) state.rerollSpinIndex = null;
+      render();
+      return;
+    }
     if (act === 'replay') { state.phase = 'lobby'; state.error = ''; state.graded = null; render(); return; }
     if (act === 'injury-pick') { state.injuryReplacementId = button.dataset.card; state.phase = 'draft'; await finish(); return; }
     if (act === 'share') { await share(); return; }
