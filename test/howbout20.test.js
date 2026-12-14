@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CARDS, SLOTS, cardById, fits } from '../lib/howbout20/data.js';
 import { BOSSES, bossDelta, chicagoDate, derivePlan, evaluate, injuryEvent, isBackup, isLegend, mulberry32, reelView, resolveRoster, scoreRun, shownReel, simulate, synergy, teamReport, weekKey } from '../lib/howbout20/engine.js';
-import { adminExport, issueReel, issueSeed, publicBoard, submitRun } from '../lib/howbout20/http.js';
+import { adminExport, issueInjury, issueReel, issueSeed, publicBoard, submitRun } from '../lib/howbout20/http.js';
 import { openPayload } from '../lib/howbout20/sign.js';
 import { resetStore } from '../lib/howbout20/storage.js';
 import { POST as seedRoute } from '../api/howbout20-0/seed.js';
@@ -420,6 +420,56 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.equal(next.body.reel.index, 1);
     const eligible = next.body.reel.cardIds.map((id) => cardById(id)).filter((item) => item && item.playerId !== first.playerId && item.slots.some((slot) => slot !== first.slots[0]));
     assert.ok(eligible.length >= 1);
+  });
+
+  it('finishes full drafts with the Reroll spent in every round and never asks for pick 9', async () => {
+    for (let rerollAt = 0; rerollAt < 8; rerollAt += 1) {
+      const seed = await issueSeed({});
+      assert.equal(seed.status, 200);
+      let reel = seed.body.reel;
+      const picks = [];
+      const used = new Set();
+      const open = new Set(SLOTS.map((slot) => slot.id));
+      for (let spin = 0; spin < 8; spin += 1) {
+        if (spin === rerollAt) {
+          const rerolled = await issueReel({ token: seed.body.token, spinIndex: spin, picks, passes: [], rerollSpinIndex: rerollAt });
+          assert.equal(rerolled.status, 200, rerolled.body.error);
+          reel = rerolled.body.reel;
+        }
+        assert.equal(reel.index, spin);
+        const options = reel.cardIds.map((id) => cardById(id)).filter((item) => item && !used.has(item.playerId) && item.slots.some((slot) => open.has(slot)));
+        assert.ok(options.length >= 1, `reroll ${rerollAt} round ${spin + 1} dead end`);
+        const item = options[0];
+        const slot = item.slots.find((entry) => open.has(entry));
+        picks.push({ spinIndex: spin, cardId: item.id, slot });
+        used.add(item.playerId);
+        open.delete(slot);
+        if (spin < 7) {
+          const next = await issueReel({ token: seed.body.token, spinIndex: spin + 1, picks, passes: [], rerollSpinIndex: spin >= rerollAt ? rerollAt : null });
+          assert.equal(next.status, 200, next.body.error);
+          reel = next.body.reel;
+        }
+      }
+      assert.equal(picks.length, 8);
+      const actions = { picks, rerollSpinIndex: rerollAt };
+      const injury = await issueInjury({ token: seed.body.token, actions });
+      assert.equal(injury.status, 200, injury.body.error);
+      if (injury.body.injury) actions.injuryReplacementId = injury.body.injury.optionIds[0];
+      const submitted = await submitRun({ token: seed.body.token, email: `pick9-${rerollAt}@example.com`, displayName: 'Pick Nine Test', actions });
+      assert.equal(submitted.status, 200, submitted.body.error);
+      assert.ok(submitted.body.graded?.sim?.tier);
+    }
+    // A stale or double-clicked client cannot deal itself a ninth pick.
+    const seed = await issueSeed({});
+    const outOfSync = await issueReel({ token: seed.body.token, spinIndex: 1, picks: [], passes: [], rerollSpinIndex: null });
+    assert.equal(outOfSync.status, 400);
+    const client = readFileSync(new URL('../public/js/howbout20.js', import.meta.url), 'utf8');
+    assert.match(client, /state\.picks\.length >= 8/);
+    assert.match(client, /Math\.min\(state\.picks\.length \+ 1, 8\)/);
+    assert.match(client, /state\.phase = 'email';/);
+    assert.equal(client.includes('Pick ${state.picks.length + 1} of 8'), false);
+    const build = readFileSync(new URL('../tools/build-site.js', import.meta.url), 'utf8');
+    assert.match(build, /howbout20\.js\?v=10/);
   });
 
   it('deals an eligible card for every possible set of open slots', () => {
