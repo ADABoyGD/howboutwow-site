@@ -1,6 +1,7 @@
 ---
 title: "Cowboys Land Mississippi State Corner Kelley Jones at No. 16 in PFF Mock Draft"
 date: "2026-12-14"
+published: "2026-12-14T12:48:11-06:00"
 author: "HBW Staff"
 category: "news"
 summary: "PFF has Dallas using the Packers pick at No. 16 on 6 foot 4 Mississippi State corner Kelley Jones, and Gavin Dawson says corner and linebacker help are both needed."
