@@ -1,6 +1,7 @@
 ---
 title: "Stephen Jones Says Final Four Games Will Shape Cowboys Coaching Evaluation"
 date: "2026-12-14"
+published: "2026-12-14T15:49:00-06:00"
 author: "HBW Staff"
 category: "news"
 summary: "Stephen Jones said the Cowboys final four games can change plenty, with players and coaches being judged on tape and strong finishes leaving a lasting impression."
