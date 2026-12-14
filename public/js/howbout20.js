@@ -11,16 +11,6 @@ if (root) {
     { id: 'SEC', label: 'Secondary', hint: 'Secondary' },
     { id: 'HC', label: 'Head Coach', hint: 'Head coach' },
   ];
-  const WILD_CARDS = [
-    { id: 'set-season', name: 'Set the Season', detail: 'Override one spin and choose any Cowboys season from 1966 to 2025. Legend seasons in that year stay rare.' },
-    { id: 'audible', name: 'Audible', detail: 'Re-spin the current reel once before you lock a pick.' },
-    { id: 'alpha', name: 'Alpha Season', detail: 'Try to upgrade a drafted player toward their best season. A legend peak uses the same rare odds and is not guaranteed.' },
-    { id: 'jerry', name: 'Jerry Pick', detail: 'At the end of the draft, swap one player for a fresh spin at the same position.' },
-    { id: 'double-dip', name: 'Double Dip', detail: 'Draft two players from one single spin.' },
-    { id: 'ring', name: 'Ring of Honor', detail: 'Turn one spin into a Ring of Honor pool. Legend seasons in that pool stay rare.' },
-    { id: 'position-call', name: 'Position Call', detail: 'Pick one open slot and spin three Cowboys seasons at that position.' },
-    { id: 'challenge', name: "Coach's Challenge", detail: 'If you lose a Playoff Boss game, force one rematch.' },
-  ];
   const SLATES = [
     { id: '1978-gap', name: '1978 Ground-and-Pound', blurb: 'Heavy fronts. The run game sets the terms.' },
     { id: '1995-balance', name: '1995 Balanced Dynasty', blurb: 'A complete roster. One hole shows up fast.' },
@@ -28,7 +18,6 @@ if (root) {
     { id: '2014-air', name: '2014 Air Raid', blurb: 'The ball is in the air. The secondary has to travel.' },
     { id: '2023-shootout', name: '2023 Modern Shootout', blurb: 'Points are cheap. Explosives decide it.' },
   ];
-  const SEASONS = Array.from({ length: 60 }, (_, index) => 1966 + index);
   const PROFILE_KEY = 'howbout20-profile';
   const RECENT_KEY = 'howbout20-recent';
   const STREAK_KEY = 'howbout20-streak';
@@ -47,26 +36,13 @@ if (root) {
     email: '',
     displayName: '',
     mode: 'unlimited',
-    wildcards: [],
     plan: null,
     reel: null,
     passes: [],
-    jerryPools: {},
     token: '', injury: null, injuryReplacementId: undefined,
     recent: { seasons: [], cards: [] },
     spinIndex: 0,
     picks: [],
-    audibleSpin: undefined,
-    setSeason: undefined,
-    ringSpin: undefined,
-    positionCall: undefined,
-    alphaPlayerId: undefined,
-    jerry: undefined,
-    doubleLeft: 0,
-    seasonChoice: 1995,
-    callSlot: '',
-    showAlpha: false,
-    showJerry: false,
     spinning: true,
     busy: false,
     error: '',
@@ -81,7 +57,6 @@ if (root) {
 
   function cardById(id) { return state.byId.get(id); }
   function fits(card, slot) { return card.slots.includes(slot); }
-  function owned(id) { return state.wildcards.includes(id); }
   function chicagoToday() {
     const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
     const value = Object.fromEntries(parts.map((part) => [part.type, part.value]));
@@ -102,23 +77,11 @@ if (root) {
   function usedPlayers() {
     return new Set(state.picks.map((pick) => cardById(pick.cardId)?.playerId).filter(Boolean));
   }
-  function reelChanged(index) {
-    return state.audibleSpin === index || state.ringSpin === index || state.setSeason?.spinIndex === index || state.positionCall?.spinIndex === index;
-  }
   function poolLabel() {
     return state.reel?.label || '';
   }
   function currentPool() {
     return (state.reel?.cardIds ?? []).map((id) => cardById(id)).filter(Boolean);
-  }
-  function canPass() {
-    const spinCount = state.plan?.spinCount || 8;
-    if (!state.plan || state.spinIndex >= spinCount - 1) return false;
-    const needed = 8 - state.picks.length;
-    const future = spinCount - state.spinIndex - 1;
-    const doubled = state.picks.some((pick, _, all) => all.filter((item) => item.spinIndex === pick.spinIndex).length > 1);
-    const extra = owned('double-dip') && !doubled && state.doubleLeft === 0 ? 1 : 0;
-    return needed <= future + extra;
   }
 
   function render() {
@@ -149,22 +112,20 @@ if (root) {
         <button class="primary" type="submit">Save and play</button>
       </form>`;
     if (state.phase === 'lobby' && state.profile) return `
-      <section class="stack">
+      <section class="stack start-panel panel">
+        <p class="kicker">Same rules for everybody</p>
+        <h2>Draft 8. Chase 20-0.</h2>
         <p class="meta">Playing as ${esc(state.profile.displayName || state.profile.email)}. Daily streak: ${esc(state.streak)}.</p>
-        <div class="mode-row">
-          <button class="choice" type="button" data-act="mode" data-mode="unlimited">Unlimited</button>
-          <button class="choice" type="button" data-act="mode" data-mode="daily">Daily challenge</button>
+        <div class="rule-strip" aria-label="Game rules">
+          <span><strong>8</strong> spins</span><span><strong>1</strong> pick each</span><span><strong>1966-2025</strong> Cowboys</span><span><strong>3</strong> playoff bosses</span>
         </div>
+        <p class="start-copy">Six season spins, two Cowboys bucket spins, eight roster slots. No loadout, no lifelines, no second chances. Build the best team from the reels you get, survive the injury roll, then run the gauntlet.</p>
+        <div class="mode-grid" role="group" aria-label="Choose a mode">
+          <button class="${state.mode === 'unlimited' ? 'mode-card selected' : 'mode-card'}" type="button" data-act="mode" data-mode="unlimited"><strong>Unlimited</strong><span>Fresh spins. No play cap.</span></button>
+          <button class="${state.mode === 'daily' ? 'mode-card selected' : 'mode-card'}" type="button" data-act="mode" data-mode="daily"><strong>Daily challenge</strong><span>Shared daily ${dailyNumber(chicagoToday())}, America/Chicago.</span></button>
+        </div>
+        <button class="primary start-button" type="button" data-act="start" ${state.busy ? 'disabled' : ''}>${state.busy ? 'Shuffling the reel' : 'Start the draft'}</button>
         <button class="ghost" type="button" data-act="clear-profile">Use a different email</button>
-      </section>`;
-    if (state.phase === 'loadout') return `
-      <section class="stack">
-        <h2>Pick 2 Wild Cards</h2>
-        <p class="meta">${state.mode === 'daily' ? `Shared daily ${dailyNumber(chicagoToday())}, America/Chicago.` : 'Fresh spins. No play cap.'} Selected ${state.wildcards.length} of 2.</p>
-        <div class="wild-grid">
-          ${WILD_CARDS.map((card) => `<button class="${state.wildcards.includes(card.id) ? 'choice selected' : 'choice'}" type="button" data-act="wild" data-id="${esc(card.id)}"><strong>${esc(card.name)}</strong><div class="meta">${esc(card.detail)}</div></button>`).join('')}
-        </div>
-        <button class="primary" type="button" data-act="start" ${state.wildcards.length !== 2 || state.busy ? 'disabled' : ''}>${state.busy ? 'Shuffling the reel' : 'Start the draft'}</button>
       </section>`;
     if (state.phase === 'draft' && state.plan && state.busy) return `<section class="stack panel"><h2>Checking the roster</h2><p class="meta">The server is grading the eight picks, the Target Season, and the playoff bosses.</p></section>`;
     if (state.phase === 'draft' && state.plan) return draftView(slate);
@@ -184,8 +145,8 @@ if (root) {
     if (state.phase === 'rules') return `
       <section class="rules stack panel">
         <h2>Rules</h2>
-        <p>Eight slots: QB, RB, WR, WR/TE, OL Anchor, Front 7, Secondary, Head Coach. Six season spins and two Cowboys bucket spins. One pick per spin unless you brought Double Dip. You only see the current reel. Legend seasons are rare, and each one you draft makes the next one rarer. Alpha Season, Ring of Honor, and Set the Season use those same odds.</p>
-        <p>Before the run, pick 2 Wild Cards. Each can be used once. 20-0 means 17-0 and three playoff wins. 10 wins gets you into the gauntlet.</p>
+        <p>Eight slots: QB, RB, WR, WR/TE, OL Anchor, Front 7, Secondary, Head Coach. Six season spins and two Cowboys bucket spins. One pick per spin. You only see the current reel. Legend seasons are rare, and each one you draft makes the next one rarer.</p>
+        <p>Everybody plays the same rules. No loadout and no lifelines. 20-0 means 17-0 and three playoff wins. 10 wins gets you into the gauntlet.</p>
         <p>Triplets chemistry covers Aikman, Emmitt, and Irvin, plus the other Cowboys trios who shared a window. Doomsday stacks the 1970s front and secondary. A Target Season slate sets the regular season. The gauntlet mixes Cowboys heartbreak bosses with all-time greats. Divisional ratings sit in the high 80s. The NFC Championship is tougher. A Super Bowl can be an elite team in the mid 90s. The scouting note after the game tells you the vulnerability or the counter you found.</p>
         <p>Unlimited runs are free. The daily uses one shared seed for the America/Chicago date. Points and 20-0 wins are checked on the server. The public board never shows emails.</p>
         <p>Unofficial fan game. Not affiliated with the Dallas Cowboys or the NFL.</p>
@@ -197,9 +158,6 @@ if (root) {
     const open = openSlots();
     const used = usedPlayers();
     const pool = currentPool().filter((item) => !used.has(item.playerId) && item.slots.some((slot) => open.includes(slot)));
-    const changed = reelChanged(state.spinIndex);
-    const picksOnSpin = state.picks.filter((pick) => pick.spinIndex === state.spinIndex).length;
-    const alreadyDoubled = state.picks.some((pick, _, all) => all.filter((item) => item.spinIndex === pick.spinIndex).length > 1);
     return `
       <section class="board">
         <div class="stack">
@@ -208,8 +166,6 @@ if (root) {
             <h2>${esc(poolLabel())}</h2>
             <p class="meta">${esc(slate?.blurb || '')} Tap to skip the reel. ${pool.length} cards fit an open slot.</p>
           </button>
-          ${state.showAlpha ? alphaPanel() : ''}
-          ${state.showJerry ? jerryPanel() : ''}
           <div class="player-list">
             ${pool.map((item) => `
               <div class="player ${esc(item.tier || '').toLowerCase()}">
@@ -222,14 +178,8 @@ if (root) {
               </div>`).join('')}
           </div>
           <div class="dock chip-row">
-            ${owned('audible') ? `<button class="chip" type="button" data-act="audible" ${state.audibleSpin !== undefined || changed ? 'disabled' : ''}>Audible</button>` : ''}
-            ${owned('ring') ? `<button class="chip" type="button" data-act="ring" ${state.ringSpin !== undefined || changed ? 'disabled' : ''}>Ring of Honor</button>` : ''}
-            ${owned('set-season') ? `<select data-field="seasonChoice" aria-label="Season">${SEASONS.map((season) => `<option value="${season}" ${Number(state.seasonChoice) === season ? 'selected' : ''}>${season}</option>`).join('')}</select><button class="chip" type="button" data-act="set-season" ${state.setSeason || changed ? 'disabled' : ''}>Set the Season</button>` : ''}
-            ${owned('position-call') && !state.positionCall ? `<select data-field="callSlot" aria-label="Call a slot"><option value="">Call a slot</option>${SLOTS.filter((slot) => open.includes(slot.id)).map((slot) => `<option value="${esc(slot.id)}" ${state.callSlot === slot.id ? 'selected' : ''}>${esc(slot.label)}</option>`).join('')}</select><button class="chip" type="button" data-act="position-call" ${!state.callSlot || changed ? 'disabled' : ''}>Position Call</button>` : ''}
-            ${owned('double-dip') ? `<button class="chip" type="button" data-act="double" ${state.doubleLeft > 0 || picksOnSpin > 0 || alreadyDoubled || state.positionCall?.spinIndex === state.spinIndex ? 'disabled' : ''}>Double Dip</button>` : ''}
-            ${owned('alpha') && state.picks.length && !state.alphaPlayerId ? `<button class="chip" type="button" data-act="alpha-open">Alpha Season</button>` : ''}
-            <button class="ghost" type="button" data-act="pass" ${canPass() ? '' : 'disabled'}>Pass this reel</button>
-            <button class="ghost" type="button" data-act="replay">Wild Cards</button>
+            <span class="dock-note">Pick ${state.picks.length + 1} of 8. One pick from this reel.</span>
+            <button class="ghost" type="button" data-act="replay">Restart run</button>
           </div>
         </div>
         <div class="slot-grid">${slotCards(open)}</div>
@@ -244,29 +194,6 @@ if (root) {
       const bestNote = best && item && best.id !== item.id ? ` Best: ${best.season} ${best.name}` : '';
       return `<div class="${!roster && open.includes(slot.id) ? 'slot ready' : 'slot'}"><span class="tier">${esc(slot.label)}</span><strong>${item ? `${esc(item.season)} ${esc(item.name)}` : 'Open'}</strong><span class="meta">${item ? esc(item.statLine) + esc(bestNote) : esc(slot.hint)}</span></div>`;
     }).join('');
-  }
-
-  function alphaPanel() {
-    const buttons = state.picks.map((pick) => {
-      const item = cardById(pick.cardId);
-      const peak = item ? cardById(item.peakId) : undefined;
-      if (!item || !peak) return '';
-      const peakNote = peak && peak.id !== item.id ? ` Peak on file: ${peak.season}. A legend peak is a roll, not a promise.` : '';
-      return `<button class="choice" type="button" data-act="alpha" data-player="${esc(item.playerId)}">Try Alpha on ${esc(item.name)}${esc(peakNote)}</button>`;
-    }).join('');
-    return `<div class="panel stack"><h3>Alpha Season</h3>${buttons}</div>`;
-  }
-
-  function jerryPanel() {
-    const blocks = SLOTS.filter((slot) => state.picks.some((pick) => pick.slot === slot.id)).map((slot) => {
-      const chips = (state.jerryPools[slot.id] ?? []).map((id) => {
-        const item = cardById(id);
-        if (!item) return '';
-        return `<button class="chip" type="button" data-act="jerry" data-slot="${esc(slot.id)}" data-card="${esc(id)}">${esc(item.season)} ${esc(item.name)}</button>`;
-      }).join('');
-      return `<div><strong>${esc(slot.label)}</strong><div class="chip-row">${chips}</div></div>`;
-    }).join('');
-    return `<div class="panel stack"><h3>Jerry Pick</h3>${blocks}<button class="ghost" type="button" data-act="jerry-skip">Skip Jerry Pick</button></div>`;
   }
 
   function injuryView() {
@@ -284,12 +211,10 @@ if (root) {
       </section>`;
     const sim = graded.sim;
     const bosses = sim.bosses?.length
-      ? `<ul class="boss-list">${sim.bosses.map((boss) => `<li>${boss.win ? 'Beat' : 'Lost to'} the ${esc(boss.name)} in the ${esc(boss.round)}${boss.rematch ? ' (rematch)' : ''}.${boss.record ? ` <span class="meta">${esc(boss.record)}.</span>` : ''}${boss.scout ? ` <span class="meta">Scout: ${esc(boss.scout)}</span>` : ''}${boss.edge === 'vulnerability' ? ` <span class="meta">Vulnerability: ${esc(boss.vulnerability || boss.matchup)}</span>` : ''}${boss.edge === 'counter' ? ` <span class="meta">Counter: ${esc(boss.counter || boss.matchup)}</span>` : ''}</li>`).join('')}</ul>`
+      ? `<ul class="boss-list">${sim.bosses.map((boss) => `<li>${boss.win ? 'Beat' : 'Lost to'} the ${esc(boss.name)} in the ${esc(boss.round)}.${boss.record ? ` <span class="meta">${esc(boss.record)}.</span>` : ''}${boss.scout ? ` <span class="meta">Scout: ${esc(boss.scout)}</span>` : ''}${boss.edge === 'vulnerability' ? ` <span class="meta">Vulnerability: ${esc(boss.vulnerability || boss.matchup)}</span>` : ''}${boss.edge === 'counter' ? ` <span class="meta">Counter: ${esc(boss.counter || boss.matchup)}</span>` : ''}</li>`).join('')}</ul>`
       : '<p>Missed the gauntlet.</p>';
     const dots = (sim.games || []).map((game) => `<li class="${game.win ? 'win' : 'loss'}"></li>`).join('');
     const best = graded.bestSim ? `<p>Best possible from these spins: ${esc(graded.bestSim.wins)}-${esc(graded.bestSim.losses)}, ${esc(graded.bestSim.tier)}.${esc(bestGap(graded))}</p>` : '';
-    const challenge = owned('challenge') && sim.bosses?.some((boss) => !boss.win && !boss.rematch)
-      ? `<button class="chip" type="button" data-act="challenge" ${state.busy ? 'disabled' : ''}>Coach's Challenge</button>` : '';
     return `
       <section class="stack">
         <p class="kicker">${esc(slate?.name || 'Target Season')}</p>
@@ -306,7 +231,6 @@ if (root) {
         <p class="${state.savedNote.startsWith('Verified') ? 'error' : 'ok'}">${esc(state.savedNote)}</p>
         <div class="chip-row">
           <button class="primary" type="button" data-act="share">Share result</button>
-          ${challenge}
           <button class="ghost" type="button" data-act="replay">Run it back</button>
         </div>
         <div class="slot-grid">${slotCards([], graded.roster)}</div>
@@ -323,17 +247,12 @@ if (root) {
     return {
       token: state.token,
       mode: state.mode,
-      wildcards: state.wildcards,
       email: state.profile.email,
       recentSeasons: state.recent.seasons,
       recentCardIds: state.recent.cards,
       spinIndex: state.spinIndex,
       picks: state.picks,
       passes: state.passes,
-      audibleSpinIndex: state.audibleSpin,
-      setSeason: state.setSeason,
-      ringSpinIndex: state.ringSpin,
-      positionCall: state.positionCall,
       ...extra,
     };
   }
@@ -349,28 +268,12 @@ if (root) {
       state.error = body.error || 'The reel did not open.';
       return false;
     }
-    if (extra.jerrySlot) state.jerryPools[extra.jerrySlot] = body.reel.cardIds;
-    else state.reel = body.reel;
+    state.reel = body.reel;
     return true;
   }
 
   async function afterDraftAdvance() {
-    if (state.picks.length >= 8) {
-      if (owned('jerry') && !state.jerry) {
-        state.showJerry = true;
-        state.jerryPools = {};
-        for (const slot of SLOTS) {
-          if (!state.picks.some((pick) => pick.slot === slot.id)) continue;
-          await loadReel({ jerrySlot: slot.id });
-        }
-      } else if (owned('alpha') && !state.alphaPlayerId) state.showAlpha = true;
-      else {
-        await finish();
-        return;
-      }
-      render();
-      return;
-    }
+    if (state.picks.length >= 8) { await finish(); return; }
     render();
   }
 
@@ -381,23 +284,18 @@ if (root) {
     if (!state.plan || !state.reel || !card || usedPlayers().has(card.playerId) || !fits(card, slot) || !open.includes(slot)) return;
     if (!(state.reel.cardIds || []).includes(card.id)) return;
     state.picks = [...state.picks, { spinIndex: state.spinIndex, cardId: card.id, slot }];
-    const staying = state.doubleLeft > 0 && owned('double-dip');
-    if (staying) state.doubleLeft = 0;
     if (state.picks.length >= 8) {
       await afterDraftAdvance();
       return;
     }
-    if (!staying) {
-      state.spinIndex += 1;
-      state.spinning = true;
-      state.callSlot = '';
-      await loadReel();
-    }
+    state.spinIndex += 1;
+    state.spinning = true;
+    await loadReel();
     render();
   }
 
   async function startRun() {
-    if (!state.profile || state.wildcards.length !== 2 || state.busy) return;
+    if (!state.profile || state.busy) return;
     state.busy = true;
     state.error = '';
     render();
@@ -407,8 +305,7 @@ if (root) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           mode: state.mode,
-          wildcards: state.wildcards,
-          email: state.profile.email,
+              email: state.profile.email,
           recentSeasons: state.recent.seasons,
           recentCardIds: state.recent.cards,
         }),
@@ -422,20 +319,10 @@ if (root) {
       }
       state.plan = body.plan;
       state.reel = body.reel;
-      state.token = body.token; state.injury = null; state.injuryReplacementId = undefined;
+      state.token = body.token; state.injury = null; state.injuryReplacementId = undefined; state.injuryChecked = false;
       state.spinIndex = 0;
       state.passes = [];
-      state.jerryPools = {};
       state.picks = [];
-      state.audibleSpin = undefined;
-      state.setSeason = undefined;
-      state.ringSpin = undefined;
-      state.positionCall = undefined;
-      state.alphaPlayerId = undefined;
-      state.jerry = undefined;
-      state.doubleLeft = 0;
-      state.showAlpha = false;
-      state.showJerry = false;
       state.spinning = true;
       state.graded = null;
       state.savedNote = '';
@@ -449,26 +336,12 @@ if (root) {
 
   async function finish(extra = {}) {
     if (!state.plan || !state.profile || state.busy) return;
-    if (extra.alphaPlayerId) state.alphaPlayerId = extra.alphaPlayerId;
-    if (extra.jerry) state.jerry = extra.jerry;
-    const coachChallenge = extra.coachChallenge ?? false;
     state.busy = true;
     state.error = '';
-    state.showAlpha = false;
-    state.showJerry = false;
     render();
-    const actions = {
-      picks: state.picks,
-      audibleSpinIndex: state.audibleSpin,
-      setSeason: state.setSeason,
-      ringSpinIndex: state.ringSpin,
-      positionCall: state.positionCall,
-      alphaPlayerId: state.alphaPlayerId,
-      jerry: state.jerry,
-      coachChallenge,
-    };
+    const actions = { picks: state.picks };
     try {
-      if (!coachChallenge && !state.injuryReplacementId && !state.injuryChecked) {
+      if (!state.injuryReplacementId && !state.injuryChecked) {
         const check = await fetch('/api/howbout20-0/injury', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: state.token, actions }) });
         const checkBody = await check.json();
         state.injuryChecked = true;
@@ -481,8 +354,7 @@ if (root) {
         body: JSON.stringify({
           token: state.token,
           mode: state.mode,
-          wildcards: state.wildcards,
-          email: state.profile.email,
+              email: state.profile.email,
           displayName: state.profile.displayName,
           recentSeasons: state.recent.seasons,
           recentCardIds: state.recent.cards,
@@ -515,8 +387,6 @@ if (root) {
         localStorage.setItem(STREAK_KEY, JSON.stringify({ date: dailyDate, count }));
         state.streak = count;
       }
-      state.showAlpha = false;
-      state.showJerry = false;
       state.phase = 'result';
     } catch {
       state.busy = false;
@@ -619,14 +489,7 @@ if (root) {
 
   function onField(event) {
     const field = event.target?.dataset?.field;
-    if (!field) return;
-    state[field] = event.target.value;
-    if (field === 'callSlot' || field === 'seasonChoice') {
-      const button = field === 'callSlot'
-        ? root.querySelector('[data-act="position-call"]')
-        : null;
-      if (button) button.disabled = !state.callSlot || reelChanged(state.spinIndex);
-    }
+    if (field) state[field] = event.target.value;
   }
 
   async function onClick(event) {
@@ -637,7 +500,7 @@ if (root) {
     if (act === 'play') { state.phase = state.profile ? 'lobby' : 'gate'; state.error = ''; render(); return; }
     if (act === 'rules') { state.phase = 'rules'; state.error = ''; render(); return; }
     if (act === 'board') { await loadBoard(); return; }
-    if (act === 'mode') { state.mode = button.dataset.mode; state.phase = 'loadout'; render(); return; }
+    if (act === 'mode') { state.mode = button.dataset.mode; state.phase = 'lobby'; render(); return; }
     if (act === 'clear-profile') {
       localStorage.removeItem(PROFILE_KEY);
       state.profile = null;
@@ -645,69 +508,11 @@ if (root) {
       render();
       return;
     }
-    if (act === 'wild') {
-      const id = button.dataset.id;
-      if (state.wildcards.includes(id)) state.wildcards = state.wildcards.filter((item) => item !== id);
-      else if (state.wildcards.length < 2) state.wildcards = [...state.wildcards, id];
-      render();
-      return;
-    }
     if (act === 'start') { await startRun(); return; }
     if (act === 'pick') { await take(button.dataset.card, button.dataset.slot); return; }
-    if (act === 'audible') { state.audibleSpin = state.spinIndex; state.spinning = true; await loadReel(); render(); return; }
-    if (act === 'ring') { state.ringSpin = state.spinIndex; state.spinning = true; await loadReel(); render(); return; }
-    if (act === 'set-season') {
-      state.setSeason = { spinIndex: state.spinIndex, season: Number(state.seasonChoice) };
-      state.spinning = true;
-      await loadReel();
-      render();
-      return;
-    }
-    if (act === 'position-call' && state.callSlot) {
-      state.positionCall = { spinIndex: state.spinIndex, slot: state.callSlot, cardId: '' };
-      state.spinning = true;
-      await loadReel();
-      if (state.reel?.cardIds?.[0]) state.positionCall.cardId = state.reel.cardIds[0];
-      render();
-      return;
-    }
-    if (act === 'double') { state.doubleLeft = 1; render(); return; }
-    if (act === 'pass') {
-      if (!canPass()) return;
-      state.passes = [...state.passes, state.spinIndex];
-      state.doubleLeft = 0;
-      state.spinIndex += 1;
-      state.spinning = true;
-      state.callSlot = '';
-      await loadReel();
-      render();
-      return;
-    }
-    if (act === 'replay') { state.phase = 'loadout'; state.error = ''; state.showAlpha = false; state.showJerry = false; render(); return; }
-    if (act === 'alpha-open') { state.showAlpha = true; state.showJerry = false; render(); return; }
-    if (act === 'alpha') {
-      state.alphaPlayerId = button.dataset.player;
-      state.showAlpha = false;
-      if (state.picks.length >= 8) await finish({ alphaPlayerId: state.alphaPlayerId });
-      else render();
-      return;
-    }
-    if (act === 'jerry') {
-      state.jerry = { slot: button.dataset.slot, cardId: button.dataset.card };
-      state.showJerry = false;
-      if (owned('alpha') && !state.alphaPlayerId) { state.showAlpha = true; render(); return; }
-      await finish({ jerry: state.jerry });
-      return;
-    }
-    if (act === 'jerry-skip') {
-      state.showJerry = false;
-      if (owned('alpha') && !state.alphaPlayerId) { state.showAlpha = true; render(); return; }
-      await finish();
-      return;
-    }
+    if (act === 'replay') { state.phase = state.profile ? 'lobby' : 'gate'; state.error = ''; state.graded = null; render(); return; }
     if (act === 'injury-pick') { state.injuryReplacementId = button.dataset.card; state.phase = 'draft'; await finish(); return; }
-      if (act === 'share') { await share(); return; }
-    if (act === 'challenge') { await finish({ coachChallenge: true }); }
+    if (act === 'share') { await share(); return; }
   }
 
   function onSubmit(event) {
