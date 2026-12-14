@@ -1,5 +1,5 @@
 ---
-title: "PFF Mock Draft Sends Mississippi State Corner Kelley Jones to Cowboys at No. 16"
+title: "Cowboys Land Mississippi State Corner Kelley Jones at No. 16 in PFF Mock Draft"
 date: "2026-12-14"
 author: "HBW Staff"
 category: "news"
