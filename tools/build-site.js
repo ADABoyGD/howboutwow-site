@@ -273,10 +273,10 @@ write('howbout20-0/index.html', page({
   desc: 'Cowboys-only 20-0 roster game. Draft 8 slots, chase a perfect season, and hit the weekly board.',
   bodyClass: 'howbout20',
   og: 'https://howboutwow.com/img/howbout20-logo.png',
-  extraHead: '<link rel="stylesheet" href="/css/howbout20.css?v=4">',
+  extraHead: '<link rel="stylesheet" href="/css/howbout20.css?v=5">',
   fine: `© ${new Date().getFullYear()} How Bout Wow. howbout20-0 is an unofficial fan game, not affiliated with the Dallas Cowboys or the NFL.`,
   body: `<div id="howbout20" class="game" data-cards="/data/howbout20/cards.json"><p class="meta">Loading the 1966 to 2025 card book...</p></div>
-<script type="module" src="/js/howbout20.js?v=11"></script>`,
+<script type="module" src="/js/howbout20.js?v=12"></script>`,
 }));
 
 write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet Gavin Dawson and Newbear Lesniewski.', body: `
