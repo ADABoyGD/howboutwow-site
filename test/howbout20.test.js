@@ -332,6 +332,9 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.equal(client.includes('Pick 2 Wild Cards'), false);
     assert.equal(client.includes('☆'), false);
     assert.match(client, /aria-label="\$\{count\} stars"/);
+    assert.equal((client.match(/stars\(item\)/g) || []).length, 1, 'stars only on drafted roster/results, not draft or injury choices');
+    assert.equal(client.includes("item.rating >= 90 ? 'legend'"), false, 'no legend highlight leak on draft cards');
+    assert.match(client, /Stars stay hidden while you are choosing/);
     assert.match(client, /Draft 8 Cowboys, simulate the season, faceoff with legendary playoff opponents and see if you can return this franchise to glory\./);
     assert.match(client, /data-act="reroll"/);
     assert.equal(client.includes('Scouting note:'), false);
@@ -469,7 +472,7 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.match(client, /state\.phase = 'email';/);
     assert.equal(client.includes('Pick ${state.picks.length + 1} of 8'), false);
     const build = readFileSync(new URL('../tools/build-site.js', import.meta.url), 'utf8');
-    assert.match(build, /howbout20\.js\?v=10/);
+    assert.match(build, /howbout20\.js\?v=11/);
   });
 
   it('deals an eligible card for every possible set of open slots', () => {
