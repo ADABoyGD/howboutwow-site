@@ -1,6 +1,7 @@
 ---
 title: "Cowboys Turn to JJ Clark After Scott Symons Leaves for Virginia Tech"
 date: "2026-12-14"
+published: "2026-12-14T13:17:32-06:00"
 author: "HBW Staff"
 category: "news"
 summary: "Todd Archer and Joseph Hoyt report Brian Schottenheimer let Scott Symons join Virginia Tech immediately in part because of the Cowboys belief in JJ Clark."
