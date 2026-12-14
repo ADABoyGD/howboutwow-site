@@ -202,3 +202,61 @@ input:focus, textarea:focus { outline: 2px solid var(--blue); border-color: tran
 .top10-list{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 @media(max-width:760px){.top10-list{grid-template-columns:1fr}}
 .top10-scroll{max-height:900px}
+
+/* HowBoutHoward: art slots for Howard's page. Real art drops into public/howbouthoward/art/. */
+.howard-slot { display: block; width: 100%; border-radius: var(--radius); border: 1px solid var(--line); background: var(--navy2); object-fit: cover; }
+.howard-stage .howard-slot { aspect-ratio: 16 / 9; }
+.howard-scenes { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.howard-scenes .howard-slot { aspect-ratio: 1 / 1; }
+.howard-ph { display: grid; place-items: center; color: var(--muted); font-family: var(--display); text-transform: uppercase; letter-spacing: .04em; background: repeating-linear-gradient(135deg, var(--navy) 0 14px, var(--navy2) 14px 28px); }
+
+/* Howard's talk panel (public/js/howard.js): one big button, a status line, the transcript and a typing box. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.howard-stage { display: grid; gap: 20px; align-items: start; }
+@media (min-width: 860px) { .howard-stage { grid-template-columns: 3fr 2fr; } }
+.howard-panel { display: flex; flex-direction: column; gap: 10px; padding: 16px; background: rgba(10,26,51,.92); border: 1px solid var(--line); border-radius: var(--radius); }
+.hp-talk { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; border: 0; border-radius: 999px; cursor: pointer; background: var(--blue); color: #fff; font: 700 1.25rem var(--display); text-transform: uppercase; letter-spacing: .04em; }
+.hp-talk:hover { filter: brightness(1.1); }
+.hp-talk:focus-visible, .hp-open:focus-visible, .hp-type button:focus-visible { outline: 3px solid var(--led); outline-offset: 3px; }
+.hp-talk:disabled { opacity: .75; cursor: progress; }
+.howard-panel[data-state="listening"] .hp-talk, .howard-panel[data-state="speaking"] .hp-talk, .howard-panel[data-state="typing"] .hp-talk, .howard-panel[data-state="thinking"] .hp-talk { background: #c62f3b; }
+.hp-status { margin: 0; display: flex; align-items: center; gap: 8px; color: var(--silver); font-size: 1rem; min-height: 1.6em; }
+.hp-status::before { content: ''; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--steel); }
+.howard-panel[data-state="connecting"] .hp-status::before, .howard-panel[data-state="thinking"] .hp-status::before { background: var(--led); animation: hp-pulse 1s ease-in-out infinite; }
+.howard-panel[data-state="listening"] .hp-status::before, .howard-panel[data-state="typing"] .hp-status::before { background: #2ecc71; box-shadow: 0 0 10px #2ecc71; animation: hp-pulse 1.6s ease-in-out infinite; }
+.howard-panel[data-state="speaking"] .hp-status::before { background: var(--led); box-shadow: 0 0 12px var(--led); animation: hp-pulse .5s ease-in-out infinite; }
+.howard-panel[data-state="error"] .hp-status { color: #ffb4b4; }
+.howard-panel[data-state="error"] .hp-status::before { background: #e0525c; }
+@keyframes hp-pulse { 50% { transform: scale(.6); opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .hp-status::before { animation: none !important; } }
+.hp-log { list-style: none; margin: 0; padding: 4px 2px; max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.hp-log li { padding: 8px 12px; border-radius: 12px; line-height: 1.45; font-size: .98rem; max-width: 92%; }
+.hp-log b { font-family: var(--display); text-transform: uppercase; letter-spacing: .04em; font-size: .8rem; margin-right: 4px; }
+.hp-howard { background: var(--navy2); align-self: flex-start; } .hp-howard b { color: var(--led); }
+.hp-you { background: #1d3557; align-self: flex-end; } .hp-you b { color: var(--blue); }
+.hp-type { display: flex; gap: 8px; }
+.hp-type input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--night); color: var(--ink); font: 1rem var(--body); }
+.hp-type button { padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--navy2); color: var(--ink); font: 600 1rem var(--display); text-transform: uppercase; cursor: pointer; }
+.hp-big .hp-talk { min-height: 76px; font-size: 1.6rem; }
+.hp-big .hp-log { max-height: 380px; }
+/* Home page corner window */
+.howard-dock { position: fixed; right: 16px; bottom: 16px; z-index: 40; }
+.hp-open { display: flex; align-items: center; gap: 8px; padding: 14px 20px; border: 0; border-radius: 999px; cursor: pointer; background: var(--blue); color: #fff; font: 700 1.1rem var(--display); text-transform: uppercase; letter-spacing: .04em; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+.hp-open[hidden], .hp-window[hidden] { display: none; }
+.hp-window { width: min(360px, calc(100vw - 32px)); background: var(--night); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(0,0,0,.6); overflow: hidden; }
+.hp-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.hp-bar a { color: var(--led); text-decoration: none; font: 600 1rem var(--display); text-transform: uppercase; letter-spacing: .05em; }
+.hp-close { border: 0; background: none; color: var(--silver); font-size: 1.6rem; line-height: 1; cursor: pointer; padding: 0 4px; }
+.hp-window .howard-panel { border: 0; border-radius: 0; }
+.hp-window .hp-log { max-height: 220px; }
+/* Howard's face: swaps between his 20 expressions (public/howbouthoward/art/expressions/). */
+.hp-face { position: relative; align-self: center; width: 120px; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; border: 3px solid var(--line); background: var(--navy2); }
+.hp-big .hp-face { width: min(260px, 70vw); border-radius: var(--radius); }
+.hp-window .hp-face { width: 96px; }
+.howard-panel[data-state="speaking"] .hp-face { border-color: var(--led); }
+.howard-panel[data-state="listening"] .hp-face { border-color: #2ecc71; }
+.hp-face-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hp-face-art[hidden], .hp-face-ph[hidden] { display: none; }
+.hp-face-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--muted); background: repeating-linear-gradient(135deg, var(--navy) 0 12px, var(--navy2) 12px 24px); }
+.hp-face-ph .hp-mic { width: 34%; height: auto; }
+.hp-face-name { font: 600 .8rem var(--display); text-transform: uppercase; letter-spacing: .05em; }
