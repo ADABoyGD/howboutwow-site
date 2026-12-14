@@ -100,7 +100,7 @@ const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's 
   [...items, ...items].map((h, i) => `<a href="${esc(h.link || '/headlines/')}"${i >= items.length ? ' aria-hidden="true" tabindex="-1"' : ''}><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
 }</div></div>` : '';
 
-// Hoss, the voice agent (ElevenLabs). Set voice_agent.agent_id in content/site.json; remove it to turn Hoss off.
+// The voice agent (ElevenLabs). Set voice_agent.agent_id in content/site.json; remove it to turn the agent off.
 const voiceAgent = site.voice_agent?.agent_id
   ? `\n<elevenlabs-convai agent-id="${esc(site.voice_agent.agent_id)}"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>`
   : '';
@@ -260,7 +260,7 @@ write('404.html', page({ title: 'Not found', path: '/404', body: `<header class=
 // ---------- feeds and data ----------
 mkdirSync(join(OUT, 'data'), { recursive: true });
 writeFileSync(join(OUT, 'data/videos.json'), JSON.stringify({ ...videos, built: new Date().toISOString() }));
-// Live brief for Hoss, the voice agent: the newest headlines, posts and episodes in one small file.
+// Live brief for the voice agent: the newest headlines, posts and episodes in one small file.
 const plain = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;|&lsquo;/g, "'").replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/\s+/g, ' ').trim();
 writeFileSync(join(OUT, 'data/wow-brief.json'), JSON.stringify({
   built: new Date().toISOString(),
