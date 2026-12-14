@@ -163,6 +163,35 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.ok(first.best);
   });
 
+
+  it('final record counts regular season and playoff games', () => {
+    let sawPlayoffLoss = false;
+    let sawChampion = false;
+    for (let index = 1; index <= 300; index += 1) {
+      const plan = derivePlan(`final-record-${index}`, 'unlimited');
+      const actions = greedy(plan);
+      if (!actions) continue;
+      const graded = evaluate(plan, actions);
+      assert.equal(graded.ok, true);
+      for (const sim of [graded.sim, graded.bestSim]) {
+        assert.equal(sim.finalWins, sim.regularWins + sim.playoffWins);
+        assert.equal(sim.finalLosses, sim.regularLosses + sim.playoffLosses);
+        assert.equal(sim.finalRecord, `${sim.finalWins}-${sim.finalLosses}`);
+        assert.equal(sim.finalWins + sim.finalLosses, 17 + sim.bosses.length);
+        assert.equal(sim.perfect, sim.finalRecord === '20-0');
+        if (sim.regularWins === 17 && sim.bosses.length === 1 && !sim.bosses[0].win) assert.equal(sim.finalRecord, '17-1');
+        if (sim.regularWins === 12 && sim.bosses[0]?.round === 'Wild Card' && !sim.bosses[0].win) assert.equal(sim.finalRecord, '12-6');
+      }
+      if (graded.sim.playoffLosses) sawPlayoffLoss = true;
+      if (graded.sim.champion) {
+        sawChampion = true;
+        assert.equal(graded.sim.finalWins, graded.sim.regularWins + (graded.sim.bye ? 3 : 4));
+      }
+    }
+    assert.equal(sawPlayoffLoss, true);
+    assert.equal(sawChampion, true);
+  });
+
   it('records a verified run, hides emails, and gates the admin export', async () => {
     let issued = await issueSeed({ mode: 'unlimited' });
     assert.equal(issued.body.plan.spins, undefined);
@@ -202,6 +231,7 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.equal(JSON.stringify(board).includes('fan@howboutwow.com'), false);
     assert.equal(board.rows[0]?.displayName, '@FanHandle');
     assert.ok(board.rows[0]?.points > 0);
+    assert.equal(submitted.body.graded.sim.finalRecord, `${submitted.body.graded.sim.finalWins}-${submitted.body.graded.sim.finalLosses}`);
 
     const locked = await adminExport(null, 'current');
     assert.equal(locked.status, 503);
@@ -359,6 +389,10 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.match(client, /level \$\{rank\} of 4/);
     assert.match(client, /Board points already include schedule difficulty/);
     assert.match(client, /Best possible from these rounds/);
+    assert.match(client, /final record counts every game/);
+    assert.match(client, /17-0 team that loses its first playoff game finishes 17-1/);
+    assert.match(client, /12-5 team that loses in the Wild Card round finishes 12-6/);
+    assert.match(client, /sim\.games \|\| \[\]\), \.\.\.\(sim\.bosses/);
     assert.match(client, /players and seasons that would have done it/);
     assert.match(client, /Instead of your/);
     assert.equal(client.includes('Different slots:'), false);
@@ -500,7 +534,7 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.match(client, /state\.phase = 'email';/);
     assert.equal(client.includes('Pick ${state.picks.length + 1} of 8'), false);
     const build = readFileSync(new URL('../tools/build-site.js', import.meta.url), 'utf8');
-    assert.match(build, /howbout20\.js\?v=16/);
+    assert.match(build, /howbout20\.js\?v=17/);
   });
 
   it('deals an eligible card for every possible set of open slots', () => {
