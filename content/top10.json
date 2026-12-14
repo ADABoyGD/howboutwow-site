@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T16:16:24-06:00",
+  "updated": "2026-12-14T16:30:44-06:00",
   "tweets": [
     {
       "rank": 1,
@@ -7,7 +7,7 @@
       "name": "Clarence Hill Jr",
       "text": "What if the Cowboys win out https://t.co/z1H38P0EWc",
       "url": "https://x.com/clarencehilljr/status/2132497920410694038",
-      "engagement": 1164,
+      "engagement": 1181,
       "created_at": "2026-12-14T15:28:18.000Z"
     },
     {
@@ -16,7 +16,7 @@
       "name": "Todd Archer",
       "text": "Brian Schottenheimer said the bye week will lead to some personnel changes with guys that have earned the right to play but acknowledged that some of the changes will be made from players who have not gotten the job done. He didn’t get into what the changes will be but mentioned",
       "url": "https://x.com/toddarcher/status/2132554040626020576",
-      "engagement": 443,
+      "engagement": 455,
       "created_at": "2026-12-14T19:11:18.000Z"
     },
     {
@@ -25,7 +25,7 @@
       "name": "Joseph Hoyt",
       "text": "Cowboys QB Dak Prescott is 467 passing yards away from his 5th 4,000-yard passing season of his career. https://t.co/tUlk5fHreK",
       "url": "https://x.com/JoeJHoyt/status/2132519557671575613",
-      "engagement": 430,
+      "engagement": 442,
       "created_at": "2026-12-14T16:54:17.000Z"
     },
     {
@@ -34,47 +34,29 @@
       "name": "Ian Rapoport",
       "text": "From @GMFB: #Rams QB Matthew Stafford is dealing with a UCL sprain in his right, throwing elbow, and after the game he declined to go into the \"hypotheticals\" of possible surgery. \n\n\"I’ve battled through a bunch of stuff throughout my career. I’m going to be out there.” https://t.co/94ICC3YLa8",
       "url": "https://x.com/RapSheet/status/2132481962531045745",
-      "engagement": 546,
+      "engagement": 547,
       "created_at": "2026-12-14T14:24:54.000Z"
     },
     {
       "rank": 5,
-      "handle": "tommy_yarrish",
-      "name": "Tommy Yarrish",
-      "text": "Cowboys DB Caleb Downs https://t.co/LRc9HqG7Z2",
-      "url": "https://x.com/tommy_yarrish/status/2132521579565433270",
-      "engagement": 293,
-      "created_at": "2026-12-14T17:02:19.000Z"
-    },
-    {
-      "rank": 6,
       "handle": "1053thefan",
       "name": "105.3 The FAN",
       "text": ".@OThankKevin and @inthemageors asked Stephen Jones if he’s still one of the right people to \"stop the pain\" of the Cowboys’ Super Bowl drought https://t.co/PtXleAh24U",
       "url": "https://x.com/1053thefan/status/2132558745553248651",
-      "engagement": 152,
+      "engagement": 170,
       "created_at": "2026-12-14T19:30:00.000Z"
     },
     {
+      "rank": 6,
+      "handle": "tommy_yarrish",
+      "name": "Tommy Yarrish",
+      "text": "Cowboys DB Caleb Downs https://t.co/LRc9HqG7Z2",
+      "url": "https://x.com/tommy_yarrish/status/2132521579565433270",
+      "engagement": 298,
+      "created_at": "2026-12-14T17:02:19.000Z"
+    },
+    {
       "rank": 7,
-      "handle": "1053thefan",
-      "name": "105.3 The FAN",
-      "text": "If the Cowboys can't get Mike Tomlin until late February, would you be down for @BobbyBeltTX &amp; @rjchoppy's wild one-year experiment?\n\n1. Keep Brian Schottenheimer for 1 more year\n\n2. Hire Matt Patricia as DC\n\n3. Let Clayton Adams call plays \n\n4. Handshake deal with Tomlin for https://t.co/Kd6CEjjI2U",
-      "url": "https://x.com/1053thefan/status/2132532308792234038",
-      "engagement": 198,
-      "created_at": "2026-12-14T17:44:57.000Z"
-    },
-    {
-      "rank": 8,
-      "handle": "NickHarrisFWST",
-      "name": "Nick Harris",
-      "text": "Big result for those monitoring the Cowboys’ first-round pick situation.\n\nThat pick (via GB) currently sits at No. 16 overall after SNF.",
-      "url": "https://x.com/NickHarrisFWST/status/2132335755360161847",
-      "engagement": 1054,
-      "created_at": "2026-12-14T04:43:55.000Z"
-    },
-    {
-      "rank": 9,
       "handle": "toddarcher",
       "name": "Todd Archer",
       "text": "Brian Schottenheimer said the reason why he let Scott Symons join Virginia Tech immediately was of his excitement for JJ Clark, who had been the assistant ILB coach and has coordinator experience in his background.",
@@ -83,13 +65,31 @@
       "created_at": "2026-12-14T19:08:21.000Z"
     },
     {
-      "rank": 10,
+      "rank": 8,
+      "handle": "1053thefan",
+      "name": "105.3 The FAN",
+      "text": "If the Cowboys can't get Mike Tomlin until late February, would you be down for @BobbyBeltTX &amp; @rjchoppy's wild one-year experiment?\n\n1. Keep Brian Schottenheimer for 1 more year\n\n2. Hire Matt Patricia as DC\n\n3. Let Clayton Adams call plays \n\n4. Handshake deal with Tomlin for https://t.co/Kd6CEjjI2U",
+      "url": "https://x.com/1053thefan/status/2132532308792234038",
+      "engagement": 201,
+      "created_at": "2026-12-14T17:44:57.000Z"
+    },
+    {
+      "rank": 9,
       "handle": "JoeJHoyt",
       "name": "Joseph Hoyt",
       "text": "FWIW: Cowboys would currently have the 16th pick in the first round (GB’s). They would send the 12th pick to NYJ.",
       "url": "https://x.com/JoeJHoyt/status/2132538245980311789",
-      "engagement": 170,
+      "engagement": 172,
       "created_at": "2026-12-14T18:08:33.000Z"
+    },
+    {
+      "rank": 10,
+      "handle": "clarencehilljr",
+      "name": "Clarence Hill Jr",
+      "text": "16. Dallas Cowboys (via GB): CB Kelley Jones, Mississippi State\nDallas will be enamored with the natural physical tools of Jones, who, at 6-foot-4, possesses exceptional size for an NFL cornerback. His ability to demonstrate sufficient fluidity in his movement during https://t.co/yPFcgNrqZY",
+      "url": "https://x.com/clarencehilljr/status/2132570059679596963",
+      "engagement": 46,
+      "created_at": "2026-12-14T20:14:58.000Z"
     }
   ]
 }
