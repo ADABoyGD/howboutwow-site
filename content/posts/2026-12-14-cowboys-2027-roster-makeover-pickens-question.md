@@ -1,6 +1,7 @@
 ---
 title: "Cowboys 2027 Roster Makeover Starts With the George Pickens Question"
 date: "2026-12-14"
+published: "2026-12-14T10:52:18-06:00"
 author: "HBW Staff"
 category: "news"
 summary: "Jon Machota is already looking at a Dallas roster makeover in 2027, with George Pickens at the center of it."
