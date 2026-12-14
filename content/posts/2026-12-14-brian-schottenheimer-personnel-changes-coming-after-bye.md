@@ -1,6 +1,7 @@
 ---
 title: "Brian Schottenheimer Says Personnel Changes Are Coming After the Bye"
 date: "2026-12-14"
+published: "2026-12-14T13:17:29-06:00"
 author: "HBW Staff"
 category: "news"
 summary: "Todd Archer reports Brian Schottenheimer said the bye week will lead to personnel changes, including moves away from players who have not gotten the job done."
