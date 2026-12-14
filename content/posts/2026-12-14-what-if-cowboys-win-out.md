@@ -1,6 +1,7 @@
 ---
 title: "What If the Cowboys Win Out?"
 date: "2026-12-14"
+published: "2026-12-14T10:52:20-06:00"
 author: "HBW Staff"
 category: "news"
 summary: "Clarence Hill Jr. asked the question Cowboys fans cannot quit. What if Dallas wins its final four games?"
