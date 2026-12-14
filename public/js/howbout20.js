@@ -219,11 +219,9 @@ if (root) {
     const best = graded.bestSim ? `<p>Best possible from these rounds: ${esc(graded.bestSim.wins)}-${esc(graded.bestSim.losses)}, ${esc(graded.bestSim.tier)}.${esc(bestGap(graded))}</p>` : '';
     return `
       <section class="stack">
-        <p class="kicker">${esc(slate?.name || 'Target Season')}</p>
         <p class="record">${esc(sim.wins)}-${esc(sim.losses)}</p>
         <h2>${esc(sim.tier)}</h2>
         ${dots ? `<ol class="dots" aria-label="Regular season">${dots}</ol>` : ''}
-        <p class="note">${esc(sim.note)}</p>
         ${sim.nearMiss ? `<p>${esc(sim.nearMiss)}</p>` : ''}${sim.injury ? `<p>${esc(sim.injury.shareLine)}</p>` : ''}
         ${bosses}
         ${sim.difficulty ? `<p>Difficulty: ${esc(sim.difficulty.label)}.</p>` : ''}
@@ -470,7 +468,7 @@ if (root) {
     ctx.fillText(`Difficulty: ${graded.sim.difficulty?.label || 'Tough'}`, 64, 1024);
     if (graded.bestSim) ctx.fillText(`Best possible ${graded.bestSim.wins}-${graded.bestSim.losses}`, 64, 1068);
     
-    ctx.fillText(String(graded.sim.injury?.shareLine || graded.sim.note || '').slice(0, 90), 64, 1180);
+    ctx.fillText(String(graded.sim.injury?.shareLine || '').slice(0, 90), 64, 1180);
     ctx.fillStyle = '#ffd34d';
     ctx.font = '700 36px Oswald, sans-serif';
     ctx.fillText('howboutwow.com', 64, 1280);
