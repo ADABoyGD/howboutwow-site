@@ -74,3 +74,13 @@
 .game .difficulty-scale li.current strong{color:var(--gold)}
 @media(max-width:760px){.game .difficulty-scale{grid-template-columns:1fr 1fr}}
 @media(max-width:460px){.game .difficulty-scale{grid-template-columns:1fr}}
+
+.game .best-board{padding:18px;border:1px solid #35527f;border-radius:16px;background:linear-gradient(180deg,rgba(20,48,90,.92),rgba(7,18,38,.96))}
+.game .best-board h3{margin:0 0 8px;font-size:1.35rem}
+.game .best-board>p{margin:0;color:var(--silver);font-size:1.08rem;line-height:1.5}
+.game .best-board ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.game .best-board li{display:grid;gap:5px;padding:14px;border:1px solid rgba(142,163,191,.42);border-radius:14px;background:rgba(5,12,24,.62);color:var(--silver);font-size:1rem;line-height:1.45}
+.game .best-board li.different{border-color:rgba(255,211,77,.72);box-shadow:inset 0 0 0 1px rgba(255,211,77,.18)}
+.game .best-board strong{color:#fff;font-size:1.12rem}
+.game .best-slot{color:var(--gold);font:600 .82rem var(--display);letter-spacing:.09em;text-transform:uppercase}
+@media(max-width:640px){.game .best-board ul{grid-template-columns:1fr}}
