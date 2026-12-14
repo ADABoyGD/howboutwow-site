@@ -236,7 +236,7 @@ if (root) {
       ? `<ul class="boss-list">${sim.bosses.map((boss) => `<li>${esc(boss.round)}: ${boss.win ? 'Beat' : 'Lost to'} the ${esc(boss.name)}, ${esc(boss.cowboysScore)}-${esc(boss.opponentScore)}.</li>`).join('')}</ul>`
       : '<p>Missed the playoffs.</p>';
     const dots = (sim.games || []).map((game) => `<li class="${game.win ? 'win' : 'loss'}"></li>`).join('');
-    const best = graded.bestSim ? `<p>Best possible from these rounds: ${esc(graded.bestSim.wins)}-${esc(graded.bestSim.losses)}, ${esc(graded.bestSim.tier)}.${esc(bestGap(graded))}</p>` : '';
+    const best = graded.bestSim ? bestBoard(graded) : '';
     return `
       <section class="stack">
         <p class="record">${esc(sim.wins)}-${esc(sim.losses)}</p>
@@ -256,10 +256,21 @@ if (root) {
       </section>`;
   }
 
-  function bestGap(graded) {
-    if (!graded.best) return '';
-    const diffs = SLOTS.filter((slot) => graded.best?.[slot.id]?.id !== graded.roster[slot.id].id).map((slot) => slot.label);
-    return diffs.length ? ` Different slots: ${diffs.join(', ')}.` : ' You matched the best board.';
+  function bestBoard(graded) {
+    const heading = `Best possible from these rounds: ${esc(graded.bestSim.wins)}-${esc(graded.bestSim.losses)}, ${esc(graded.bestSim.tier)}`;
+    if (!graded.best) return `<p>${heading}.</p>`;
+    const rows = SLOTS.map((slot) => {
+      const best = graded.best[slot.id];
+      const yours = graded.roster[slot.id];
+      if (!best) return '';
+      const same = best.id === yours?.id;
+      return `<li class="${same ? 'same' : 'different'}"><span class="best-slot">${esc(slot.label)}</span><strong>${esc(best.season)} ${esc(best.name)}</strong> ${stars(best)}<span>${same ? 'Same as your pick' : `Instead of your ${esc(yours.season)} ${esc(yours.name)} ${stars(yours)}`}</span></li>`;
+    }).join('');
+    return `<section class="best-board" aria-label="Best possible board">
+      <h3>${heading}</h3>
+      <p>These are the players and seasons that would have done it from the rounds you were dealt.</p>
+      <ul>${rows}</ul>
+    </section>`;
   }
 
   function runBody(extra = {}) {
