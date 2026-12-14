@@ -1,156 +1,62 @@
-/* howbout20-0 board. Sits inside the stadium page, navy and silver, gold for the chase. */
-.game {
-  --gold: var(--led);
-  --cowboys: var(--blue);
-  --danger: #ff8b7a;
-  --ok: #9ddeb5;
-  color-scheme: dark;
-  padding: 8px 0 88px;
-}
-.game-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  align-items: flex-end;
-  margin: 18px 0 12px;
-}
-.game h1 {
-  margin: 0;
-  font-size: clamp(2rem, 8vw, 3.4rem);
-  line-height: 0.95;
-}
-.game h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); }
-.game .mode-row, .game .chip-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.game button, .game .choice, .game .chip, .game .primary, .game .ghost {
-  font: 600 0.95rem var(--display);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  border-radius: 12px;
-  border: 1px solid rgba(217, 226, 238, 0.35);
-  background: var(--navy2);
-  color: white;
-  min-height: 48px;
-  padding: 12px 14px;
-  cursor: pointer;
-}
-.game .primary { background: var(--cowboys); border-color: transparent; box-shadow: 0 8px 24px rgba(59, 130, 246, 0.28); }
-.game .ghost { background: transparent; }
-.game button:hover:not(:disabled), .game .choice:hover { filter: brightness(1.08); }
-.game button:disabled { opacity: 0.45; cursor: not-allowed; }
-.game .choice.selected, .game .slot.ready {
-  border-color: var(--gold);
-  box-shadow: inset 0 0 0 1px var(--gold);
-}
-.game .stack { display: grid; gap: 10px; }
-.game .panel {
-  background: rgba(10, 26, 51, 0.72);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 16px;
-}
-.game .wild-grid, .game .slot-grid { display: grid; gap: 8px; }
-.game .wild-grid { grid-template-columns: 1fr; }
-.game .slot-grid { grid-template-columns: 1fr 1fr; }
-.game .choice { text-align: left; width: 100%; }
-.game .choice strong, .game .player strong, .game .slot strong {
-  font-family: var(--body);
-  letter-spacing: 0;
-  text-transform: none;
-  font-size: 1.05rem;
-}
-.game .player-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-height: 62vh;
-  overflow: auto;
-  padding-bottom: 8px;
-}
-.game .player, .game .slot {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  padding: 12px;
-  border-radius: 16px;
-  border: 1px solid rgba(217, 226, 238, 0.28);
-  background: rgba(16, 32, 56, 0.92);
-  text-align: left;
-}
-.game .slot { min-height: 88px; }
-.game .player.whammy { border-color: rgba(255, 139, 122, 0.7); }
-.game .player.legend { border-color: rgba(255, 211, 77, 0.65); }
-.game p { color: var(--ink); }
-.game .meta { color: var(--silver); font-size: 0.92rem; margin: 0; text-transform: none; letter-spacing: 0; font-family: var(--body); }
-.game .tier { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.game .banner {
-  width: 100%;
-  text-align: left;
-  background: linear-gradient(90deg, #12315f, #0a1a33);
-  border-radius: 18px;
-  min-height: 92px;
-}
-.game .banner.spin { animation: hb-reel 0.7s ease; }
-@keyframes hb-reel {
-  from { transform: translateY(-10px); opacity: 0.45; }
-  to { transform: none; opacity: 1; }
-}
-.game .board { display: grid; gap: 12px; }
-.game .dock {
-  position: sticky;
-  bottom: 0;
-  z-index: 5;
-  padding: 10px 0 14px;
-  background: linear-gradient(transparent, var(--night) 28%);
-}
-.game .record {
-  font-family: var(--display);
-  font-size: clamp(3.4rem, 14vw, 5.4rem);
-  line-height: 0.85;
-  margin: 0;
-  text-transform: uppercase;
-}
-.game .note { font-size: 1.15rem; margin: 0; }
-.game .error { color: var(--danger); }
-.game .ok { color: var(--ok); }
-.game .field { display: grid; gap: 6px; font-weight: 600; }
-.game .field input, .game select {
-  min-height: 48px;
-  border-radius: 12px;
-  border: 1px solid #2a3f63;
-  background: #071226;
-  color: white;
-  padding: 0 12px;
-  font: 1rem var(--body);
-  text-transform: none;
-  letter-spacing: 0;
-}
-.game table { width: 100%; border-collapse: collapse; }
-.game th, .game td { text-align: left; padding: 8px 6px; border-bottom: 1px solid rgba(217, 226, 238, 0.2); }
-.game .rules p { color: var(--silver); }
-.game .dots { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.game .dots li {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #5d6f8a;
-}
-.game .dots li.win { background: var(--ok); }
-.game .dots li.loss { background: var(--danger); }
-.game .boss-list { margin: 0; padding-left: 18px; }
-.game .boss-list li { margin: 4px 0; }
-
-@media (min-width: 860px) {
-  .game .board { grid-template-columns: 1.3fr 0.7fr; align-items: start; }
-  .game .wild-grid { grid-template-columns: 1fr 1fr; }
-  .game .dock { position: static; background: none; }
-  .game { padding-bottom: 24px; }
-}
-@media (max-width: 520px) {
-  .game-top { flex-direction: column; align-items: stretch; }
-  .game .slot-grid { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .game .banner.spin { animation: none; }
-}
-.game-brand{display:flex;gap:14px;align-items:center}.game-brand img{border-radius:14px}
+/* howbout20-0 board. Same stadium skin as the rest of How Bout Wow: navy, silver, gold. */
+.game{--gold:var(--led);--cowboys:var(--blue);--danger:#ff8b7a;--ok:#9ddeb5;color-scheme:dark;padding:8px 0 88px}
+.game-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin:22px 0 16px;padding:18px;border:1px solid #26406b;border-radius:20px;background:radial-gradient(560px 200px at 12% 0,rgba(59,130,246,.34),transparent),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 60px),linear-gradient(180deg,rgba(16,42,82,.88),rgba(5,12,24,.92));box-shadow:0 24px 60px rgba(0,0,0,.38)}
+.game-brand{display:flex;gap:16px;align-items:center}.game-brand img{border-radius:16px;border:2px solid rgba(217,226,238,.35);box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.game h1{margin:0;font-size:clamp(2.2rem,8vw,4rem);line-height:.95;color:#fff;text-shadow:0 4px 24px rgba(59,130,246,.35)}
+.game h2{font-size:clamp(1.5rem,3.4vw,2.2rem);color:#fff}.game h3{color:#fff}
+.game .mode-row,.game .chip-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.game button,.game .choice,.game .chip,.game .primary,.game .ghost,.game .mode-card{font:600 .98rem var(--display);letter-spacing:.04em;text-transform:uppercase;border-radius:12px;border:1px solid rgba(217,226,238,.35);background:linear-gradient(180deg,#173763,var(--navy2));color:#fff;min-height:48px;padding:12px 16px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.game .primary{background:linear-gradient(180deg,#4a93ff,var(--cowboys));border-color:rgba(255,255,255,.35);box-shadow:0 10px 28px rgba(59,130,246,.38)}
+.game .ghost{background:rgba(5,12,24,.45);color:var(--silver)}
+.game button:hover:not(:disabled),.game .choice:hover,.game .mode-card:hover{filter:brightness(1.14);border-color:var(--blue)}
+.game button:focus-visible,.game input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.game button:disabled{opacity:.45;cursor:not-allowed}
+.game .stack{display:grid;gap:14px}
+.game .panel{background:linear-gradient(180deg,rgba(16,42,82,.78),rgba(7,18,38,.9));border:1px solid #26406b;border-left:4px solid var(--blue);border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 18px 44px rgba(0,0,0,.32)}
+.game .start-panel{max-width:900px;margin:0 auto}
+.game .start-copy{color:var(--silver);font-size:1.08rem;max-width:72ch;margin:0}
+.game .rule-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.game .rule-strip span{display:grid;gap:2px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(5,12,24,.55);color:var(--muted);font:600 .9rem var(--display);text-transform:uppercase;letter-spacing:.05em;text-align:center}
+.game .rule-strip strong{color:var(--gold);font-size:1.45rem;line-height:1}
+.game .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game .mode-card{display:grid;gap:6px;text-align:left;padding:20px;min-height:104px}
+.game .mode-card strong{font-size:1.35rem;color:#fff}
+.game .mode-card span{font:400 .98rem var(--body);letter-spacing:0;text-transform:none;color:var(--silver)}
+.game .mode-card.selected{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold),0 12px 32px rgba(255,211,77,.14);background:linear-gradient(180deg,#1d4076,#102a52)}
+.game .start-button{justify-self:start;font-size:1.15rem;padding:15px 28px}
+.game .slot-grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.game .choice{text-align:left;width:100%}
+.game .choice strong,.game .player strong,.game .slot strong{font-family:var(--body);letter-spacing:0;text-transform:none;font-size:1.05rem;color:#fff}
+.game .player-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;max-height:64vh;overflow:auto;padding:2px 4px 10px 2px}
+.game .player,.game .slot{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:15px;border-radius:16px;border:1px solid rgba(142,163,191,.34);background:linear-gradient(180deg,rgba(22,48,88,.94),rgba(9,24,48,.96));text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.game .player:hover{border-color:var(--blue)}
+.game .slot{min-height:96px}.game .slot.ready{border-color:rgba(255,211,77,.62);box-shadow:inset 0 0 0 1px rgba(255,211,77,.35)}
+.game .player.whammy{border-color:rgba(255,139,122,.72)}
+.game .player.legend{border-color:rgba(255,211,77,.78);background:linear-gradient(180deg,rgba(74,58,12,.72),rgba(16,34,64,.96))}
+.game p{color:var(--ink)}
+.game .meta{color:var(--muted);font-size:.94rem;margin:0;text-transform:none;letter-spacing:0;font-family:var(--body)}
+.game .tier{color:var(--gold);font:600 .78rem var(--display);letter-spacing:.09em;text-transform:uppercase}
+.game .banner{width:100%;text-align:left;background:radial-gradient(520px 180px at 10% 0,rgba(59,130,246,.42),transparent),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 54px),linear-gradient(90deg,#12315f,#0a1a33);border:1px solid #2d4d80;border-radius:18px;min-height:104px;padding:18px}
+.game .banner h2{margin:.15em 0}
+.game .banner.spin{animation:hb-reel .7s ease}
+@keyframes hb-reel{from{transform:translateY(-10px);opacity:.45}to{transform:none;opacity:1}}
+.game .board{display:grid;gap:16px}
+.game .dock{position:sticky;bottom:0;z-index:5;padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(5,12,24,.92);backdrop-filter:blur(10px)}
+.game .dock-note{color:var(--silver);font-weight:600;margin-right:auto}
+.game .record{font-family:var(--display);font-size:clamp(3.6rem,14vw,5.6rem);line-height:.85;margin:0;text-transform:uppercase;color:#fff}
+.game .note{font-size:1.15rem;margin:0}.game .error{color:var(--danger)}.game .ok{color:var(--ok)}
+.game .field{display:grid;gap:6px;font-weight:600;color:var(--silver)}
+.game .field input,.game select{min-height:50px;border-radius:12px;border:1px solid #2a3f63;background:#071226;color:#fff;padding:0 13px;font:1rem var(--body);text-transform:none;letter-spacing:0}
+.game table{width:100%;border-collapse:collapse;background:rgba(7,18,38,.72);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.game th,.game td{text-align:left;padding:11px 12px;border-bottom:1px solid rgba(217,226,238,.16);color:var(--silver)}
+.game th{font-family:var(--display);text-transform:uppercase;color:var(--gold);background:rgba(16,42,82,.8)}
+.game .rules p{color:var(--silver)}
+.game .dots{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.game .dots li{width:18px;height:18px;border-radius:50%;background:#5d6f8a;border:1px solid rgba(255,255,255,.18)}
+.game .dots li.win{background:var(--ok)}.game .dots li.loss{background:var(--danger)}
+.game .boss-list{margin:0;padding:16px 16px 16px 34px;border:1px solid var(--line);border-radius:16px;background:rgba(7,18,38,.72)}
+.game .boss-list li{margin:7px 0;color:var(--silver)}
+@media(min-width:860px){.game .board{grid-template-columns:1.35fr .65fr;align-items:start}.game .dock{position:static}.game{padding-bottom:28px}}
+@media(max-width:640px){.game-top{flex-direction:column;align-items:stretch}.game .mode-grid,.game .rule-strip{grid-template-columns:1fr 1fr}.game .slot-grid{grid-template-columns:1fr}.game .start-button{justify-self:stretch}}
+@media(max-width:420px){.game .rule-strip{grid-template-columns:1fr 1fr}.game-brand{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.game .banner.spin{animation:none}}
