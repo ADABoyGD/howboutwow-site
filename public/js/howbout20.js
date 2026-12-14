@@ -40,7 +40,7 @@ if (root) {
     reel: null,
     passes: [], rerollSpinIndex: null,
     token: '', injury: null, injuryReplacementId: undefined,
-    recent: { seasons: [], cards: [] },
+    recent: { seasons: [], cards: [], bosses: [], buckets: [] },
     spinIndex: 0,
     picks: [],
     spinning: true,
@@ -279,6 +279,8 @@ if (root) {
       mode: state.mode,
       recentSeasons: state.recent.seasons,
       recentCardIds: state.recent.cards,
+      recentBossIds: state.recent.bosses || [],
+      recentBuckets: state.recent.buckets || [],
       spinIndex: state.spinIndex,
       picks: state.picks,
       passes: state.passes, rerollSpinIndex: state.rerollSpinIndex,
@@ -302,6 +304,8 @@ if (root) {
       return false;
     }
     state.reel = body.reel;
+    if (body.reel.kind === 'season' && /^\d{4}$/.test(body.reel.label)) state.seenSeasons = [...new Set([Number(body.reel.label), ...(state.seenSeasons || [])])];
+    if (body.reel.kind === 'bucket') state.seenBuckets = [...new Set([body.reel.label, ...(state.seenBuckets || [])])];
     return true;
   }
 
@@ -356,6 +360,8 @@ if (root) {
           mode: state.mode,
           recentSeasons: state.recent.seasons,
           recentCardIds: state.recent.cards,
+          recentBossIds: state.recent.bosses || [],
+          recentBuckets: state.recent.buckets || [],
         }),
       });
       const body = await response.json();
@@ -367,6 +373,8 @@ if (root) {
       }
       state.plan = body.plan;
       state.reel = body.reel;
+      state.seenSeasons = body.reel?.kind === 'season' && /^\d{4}$/.test(body.reel.label) ? [Number(body.reel.label)] : [];
+      state.seenBuckets = body.reel?.kind === 'bucket' ? [body.reel.label] : [];
       state.token = body.token; state.injury = null; state.injuryReplacementId = undefined; state.injuryChecked = false;
       state.spinIndex = 0;
       state.passes = []; state.rerollSpinIndex = null;
@@ -416,6 +424,8 @@ if (root) {
           displayName: state.profile.displayName,
           recentSeasons: state.recent.seasons,
           recentCardIds: state.recent.cards,
+          recentBossIds: state.recent.bosses || [],
+          recentBuckets: state.recent.buckets || [],
           actions,
         }),
       });
@@ -434,9 +444,10 @@ if (root) {
         : body.warning
           ? `Verified, but the leaderboard did not record this run. ${body.warning}`
           : 'Recorded on the weekly board.';
-      const seasons = state.picks.map((pick) => cardById(pick.cardId)?.season).filter(Boolean);
+      const seasons = [...(state.seenSeasons || []), ...state.picks.map((pick) => cardById(pick.cardId)?.season).filter(Boolean)];
       const cards = state.picks.map((pick) => pick.cardId);
-      state.recent = { seasons: [...seasons, ...state.recent.seasons].slice(0, 16), cards: [...cards, ...state.recent.cards].slice(0, 30) };
+      const bosses = body.graded?.bossIds || [];
+      state.recent = { seasons: [...new Set([...seasons, ...state.recent.seasons])].slice(0, 48), cards: [...cards, ...state.recent.cards].slice(0, 96), bosses: [...bosses, ...(state.recent.bosses || [])].slice(0, 32), buckets: [...(state.seenBuckets || []), ...(state.recent.buckets || [])].slice(0, 16) };
       localStorage.setItem(RECENT_KEY, JSON.stringify(state.recent));
       if (false) {
         const dailyDate = chicagoToday();
@@ -633,7 +644,7 @@ if (root) {
     state.email = state.profile.email;
     state.displayName = state.profile.displayName;
   }
-  state.recent = readJson(RECENT_KEY, { seasons: [], cards: [] });
+  state.recent = { seasons: [], cards: [], bosses: [], buckets: [], ...readJson(RECENT_KEY, {}) };
   state.streak = Number(readJson(STREAK_KEY, {}).count) || 0;
 
   fetch(root.dataset.cards || '/data/howbout20/cards.json')
