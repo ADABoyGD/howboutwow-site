@@ -498,6 +498,22 @@ describe('howbout20-0', { concurrency: false }, () => {
     }
   });
 
+  it('an injury backup does not sink a strong roster to 1989 vibes', () => {
+    // Regression: 2020 Dak lost in Week 5, rode 1972 Craig Morton (rated 50),
+    // and a roster with Dorsett, Witten, Larry Allen, and Landry went 3-14.
+    const ids = { QB:'2020-dak-prescott', RB:'1983-tony-dorsett', WR:'2016-cole-beasley', FLEX:'2004-jason-witten', OL:'1996-larry-allen', F7:'1976-harvey-martin', SEC:'2003-darren-woodson', HC:'1970-tom-landry' };
+    const roster = Object.fromEntries(Object.entries(ids).map(([slot, id]) => [slot, cardById(id)]));
+    const injury = { slot:'QB', week:5, name:'Dak Prescott', season:2020, replacement:cardById('1972-craig-morton') };
+    let wins = 0; let bottom = 0; const trials = 600;
+    for (let i = 0; i < trials; i += 1) {
+      const sim = simulate(`injury-floor-${i}`, roster, '2014-air', [], injury);
+      wins += sim.wins; if (sim.wins <= 4) bottom += 1;
+    }
+    assert.ok(wins / trials > 10, `expected wins ${wins / trials}`);
+    assert.ok(bottom / trials < 0.02, `bottom finishes ${bottom}/${trials}`);
+    assert.ok(teamReport({ ...roster, QB:cardById('1972-craig-morton') }).weakPenalty <= 3.5);
+  });
+
   it('can crown a champion without 20-0 and pays far more for legendary difficulty', () => {
     const weakPath = [
       {round:'Wild Card',rating:62,win:true},{round:'Divisional',rating:74,win:true},
