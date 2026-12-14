@@ -1,6 +1,7 @@
 ---
 title: "Jake Ferguson Back at Cowboys Practice, KaVontae Turpin and Otito Ogbonnia Out"
 date: "2026-12-14"
+published: "2026-12-14T10:59:54-06:00"
 author: "HBW Staff"
 category: "news"
 summary: "Todd Archer, Joseph Hoyt and Calvin Watkins report Jake Ferguson was back to work at Cowboys practice after the bye, while KaVontae Turpin and Otito Ogbonnia did not practice."
