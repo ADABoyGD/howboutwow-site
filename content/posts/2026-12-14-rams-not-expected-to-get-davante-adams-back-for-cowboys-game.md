@@ -1,6 +1,7 @@
 ---
 title: "Rams Not Expected to Get Davante Adams Back for Cowboys Game"
 date: "2026-12-14"
+published: "2026-12-14T16:15:35-06:00"
 author: "HBW Staff"
 category: "news"
 summary: "Sean McVay said he is not aware of plans to open Davante Adams' practice window this week, putting Adams on track to miss an eighth straight game when Dallas visits Los Angeles on Dec. 20."
