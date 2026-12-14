@@ -33,11 +33,17 @@ h2 { font-size: clamp(1.4rem, 3vw, 2.1rem); line-height: 1.1; margin: 0; }
 .top nav a { color: var(--silver); text-decoration: none; padding: 6px 10px; border-radius: 8px; font-size: 1rem; }
 .top nav a:hover, .top nav a[aria-current] { color: #fff; background: var(--navy2); }
 .top nav a.sub { background: #e62117; color: #fff; margin-left: 6px; }
+.game-nav { position: relative; display: inline-flex; align-items: center; }
+.top nav a.game-nav-logo { position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%); width: 36px; height: 36px; padding: 0; border-radius: 50%; line-height: 0; }
+.top nav a.game-nav-logo:hover { background: transparent; }
+.game-nav-logo img { width: 36px; height: 36px; object-fit: contain; filter: drop-shadow(0 2px 5px rgba(0,0,0,.45)); }
 .menu { display: none; margin-left: auto; background: var(--navy2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; font: 600 1rem var(--display); text-transform: uppercase; }
 @media (max-width: 900px) {
   .menu { display: block; }
   .top nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--night); padding: 10px; border-bottom: 1px solid var(--line); }
   .top nav.open { display: flex; } .top nav a { padding: 12px; font-size: 1.15rem; } .top nav a.sub { margin: 6px 0 0; text-align: center; }
+  .game-nav { display: flex; align-items: center; justify-content: space-between; }
+  .top nav a.game-nav-logo { position: static; transform: none; width: 36px; height: 36px; padding: 0; margin-right: 8px; flex: 0 0 36px; }
 }
 
 /* LED ribbon board */
