@@ -22,6 +22,7 @@ if (root) {
   const RECENT_KEY = 'howbout20-recent';
   const STREAK_KEY = 'howbout20-streak';
 
+  const finalRecord = (sim) => sim?.finalRecord || `${(sim?.wins || 0) + (sim?.playoffWins || 0)}-${(sim?.losses || 0) + (sim?.bosses || []).filter((boss) => !boss.win).length}`;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const readJson = (key, fallback) => {
     try {
@@ -167,7 +168,7 @@ if (root) {
       <section class="rules stack panel">
         <h2>Rules</h2>
         <p>Eight slots: QB, RB, WR, WR/TE, OL Anchor, Front 7, Secondary, Head Coach. Six season rounds and two Cowboys bucket rounds. One pick per round, plus one Reroll for the whole run. You only see the current reel. Legend seasons are uncommon, and each one you draft makes the next one rarer. Stars stay hidden while you are choosing. They show on your roster after you make the pick. Legendary seasons glow orange on the draft board.</p>
-        <p>Everybody plays the same rules, including the one Reroll. 20-0 means 17-0 and three playoff wins. 10 wins gets you into the playoffs. 14 wins earns a bye. You can win the Super Bowl without going 20-0.</p>
+        <p>Everybody plays the same rules, including the one Reroll. 20-0 means 17-0 and three playoff wins. 10 wins gets you into the playoffs. 14 wins earns a bye. You can win the Super Bowl without going 20-0. Your final record counts every game, regular season and playoffs. A 17-0 team that loses its first playoff game finishes 17-1. A 12-5 team that loses in the Wild Card round finishes 12-6.</p>
         <p>Playoff opponents are simulated fresh every run. Weak historic teams show up most in the Wild Card round, less in the Divisional round, and rarely in the conference title game or Super Bowl. Beating tougher teams earns more leaderboard points. A 20-0 run against legendary opponents is worth far more than a soft path.</p>
         ${difficultyGuide()}
         <p>One play style for everybody. Fresh rounds every run, no play cap, play as much as you want to try to win. Points and 20-0 wins are checked on the server. Email is the last step after the draft. Adding it makes your run eligible for the weekly leaderboard and prizes. The public board never shows emails.</p>
@@ -235,13 +236,13 @@ if (root) {
     const bosses = sim.bosses?.length
       ? `<ul class="boss-list">${sim.bosses.map((boss) => `<li>${esc(boss.round)}: ${boss.win ? 'Beat' : 'Lost to'} the ${esc(boss.name)}, ${esc(boss.cowboysScore)}-${esc(boss.opponentScore)}.</li>`).join('')}</ul>`
       : '<p>Missed the playoffs.</p>';
-    const dots = (sim.games || []).map((game) => `<li class="${game.win ? 'win' : 'loss'}"></li>`).join('');
+    const dots = [...(sim.games || []), ...(sim.bosses || [])].map((game) => `<li class="${game.win ? 'win' : 'loss'}"></li>`).join('');
     const best = graded.bestSim ? bestBoard(graded) : '';
     return `
       <section class="stack">
-        <p class="record">${esc(sim.wins)}-${esc(sim.losses)}</p>
+        <p class="record">${esc(finalRecord(sim))}</p>
         <h2>${esc(sim.tier)}</h2>
-        ${dots ? `<ol class="dots" aria-label="Regular season">${dots}</ol>` : ''}
+        ${dots ? `<ol class="dots" aria-label="All games, regular season and playoffs">${dots}</ol>` : ''}
         ${sim.nearMiss ? `<p>${esc(sim.nearMiss)}</p>` : ''}${sim.injury ? `<p>${esc(sim.injury.shareLine)}</p>` : ''}
         ${bosses}
         ${sim.difficulty ? difficultyGuide(sim.difficulty.label) : ''}
@@ -257,7 +258,7 @@ if (root) {
   }
 
   function bestBoard(graded) {
-    const heading = `Best possible from these rounds: ${esc(graded.bestSim.wins)}-${esc(graded.bestSim.losses)}, ${esc(graded.bestSim.tier)}`;
+    const heading = `Best possible from these rounds: ${esc(finalRecord(graded.bestSim))}, ${esc(graded.bestSim.tier)}`;
     if (!graded.best) return `<p>${heading}.</p>`;
     const rows = SLOTS.map((slot) => {
       const best = graded.best[slot.id];
@@ -489,11 +490,11 @@ if (root) {
     const ending = graded.sim.perfect
       ? 'I went 20-0.'
       : graded.sim.champion
-        ? `I went ${graded.sim.wins}-${graded.sim.losses} and won the Super Bowl.`
+        ? `I went ${finalRecord(graded.sim)} and won the Super Bowl.`
       : boss && !boss.win
-        ? `I went ${graded.sim.wins}-${graded.sim.losses} and lost the ${boss.round} to the ${boss.name}.`
-        : `I went ${graded.sim.wins}-${graded.sim.losses}.`;
-    const best = graded.bestSim ? ` Best possible: ${graded.bestSim.wins}-${graded.bestSim.losses}.` : '';
+        ? `I went ${finalRecord(graded.sim)} and lost the ${boss.round} to the ${boss.name}.`
+        : `I went ${finalRecord(graded.sim)}.`;
+    const best = graded.bestSim ? ` Best possible: ${finalRecord(graded.bestSim)}.` : '';
     return `${ending}${graded.sim.injury ? ` ${graded.sim.injury.shareLine}` : ''}${best} Can you go 20-0? howboutwow.com`;
   }
 
@@ -528,7 +529,7 @@ if (root) {
     ctx.fillText('HOWBOUT 20-0', 64, 64);
     ctx.fillStyle = '#ffffff';
     ctx.font = '700 92px Oswald, sans-serif';
-    ctx.fillText(`${graded.sim.wins}-${graded.sim.losses}`, 64, 168);
+    ctx.fillText(finalRecord(graded.sim), 64, 168);
     ctx.font = '600 36px Oswald, sans-serif';
     ctx.fillText(graded.sim.tier, 460, 156);
     if (logo.complete && logo.naturalWidth) ctx.drawImage(logo, 812, 18, 204, 204);
@@ -546,7 +547,7 @@ if (root) {
     ctx.font = '24px Inter, sans-serif';
     ctx.fillText(path, 64, 980);
     ctx.fillText(`Difficulty: ${graded.sim.difficulty?.label || 'Tough'}`, 64, 1024);
-    if (graded.bestSim) ctx.fillText(`Best possible ${graded.bestSim.wins}-${graded.bestSim.losses}`, 64, 1068);
+    if (graded.bestSim) ctx.fillText(`Best possible ${finalRecord(graded.bestSim)}`, 64, 1068);
     
     ctx.fillText(String(graded.sim.injury?.shareLine || '').slice(0, 90), 64, 1180);
     ctx.fillStyle = '#ffd34d';
