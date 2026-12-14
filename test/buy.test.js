@@ -25,6 +25,32 @@ test('direct buy: Original makes a 1-unit session labeled preorder and 303s to S
   assert.equal(p.get('cancel_url'), 'https://www.fruitypuppy.com/store/cart');
 });
 
+test('cart and direct buy opt out of Managed Payments when automatic tax is disabled', async () => {
+  const cap = [];
+  // Model an account where Managed Payments is enabled by default, as in production.
+  const stripe = async (url, init) => {
+    const params = new URLSearchParams(init.body);
+    cap.push(params);
+    if (params.get('managed_payments[enabled]') !== 'false' && params.get('automatic_tax[enabled]') === 'false') {
+      return new Response(JSON.stringify({ error: { type: 'invalid_request_error', message: 'Managed Payments requires automatic tax' } }), { status: 400 });
+    }
+    return new Response(JSON.stringify({ id: 'cs_test_x', url: 'https://checkout.stripe.com/c/pay/cs_test_x' }));
+  };
+  const cart = await checkout(new Request('https://x/api/checkout', {
+    method: 'POST', body: JSON.stringify({ items: [{ sku: 'FP-2OZ', quantity: 1 }] }),
+  }), { fetchImpl: stripe });
+  const direct = await buy(get('/api/buy?sku=FP-2OZ'), { fetchImpl: stripe });
+  assert.equal(cart.status, 200);
+  assert.equal((await cart.json()).url, 'https://checkout.stripe.com/c/pay/cs_test_x');
+  assert.equal(direct.status, 303);
+  assert.equal(direct.headers.get('location'), 'https://checkout.stripe.com/c/pay/cs_test_x');
+  assert.equal(cap.length, 2);
+  for (const params of cap) {
+    assert.equal(params.get('managed_payments[enabled]'), 'false');
+    assert.equal(params.get('automatic_tax[enabled]'), 'false');
+  }
+});
+
 test('direct buy params match the cart checkout exactly for the same item (sample keeps $5 shipping)', async () => {
   for (const sku of ['FP-SAMPLE', 'FP-2OZ', 'TT-JUICE']) {
     const a = [], b = [];
