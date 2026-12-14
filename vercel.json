@@ -4,6 +4,12 @@
   "functions": {
     "api/*.js": {
       "includeFiles": "store/**"
+    },
+    "api/howbout20-0/*.js": {
+      "includeFiles": "data/howbout20/**"
+    },
+    "api/howbout20-0/admin/*.js": {
+      "includeFiles": "data/howbout20/**"
     }
   },
   "redirects": [

@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node tools/build-site.js",
     "check": "node tools/check-store.js",
@@ -11,5 +13,8 @@
     "dev": "node tools/dev.js",
     "factory": "node tools/merch-factory.js"
   },
-  "description": "How Bout Wow: the show's website with the stadium video wall, blog, daily headlines, reels and the merch store at /store. No dependencies."
+  "description": "How Bout Wow: the show's website with the stadium video wall, blog, daily headlines, reels and the merch store at /store. howbout20-0 game included.",
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
 }

@@ -118,6 +118,8 @@ export async function createStripeSession({ lines, config, brand, hint, promo = 
   params.set('mode', subscription ? 'subscription' : 'payment');
   params.set('success_url', urls.success_url);
   params.set('cancel_url', urls.cancel_url);
+  // Physical goods use standard Checkout, even when Managed Payments is the account default.
+  params.set('managed_payments[enabled]', 'false');
   params.set('automatic_tax[enabled]', 'false');
   params.set('shipping_address_collection[allowed_countries][0]', 'US');
   params.set('phone_number_collection[enabled]', 'true'); // the 3PL and carriers need a phone number
