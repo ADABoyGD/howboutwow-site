@@ -153,7 +153,7 @@ function page({ title, desc, path, body, og, icon, bodyClass = '', extraHead = '
 <header class="top">
   <a class="brand" href="/"><img src="${esc(site.logo)}" alt="" width="44" height="44"><span>HOW BOUT <em>WOW</em></span></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav">${NAV.map(([h, t]) => `<a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
+  <nav id="nav">${NAV.map(([h, t]) => h === '/howbout20-0/' ? `<span class="game-nav"><a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${t}</a><a class="game-nav-logo" href="/howbout20-0/" aria-label="Play HOWBOUT 20-0"><img src="/img/howbout20-logo.webp?v=official1" alt="" width="36" height="36"></a></span>` : `<a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
   <a class="sub" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe</a></nav>
 </header>
 ${ticker([{tag:'RSS',title:'Podcast RSS',link:site.podcast?.rss||'/feed.xml'},{tag:'♪ TikTok',title:'@howboutwowcowboys',link:'https://www.tiktok.com/@howboutwowcowboys'},{tag:'𝕏',title:'@howboutwow',link:'https://x.com/howboutwow'}])}
