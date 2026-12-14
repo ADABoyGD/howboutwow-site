@@ -121,10 +121,7 @@ if (root) {
         </div>
         <p class="start-copy">Six season spins, two Cowboys bucket spins, eight roster slots. One pick per spin and you only see the current reel. Legend seasons are rare. Build the best team from the reels you get, survive the injury roll, then win 17 regular season games and three playoff games to go 20-0.</p>
         <p class="meta">Play first. Email is the last step, after the draft, and it makes your run eligible for the weekly leaderboard and prizes.</p>
-        <div class="mode-grid" role="group" aria-label="Choose a mode">
-          <button class="${state.mode === 'unlimited' ? 'mode-card selected' : 'mode-card'}" type="button" data-act="mode" data-mode="unlimited"><strong>Unlimited</strong><span>Fresh spins. No play cap.</span></button>
-          <button class="${state.mode === 'daily' ? 'mode-card selected' : 'mode-card'}" type="button" data-act="mode" data-mode="daily"><strong>Daily challenge</strong><span>Shared daily ${dailyNumber(chicagoToday())}, America/Chicago.</span></button>
-        </div>
+        <p class="meta">Fresh spins every run. Play as much as you want and keep chasing 20-0.</p>
         <button class="primary start-button" type="button" data-act="start" ${state.busy ? 'disabled' : ''}>${state.busy ? 'Shuffling the reel' : 'Start the draft'}</button>
       </section>`;
     if (state.phase === 'draft' && state.plan && state.busy) return `<section class="stack panel"><h2>Checking the roster</h2><p class="meta">The server is grading the eight picks, the Target Season, and the playoff bosses.</p></section>`;
@@ -148,7 +145,7 @@ if (root) {
         <p>Eight slots: QB, RB, WR, WR/TE, OL Anchor, Front 7, Secondary, Head Coach. Six season spins and two Cowboys bucket spins. One pick per spin. You only see the current reel. Legend seasons are rare, and each one you draft makes the next one rarer.</p>
         <p>Everybody plays the same rules. No loadout and no lifelines. 20-0 means 17-0 and three playoff wins. 10 wins gets you into the gauntlet.</p>
         <p>Triplets chemistry covers Aikman, Emmitt, and Irvin, plus the other Cowboys trios who shared a window. Doomsday stacks the 1970s front and secondary. A Target Season slate sets the regular season. The gauntlet mixes Cowboys heartbreak bosses with all-time greats. Divisional ratings sit in the high 80s. The NFC Championship is tougher. A Super Bowl can be an elite team in the mid 90s. The scouting note after the game tells you the vulnerability or the counter you found.</p>
-        <p>Unlimited runs are free. The daily uses one shared seed for the America/Chicago date. Points and 20-0 wins are checked on the server. Email is the last step after the draft. Adding it makes your run eligible for the weekly leaderboard and prizes. The public board never shows emails.</p>
+        <p>One play style for everybody. Fresh spins every run, no play cap, play as much as you want to try to win. Points and 20-0 wins are checked on the server. Email is the last step after the draft. Adding it makes your run eligible for the weekly leaderboard and prizes. The public board never shows emails.</p>
         <p>Unofficial fan game. Not affiliated with the Dallas Cowboys or the NFL.</p>
       </section>`;
     return '';
@@ -378,7 +375,7 @@ if (root) {
       const cards = state.picks.map((pick) => pick.cardId);
       state.recent = { seasons: [...seasons, ...state.recent.seasons].slice(0, 16), cards: [...cards, ...state.recent.cards].slice(0, 30) };
       localStorage.setItem(RECENT_KEY, JSON.stringify(state.recent));
-      if (state.mode === 'daily' && !body.duplicate) {
+      if (false) {
         const dailyDate = chicagoToday();
         const stored = readJson(STREAK_KEY, {});
         let count = 1;
@@ -466,7 +463,7 @@ if (root) {
     ctx.fillText(path, 64, 980);
     ctx.fillText(`Weak link: ${graded.sim.weakestName}`, 64, 1024);
     if (graded.bestSim) ctx.fillText(`Best possible ${graded.bestSim.wins}-${graded.bestSim.losses}`, 64, 1068);
-    if (state.mode === 'daily') ctx.fillText(`Daily ${dailyNumber(chicagoToday())}`, 64, 1112);
+    
     ctx.fillText(String(graded.sim.injury?.shareLine || graded.sim.note || '').slice(0, 90), 64, 1180);
     ctx.fillStyle = '#ffd34d';
     ctx.font = '700 36px Oswald, sans-serif';
