@@ -2,7 +2,7 @@ import { afterEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CARDS, SLOTS, cardById, fits } from '../lib/howbout20/data.js';
-import { BOSSES, bossDelta, chicagoDate, derivePlan, evaluate, injuryEvent, isBackup, isLegend, resolveRoster, scoreRun, shownReel, simulate, synergy, teamReport, weekKey } from '../lib/howbout20/engine.js';
+import { BOSSES, bossDelta, chicagoDate, derivePlan, evaluate, injuryEvent, isBackup, isLegend, mulberry32, reelView, resolveRoster, scoreRun, shownReel, simulate, synergy, teamReport, weekKey } from '../lib/howbout20/engine.js';
 import { adminExport, issueReel, issueSeed, publicBoard, submitRun } from '../lib/howbout20/http.js';
 import { openPayload } from '../lib/howbout20/sign.js';
 import { resetStore } from '../lib/howbout20/storage.js';
@@ -53,7 +53,7 @@ function greedy(plan) {
   const picks = [];
   for (const spin of plan.spins) {
     if (!open.size) break;
-    const ids = shownReel(plan, spin.index, heldBefore(picks, spin.index));
+    const ids = shownReel(plan, spin.index, heldBefore(picks, spin.index), false, picks);
     let best = null;
     for (const id of ids) {
       const item = cardById(id);
@@ -366,7 +366,7 @@ describe('howbout20-0', { concurrency: false }, () => {
       const open = new Set(SLOTS.map((slot) => slot.id));
       const used = new Set(); const picks = [];
       for (const spin of plan.spins) {
-        const ids = shownReel(plan, spin.index, heldBefore(picks, spin.index), spin.index === 0);
+        const ids = shownReel(plan, spin.index, heldBefore(picks, spin.index), spin.index === 0, picks);
         let best = null;
         for (const id of ids) { const item = cardById(id); if (!item || used.has(item.playerId)) continue; const slot = SLOTS.find((e)=>open.has(e.id)&&fits(item,e.id)); if (slot && (!best || item.rating > best.rating)) best = {id:item.id,slot:slot.id,rating:item.rating,playerId:item.playerId}; }
         if (!best) break;
@@ -378,6 +378,50 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.equal(resolveRoster(plan, actions).ok, true);
     assert.equal(resolveRoster(plan, { ...actions, rerollSpinIndex: 99 }).ok, false);
     assert.notDeepEqual(shownReel(plan, 0, 0, true), shownReel(plan, 0, 0, false));
+  });
+
+  it('never deals a dead end reel, including the Reroll round', () => {
+    // Random drafts, Reroll spent at every possible round position.
+    for (let seed = 0; seed < 160; seed += 1) {
+      const plan = derivePlan(`deadend-${seed}`, 'unlimited');
+      const rerollSpinIndex = seed % 8;
+      const rng = mulberry32(seed * 7919 + 13);
+      const open = new Set(SLOTS.map((slot) => slot.id));
+      const used = new Set();
+      const picks = [];
+      for (const spin of plan.spins) {
+        const ids = shownReel(plan, spin.index, heldBefore(picks, spin.index), spin.index === rerollSpinIndex, picks);
+        const eligible = ids.map((id) => cardById(id)).filter((item) => item && !used.has(item.playerId) && item.slots.some((slot) => open.has(slot)));
+        assert.ok(eligible.length >= 1, `seed ${seed} round ${spin.index + 1} open ${[...open].join(',')} dealt no eligible card`);
+        const item = eligible[Math.floor(rng() * eligible.length)];
+        const slots = item.slots.filter((slot) => open.has(slot));
+        const slot = slots[Math.floor(rng() * slots.length)];
+        picks.push({ spinIndex: spin.index, cardId: item.id, slot });
+        open.delete(slot);
+        used.add(item.playerId);
+      }
+      assert.equal(picks.length, 8);
+      assert.equal(resolveRoster(plan, { picks, rerollSpinIndex }).ok, true, `seed ${seed} roster did not verify`);
+    }
+  });
+
+  it('deals an eligible card for every possible set of open slots', () => {
+    const plan = derivePlan('deadend-subsets', 'unlimited');
+    for (let mask = 1; mask < 256; mask += 1) {
+      const open = SLOTS.filter((slot, index) => mask & (1 << index)).map((slot) => slot.id);
+      const filled = SLOTS.filter((slot) => !open.includes(slot.id));
+      const used = new Set();
+      const picks = filled.map((slot, index) => {
+        const item = CARDS.find((entry) => fits(entry, slot.id) && !used.has(entry.playerId));
+        used.add(item.playerId);
+        return { spinIndex: index, cardId: item.id, slot: slot.id };
+      });
+      for (const rerolled of [false, true]) {
+        const reel = reelView(plan, 7, 0, rerolled, picks);
+        const eligible = reel.cardIds.map((id) => cardById(id)).filter((item) => item && !used.has(item.playerId) && item.slots.some((slot) => open.includes(slot)));
+        assert.ok(eligible.length >= 1, `open ${open.join(',')} rerolled ${rerolled} dealt no eligible card`);
+      }
+    }
   });
 
   it('can crown a champion without 20-0 and pays far more for legendary difficulty', () => {
