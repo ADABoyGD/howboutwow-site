@@ -61,4 +61,4 @@
 @media(max-width:420px){.game .rule-strip{grid-template-columns:1fr 1fr}.game-brand{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.game .banner.spin{animation:none}}
 
-.game .stars{color:var(--gold);letter-spacing:.08em;font-size:1rem}
+.game .stars{color:var(--gold);letter-spacing:.12em;font-size:1.4rem;line-height:1.15;font-weight:700}
