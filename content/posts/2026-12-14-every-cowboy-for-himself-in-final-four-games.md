@@ -1,6 +1,7 @@
 ---
 title: "Every Cowboy for Himself in the Final Four Games"
 date: "2026-12-14"
+published: "2026-12-14T09:45:40-06:00"
 author: "HBW Staff"
 category: "news"
 summary: "Joseph Hoyt reports the message inside the Cowboys locker room is blunt. Four games are guaranteed, and everybody is interviewing for this team and 31 others."
