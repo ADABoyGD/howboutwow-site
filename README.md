@@ -612,7 +612,7 @@ These decisions supersede earlier open questions and Wix-only hosting notes in S
 - Match the existing repo's framework, styling, Cowboys navy/silver aesthetic, and navigation so `/howbout20-0` (or the repo's cleanest route structure) feels native to howboutwow.com.
 
 ### 11.2 Same rules for everybody (updated Dec 14, 2026)
-No pre-game loadout and no lifelines. Every player gets 8 spins, 6 season spins and 2 Cowboys bucket spins, and makes exactly 1 pick from each spin to fill the 8 roster slots. Legend rarity, the injury roll, Target Season slates, chemistry, and the playoff bosses apply the same way to every run.
+No pre-game loadout and no lifelines. Every player gets 8 rounds, 6 season rounds and 2 Cowboys bucket rounds, and makes exactly 1 pick from each round to fill the 8 roster slots. Legend rarity, the injury roll, Target Season slates, chemistry, and the playoff bosses apply the same way to every run.
 
 ### 11.3 Target Season & Playoff Boss Matchup Vulnerabilities
 - Every run drops the player's drafted squad into a specific **Target Season Slate** (e.g., 1978 Ground-and-Pound, 1995 Balanced Dynasty, 2007 Pass-Rush Gauntlet, 2014 Air Raid, 2023 Modern Shootout) plus the 3-game **Heartbreak Playoff Boss Gauntlet** (Divisional, NFC Championship, Super Bowl).
@@ -654,7 +654,7 @@ Heartbreak bosses that stay: 2007 Giants (Divisional 88), 2014 Packers (Division
 
 A legend season is a card whose tier is Legend. The book has no Hall of Fame field. Pro Bowl and All-Pro honors are missing on famous peak years (1995 Emmitt Smith has an empty honors list), so those honors cannot define the pool. Tier Legend is the tag that already marks the peak seasons. Ring of Honor is a separate bucket: a Ring of Honor player in a quiet year is not a legend season.
 
-Each reel keeps a real option at every position in that pool (a non-legend at that spot, plus a second player when the pool has one) so the draft can finish. One extra card is a legend with probability 0.42 when the roster has no legend yet. A position whose only cards are legends can also show one at that same probability. Each legend already drafted halves that probability. Nothing rejects a fourth or a sixth legend. Trap seasons stay in the pool, including 1989 Irvin. The browser asks the server for the current reel only. Future spins are not in the seed payload.
+Each reel keeps a real option at every position in that pool (a non-legend at that spot, plus a second player when the pool has one) so the draft can finish. One extra card is a legend with probability 0.42 when the roster has no legend yet. A position whose only cards are legends can also show one at that same probability. Each legend already drafted halves that probability. Nothing rejects a fourth or a sixth legend. Trap seasons stay in the pool, including 1989 Irvin. The browser asks the server for the current reel only. Future rounds are not in the seed payload.
 
 
 ## 14. No-loadout calibration (Dec 14, 2026)
