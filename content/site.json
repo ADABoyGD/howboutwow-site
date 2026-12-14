@@ -2,6 +2,7 @@
   "name": "How Bout Wow",
   "tagline": "Dallas Cowboys talk with Dawson & Newbear. Every day.",
   "url": "https://www.howboutwow.com",
+  "voice_agent": { "name": "Hoss", "agent_id": "agent_2201m9sg3f4sfwztnz663edqkq6y" },
   "youtube": {
     "channel_id": "UClCkTxJP02PT3p3k-u56Lkw",
     "handle": "@HowBoutWow",

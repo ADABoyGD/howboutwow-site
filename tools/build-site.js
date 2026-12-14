@@ -100,6 +100,11 @@ const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's 
   [...items, ...items].map((h, i) => `<a href="${esc(h.link || '/headlines/')}"${i >= items.length ? ' aria-hidden="true" tabindex="-1"' : ''}><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
 }</div></div>` : '';
 
+// Hoss, the voice agent (ElevenLabs). Set voice_agent.agent_id in content/site.json; remove it to turn Hoss off.
+const voiceAgent = site.voice_agent?.agent_id
+  ? `\n<elevenlabs-convai agent-id="${esc(site.voice_agent.agent_id)}"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>`
+  : '';
+
 function page({ title, desc, path, body, og, bodyClass = '' }) {
   const full = title ? `${title} | How Bout Wow` : 'How Bout Wow | Dallas Cowboys talk with Dawson & Newbear';
   const url = site.url + path;
@@ -141,7 +146,7 @@ ${ticker([{tag:'RSS',title:'Podcast RSS',link:site.podcast?.rss||'/feed.xml'},{t
   </div>
   <p class="fine">© ${new Date().getFullYear()} How Bout Wow. Independent fan show, not affiliated with the Dallas Cowboys or the NFL.</p>
 </footer>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script src="/js/site.js" defer></script>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script src="/js/site.js" defer></script>${voiceAgent}
 </body></html>`;
 }
 
@@ -255,6 +260,19 @@ write('404.html', page({ title: 'Not found', path: '/404', body: `<header class=
 // ---------- feeds and data ----------
 mkdirSync(join(OUT, 'data'), { recursive: true });
 writeFileSync(join(OUT, 'data/videos.json'), JSON.stringify({ ...videos, built: new Date().toISOString() }));
+// Live brief for Hoss, the voice agent: the newest headlines, posts and episodes in one small file.
+const plain = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;|&lsquo;/g, "'").replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/\s+/g, ' ').trim();
+writeFileSync(join(OUT, 'data/wow-brief.json'), JSON.stringify({
+  built: new Date().toISOString(),
+  note: 'How Bout Wow site feed. Newest first. Headlines are from the most recent headlines day.',
+  headlines_date: headlineDays[0]?.date || null,
+  headlines: headlines.slice(0, 8).map(h => ({ title: h.title, blurb: h.blurb || '', tag: h.tag || '' })),
+  posts: posts.slice(0, 10).map((p, i) => ({
+    title: p.title, date: p.date, author: p.author || '', summary: p.summary || '', url: `${site.url}/blog/${p.slug}/`,
+    ...(i < 6 ? { gist: plain(p.html).slice(0, 1500) } : {}),
+  })),
+  episodes: videos.episodes.slice(0, 8).map(v => ({ title: v.title, published: v.published || '', url: `https://www.youtube.com/watch?v=${v.id}` })),
+}));
 const rfc = d => new Date(d.length === 10 ? d + 'T12:00:00Z' : d).toUTCString();
 writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>How Bout Wow</title><link>${site.url}</link><description>${esc(site.tagline)}</description>
