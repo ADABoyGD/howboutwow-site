@@ -121,11 +121,11 @@ if (root) {
         <p class="kicker">Same rules for everybody</p>
         <h2>Draft 8. Chase 20-0.</h2>
         <div class="rule-strip" aria-label="Game rules">
-          <span><strong>8</strong> spins</span><span><strong>1</strong> pick each</span><span><strong>1966-2025</strong> Cowboys</span><span><strong>1</strong> Reroll</span><span><strong>3</strong> playoff wins for 20-0</span>
+          <span><strong>8</strong> rounds</span><span><strong>1</strong> pick each</span><span><strong>1966-2025</strong> Cowboys</span><span><strong>1</strong> Reroll</span><span><strong>3</strong> playoff wins for 20-0</span>
         </div>
         <p class="start-copy">Draft 8 Cowboys, simulate the season, faceoff with legendary playoff opponents and see if you can return this franchise to glory.</p>
         <p class="meta">Play first. Email is the last step, after the draft, and it makes your run eligible for the weekly leaderboard and prizes.</p>
-        <p class="meta">Fresh spins every run. Play as much as you want and keep chasing 20-0.</p>
+        <p class="meta">Fresh rounds every run. Play as much as you want and keep chasing 20-0.</p>
         <button class="primary start-button" type="button" data-act="start" ${state.busy ? 'disabled' : ''}>${state.busy ? 'Shuffling the reel' : 'Start the draft'}</button>
       </section>`;
     if (state.phase === 'draft' && state.plan && state.busy) return `<section class="stack panel"><h2>Checking the roster</h2><p class="meta">The server is grading the eight picks, the Target Season, and the playoff bosses.</p></section>`;
@@ -146,10 +146,10 @@ if (root) {
     if (state.phase === 'rules') return `
       <section class="rules stack panel">
         <h2>Rules</h2>
-        <p>Eight slots: QB, RB, WR, WR/TE, OL Anchor, Front 7, Secondary, Head Coach. Six season spins and two Cowboys bucket spins. One pick per spin, plus one Reroll for the whole run. You only see the current reel. Legend seasons are uncommon, and each one you draft makes the next one rarer.</p>
+        <p>Eight slots: QB, RB, WR, WR/TE, OL Anchor, Front 7, Secondary, Head Coach. Six season rounds and two Cowboys bucket rounds. One pick per round, plus one Reroll for the whole run. You only see the current reel. Legend seasons are uncommon, and each one you draft makes the next one rarer.</p>
         <p>Everybody plays the same rules, including the one Reroll. 20-0 means 17-0 and three playoff wins. 10 wins gets you into the playoffs. 14 wins earns a bye. You can win the Super Bowl without going 20-0.</p>
         <p>Playoff opponents are simulated fresh every run. Weak historic teams show up most in the Wild Card round, less in the Divisional round, and rarely in the conference title game or Super Bowl. Beating tougher teams earns more leaderboard points. A 20-0 run against legendary opponents is worth far more than a soft path.</p>
-        <p>One play style for everybody. Fresh spins every run, no play cap, play as much as you want to try to win. Points and 20-0 wins are checked on the server. Email is the last step after the draft. Adding it makes your run eligible for the weekly leaderboard and prizes. The public board never shows emails.</p>
+        <p>One play style for everybody. Fresh rounds every run, no play cap, play as much as you want to try to win. Points and 20-0 wins are checked on the server. Email is the last step after the draft. Adding it makes your run eligible for the weekly leaderboard and prizes. The public board never shows emails.</p>
         <p>Unofficial fan game. Not affiliated with the Dallas Cowboys or the NFL.</p>
       </section>`;
     return '';
@@ -163,7 +163,7 @@ if (root) {
       <section class="board">
         <div class="stack">
           <button class="${state.spinning ? 'banner spin' : 'banner'}" type="button" data-act="skip">
-            <div class="tier">Spin ${state.spinIndex + 1} of ${state.plan.spinCount || 8} · ${esc(slate?.name || 'Target Season')}</div>
+            <div class="tier">Round ${state.spinIndex + 1} of ${state.plan.spinCount || 8} · ${esc(slate?.name || 'Target Season')}</div>
             <h2>${esc(poolLabel())}</h2>
             <p class="meta">${esc(slate?.blurb || '')} Tap to skip the reel. ${pool.length} cards fit an open slot.</p>
           </button>
@@ -216,7 +216,7 @@ if (root) {
       ? `<ul class="boss-list">${sim.bosses.map((boss) => `<li>${esc(boss.round)}: ${boss.win ? 'Beat' : 'Lost to'} the ${esc(boss.name)}, ${esc(boss.cowboysScore)}-${esc(boss.opponentScore)}.</li>`).join('')}</ul>`
       : '<p>Missed the playoffs.</p>';
     const dots = (sim.games || []).map((game) => `<li class="${game.win ? 'win' : 'loss'}"></li>`).join('');
-    const best = graded.bestSim ? `<p>Best possible from these spins: ${esc(graded.bestSim.wins)}-${esc(graded.bestSim.losses)}, ${esc(graded.bestSim.tier)}.${esc(bestGap(graded))}</p>` : '';
+    const best = graded.bestSim ? `<p>Best possible from these rounds: ${esc(graded.bestSim.wins)}-${esc(graded.bestSim.losses)}, ${esc(graded.bestSim.tier)}.${esc(bestGap(graded))}</p>` : '';
     return `
       <section class="stack">
         <p class="kicker">${esc(slate?.name || 'Target Season')}</p>
