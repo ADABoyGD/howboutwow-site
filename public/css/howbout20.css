@@ -15,7 +15,7 @@
 .game .panel{background:linear-gradient(180deg,rgba(16,42,82,.78),rgba(7,18,38,.9));border:1px solid #26406b;border-left:4px solid var(--blue);border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 18px 44px rgba(0,0,0,.32)}
 .game .start-panel{max-width:900px;margin:0 auto}
 .game .start-copy{color:var(--silver);font-size:1.08rem;max-width:72ch;margin:0}
-.game .rule-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.game .rule-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .game .rule-strip span{display:grid;gap:2px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(5,12,24,.55);color:var(--muted);font:600 .9rem var(--display);text-transform:uppercase;letter-spacing:.05em;text-align:center}
 .game .rule-strip strong{color:var(--gold);font-size:1.45rem;line-height:1}
 .game .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -60,3 +60,5 @@
 @media(max-width:640px){.game-top{flex-direction:column;align-items:stretch}.game .mode-grid,.game .rule-strip{grid-template-columns:1fr 1fr}.game .slot-grid{grid-template-columns:1fr}.game .start-button{justify-self:stretch}}
 @media(max-width:420px){.game .rule-strip{grid-template-columns:1fr 1fr}.game-brand{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.game .banner.spin{animation:none}}
+
+.game .stars{color:var(--gold);letter-spacing:.08em;font-size:1rem}
