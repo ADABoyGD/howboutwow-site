@@ -129,7 +129,7 @@ ${howardPanel('hp-dock-input')}
 </div></div>` : '';
 const howardScript = HOWARD_ID ? '<script src="/js/howard.js" defer></script>' : '';
 
-function page({ title, desc, path, body, og, bodyClass = '', extraHead = '', fine, voice = false }) {
+function page({ title, desc, path, body, og, icon, bodyClass = '', extraHead = '', fine, voice = false }) {
   const full = title ? `${title} | How Bout Wow` : 'How Bout Wow | Dallas Cowboys talk with Dawson & Newbear';
   const url = site.url + path;
   return `<!doctype html>
@@ -141,7 +141,7 @@ function page({ title, desc, path, body, og, bodyClass = '', extraHead = '', fin
 <meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc || site.tagline)}">
 <meta property="og:image" content="${esc(og || (latest ? `https://i.ytimg.com/vi/${latest.id}/maxresdefault.jpg` : site.hero_image))}">
 <meta property="og:url" content="${esc(url)}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${esc(site.logo)}">
+<link rel="icon" href="${esc(icon || site.logo)}">
 <link rel="alternate" type="application/rss+xml" title="How Bout Wow" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -208,6 +208,10 @@ write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', body: `
     <ul class="heads">${news.slice(0,5).map(h=>`<li><span class="tag">News</span><a href="/blog/${h.slug}/"><strong>${esc(h.title)}</strong></a><p>${esc((h.summary||'').slice(0,90))}</p></li>`).join('')}</ul>
     <p><a class="btn" href="/news/">All news</a></p></div>
 </section>
+<section class="band game-band"><a class="game-promo" href="/howbout20-0/" aria-label="Play HOWBOUT 20-0">
+  <img src="/img/howbout20-logo.webp?v=official1" alt="HOWBOUT 20-0 official logo" width="240" height="240" loading="lazy">
+  <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Draft 8 Cowboys. Chase 20-0.</strong><span>Simulate the season, faceoff with legendary playoff opponents and see if you can return this franchise to glory.</span><span class="btn">Start the draft</span></span>
+</a></section>
 ${section('cards-band', "Newbear's Den", `<ul class="cards">${posts.filter(p=>/newbear/i.test(p.author||'')).slice(0,6).map(postCard).join('')}</ul>`, ['/features/', 'All features'])}
 ${top10.length ? `<section class="band"><aside class="top10-box" aria-label="Cowboys Twitter Top 10"><div class="top10-head"><h2>Cowboys Twitter Live Top 10</h2></div><div class="top10-scroll"><ol class="top10-list">${top10.map(t=>`<li><span class="top10-rank">${t.rank}</span>${tweetEmbed(t.url,t.text)}<div class="top10-meta">@${esc(t.handle)} · ${t.engagement} engagement</div></li>`).join('')}</ol></div></aside></section>` : ''}
 ${section('listen-band','Listen to the podcast',`<p><a class="btn" href="${esc(site.podcast?.spotify||'#')}" target="_blank" rel="noopener">Spotify</a> <a class="btn ghost" href="${esc(site.podcast?.rss||'/feed.xml')}">RSS Feed</a></p>`)}
@@ -272,11 +276,12 @@ write('howbout20-0/index.html', page({
   path: '/howbout20-0/',
   desc: 'Cowboys-only 20-0 roster game. Draft 8 slots, chase a perfect season, and hit the weekly board.',
   bodyClass: 'howbout20',
-  og: 'https://howboutwow.com/img/howbout20-logo.png',
-  extraHead: '<link rel="stylesheet" href="/css/howbout20.css?v=6">',
+  og: 'https://howboutwow.com/img/howbout20-logo.png?v=official1',
+  icon: '/img/howbout20-logo.png?v=official1',
+  extraHead: '<link rel="stylesheet" href="/css/howbout20.css?v=7">',
   fine: `© ${new Date().getFullYear()} How Bout Wow. howbout20-0 is an unofficial fan game, not affiliated with the Dallas Cowboys or the NFL.`,
   body: `<div id="howbout20" class="game" data-cards="/data/howbout20/cards.json"><p class="meta">Loading the 1966 to 2025 card book...</p></div>
-<script type="module" src="/js/howbout20.js?v=13"></script>`,
+<script type="module" src="/js/howbout20.js?v=14"></script>`,
 }));
 
 write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet Gavin Dawson and Newbear Lesniewski.', body: `
