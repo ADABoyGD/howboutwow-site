@@ -1,6 +1,7 @@
 ---
 title: "Joe Milton Benched After His Big Game Against the Cowboys"
 date: "2026-12-14"
+published: "2026-12-14T10:52:22-06:00"
 author: "HBW Staff"
 category: "news"
 summary: "Todd Archer reports former Cowboy Joe Milton threw for 331 yards against Dallas, then lost twice and got benched."
