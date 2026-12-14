@@ -121,7 +121,7 @@ if (root) {
         <p class="kicker">Same rules for everybody</p>
         <h2>Draft 8. Chase 20-0.</h2>
         <div class="rule-strip" aria-label="Game rules">
-          <span><strong>8</strong> rounds</span><span><strong>1</strong> pick each</span><span><strong>1966-2025</strong> Cowboys</span><span><strong>1</strong> Reroll</span><span><strong>3</strong> playoff wins for 20-0</span>
+          <span><strong>8</strong> rounds</span><span><strong>1966-2025</strong> Cowboys</span><span><strong>1</strong> Reroll</span><span><strong>3</strong> playoff wins for 20-0</span>
         </div>
         <p class="start-copy">Draft 8 Cowboys, simulate the season, faceoff with legendary playoff opponents and see if you can return this franchise to glory.</p>
         <p class="meta">Play first. Email is the last step, after the draft, and it makes your run eligible for the weekly leaderboard and prizes.</p>
@@ -165,7 +165,7 @@ if (root) {
           <button class="${state.spinning ? 'banner spin' : 'banner'}" type="button" data-act="skip">
             <div class="tier">Round ${state.spinIndex + 1} of ${state.plan.spinCount || 8} · ${esc(slate?.name || 'Target Season')}</div>
             <h2>${esc(poolLabel())}</h2>
-            <p class="meta">${esc(slate?.blurb || '')} Tap to skip the reel. ${pool.length} cards fit an open slot.</p>
+            <p class="meta">${esc(slate?.blurb || '')} Tap to skip the reel. ${pool.length} cards fit an open slot.${state.reel?.rescued ? ' Fresh reel: the last one had nobody who fit. This one is free and does not use your Reroll.' : ''}</p>
           </button>
           <div class="player-list">
             ${pool.map((item) => `
