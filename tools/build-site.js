@@ -105,7 +105,18 @@ const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's 
 // The home page gets it as a small corner window; /howbouthoward/ shows it big on the page.
 const HOWARD_ID = site.voice_agent?.agent_id || '';
 const MIC_SVG = '<svg class="hp-mic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>';
+// Howard's 20 expressions. Drop Muse's art into public/howbouthoward/art/expressions/ named like neutral.png
+// (any of .png, .webp, .gif, .jpg, .mp4, .webm). The panel swaps faces with what Howard is doing; a missing face shows a placeholder.
+// The Muse prompts for these are in agent/muse-howard-expressions.md.
+const HOWARD_FACES = ['neutral', 'hello', 'listening', 'thinking', 'talking', 'talking-2', 'storytelling', 'pointing', 'excited', 'touchdown',
+  'laughing', 'shocked', 'skeptical', 'disappointed', 'proud', 'serious', 'wink', 'cheering', 'confused', 'goodbye'];
+const howardFaceFiles = Object.fromEntries(HOWARD_FACES.flatMap(n => {
+  const ext = ['webp', 'png', 'gif', 'jpg', 'mp4', 'webm'].find(e => existsSync(join(OUT, `howbouthoward/art/expressions/${n}.${e}`)));
+  return ext ? [[n, `/howbouthoward/art/expressions/${n}.${ext}`]] : [];
+}));
+const howardFace = `<div class="hp-face" data-faces="${esc(JSON.stringify(howardFaceFiles))}" aria-hidden="true"><span class="hp-face-ph">${MIC_SVG}<span class="hp-face-name">neutral</span></span></div>`;
 const howardPanel = (id, big = false) => HOWARD_ID ? `<section class="howard-panel${big ? ' hp-big' : ''}" data-howard data-agent="${esc(HOWARD_ID)}" data-state="idle" aria-label="Talk to Howard">
+${howardFace}
 <button class="hp-talk" type="button" aria-pressed="false">${MIC_SVG}<span class="hp-talk-label">Talk to Howard</span></button>
 <p class="hp-status" role="status" aria-live="polite">Tap the button, allow your microphone, and start talking.</p>
 <ol class="hp-log" hidden></ol>

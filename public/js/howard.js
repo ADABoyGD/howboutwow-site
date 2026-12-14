@@ -25,6 +25,72 @@
     nomic: 'No microphone found. Type to Howard below.',
     failed: 'Howard could not get on the line. Try again in a minute, or type below.',
   };
+  // Which face Howard shows for each state, and the faces he moves between while he talks.
+  const FACE_FOR = { idle: 'neutral', connecting: 'hello', listening: 'listening', typing: 'listening', thinking: 'thinking', ended: 'goodbye', error: 'confused' };
+  const TALKING = ['talking', 'talking-2', 'storytelling', 'pointing'];
+  // A word in Howard's own line can bring up a matching reaction for a few seconds.
+  const REACT = [
+    [/touchdown|\btd\b|in the end zone/i, 'touchdown'],
+    [/\bha(ha)+\b|\blaugh/i, 'laughing'],
+    [/unbelievable|incredible|can you believe|my goodness|stunning/i, 'shocked'],
+    [/super bowl|champion|dynasty|hall of fame|legend/i, 'proud'],
+    [/how ?bout (them|those) cowboys|let'?s go|what a (win|play|game)/i, 'cheering'],
+    [/\bwin\b|victory|huge|massive|big play/i, 'excited'],
+    [/interception|fumble|heartbreak|tough loss|lost to|ugly/i, 'disappointed'],
+    [/injur|torn|surgery|out for the season/i, 'serious'],
+    [/between you and me|just kidding|off the record/i, 'wink'],
+    [/come on now|i doubt|not so fast|really\?/i, 'skeptical'],
+  ];
+  function faceController(box) {
+    if (!box) return { state() {}, react() {} };
+    let files = {};
+    try { files = JSON.parse(box.dataset.faces || '{}'); } catch (e) { /* no art yet */ }
+    const ph = box.querySelector('.hp-face-ph'), phName = box.querySelector('.hp-face-name');
+    const made = {};
+    let current = null, cycle = null, reactUntil = 0, talkIdx = 0;
+    const show = name => {
+      const file = files[name] || files.neutral;
+      box.dataset.face = name;
+      if (phName) phName.textContent = name.replace('-', ' ');
+      if (!file) { Object.values(made).forEach(el => el.hidden = true); ph.hidden = false; return; }
+      if (current === file) return;
+      current = file;
+      if (!made[file]) {
+        const vid = /\.(mp4|webm)$/.test(file);
+        const el = document.createElement(vid ? 'video' : 'img');
+        el.src = file; el.alt = ''; el.className = 'hp-face-art';
+        if (vid) { el.muted = true; el.loop = true; el.autoplay = true; el.playsInline = true; }
+        box.append(el); made[file] = el;
+      }
+      Object.entries(made).forEach(([f, el]) => { el.hidden = f !== file; if (f === file && el.play) el.play().catch(() => {}); });
+      ph.hidden = true;
+    };
+    const stopCycle = () => { clearInterval(cycle); cycle = null; };
+    return {
+      state(st) {
+        if (st === 'speaking') {
+          if (!cycle) {
+            if (Date.now() > reactUntil) show(TALKING[talkIdx++ % TALKING.length]);
+            cycle = setInterval(() => { if (Date.now() > reactUntil) show(TALKING[talkIdx++ % TALKING.length]); }, 2600);
+          }
+          return;
+        }
+        stopCycle();
+        if (Date.now() > reactUntil) show(FACE_FOR[st] || 'neutral');
+      },
+      react(text) {
+        const hit = REACT.find(([re]) => re.test(text));
+        if (!hit) return;
+        reactUntil = Date.now() + 3500;
+        show(hit[1]);
+        setTimeout(() => {
+          if (cycle || Date.now() < reactUntil) return;
+          show(FACE_FOR[box.closest('[data-state]').dataset.state] || 'neutral');
+        }, 3600);
+      },
+    };
+  }
+
   const BUTTON = { idle: 'Talk to Howard', connecting: 'Connecting...', voice: 'Hang up', text: 'End chat' };
 
   function setup(panel) {
@@ -35,10 +101,12 @@
     const log = panel.querySelector('.hp-log');
     const form = panel.querySelector('.hp-type');
     const input = form.querySelector('input');
+    const face = faceController(panel.querySelector('.hp-face'));
     let session = null, kind = null, starting = false, seen = new Set(), typed = new Set(), pending = [], mode = 'listening';
 
     const show = (state, msg) => {
       panel.dataset.state = state;
+      face.state(state);
       status.textContent = msg || TEXT[state] || '';
       label.textContent = state === 'connecting' ? BUTTON.connecting : session ? BUTTON[kind] : BUTTON.idle;
       talk.setAttribute('aria-pressed', session ? 'true' : 'false');
@@ -89,6 +157,7 @@
             if (fromYou && typed.delete(m.message.trim())) return; // typed lines are already shown
             add(fromYou ? 'you' : 'howard', m.message);
             if (!fromYou && kind === 'text') show('typing');
+            if (!fromYou) face.react(m.message);
           },
           onDisconnect: () => { session = null; kind = null; show('ended'); },
           onError: () => { if (!session) show('error', TEXT.failed); },
