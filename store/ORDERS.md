@@ -10,7 +10,7 @@ Payment state and fulfillment state are separate on every order.
 1. `POST /api/checkout` and `GET /buy/<sku>` create the Stripe Checkout session (US shipping address and phone number collected).
 2. Stripe calls `POST /api/stripe-webhook` (signature-verified, idempotent). Handled: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`, `invoice.paid` (subscription renewals). On failure the event claim is released and a 5xx is returned so Stripe retries.
 3. New orders get a number from a Redis counter: `ST-1001`, `ST-1002`, … (prefix from `ORDER_PREFIX`) The ledger fields are subtotal, discount, shipping, tax, total, Stripe fee and net (from the balance transaction, best effort), and refunds.
-4. When paid: a customer thank-you email is queued (and a 3PL email for any `warehouse` lines, if you use one); Printify lines are submitted to Printify as an order (`send_to_production: false`, so the owner approves it in Printify).
+4. When paid: a customer thank-you email is queued (and a 3PL email for any `warehouse` lines, if you use one); Printify lines are submitted to Printify as an order and sent directly to production (`send_to_production: true`, owner-authorized; Printify charges apply).
 5. Warehouse only: the 3PL email has a signed one-time link `/store/ship/<order id>?t=<HMAC>`; the form takes carrier + tracking number, marks the warehouse lines shipped and emails the customer the tracking link.
 6. `POST /api/printify-webhook` (topic `order:shipment:created`) marks Printify lines shipped and emails the customer.
 7. `/store/confirmation` shows the order number, items and total once the webhook has recorded the order.

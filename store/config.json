@@ -61,7 +61,7 @@
       "adapter": "printify",
       "token_env": "PRINTIFY_TOKEN",
       "shop_id_env": "PRINTIFY_SHOP_ID",
-      "send_to_production": false
+      "send_to_production": true
     },
     "warehouse": {
       "adapter": "manual"
