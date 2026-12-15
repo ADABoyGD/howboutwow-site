@@ -24,6 +24,9 @@ const fmtDate = d => {
   return isNaN(t) ? '' : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' });
 };
 const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const absUrl = u => !u ? u : /^https?:\/\//.test(u) ? u : site.url.replace(/\/$/, '') + (u.startsWith('/') ? u : '/' + u);
+const brandOg = site.og_image ? absUrl(site.og_image) : 'https://howboutwow.com/img/hbw-og.png';
+const postOg = p => absUrl(p.og_image || p.image || (p.category === 'episode' && p.video ? `https://i.ytimg.com/vi/${p.video}/maxresdefault.jpg` : brandOg));
 const write = (path, html) => { const f = join(OUT, path); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); };
 
 function frontmatter(text) {
@@ -133,6 +136,7 @@ const howardScript = HOWARD_ID ? '<script src="/js/howard.js" defer></script>' :
 function page({ title, desc, path, body, og, icon, bodyClass = '', extraHead = '', fine, voice = false }) {
   const full = title ? `${title} | How Bout Wow` : 'How Bout Wow | Dallas Cowboys talk with Dawson & Newbear';
   const url = site.url + path;
+  const ogImage = absUrl(og || brandOg);
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -140,8 +144,8 @@ function page({ title, desc, path, body, og, icon, bodyClass = '', extraHead = '
 <meta name="description" content="${esc(desc || site.tagline)}">
 <link rel="canonical" href="${esc(url)}">
 <meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc || site.tagline)}">
-<meta property="og:image" content="${esc(og || (latest ? `https://i.ytimg.com/vi/${latest.id}/maxresdefault.jpg` : site.hero_image))}">
-<meta property="og:url" content="${esc(url)}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${esc(ogImage)}"><meta property="og:image:alt" content="How Bout Wow">
+<meta property="og:url" content="${esc(url)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${esc(ogImage)}">
 <link rel="icon" href="${esc(icon || site.logo)}">
 <link rel="alternate" type="application/rss+xml" title="How Bout Wow" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -183,7 +187,7 @@ const player = (v, { big = false, start, end } = {}) => {
 };
 const wallTile = v => `<li class="tile">${player(v)}<p class="tile-title">${esc(v.title)}</p><p class="tile-date">${esc(fmtDate(v.published || ''))}</p></li>`;
 const postCard = p => `<li class="card"><a href="/blog/${p.slug}/">
-  ${p.video ? `<img src="${thumb(p.video)}" alt="" loading="lazy" width="480" height="360">` : p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : `<span class="card-mark" aria-hidden="true">WOW</span>`}
+  ${(p.og_image || p.image) ? `<img src="${esc(absUrl(p.og_image || p.image))}" alt="" loading="lazy">` : p.category === 'episode' && p.video ? `<img src="${thumb(p.video)}" alt="" loading="lazy" width="480" height="360">` : `<span class="card-mark" aria-hidden="true">WOW</span>`}
   <span class="card-cat">${p.category === 'episode' ? 'Episode' : p.category === 'feature' ? 'Feature' : 'News'}</span>
   <span class="card-title">${esc(p.title)}</span>
   <span class="card-meta">${esc(p.author)} · ${esc(fmtDate(p.date))}</span></a></li>`;
@@ -199,7 +203,7 @@ const wallJson = `<script type="application/json" id="wall-seed">${JSON.stringif
 rmSync(join(OUT, 'blog'), { recursive: true, force: true });
 const ep = posts.filter(p => p.category === 'episode'), news = posts.filter(p => p.category === 'news'), features = posts.filter(p => p.category === 'feature');
 
-write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', body: `
+write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', og: latest ? `https://i.ytimg.com/vi/${latest.id}/maxresdefault.jpg` : brandOg, body: `
 <section class="stadium">
   <div class="jumbotron"><div class="bezel"><p class="live"><span></span> Newest episode</p>
     ${latest ? player(latest, { big: true }) : ''}
@@ -240,7 +244,7 @@ listPage('/blog/', 'The Blog', 'Everything', 'Every post on How Bout Wow, newest
 for (const p of posts) {
   const idx = posts.indexOf(p);
   const more = posts.filter(x => x !== p && x.category === p.category).slice(0, 3);
-  write(`blog/${p.slug}/index.html`, page({ title: p.title, path: `/blog/${p.slug}/`, desc: p.summary, og: p.video ? `https://i.ytimg.com/vi/${p.video}/maxresdefault.jpg` : p.image, body: `
+  write(`blog/${p.slug}/index.html`, page({ title: p.title, path: `/blog/${p.slug}/`, desc: p.summary, og: postOg(p), body: `
 <article class="post">
   <header><p class="kicker">${p.category === 'episode' ? 'Episode recap' : p.category === 'feature' ? 'Feature' : 'News'}</p><h1>${esc(p.title)}</h1>
   <p class="byline">${esc(p.author)} · ${esc(fmtDate(p.date))}</p></header>
