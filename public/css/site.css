@@ -48,16 +48,14 @@ h2 { font-size: clamp(1.4rem, 3vw, 2.1rem); line-height: 1.1; margin: 0; }
   .top nav a.game-nav-logo { position: static; transform: none; width: 36px; height: 36px; padding: 0; margin-right: 8px; flex: 0 0 36px; }
 }
 
-/* LED ribbon board */
-.ribbon { overflow: hidden; background: #000; border-block: 2px solid #1a1a1a; box-shadow: inset 0 0 18px rgba(255,211,77,.18); }
-.ribbon-track { display: inline-flex; gap: 22px; align-items: center; white-space: nowrap; padding: 9px 0; animation: crawl 60s linear infinite;
+/* LED ribbon board: static, aligned to the header content width, no sideways scroll */
+.ribbon { overflow: hidden; margin-inline: clamp(14px, 4vw, 32px); background: #000; border-block: 2px solid #1a1a1a; box-shadow: inset 0 0 18px rgba(255,211,77,.18); }
+.ribbon-track { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; align-items: center; width: 100%; max-width: 100%; padding: 9px 12px;
   background-image: radial-gradient(rgba(0,0,0,.55) 30%, transparent 31%); background-size: 3px 3px; }
-.ribbon:hover .ribbon-track, .ribbon:focus-within .ribbon-track { animation-play-state: paused; }
 .ribbon a { color: var(--led); text-decoration: none; font: 600 1.05rem var(--display); text-transform: uppercase; letter-spacing: .05em; text-shadow: 0 0 8px rgba(255,211,77,.65); }
 .ribbon b { color: #fff; background: #c81e1e; padding: 1px 7px; border-radius: 3px; margin-right: 6px; text-shadow: none; }
 .ribbon .dot { color: var(--blue); }
-@keyframes crawl { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .ribbon-track { animation: none; } .ribbon { overflow-x: auto; } }
+@media (max-width: 560px) { .ribbon-track { gap: 6px 14px; padding-inline: 8px; } .ribbon a { font-size: .95rem; } }
 
 main { max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(14px, 4vw, 32px) 40px; }
 
