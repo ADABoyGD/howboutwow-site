@@ -42,8 +42,8 @@ pastes keys into Vercel, and says go on anything that costs money or goes public
 - **Confirmation** page at `/store/confirmation`.
 - **Order book**: every paid order is saved in Upstash Redis and numbered (`ST-1001`, `ST-1002`, or your own
   prefix). `/store/admin` lists orders, marks them shipped, retries Printify, and exports CSV.
-- **Fulfillment**: Printify lines become Printify orders automatically. They wait as drafts
-  (`send_to_production: false`) until you approve them in Printify, so nothing prints by accident.
+- **Fulfillment**: Printify lines become Printify orders automatically. How Bout Wow sends paid orders
+  directly to production (`send_to_production: true`), as authorized by the owner. Printing incurs Printify charges.
 - **Tracking**: the Printify shipment webhook records tracking and, when emails are on, tells the customer.
 - **Emails** (off until you switch them on): thank-you and shipping emails through Resend.
 - **Email list**: footer signup form, CSV export, signed unsubscribe links.
@@ -180,8 +180,8 @@ Use Stripe test mode keys until the first real launch. Don't complete a live che
 - Never print, echo, commit or paste a secret: Stripe keys, webhook secrets, `ADMIN_TOKEN`, the Printify token,
   the Resend key. Names are fine; values are not.
 - Secrets live only in Vercel env vars. `.env` is git-ignored.
-- The store is owner-approved by design: Printify orders wait as drafts, emails are off until switched on, and the
-  bot asks the owner before anything goes live or costs money (see OPERATOR.md).
+- The owner has authorized automatic Printify production for paid orders. Emails remain off until switched on;
+  other publication and spending decisions still require approval (see OPERATOR.md).
 
 ## Reselling and new stores
 

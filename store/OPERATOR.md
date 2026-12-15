@@ -75,9 +75,10 @@ When you check on the store, report what matters: new orders, Printify drafts wa
 failed payments or webhook errors, anything that broke. Don't invent status; if you couldn't check something,
 say so.
 
-**Sending orders to production.** Paid orders land in Printify as drafts. With the owner's standing okay, send
-them (`POST /shops/{shop}/orders/{id}/send_to_production.json` or the Printify dashboard). Retry failed
-submissions from `/store/admin`.
+**Sending orders to production.** The owner has authorized sending paid How Bout Wow orders directly to
+Printify production. `config.json` sets `send_to_production: true`; the fulfillment adapter creates the order
+and calls `send_to_production.json`. Printify charges apply automatically. Retry failed submissions from
+`/store/admin`, checking Printify first to avoid duplicating an order after an ambiguous failure.
 
 ## Printify reference
 
