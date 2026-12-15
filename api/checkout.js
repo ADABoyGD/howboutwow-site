@@ -1,7 +1,7 @@
 import { loadStore } from '../lib/store.js';
 import { json } from '../lib/http.js';
 import { rateLimit } from '../lib/rate.js';
-import { printifyShippingCents } from '../lib/printify-shipping.js';
+import { printifyShippingOptions, SHIPPING_METHODS } from '../lib/printify-shipping.js';
 
 const DEFAULT_MAX_QTY = 20;
 const MAX_LINES = 50;
@@ -193,16 +193,41 @@ export async function createStripeSession({ lines, config, brand, hint, promo = 
     params.set('allow_promotion_codes', 'true');
   }
 
-  // Merch (fulfiller "printify") is drop shipped and Printify bills us for shipping, so the customer pays Printify's
-  // rate for the merch in the cart (lib/printify-shipping.js). Added on top of any fixed shipping (the free sample's $5).
-  // Botanicals and everything else are unchanged. Shipping is never discounted.
+  // Merch (fulfiller "printify") is drop shipped and Printify bills us for shipping, so the customer chooses
+  // Standard or Economy at Printify's rate for the cart (lib/printify-shipping.js). Any fixed shipping (the free
+  // sample's $5) is added to both options. Botanicals and everything else are unchanged. Shipping is never discounted.
+  // Optional flat-rate override, not set until Gavin's 10 PM switch: config.checkout.shipping_flat =
+  // { standard_cents, economy_cents, free_over_cents } replaces the Printify pass-through amounts (method choice
+  // and fulfillment mapping stay the same) and makes shipping free once the merchandise subtotal reaches
+  // free_over_cents. Leave it unset to charge live Printify rates.
+  let shippingOptions = [];
   if (!subscription) {
-    const merch = await printifyShippingCents(lines, { fetchImpl: printifyFetchImpl });
+    const merch = await printifyShippingOptions(lines, { fetchImpl: printifyFetchImpl });
     if (merch.error) return { error: merch.error, status: 503 };
-    shippingCents += merch.cents;
+    shippingOptions = merch.options;
+    const flat = config.checkout?.shipping_flat;
+    if (shippingOptions.length && flat && Number.isInteger(flat.standard_cents)) {
+      const subtotal = lines.reduce((n, l) => n + (l.variant.price_cents || 0) * l.quantity, 0);
+      const free = Number.isInteger(flat.free_over_cents) && flat.free_over_cents > 0 && subtotal >= flat.free_over_cents;
+      const flatFor = key => key === 'economy' && Number.isInteger(flat.economy_cents) ? flat.economy_cents : flat.standard_cents;
+      shippingOptions = [SHIPPING_METHODS.standard, SHIPPING_METHODS.economy]
+        .map(m => ({ ...m, cents: free ? 0 : flatFor(m.key) }));
+      if (free) shippingCents = 0;
+    }
   }
 
-  if (shippingCents) {
+  if (shippingOptions.length) {
+    shippingOptions.forEach((opt, i) => {
+      const p = `shipping_options[${i}][shipping_rate_data]`;
+      params.set(`${p}[type]`, 'fixed_amount');
+      params.set(`${p}[fixed_amount][amount]`, String(opt.cents + shippingCents));
+      params.set(`${p}[fixed_amount][currency]`, 'usd');
+      params.set(`${p}[display_name]`, opt.label);
+      // Read back from the paid session's shipping rate in lib/orders.js so fulfillment uses the chosen method.
+      params.set(`${p}[metadata][shipping_method]`, opt.key);
+      params.set(`${p}[metadata][printify_shipping_method]`, String(opt.printify_method));
+    });
+  } else if (shippingCents) {
     params.set('shipping_options[0][shipping_rate_data][type]', 'fixed_amount');
     params.set('shipping_options[0][shipping_rate_data][fixed_amount][amount]', String(shippingCents));
     params.set('shipping_options[0][shipping_rate_data][fixed_amount][currency]', 'usd');
