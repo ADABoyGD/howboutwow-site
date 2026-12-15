@@ -21,3 +21,11 @@ Source: Ian Rapoport on X.
 <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><a href="https://x.com/RapSheet/status/2132816383398289685">View the original post on X</a></blockquote>
 
 Original report: https://x.com/RapSheet/status/2132816383398289685
+
+Update: Jaguars coach Liam Coen later called it a "tight timeline" for Lawrence to be ready for Week 15. Coen said, "I know he's going to do everything in his power to get ready to go play this game. And if not, got a lot of confidence in Quinn (Ewers) to be able to step in and help us."
+
+Source: Around The NFL on X.
+
+<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><a href="https://x.com/AroundTheNFL/status/2132886403109523601">View the original post on X</a></blockquote>
+
+Original report: https://x.com/AroundTheNFL/status/2132886403109523601
