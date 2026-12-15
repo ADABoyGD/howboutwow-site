@@ -152,7 +152,7 @@ function page({ title, desc, path, body, og, icon, bodyClass = '', extraHead = '
 <a class="skip" href="#main">Skip to content</a>
 <div class="sky" aria-hidden="true"><span class="beam b1"></span><span class="beam b2"></span><span class="beam b3"></span><span class="beam b4"></span></div>
 <header class="top">
-  <a class="brand" href="/" aria-label="How Bout Wow home"><img src="${esc(site.logo)}" alt="How Bout Wow" width="64" height="64"></a>
+  <a class="brand" href="/" aria-label="How Bout Wow home"><img src="${esc(site.logo)}" alt="How Bout Wow" width="92" height="92"></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav">${NAV.map(([h, t]) => h === '/howbout20-0/' ? `<span class="game-nav"><a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${t}</a><a class="game-nav-logo" href="/howbout20-0/" aria-label="Play HOWBOUT 20-0"><img src="/img/howbout20-logo.webp?v=official1" alt="" width="36" height="36"></a></span>` : `<a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
   <a class="sub" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe</a></nav>
