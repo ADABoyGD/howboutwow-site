@@ -140,6 +140,8 @@ function page({ title, desc, path, body, og, icon, bodyClass = '', extraHead = '
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZVR6LL5JE"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-7ZVR6LL5JE');</script>
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(desc || site.tagline)}">
 <link rel="canonical" href="${esc(url)}">
