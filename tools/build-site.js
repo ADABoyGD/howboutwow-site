@@ -249,7 +249,10 @@ const listPage = (path, title, kicker, intro, list) => write(path.slice(1) + 'in
 <section class="band"><ul class="cards">${list.map(postCard).join('')}</ul></section>` }));
 listPage('/news/', 'News', 'Cowboys News Feed', 'Cowboys news stories only, created through the Twitter workflow. Video is embedded inside each story.', news);
 listPage('/features/', 'Features', 'Long reads', 'The deep dives. Contracts, film, history and the moments in the making.', features);
-listPage('/blog/', 'Blog', 'Show blogs', 'Written blogs from every How Bout Wow show, newest first. Gavin, Newbear, and the long-form episode recap land here after every show.', ep);
+const blogBody = `<header class="page-head"><p class="kicker">Show blogs</p><h1>Blog</h1><p>Written blogs from every How Bout Wow show, newest first. Gavin, Newbear, and the long-form episode recap land here after every show.</p></header>
+<section class="band"><ul class="cards">${ep.map(postCard).join('')}</ul></section>
+${section('heads-band', 'Latest show blogs', `<ol class="heads">${ep.slice(0,12).map(h=>`<li><span class="tag">Episode</span><a href="/blog/${h.slug}/"><strong>${esc(h.title)}</strong></a><p>${esc(h.author)} · ${esc(fmtDate(h.date))}. This blog is a recap of the recent episode of How Bout Wow.</p></li>`).join('')}</ol>`)}`;
+write('blog/index.html', page({ title: 'Blog', path: '/blog/', desc: 'Written blogs from every How Bout Wow show, newest first.', body: blogBody }));
 
 for (const p of posts) {
   const idx = posts.indexOf(p);
@@ -268,9 +271,7 @@ ${more.length ? section('cards-band', 'Keep reading', `<ul class="cards">${more.
 }
 
 // Legacy /headlines/ URL now shows the Blog, per Gavin Dec 16, 2026.
-write('headlines/index.html', page({ title: 'Blog', path: '/headlines/', desc: 'Written blogs from every How Bout Wow show, newest first.', body: `
-<header class="page-head"><p class="kicker">Show blogs</p><h1>Blog</h1><p>Written blogs from every How Bout Wow show, newest first. Gavin, Newbear, and the long-form episode recap land here after every show.</p></header>
-<section class="band"><ul class="cards">${ep.map(postCard).join('')}</ul></section>` }));
+write('headlines/index.html', page({ title: 'Blog', path: '/headlines/', desc: 'Written blogs from every How Bout Wow show, newest first.', body: blogBody }));
 
 write('reels/index.html', page({ title: 'Show Highlights', path: '/reels/', desc: 'The best moments from How Bout Wow episodes.', body: `
 <header class="page-head"><p class="kicker">Clips</p><h1>Show Highlights</h1><p>The hottest takes from each episode. Tap to play the moment.</p></header>
