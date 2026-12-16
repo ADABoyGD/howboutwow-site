@@ -99,7 +99,7 @@ if (!videos.episodes.length) videos.episodes = JSON.parse(read(C('videos.json'))
 const latest = videos.episodes[0];
 
 // ---------- layout ----------
-const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/howbout20-0/', 'HOWBOUT 20-0'], ['/store/', 'Store'], ['/talent/', 'Talent'], ['/howbouthoward/', 'HowBoutHoward']];
+const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/howbout20-0/', 'HOWBOUT 20-0'], ['/player-genie/', 'Player Genie'], ['/store/', 'Store'], ['/talent/', 'Talent'], ['/howbouthoward/', 'HowBoutHoward']];
 const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's headlines"><div class="ribbon-track">${
   items.map(h => `<a href="${esc(h.link || '/headlines/')}"><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
 }</div></div>` : '';
@@ -217,6 +217,9 @@ write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', og: late
   <img src="/img/howbout20-logo.webp?v=official1" alt="HOWBOUT 20-0 official logo" width="240" height="240" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Draft 8 Cowboys. Chase 20-0.</strong><span>Simulate the season, faceoff with legendary playoff opponents and see if you can return this franchise to glory.</span><span class="btn">Start the draft</span></span>
 </a></section>
+<section class="band game-band"><a class="game-promo" href="/player-genie/" aria-label="Play Player Genie">
+  <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Think of a Cowboy. The genie will guess him.</strong><span>Answer a few questions and see if the Player Genie can name your player from 94 Cowboys greats and fan favorites.</span><span class="btn">Play Player Genie</span></span>
+</a></section>
 ${section('cards-band', "Newbear's Den", `<ul class="cards">${posts.filter(p=>/newbear/i.test(p.author||'')).slice(0,6).map(postCard).join('')}</ul>`, ['/features/', 'All features'])}
 ${top10.length ? `<section class="band"><aside class="top10-box" aria-label="Cowboys Twitter Top 10"><div class="top10-head"><h2>Cowboys Twitter Live Top 10</h2></div><div class="top10-scroll"><ol class="top10-list">${top10.map(t=>`<li><span class="top10-rank">${t.rank}</span>${tweetEmbed(t.url,t.text)}<div class="top10-meta">@${esc(t.handle)} · ${t.engagement} engagement</div></li>`).join('')}</ol></div></aside></section>` : ''}
 ${section('listen-band','Listen to the podcast',`<p><a class="btn" href="${esc(site.podcast?.spotify||'#')}" target="_blank" rel="noopener">Spotify</a> <a class="btn ghost" href="${esc(site.podcast?.rss||'/feed.xml')}">RSS Feed</a></p>`)}
@@ -289,6 +292,17 @@ write('howbout20-0/index.html', page({
 <script type="module" src="/js/howbout20.js?v=17"></script>`,
 }));
 
+
+write('player-genie/index.html', page({
+  title: 'Player Genie',
+  path: '/player-genie/',
+  desc: 'Think of a Cowboys player and answer a few questions. The How Bout Wow Player Genie will try to guess him.',
+  bodyClass: 'player-genie',
+  fine: `© ${new Date().getFullYear()} How Bout Wow. Player Genie is an unofficial fan game, not affiliated with the Dallas Cowboys or the NFL.`,
+  body: `<header class="page-head"><p class="kicker">Player Genie</p><h1>Think of a Cowboy.</h1><p>Answer the genie and see if it can guess your player.</p></header>
+<section class="band"><iframe title="How Bout Wow Player Genie game" src="/player-genie/game.html" style="display:block;width:100%;max-width:640px;height:920px;margin:0 auto;border:0;border-radius:18px;background:#eef1f4" loading="lazy"></iframe></section>`,
+}));
+
 write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet Gavin Dawson and Newbear Lesniewski.', body: `
 <header class="page-head"><p class="kicker">The Crew</p><h1>Talent</h1></header>
 <section class="band">${site.hosts.map(h => `<article class="bio" id="${h.slug}"><img src="${esc(h.photo)}" alt="${esc(h.name)}" loading="lazy" width="320" height="320">
@@ -350,7 +364,7 @@ writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>How Bout Wow</title><link>${site.url}</link><description>${esc(site.tagline)}</description>
 ${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/${p.slug}/</link><guid>${site.url}/blog/${p.slug}/</guid><pubDate>${rfc(String(p.published || p.date))}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}
 </channel></rss>`);
-const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/howbout20-0/', '/talent/', '/about/', '/store/', '/howbouthoward/', ...posts.map(p => `/blog/${p.slug}/`)];
+const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/howbout20-0/', '/player-genie/', '/talent/', '/about/', '/store/', '/howbouthoward/', ...posts.map(p => `/blog/${p.slug}/`)];
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${site.url}${u}</loc></url>`).join('')}</urlset>`);
 
