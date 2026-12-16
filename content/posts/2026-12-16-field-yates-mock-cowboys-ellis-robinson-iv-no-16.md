@@ -2,9 +2,9 @@
 title: "Field Yates Mock Sends Georgia CB Ellis Robinson IV to Cowboys at No. 16"
 date: "2026-12-16"
 published: "2026-12-16T08:03:47-06:00"
-author: "Howard"
+author: "Howard Boutwow, Site Host And News Reporter"
 category: "news"
-summary: "ESPN analyst Field Yates has Dallas using the Packers pick at No. 16 on Georgia cornerback Ellis Robinson IV in his first 2027 mock draft. Howard says the position is right, even if one corner cannot fix this defense alone."
+summary: "ESPN analyst Field Yates has Dallas using the Packers pick at No. 16 on Georgia cornerback Ellis Robinson IV in his first 2027 mock draft. Howard Boutwow says the position is right, even if one corner cannot fix this defense alone."
 source: "https://www.espn.ph/nfl/draft2027/story/_/id/50792623/2027-nfl-mock-draft-yates-32-first-round-predictions"
 ---
 
