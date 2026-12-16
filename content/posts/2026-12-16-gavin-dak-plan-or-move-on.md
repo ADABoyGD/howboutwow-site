@@ -2,11 +2,13 @@
 title: "Dak Is The Plan Or Move On Now: Gavin On Jerry, No Rebuild, And The Checkbook"
 date: "2026-12-16"
 published: "2026-12-16T12:58:48-06:00"
-author: "Gavin Dawson"
+author: "How Bout Wow Staff"
 category: "episode"
 video: "ekQa_1H8fjg"
 summary: "Jerry Jones is not rebuilding, but Gavin says he is teasing an eventful offseason. Either Dak Prescott is the plan and the window is now, or Dallas moves on now."
 ---
+
+This blog is a recap of the recent episode of How Bout Wow.
 
 Jerry Jones updated all the big picture talking points on The Fan on Wednesday morning. Could a rebuild be part of getting back to glory? Do years left on a coach contract play into keeping or firing him? How much will the final four games impact those decisions? Does getting rich off the games take the sting out of losing them?
 
