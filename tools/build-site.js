@@ -99,7 +99,7 @@ if (!videos.episodes.length) videos.episodes = JSON.parse(read(C('videos.json'))
 const latest = videos.episodes[0];
 
 // ---------- layout ----------
-const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/howbout20-0/', 'HOWBOUT 20-0'], ['/jerry-genie/', 'Jerry Genie'], ['/store/', 'Store'], ['/talent/', 'Talent'], ['/howbouthoward/', 'HowBoutHoward']];
+const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/howbout20-0/', 'HOWBOUT 20-0'], ['/jerry-genie/', 'Jerry Genie'], ['/store/', 'Store'], ['/talent/', 'Talent'], ['/howbouthoward/', 'Howard Boutwow']];
 const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's headlines"><div class="ribbon-track">${
   items.map(h => `<a href="${esc(h.link || '/headlines/')}"><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
 }</div></div>` : '';
@@ -119,16 +119,16 @@ const howardFaceFiles = Object.fromEntries(HOWARD_FACES.flatMap(n => {
   return ext ? [[n, `/howbouthoward/art/expressions/${n}.${ext}`]] : [];
 }));
 const howardFace = `<div class="hp-face" data-faces="${esc(JSON.stringify(howardFaceFiles))}" aria-hidden="true"><span class="hp-face-ph">${MIC_SVG}<span class="hp-face-name">neutral</span></span></div>`;
-const howardPanel = (id, big = false) => HOWARD_ID ? `<section class="howard-panel${big ? ' hp-big' : ''}" data-howard data-agent="${esc(HOWARD_ID)}" data-state="idle" aria-label="Talk to Howard">
+const howardPanel = (id, big = false) => HOWARD_ID ? `<section class="howard-panel${big ? ' hp-big' : ''}" data-howard data-agent="${esc(HOWARD_ID)}" data-state="idle" aria-label="Talk to Howard Boutwow">
 ${howardFace}
-<button class="hp-talk" type="button" aria-pressed="false">${MIC_SVG}<span class="hp-talk-label">Talk to Howard</span></button>
+<button class="hp-talk" type="button" aria-pressed="false">${MIC_SVG}<span class="hp-talk-label">Talk to Howard Boutwow</span></button>
 <p class="hp-status" role="status" aria-live="polite">Tap the button, allow your microphone, and start talking.</p>
 <ol class="hp-log" hidden></ol>
-<form class="hp-type"><label class="sr" for="${id}">Or type to Howard</label><input id="${id}" type="text" autocomplete="off" maxlength="500" placeholder="Or type to Howard"><button type="submit">Send</button></form>
+<form class="hp-type"><label class="sr" for="${id}">Or type to Howard Boutwow</label><input id="${id}" type="text" autocomplete="off" maxlength="500" placeholder="Or type to Howard Boutwow"><button type="submit">Send</button></form>
 </section>` : '';
 const howardDock = HOWARD_ID ? `<div class="howard-dock">
-<button class="hp-open" type="button">${MIC_SVG}<span>Talk to Howard</span></button>
-<div class="hp-window" hidden role="dialog" aria-label="Howard"><div class="hp-bar"><a href="/howbouthoward/">HowBoutHoward</a><button class="hp-close" type="button" aria-label="Close and hang up">&times;</button></div>
+<button class="hp-open" type="button">${MIC_SVG}<span>Talk to Howard Boutwow</span></button>
+<div class="hp-window" hidden role="dialog" aria-label="Howard Boutwow"><div class="hp-bar"><a href="/howbouthoward/">Howard Boutwow</a><button class="hp-close" type="button" aria-label="Close and hang up">&times;</button></div>
 ${howardPanel('hp-dock-input')}
 </div></div>` : '';
 const howardScript = HOWARD_ID ? '<script src="/js/howard.js" defer></script>' : '';
@@ -328,7 +328,7 @@ write('about/index.html', page({ title: 'About', path: '/about/', desc: site.abo
 // Art slots for Howard's page. Drop Muse's animated art into public/howbouthoward/art/ using these names
 // (any of .mp4, .webm, .gif, .webp, .png, .jpg). A slot with no file shows a plain placeholder.
 const HOWARD_ART = [
-  ['hero', 'Howard in the broadcast booth'],
+  ['hero', 'Howard Boutwow in the broadcast booth'],
   ['scene-1', 'Scene one'],
   ['scene-2', 'Scene two'],
   ['scene-3', 'Scene three'],
@@ -341,13 +341,13 @@ const howardArt = (name, label) => {
     ? `<video class="howard-slot" src="${src}" autoplay muted loop playsinline aria-label="${esc(label)}"></video>`
     : `<img class="howard-slot" src="${src}" alt="${esc(label)}">`;
 };
-write('howbouthoward/index.html', page({ title: 'HowBoutHoward', path: '/howbouthoward/', bodyClass: 'howard', voice: 'page',
-  desc: 'Talk Cowboys out loud with Howard, the How Bout Wow broadcaster.', body: `
-<header class="page-head"><p class="kicker">HowBoutHoward</p><h1>Talk Cowboys with Howard.</h1>
-<p>Tap <strong>Talk to Howard</strong> and ask him anything. Rather type? Use the box under the button.</p></header>
+write('howbouthoward/index.html', page({ title: 'Howard Boutwow', path: '/howbouthoward/', bodyClass: 'howard', voice: 'page',
+  desc: 'Talk Cowboys out loud with Howard Boutwow, Site Host And News Reporter for How Bout Wow.', body: `
+<header class="page-head"><p class="kicker">Site Host And News Reporter</p><h1>Talk Cowboys with Howard Boutwow.</h1>
+<p>Tap <strong>Talk to Howard Boutwow</strong> and ask him anything. Rather type? Use the box under the button.</p></header>
 <section class="band howard-stage">${howardArt(...HOWARD_ART[0])}${howardPanel('hp-page-input', true)}</section>
-<p class="band fine">Got a take so hot it has to reach the show? For $100, Howard will pass your message to Gavin and Newbear within 3 business days. No guarantee it is read on air or answered. Say it how you want to say it: abusive or profane messages are fine and will be passed on as paid. Only truly illegal or threatening content may be handled for safety or legal reasons if required. <a href="https://buy.stripe.com/dRm3cv9BN3QT6tS2L714400" target="_blank" rel="noopener">Howard Message Pass, $100</a></p>
-<p class="band fine">Howard is an AI voice, not a real person. How Bout Wow is an independent fan show, not affiliated with the Dallas Cowboys or the NFL.</p>` }));
+<p class="band fine">Got a take so hot it has to reach the show? For $100, Howard Boutwow will pass your message to Gavin and Newbear within 3 business days. No guarantee it is read on air or answered. Say it how you want to say it: abusive or profane messages are fine and will be passed on as paid. Only truly illegal or threatening content may be handled for safety or legal reasons if required. <a href="https://buy.stripe.com/dRm3cv9BN3QT6tS2L714400" target="_blank" rel="noopener">Howard Boutwow Message Pass, $100</a></p>
+<p class="band fine">Howard Boutwow is an AI voice, not a real person. How Bout Wow is an independent fan show, not affiliated with the Dallas Cowboys or the NFL.</p>` }));
 
 write('404.html', page({ title: 'Not found', path: '/404', body: `<header class="page-head"><p class="kicker">Flag on the play</p><h1>That page fumbled.</h1><p><a class="btn" href="/">Back to the 50</a> <a class="btn ghost" href="/watch/">Watch the wall</a></p></header>` }));
 
