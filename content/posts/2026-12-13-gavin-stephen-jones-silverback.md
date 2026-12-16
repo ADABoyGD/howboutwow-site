@@ -1,11 +1,13 @@
 ---
 title: "Cowboys and Bill Belichick: Stephen Jones Is the Silverback"
 date: "2026-12-13"
-author: "Gavin Dawson"
+author: "How Bout Wow Staff"
 category: "episode"
 video: "3W28rTOscpk"
 summary: "Four reports, four different pictures of the Cowboys and Bill Belichick. Gavin says the real question is who wins if Jerry and Stephen want different coaches."
 ---
+
+This blog is a recap of the recent episode of How Bout Wow.
 
 What is really going on with the Cowboys and Bill Belichick? Four different reports over the last couple of days paint a picture that is difficult to interpret.
 
