@@ -15,6 +15,7 @@
   },
   "description": "How Bout Wow: the show's website with the stadium video wall, blog, daily headlines, reels and the merch store at /store. howbout20-0 game included.",
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "pg": "^8.13.1"
   }
 }
