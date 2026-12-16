@@ -660,3 +660,5 @@ Each reel keeps a real option at every position in that pool (a non-legend at th
 ## 14. No-loadout calibration (Dec 14, 2026)
 
 Wild Cards were removed at Gavin's direction. The regular-season schedule was eased and boss games use a wider luck divisor than regular-season games. In 10,000 attempted runs per strategy, completed legal drafts finished at these rates: random median 6 wins and 0.01 percent 20-0, typical top-rated pick median 14 wins and 1.10 percent 20-0, sharp scarcity-aware pick median 14 wins and 1.34 percent 20-0. Four or more legends landed in 0.23 percent of typical and sharp runs.
+
+Newbear top moments rule, Gavin Dec 16, 2026: Newbear's Den may also show show highlights of Newbear top moments that are not shorts, cued to verified transcript timestamps, clearly labeled show highlights selected by How Bout Wow Staff. Never credit those clips as Newbear writing. His written timeline remains only posts he personally wrote.
