@@ -2,11 +2,13 @@
 title: "Jerry Jones Said No Rebuild. Gavin And Newbear Asked What Comes Next."
 date: "2026-12-16"
 published: "2026-12-16T12:58:48-06:00"
-author: "How Bout Wow"
+author: "How Bout Wow Staff"
 category: "episode"
 video: "ekQa_1H8fjg"
 summary: "Jerry Jones updated every big picture Cowboys talking point on The Fan. Gavin and Newbear reacted to the rebuild answer, the Dak question, Schottenheimer twisting, and whether relevance takes away from winning."
 ---
+
+This blog is a recap of the recent episode of How Bout Wow.
 
 Jerry Jones went on 105.3 The Fan on Wednesday morning and updated every big picture Cowboys talking point at once. Rebuild. Coaching contracts. The final four games. Whether getting rich off football takes the sting out of losing.
 
