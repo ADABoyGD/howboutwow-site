@@ -218,7 +218,7 @@ write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', og: late
   <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Draft 8 Cowboys. Chase 20-0.</strong><span>Simulate the season, faceoff with legendary playoff opponents and see if you can return this franchise to glory.</span><span class="btn">Start the draft</span></span>
 </a></section>
 <section class="band game-band"><a class="game-promo" href="/player-genie/" aria-label="Play Player Genie">
-  <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Think of a Cowboy. The genie will guess him.</strong><span>Answer a few questions and see if the Player Genie can name your player from 94 Cowboys greats and fan favorites.</span><span class="btn">Play Player Genie</span></span>
+  <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Think of a Cowboy. The genie will guess him.</strong><span>Answer a few questions and see if the Player Genie can name your player from 826 Cowboys starters going back to 1960.</span><span class="btn">Play Player Genie</span></span>
 </a></section>
 ${section('cards-band', "Newbear's Den", `<ul class="cards">${posts.filter(p=>/newbear/i.test(p.author||'')).slice(0,6).map(postCard).join('')}</ul>`, ['/features/', 'All features'])}
 ${top10.length ? `<section class="band"><aside class="top10-box" aria-label="Cowboys Twitter Top 10"><div class="top10-head"><h2>Cowboys Twitter Live Top 10</h2></div><div class="top10-scroll"><ol class="top10-list">${top10.map(t=>`<li><span class="top10-rank">${t.rank}</span>${tweetEmbed(t.url,t.text)}<div class="top10-meta">@${esc(t.handle)} · ${t.engagement} engagement</div></li>`).join('')}</ol></div></aside></section>` : ''}
@@ -300,7 +300,7 @@ write('player-genie/index.html', page({
   bodyClass: 'player-genie',
   fine: `© ${new Date().getFullYear()} How Bout Wow. Player Genie is an unofficial fan game, not affiliated with the Dallas Cowboys or the NFL.`,
   body: `<header class="page-head"><p class="kicker">Player Genie</p><h1>Think of a Cowboy.</h1><p>Answer the genie and see if it can guess your player.</p></header>
-<section class="band"><iframe title="How Bout Wow Player Genie game" src="/player-genie/game.html" style="display:block;width:100%;max-width:640px;height:920px;margin:0 auto;border:0;border-radius:18px;background:#eef1f4" loading="lazy"></iframe></section>`,
+<section class="band"><iframe title="How Bout Wow Player Genie game" src="/player-genie/game.html" style="display:block;width:100%;max-width:640px;height:980px;margin:0 auto;border:0;border-radius:18px;background:#eef1f4" loading="lazy"></iframe></section>`,
 }));
 
 write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet Gavin Dawson and Newbear Lesniewski.', body: `
