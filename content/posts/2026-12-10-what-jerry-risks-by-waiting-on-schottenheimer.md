@@ -1,11 +1,13 @@
 ---
 title: "What Jerry Jones Risks by Waiting to Fire Schottenheimer"
 date: "2026-12-10"
-author: "How Bout Wow"
+author: "How Bout Wow Staff"
 category: "episode"
 video: "pnIvjle0bSc"
 summary: "Brad Sham says members of the offensive staff pushed for different game prep before Seattle. That flipped Dawson: no more waiting on Schotty. Plus the coaching names Schefter teased and the Dak trade talk."
 ---
+
+This blog is a recap of the recent episode of How Bout Wow.
 
 It's the bye week, and Gavin has done a 180. After Brad Sham said on the Cowboys postgame show that members of the offensive staff pushed for a different approach to game prep against the Seahawks, Dawson is done waiting. Fire the head coach now.
 
