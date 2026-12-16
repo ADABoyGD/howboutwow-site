@@ -176,6 +176,8 @@ ${ticker([{tag:'RSS',title:'Podcast RSS',link:site.podcast?.rss||'/feed.xml'},{t
   <p class="fine">${esc(fine || `© ${new Date().getFullYear()} How Bout Wow. Independent fan show, not affiliated with the Dallas Cowboys or the NFL.`)}</p>
 </footer>
 <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script src="/js/site.js" defer></script>${voice === 'dock' ? howardDock : ''}${voice ? howardScript : ''}
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body></html>`;
 }
 
