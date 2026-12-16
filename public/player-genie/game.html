@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Bout Wow Player Genie</title>
+<style>
+  :root{
+    --navy:#041e42; --navy2:#0a2f63; --silver:#869397; --silver-light:#d7dde1;
+    --ink:#14202e; --gold:#c9a227; --bg:#eef1f4; --card:#ffffff; --good:#0a6b3a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 220px,var(--bg) 220px);
+       color:var(--ink);-webkit-text-size-adjust:100%}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+  header{text-align:center;color:#fff;padding:6px 0 18px}
+  .eyebrow{letter-spacing:.22em;font-size:12px;font-weight:700;color:var(--silver-light);text-transform:uppercase}
+  h1{margin:6px 0 8px;font-size:34px;line-height:1.1}
+  .subtitle{margin:0 auto;max-width:440px;font-size:17px;line-height:1.45;color:#e8edf1}
+  .card{background:var(--card);border-radius:18px;padding:22px 20px;box-shadow:0 10px 30px rgba(4,30,66,.18)}
+  .genie{display:block;margin:0 auto 6px;width:168px;height:auto}
+  .genie.small{width:118px}
+  h2{margin:8px 0 10px;font-size:24px;line-height:1.25;text-align:center}
+  p{font-size:16px;line-height:1.55}
+  .center{text-align:center}
+  .muted{color:#4c5a68}
+  .small{font-size:14px}
+  ul.rules{margin:12px 0;padding-left:22px;font-size:16px;line-height:1.55}
+  ul.rules li{margin:6px 0}
+  button{font:inherit;cursor:pointer;border:0;border-radius:12px}
+  .btn{display:block;width:100%;padding:16px 18px;font-size:18px;font-weight:700;
+       background:var(--navy);color:#fff;margin-top:12px}
+  .btn:active{background:var(--navy2)}
+  .btn.secondary{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+  .btn.quiet{background:transparent;color:var(--navy);font-weight:600;font-size:15px;padding:10px}
+  .answers{display:grid;gap:10px;margin-top:18px}
+  .answers button{padding:15px 16px;font-size:18px;font-weight:700;text-align:left;
+    background:#f2f5f8;color:var(--navy);border:2px solid var(--silver-light)}
+  .answers button:active{border-color:var(--navy)}
+  .answers button.yes{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .answers button.no{background:#fff}
+  .answers .hint{display:block;font-size:13px;font-weight:500;color:#5b6a77;margin-top:2px}
+  .answers button.yes .hint{color:#cdd8e4}
+  .progress{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    font-size:14px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.06em}
+  .bar{height:10px;background:#e3e9ee;border-radius:99px;margin:10px 0 4px;overflow:hidden}
+  .bar > div{height:100%;background:var(--gold);border-radius:99px;transition:width .35s ease}
+  .barlabel{font-size:13px;color:#5b6a77;margin:0 0 8px}
+  .question{font-size:26px;line-height:1.3;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--navy)}
+  .qnote{text-align:center;color:#4c5a68;font-size:14px;line-height:1.45;margin:0 auto;max-width:420px}
+  .row{display:flex;gap:10px;margin-top:14px}
+  .row button{flex:1;padding:12px;font-size:15px;font-weight:600;background:#fff;color:var(--navy);
+    border:2px solid var(--silver-light)}
+  .row button:disabled{opacity:.4;cursor:default}
+  .guessname{font-size:32px;font-weight:900;text-align:center;color:var(--navy);margin:10px 0 4px;line-height:1.15}
+  .facts{text-align:center;color:#4c5a68;font-size:15px;line-height:1.5;margin:0}
+  .win{color:var(--good)}
+  .search{width:100%;padding:14px 16px;font-size:17px;border:2px solid var(--silver-light);
+    border-radius:12px;margin:12px 0}
+  .picker{max-height:340px;overflow:auto;border:1px solid #e3e9ee;border-radius:12px}
+  .picker button{display:block;width:100%;text-align:left;padding:13px 16px;font-size:16px;
+    background:#fff;border-bottom:1px solid #eef1f4;color:var(--ink)}
+  .picker button:active{background:#f2f5f8}
+  .picker .meta{color:#5b6a77;font-size:13px}
+  .mismatch{background:#fdf6e3;border:1px solid #ecd9a0;border-radius:12px;padding:14px 16px;margin:12px 0}
+  .mismatch li{margin:8px 0;line-height:1.5;font-size:15px}
+  .peek{margin-top:14px;border-top:1px solid #e3e9ee;padding-top:6px}
+  .peek h3{margin:16px 0 6px;font-size:15px;color:var(--navy);text-transform:uppercase;letter-spacing:.06em}
+  .peek p{margin:0;font-size:15px;line-height:1.6;color:#33424f}
+  .history{margin-top:14px;border-top:1px solid #e3e9ee;padding-top:10px}
+  .history p{font-size:14px;line-height:1.6;color:#33424f;margin:4px 0}
+  footer{text-align:center;color:#6b7885;font-size:13px;margin-top:18px;line-height:1.5}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">How Bout Wow</div>
+    <h1>Player Genie</h1>
+    <p class="subtitle">Think of a Cowboys player. Answer the questions. See if the genie can name him.</p>
+  </header>
+
+  <main class="card">
+    <svg class="genie" id="genieArt" viewBox="0 0 200 210" role="img" aria-label="The Player Genie">
+      <!-- smoke tail -->
+      <path d="M78 150 C70 168 92 172 88 186 C85 196 96 200 104 194 C114 187 104 176 112 164 C118 155 124 150 122 140 L78 140 Z" fill="#b9c6d2"/>
+      <!-- torso and vest -->
+      <path d="M52 148 C56 118 76 106 100 106 C124 106 144 118 148 148 C130 158 70 158 52 148 Z" fill="#041e42"/>
+      <path d="M84 110 L100 140 L116 110 L108 106 L100 122 L92 106 Z" fill="#d7dde1"/>
+      <circle cx="100" cy="130" r="5" fill="#c9a227"/>
+      <!-- arms crossed -->
+      <path d="M58 140 C78 128 122 128 142 140 C124 150 76 150 58 140 Z" fill="#0a2f63"/>
+      <!-- ears and face -->
+      <circle cx="65" cy="82" r="8" fill="#b07a4f"/>
+      <circle cx="135" cy="82" r="8" fill="#b07a4f"/>
+      <ellipse cx="100" cy="80" rx="35" ry="39" fill="#c08a5a"/>
+      <!-- beard -->
+      <path d="M66 88 C66 116 82 130 100 130 C118 130 134 116 134 88 C126 104 116 110 100 110 C84 110 74 104 66 88 Z" fill="#e8edf1"/>
+      <!-- eyes, brows, nose, mouth -->
+      <path d="M76 68 C81 64 88 64 92 68" stroke="#3a2a1c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M108 68 C112 64 119 64 124 68" stroke="#3a2a1c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <circle cx="84" cy="77" r="3.6" fill="#1c1c1c"/>
+      <circle cx="116" cy="77" r="3.6" fill="#1c1c1c"/>
+      <path d="M100 80 L96 92 C99 95 103 95 105 92" stroke="#8a5a34" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path id="mouth" d="M88 101 C94 107 106 107 112 101" stroke="#5b3a22" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <!-- turban -->
+      <path d="M62 58 C58 30 78 14 100 14 C122 14 142 30 138 58 C124 48 76 48 62 58 Z" fill="#d7dde1"/>
+      <path d="M62 58 C76 48 124 48 138 58 L136 68 C122 58 78 58 64 68 Z" fill="#041e42"/>
+      <path d="M100 14 C104 6 114 4 120 10 C112 12 106 16 104 22 Z" fill="#869397"/>
+      <circle cx="100" cy="52" r="7" fill="#c9a227"/>
+      <circle cx="100" cy="52" r="3" fill="#041e42"/>
+      <!-- lamp -->
+      <path d="M52 196 C70 184 118 184 138 194 L158 186 C162 192 156 198 146 200 C120 208 74 208 58 202 C50 200 47 198 52 196 Z" fill="#c9a227"/>
+      <ellipse cx="98" cy="190" rx="20" ry="5" fill="#a9861f"/>
+      <path d="M58 196 C48 192 44 198 50 203 C54 206 60 204 62 200" fill="none" stroke="#a9861f" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+
+    <!-- START -->
+    <section id="screen-start">
+      <h2>Pick a player in your head</h2>
+      <p>The genie knows <strong>94 Cowboys players</strong>, from Don Meredith and Bob Lilly in the 1960s to recent players like CeeDee Lamb and Brandon Aubrey. Stars and fan favorites both count.</p>
+      <ul class="rules">
+        <li>Answer <strong>Yes</strong> or <strong>No</strong> when you are sure.</li>
+        <li><strong>Probably</strong> and <strong>Probably not</strong> count for less, so use them when you are leaning one way.</li>
+        <li><strong>Do not know</strong> is fine. It just uses up a question.</li>
+        <li>The genie gets up to <strong>3 guesses</strong>. A wrong guess does not end the game.</li>
+      </ul>
+      <p class="muted small">How the genie counts it: decade means the decade he first played for Dallas, jersey means his best known Dallas number, and Super Bowl wins mean wins with Dallas.</p>
+      <button class="btn" id="btn-start">Start the game</button>
+      <button class="btn quiet" id="btn-peek">Peek at who the genie knows</button>
+      <div class="peek hidden" id="peek"></div>
+    </section>
+
+    <!-- QUESTION -->
+    <section id="screen-question" class="hidden">
+      <div class="progress"><span id="q-count">Question 1</span><span id="guess-count">No guesses yet</span></div>
+      <div class="bar"><div id="confidence" style="width:4%"></div></div>
+      <p class="barlabel" id="confidence-label">The genie is just getting started.</p>
+      <p class="question" id="question-text" aria-live="polite"></p>
+      <p class="qnote" id="question-note"></p>
+      <div class="answers" id="answers"></div>
+      <div class="row">
+        <button id="btn-undo">Undo last answer</button>
+        <button id="btn-restart-q">Start over</button>
+      </div>
+      <button class="btn quiet" id="btn-history">Show answers so far</button>
+      <div class="history hidden" id="history"></div>
+    </section>
+
+    <!-- GUESS -->
+    <section id="screen-guess" class="hidden">
+      <h2 id="guess-heading">The genie has a guess</h2>
+      <p class="center muted" id="guess-sub">After 0 questions, the genie thinks your player is:</p>
+      <p class="guessname" id="guess-name"></p>
+      <p class="facts" id="guess-facts"></p>
+      <button class="btn" id="btn-guess-yes">Yes, that is him</button>
+      <button class="btn secondary" id="btn-guess-no">No, keep going</button>
+    </section>
+
+    <!-- WIN -->
+    <section id="screen-win" class="hidden">
+      <h2 class="win">The genie got him</h2>
+      <p class="guessname" id="win-name"></p>
+      <p class="facts" id="win-facts"></p>
+      <p class="center" id="win-stats"></p>
+      <button class="btn" id="btn-again-win">Play again</button>
+    </section>
+
+    <!-- REVEAL -->
+    <section id="screen-reveal" class="hidden">
+      <h2>The genie gives up</h2>
+      <p class="center">Three guesses and no luck. Who were you thinking of? Pick him from the list and the genie will show which answers threw it off.</p>
+      <input class="search" id="reveal-search" type="search" placeholder="Search by name" autocomplete="off">
+      <div class="picker" id="reveal-list"></div>
+      <button class="btn secondary" id="btn-not-listed">My player is not on this list</button>
+    </section>
+
+    <!-- RESULT AFTER REVEAL -->
+    <section id="screen-result" class="hidden">
+      <h2 id="result-heading"></h2>
+      <div id="result-body"></div>
+      <button class="btn" id="btn-again-result">Play again</button>
+    </section>
+  </main>
+
+  <footer>How Bout Wow Player Genie. Original game, original art.<br>Not affiliated with the Dallas Cowboys or the NFL.</footer>
+</div>
+
+<script>
+"use strict";
+/* CORE START: game data and logic. No page access in this section, so it can be tested headlessly. */
+const PLAYERS = [
+ {
+  "name": "Don Meredith",
+  "pos": "QB",
+  "decade": 1960,
+  "sb": 0,
+  "ring": 1,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 17,
+  "tx": 1,
+  "heis": 0,
+  "detail": "QB"
+ },
+ {
+  "name": "Roger Staubach",
+  "pos": "QB",
+  "decade": 1960,
+  "sb": 2,
+  "ring": 1,
+  "hof": 1,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 12,
+  "tx": 0,
+  "heis": 1,
+  "detail": "QB"
+ },
+ {
+  "name": "Danny White",
+  "pos": "QB",
+  "decade": 1970,
+  "sb": 1,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 11,
+  "tx": 0,
+  "heis": 0,
+  "detail": "QB"
+ },
+ {
+  "name": "Troy Aikman",
+  "pos": "QB",
+  "decade": 1980,
+  "sb": 3,
+  "ring": 1,
+  "hof": 1,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 8,
+  "tx": 0,
+  "heis": 0,
+  "detail": "QB"
+ },
+ {
+  "name": "Jason Garrett",
+  "pos": "QB",
+  "decade": 1990,
+  "sb": 2,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 17,
+  "tx": 0,
+  "heis": 0,
+  "detail": "QB"
+ },
+ {
+  "name": "Quincy Carter",
+  "pos": "QB",
+  "decade": 2000,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 17,
+  "tx": 0,
+  "heis": 0,
+  "detail": "QB"
+ },
+ {
+  "name": "Tony Romo",
+  "pos": "QB",
+  "decade": 2000,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 9,
+  "tx": 0,
+  "heis": 0,
+  "detail": "QB"
+ },
+ {
+  "name": "Dak Prescott",
+  "pos": "QB",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 1,
+  "jersey": 4,
+  "tx": 0,
+  "heis": 0,
+  "detail": "QB"
+ },
+ {
+  "name": "Cooper Rush",
+  "pos": "QB",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 1,
+  "jersey": 10,
+  "tx": 0,
+  "heis": 0,
+  "detail": "QB"
+ },
+ {
+  "name": "Don Perkins",
+  "pos": "RB",
+  "decade": 1960,
+  "sb": 1,
+  "ring": 1,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 43,
+  "tx": 0,
+  "heis": 0,
+  "detail": "RB"
+ },
+ {
+  "name": "Robert Newhouse",
+  "pos": "RB",
+  "decade": 1970,
+  "sb": 1,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 44,
+  "tx": 1,
+  "heis": 0,
+  "detail": "RB"
+ },
+ {
+  "name": "Tony Dorsett",
+  "pos": "RB",
+  "decade": 1970,
+  "sb": 1,
+  "ring": 1,
+  "hof": 1,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 33,
+  "tx": 0,
+  "heis": 1,
+  "detail": "RB"
+ },
+ {
+  "name": "Herschel Walker",
+  "pos": "RB",
+  "decade": 1980,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 34,
+  "tx": 0,
+  "heis": 1,
+  "detail": "RB"
+ },
+ {
+  "name": "Daryl Johnston",
+  "pos": "RB",
+  "decade": 1980,
+  "sb": 3,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 48,
+  "tx": 0,
+  "heis": 0,
+  "detail": "RB"
+ },
+ {
+  "name": "Emmitt Smith",
+  "pos": "RB",
+  "decade": 1990,
+  "sb": 3,
+  "ring": 1,
+  "hof": 1,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 22,
+  "tx": 0,
+  "heis": 0,
+  "detail": "RB"
+ },
+ {
+  "name": "Marion Barber",
+  "pos": "RB",
+  "decade": 2000,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 24,
+  "tx": 0,
+  "heis": 0,
+  "detail": "RB"
+ },
+ {
+  "name": "DeMarco Murray",
+  "pos": "RB",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 29,
+  "tx": 0,
+  "heis": 0,
+  "detail": "RB"
+ },
+ {
+  "name": "Ezekiel Elliott",
+  "pos": "RB",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 1,
+  "jersey": 21,
+  "tx": 0,
+  "heis": 0,
+  "detail": "RB"
+ },
+ {
+  "name": "Tony Pollard",
+  "pos": "RB",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 1,
+  "jersey": 20,
+  "tx": 0,
+  "heis": 0,
+  "detail": "RB"
+ },
+ {
+  "name": "Rico Dowdle",
+  "pos": "RB",
+  "decade": 2020,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 1,
+  "jersey": 23,
+  "tx": 0,
+  "heis": 0,
+  "detail": "RB"
+ },
+ {
+  "name": "Bob Hayes",
+  "pos": "WR",
+  "decade": 1960,
+  "sb": 1,
+  "ring": 1,
+  "hof": 1,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 22,
+  "tx": 0,
+  "heis": 0,
+  "detail": "WR"
+ },
+ {
+  "name": "Drew Pearson",
+  "pos": "WR",
+  "decade": 1970,
+  "sb": 1,
+  "ring": 1,
+  "hof": 1,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 88,
+  "tx": 0,
+  "heis": 0,
+  "detail": "WR"
+ },
+ {
+  "name": "Tony Hill",
+  "pos": "WR",
+  "decade": 1970,
+  "sb": 1,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 80,
+  "tx": 0,
+  "heis": 0,
+  "detail": "WR"
+ },
+ {
+  "name": "Michael Irvin",
+  "pos": "WR",
+  "decade": 1980,
+  "sb": 3,
+  "ring": 1,
+  "hof": 1,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 88,
+  "tx": 0,
+  "heis": 0,
+  "detail": "WR"
+ },
+ {
+  "name": "Alvin Harper",
+  "pos": "WR",
+  "decade": 1990,
+  "sb": 2,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 80,
+  "tx": 0,
+  "heis": 0,
+  "detail": "WR"
+ },
+ {
+  "name": "Miles Austin",
+  "pos": "WR",
+  "decade": 2000,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 19,
+  "tx": 0,
+  "heis": 0,
+  "detail": "WR"
+ },
+ {
+  "name": "Dez Bryant",
+  "pos": "WR",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 88,
+  "tx": 0,
+  "heis": 0,
+  "detail": "WR"
+ },
+ {
+  "name": "Cole Beasley",
+  "pos": "WR",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 11,
+  "tx": 1,
+  "heis": 0,
+  "detail": "WR"
+ },
+ {
+  "name": "Terrance Williams",
+  "pos": "WR",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 83,
+  "tx": 1,
+  "heis": 0,
+  "detail": "WR"
+ },
+ {
+  "name": "Amari Cooper",
+  "pos": "WR",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 1,
+  "jersey": 19,
+  "tx": 0,
+  "heis": 0,
+  "detail": "WR"
+ },
+ {
+  "name": "CeeDee Lamb",
+  "pos": "WR",
+  "decade": 2020,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 1,
+  "jersey": 88,
+  "tx": 0,
+  "heis": 0,
+  "detail": "WR"
+ },
+ {
+  "name": "KaVontae Turpin",
+  "pos": "WR",
+  "decade": 2020,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 1,
+  "jersey": 9,
+  "tx": 1,
+  "heis": 0,
+  "detail": "WR"
+ },
+ {
+  "name": "Billy Joe DuPree",
+  "pos": "TE",
+  "decade": 1970,
+  "sb": 1,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 89,
+  "tx": 0,
+  "heis": 0,
+  "detail": "TE"
+ },
+ {
+  "name": "Doug Cosbie",
+  "pos": "TE",
+  "decade": 1970,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 84,
+  "tx": 0,
+  "heis": 0,
+  "detail": "TE"
+ },
+ {
+  "name": "Jay Novacek",
+  "pos": "TE",
+  "decade": 1990,
+  "sb": 3,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 84,
+  "tx": 0,
+  "heis": 0,
+  "detail": "TE"
+ },
+ {
+  "name": "Jason Witten",
+  "pos": "TE",
+  "decade": 2000,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 1,
+  "jersey": 82,
+  "tx": 0,
+  "heis": 0,
+  "detail": "TE"
+ },
+ {
+  "name": "Dalton Schultz",
+  "pos": "TE",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 1,
+  "jersey": 86,
+  "tx": 0,
+  "heis": 0,
+  "detail": "TE"
+ },
+ {
+  "name": "Jake Ferguson",
+  "pos": "TE",
+  "decade": 2020,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 1,
+  "jersey": 87,
+  "tx": 0,
+  "heis": 0,
+  "detail": "TE"
+ },
+ {
+  "name": "John Niland",
+  "pos": "OL",
+  "decade": 1960,
+  "sb": 1,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 76,
+  "tx": 0,
+  "heis": 0,
+  "detail": "GC"
+ },
+ {
+  "name": "Rayfield Wright",
+  "pos": "OL",
+  "decade": 1960,
+  "sb": 2,
+  "ring": 1,
+  "hof": 1,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 70,
+  "tx": 0,
+  "heis": 0,
+  "detail": "OT"
+ },
+ {
+  "name": "Pat Donovan",
+  "pos": "OL",
+  "decade": 1970,
+  "sb": 1,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 67,
+  "tx": 0,
+  "heis": 0,
+  "detail": "OT"
+ },
+ {
+  "name": "Mark Tuinei",
+  "pos": "OL",
+  "decade": 1980,
+  "sb": 3,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 71,
+  "tx": 0,
+  "heis": 0,
+  "detail": "OT"
+ },
+ {
+  "name": "Nate Newton",
+  "pos": "OL",
+  "decade": 1980,
+  "sb": 3,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 61,
+  "tx": 0,
+  "heis": 0,
+  "detail": "GC"
+ },
+ {
+  "name": "Mark Stepnoski",
+  "pos": "OL",
+  "decade": 1980,
+  "sb": 2,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 53,
+  "tx": 0,
+  "heis": 0,
+  "detail": "GC"
+ },
+ {
+  "name": "Erik Williams",
+  "pos": "OL",
+  "decade": 1990,
+  "sb": 3,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 79,
+  "tx": 0,
+  "heis": 0,
+  "detail": "OT"
+ },
+ {
+  "name": "Larry Allen",
+  "pos": "OL",
+  "decade": 1990,
+  "sb": 1,
+  "ring": 1,
+  "hof": 1,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 73,
+  "tx": 0,
+  "heis": 0,
+  "detail": "GC"
+ },
+ {
+  "name": "Tyron Smith",
+  "pos": "OL",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 1,
+  "jersey": 77,
+  "tx": 0,
+  "heis": 0,
+  "detail": "OT"
+ },
+ {
+  "name": "Travis Frederick",
+  "pos": "OL",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 72,
+  "tx": 0,
+  "heis": 0,
+  "detail": "GC"
+ },
+ {
+  "name": "Zack Martin",
+  "pos": "OL",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 1,
+  "jersey": 70,
+  "tx": 0,
+  "heis": 0,
+  "detail": "GC"
+ },
+ {
+  "name": "Terence Steele",
+  "pos": "OL",
+  "decade": 2020,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 1,
+  "jersey": 78,
+  "tx": 1,
+  "heis": 0,
+  "detail": "OT"
+ },
+ {
+  "name": "Tyler Smith",
+  "pos": "OL",
+  "decade": 2020,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 1,
+  "jersey": 73,
+  "tx": 0,
+  "heis": 0,
+  "detail": "GC"
+ },
+ {
+  "name": "Bob Lilly",
+  "pos": "DL",
+  "decade": 1960,
+  "sb": 1,
+  "ring": 1,
+  "hof": 1,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 74,
+  "tx": 1,
+  "heis": 0,
+  "detail": "DT"
+ },
+ {
+  "name": "Ed \"Too Tall\" Jones",
+  "pos": "DL",
+  "decade": 1970,
+  "sb": 1,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 72,
+  "tx": 0,
+  "heis": 0,
+  "detail": "DE"
+ },
+ {
+  "name": "Randy White",
+  "pos": "DL",
+  "decade": 1970,
+  "sb": 1,
+  "ring": 1,
+  "hof": 1,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 54,
+  "tx": 0,
+  "heis": 0,
+  "detail": "DT"
+ },
+ {
+  "name": "Harvey Martin",
+  "pos": "DL",
+  "decade": 1970,
+  "sb": 1,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 79,
+  "tx": 1,
+  "heis": 0,
+  "detail": "DE"
+ },
+ {
+  "name": "Jim Jeffcoat",
+  "pos": "DL",
+  "decade": 1980,
+  "sb": 2,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 77,
+  "tx": 0,
+  "heis": 0,
+  "detail": "DE"
+ },
+ {
+  "name": "Russell Maryland",
+  "pos": "DL",
+  "decade": 1990,
+  "sb": 3,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 67,
+  "tx": 0,
+  "heis": 0,
+  "detail": "DT"
+ },
+ {
+  "name": "Leon Lett",
+  "pos": "DL",
+  "decade": 1990,
+  "sb": 3,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 78,
+  "tx": 0,
+  "heis": 0,
+  "detail": "DT"
+ },
+ {
+  "name": "Charles Haley",
+  "pos": "DL",
+  "decade": 1990,
+  "sb": 3,
+  "ring": 1,
+  "hof": 1,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 94,
+  "tx": 0,
+  "heis": 0,
+  "detail": "DE"
+ },
+ {
+  "name": "Greg Ellis",
+  "pos": "DL",
+  "decade": 1990,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 98,
+  "tx": 0,
+  "heis": 0,
+  "detail": "DE"
+ },
+ {
+  "name": "Jay Ratliff",
+  "pos": "DL",
+  "decade": 2000,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 90,
+  "tx": 0,
+  "heis": 0,
+  "detail": "DT"
+ },
+ {
+  "name": "DeMarcus Lawrence",
+  "pos": "DL",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 1,
+  "jersey": 90,
+  "tx": 0,
+  "heis": 0,
+  "detail": "DE"
+ },
+ {
+  "name": "Osa Odighizuwa",
+  "pos": "DL",
+  "decade": 2020,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 1,
+  "jersey": 97,
+  "tx": 0,
+  "heis": 0,
+  "detail": "DT"
+ },
+ {
+  "name": "Chuck Howley",
+  "pos": "LB",
+  "decade": 1960,
+  "sb": 1,
+  "ring": 1,
+  "hof": 1,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 54,
+  "tx": 0,
+  "heis": 0,
+  "detail": "LB"
+ },
+ {
+  "name": "Lee Roy Jordan",
+  "pos": "LB",
+  "decade": 1960,
+  "sb": 1,
+  "ring": 1,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 55,
+  "tx": 0,
+  "heis": 0,
+  "detail": "LB"
+ },
+ {
+  "name": "Bob Breunig",
+  "pos": "LB",
+  "decade": 1970,
+  "sb": 1,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 53,
+  "tx": 0,
+  "heis": 0,
+  "detail": "LB"
+ },
+ {
+  "name": "Ken Norton Jr.",
+  "pos": "LB",
+  "decade": 1980,
+  "sb": 2,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 51,
+  "tx": 0,
+  "heis": 0,
+  "detail": "LB"
+ },
+ {
+  "name": "Dat Nguyen",
+  "pos": "LB",
+  "decade": 1990,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 59,
+  "tx": 1,
+  "heis": 0,
+  "detail": "LB"
+ },
+ {
+  "name": "DeMarcus Ware",
+  "pos": "LB",
+  "decade": 2000,
+  "sb": 0,
+  "ring": 1,
+  "hof": 1,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 94,
+  "tx": 0,
+  "heis": 0,
+  "detail": "LB"
+ },
+ {
+  "name": "Sean Lee",
+  "pos": "LB",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 1,
+  "jersey": 50,
+  "tx": 0,
+  "heis": 0,
+  "detail": "LB"
+ },
+ {
+  "name": "Leighton Vander Esch",
+  "pos": "LB",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 1,
+  "jersey": 55,
+  "tx": 0,
+  "heis": 0,
+  "detail": "LB"
+ },
+ {
+  "name": "Micah Parsons",
+  "pos": "LB",
+  "decade": 2020,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 1,
+  "jersey": 11,
+  "tx": 0,
+  "heis": 0,
+  "detail": "LB"
+ },
+ {
+  "name": "Mel Renfro",
+  "pos": "DB",
+  "decade": 1960,
+  "sb": 2,
+  "ring": 1,
+  "hof": 1,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 20,
+  "tx": 0,
+  "heis": 0,
+  "detail": "CB"
+ },
+ {
+  "name": "Cliff Harris",
+  "pos": "DB",
+  "decade": 1970,
+  "sb": 2,
+  "ring": 1,
+  "hof": 1,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 43,
+  "tx": 0,
+  "heis": 0,
+  "detail": "S"
+ },
+ {
+  "name": "Charlie Waters",
+  "pos": "DB",
+  "decade": 1970,
+  "sb": 2,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 41,
+  "tx": 0,
+  "heis": 0,
+  "detail": "S"
+ },
+ {
+  "name": "Everson Walls",
+  "pos": "DB",
+  "decade": 1980,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 24,
+  "tx": 0,
+  "heis": 0,
+  "detail": "CB"
+ },
+ {
+  "name": "Larry Brown",
+  "pos": "DB",
+  "decade": 1990,
+  "sb": 3,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 24,
+  "tx": 1,
+  "heis": 0,
+  "detail": "CB"
+ },
+ {
+  "name": "Kevin Smith",
+  "pos": "DB",
+  "decade": 1990,
+  "sb": 3,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 26,
+  "tx": 1,
+  "heis": 0,
+  "detail": "CB"
+ },
+ {
+  "name": "Darren Woodson",
+  "pos": "DB",
+  "decade": 1990,
+  "sb": 3,
+  "ring": 1,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 28,
+  "tx": 0,
+  "heis": 0,
+  "detail": "S"
+ },
+ {
+  "name": "Deion Sanders",
+  "pos": "DB",
+  "decade": 1990,
+  "sb": 1,
+  "ring": 0,
+  "hof": 1,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 21,
+  "tx": 0,
+  "heis": 0,
+  "detail": "CB"
+ },
+ {
+  "name": "Roy Williams (safety)",
+  "pos": "DB",
+  "decade": 2000,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 31,
+  "tx": 0,
+  "heis": 0,
+  "detail": "S"
+ },
+ {
+  "name": "Terence Newman",
+  "pos": "DB",
+  "decade": 2000,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 41,
+  "tx": 0,
+  "heis": 0,
+  "detail": "CB"
+ },
+ {
+  "name": "Byron Jones",
+  "pos": "DB",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 1,
+  "y20": 0,
+  "jersey": 31,
+  "tx": 0,
+  "heis": 0,
+  "detail": "CB"
+ },
+ {
+  "name": "Jourdan Lewis",
+  "pos": "DB",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 1,
+  "jersey": 27,
+  "tx": 0,
+  "heis": 0,
+  "detail": "CB"
+ },
+ {
+  "name": "Trevon Diggs",
+  "pos": "DB",
+  "decade": 2020,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 1,
+  "jersey": 7,
+  "tx": 0,
+  "heis": 0,
+  "detail": "CB"
+ },
+ {
+  "name": "DaRon Bland",
+  "pos": "DB",
+  "decade": 2020,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 1,
+  "jersey": 26,
+  "tx": 0,
+  "heis": 0,
+  "detail": "CB"
+ },
+ {
+  "name": "Lin Elliott",
+  "pos": "KP",
+  "decade": 1990,
+  "sb": 1,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 3,
+  "tx": 1,
+  "heis": 0,
+  "detail": "K"
+ },
+ {
+  "name": "Chris Boniol",
+  "pos": "KP",
+  "decade": 1990,
+  "sb": 1,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 18,
+  "tx": 0,
+  "heis": 0,
+  "detail": "K"
+ },
+ {
+  "name": "Mat McBriar",
+  "pos": "KP",
+  "decade": 2000,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 1,
+  "tx": 0,
+  "heis": 0,
+  "detail": "P"
+ },
+ {
+  "name": "Nick Folk",
+  "pos": "KP",
+  "decade": 2000,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 1,
+  "first": 0,
+  "y20": 0,
+  "jersey": 6,
+  "tx": 0,
+  "heis": 0,
+  "detail": "K"
+ },
+ {
+  "name": "Dan Bailey",
+  "pos": "KP",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 0,
+  "jersey": 5,
+  "tx": 0,
+  "heis": 0,
+  "detail": "K"
+ },
+ {
+  "name": "Brett Maher",
+  "pos": "KP",
+  "decade": 2010,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 1,
+  "jersey": 2,
+  "tx": 0,
+  "heis": 0,
+  "detail": "K"
+ },
+ {
+  "name": "Bryan Anger",
+  "pos": "KP",
+  "decade": 2020,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 1,
+  "jersey": 5,
+  "tx": 0,
+  "heis": 0,
+  "detail": "P"
+ },
+ {
+  "name": "Brandon Aubrey",
+  "pos": "KP",
+  "decade": 2020,
+  "sb": 0,
+  "ring": 0,
+  "hof": 0,
+  "drafted": 0,
+  "first": 0,
+  "y20": 1,
+  "jersey": 17,
+  "tx": 0,
+  "heis": 0,
+  "detail": "K"
+ }
+];
+
+const POS_LABEL = {QB:"Quarterback",RB:"Running back",WR:"Wide receiver",TE:"Tight end",
+  OL:"Offensive lineman",DL:"Defensive lineman",LB:"Linebacker",DB:"Defensive back",KP:"Kicker or punter"};
+const OFFENSE = ["QB","RB","WR","TE","OL"];
+const DEFENSE = ["DL","LB","DB"];
+
+const QUESTIONS = [];
+function addQ(id, cat, text, note, test){ QUESTIONS.push({id:id, cat:cat, text:text, note:note, test:test}); }
+
+addQ("off","side","Did he mainly play on offense?","Use the side of the ball he is best known for in Dallas.",
+  p => OFFENSE.indexOf(p.pos) >= 0);
+addQ("def","side","Did he mainly play on defense?","Use the side of the ball he is best known for in Dallas.",
+  p => DEFENSE.indexOf(p.pos) >= 0);
+addQ("st","side","Was he mainly a kicker or punter?","Special teams players count here, not on offense or defense.",
+  p => p.pos === "KP");
+
+const POS_QUESTION = {QB:"Was he a quarterback?",RB:"Was he a running back?",WR:"Was he a wide receiver?",
+  TE:"Was he a tight end?",OL:"Was he an offensive lineman?",DL:"Was he a defensive lineman?",
+  LB:"Was he a linebacker?",DB:"Was he a defensive back?"};
+Object.keys(POS_QUESTION).forEach(function(pos){
+  addQ("pos"+pos,"pos",POS_QUESTION[pos],
+    pos === "RB" ? "Fullbacks count as running backs." :
+    pos === "LB" ? "Edge rushers who played linebacker in Dallas count as yes." :
+    "Use the position he is best known for in Dallas.",
+    p => p.pos === pos);
+});
+addQ("skill","posgroup","Did he play a skill position on offense?",
+  "Quarterback, running back, wide receiver, or tight end.",
+  p => ["QB","RB","WR","TE"].indexOf(p.pos) >= 0);
+addQ("lineman","posgroup","Was he a lineman on either side of the ball?",
+  "Offensive line or defensive line.",
+  p => p.pos === "OL" || p.pos === "DL");
+addQ("front7","posgroup","Did he play in the front seven on defense?",
+  "Defensive line or linebacker.",
+  p => p.pos === "DL" || p.pos === "LB");
+
+const DETAIL_QUESTION = {
+  OT:"Was he an offensive tackle?", GC:"Was he a guard or center?",
+  DE:"Was he a defensive end?", DT:"Was he a defensive tackle?",
+  CB:"Was he a cornerback?", S:"Was he a safety?",
+  K:"Was he a kicker?", P:"Was he a punter?"
+};
+Object.keys(DETAIL_QUESTION).forEach(function(det){
+  addQ("det"+det,"detail",DETAIL_QUESTION[det],
+    "Use the spot he mainly played in Dallas.",
+    p => p.detail === det);
+});
+
+[1960,1970,1980,1990,2000,2010,2020].forEach(function(d){
+  addQ("dec"+d,"decade","Did he first play for Dallas in the " + d + "s?",
+    "Count his first season with Dallas, even if he is better known for a later decade.",
+    p => p.decade === d);
+});
+addQ("pre80","decade","Did he first play for Dallas before 1980?",
+  "Count his first season with Dallas.", p => p.decade < 1980);
+addQ("pre90","decade","Did he first play for Dallas before 1990?",
+  "Count his first season with Dallas.", p => p.decade < 1990);
+addQ("pre00","decade","Did he first play for Dallas before 2000?",
+  "Count his first season with Dallas.", p => p.decade < 2000);
+addQ("post10","decade","Did he first play for Dallas in 2010 or later?",
+  "Count his first season with Dallas.", p => p.decade >= 2010);
+
+addQ("sb1","honors","Did he win a Super Bowl with Dallas?",
+  "Wins with another team do not count.", p => p.sb >= 1);
+addQ("sb2","honors","Did he win more than one Super Bowl with Dallas?",
+  "Wins with another team do not count.", p => p.sb >= 2);
+addQ("ring","honors","Is he in the Cowboys Ring of Honor?","", p => p.ring === 1);
+addQ("hof","honors","Is he in the Pro Football Hall of Fame?","", p => p.hof === 1);
+addQ("drafted","draft","Was he drafted by Dallas?",
+  "Say no if Dallas got him in a trade, in free agency, or as an undrafted signing.",
+  p => p.drafted === 1);
+addQ("first","draft","Was he a first round draft pick by Dallas?",
+  "A first round pick by another team does not count.", p => p.first === 1);
+addQ("y20","era","Did he play for Dallas in the 2020s?",
+  "Any Dallas season from 2020 on counts.", p => p.y20 === 1);
+addQ("tx","college","Did he play college football in Texas?","", p => p.tx === 1);
+addQ("heis","college","Did he win the Heisman Trophy?","", p => p.heis === 1);
+
+addQ("jlt20","jersey","Was his best known Cowboys jersey number under 20?",
+  "Use the number he is most associated with in Dallas.", p => p.jersey < 20);
+addQ("j2049","jersey","Was his best known Cowboys jersey number from 20 to 49?",
+  "Use the number he is most associated with in Dallas.", p => p.jersey >= 20 && p.jersey <= 49);
+addQ("j5079","jersey","Was his best known Cowboys jersey number from 50 to 79?",
+  "Use the number he is most associated with in Dallas.", p => p.jersey >= 50 && p.jersey <= 79);
+addQ("j80","jersey","Was his best known Cowboys jersey number 80 or higher?",
+  "Use the number he is most associated with in Dallas.", p => p.jersey >= 80);
+addQ("jlt10","jersey","Was his best known Cowboys jersey number a single digit?",
+  "Use the number he is most associated with in Dallas. Single digit means under 10.", p => p.jersey < 10);
+addQ("jlt50","jersey","Was his best known Cowboys jersey number under 50?",
+  "Use the number he is most associated with in Dallas.", p => p.jersey < 50);
+
+const ANSWERS = [
+  {label:"Yes", hint:"I am sure", strength:1},
+  {label:"Probably", hint:"I think so", strength:0.45},
+  {label:"Do not know", hint:"No idea, skip it", strength:0},
+  {label:"Probably not", hint:"I think not", strength:-0.45},
+  {label:"No", hint:"I am sure", strength:-1}
+];
+
+const MAX_GUESSES = 3;
+const MAX_QUESTIONS = 25;
+const FIRST_FORCE_GUESS_AT = 15;
+
+function newGame(){
+  return {
+    scores: PLAYERS.map(function(){ return 0; }),
+    used: {},            // question id -> true
+    catPenalty: {},      // category -> count of Do not know answers
+    history: [],         // {qid, label, strength}
+    qCount: 0,
+    guesses: 0,
+    nextForceAt: FIRST_FORCE_GUESS_AT,
+    minNextGuessQ: 6,    // earliest question count for a confidence guess
+    currentQid: null,
+    guessedNames: []
+  };
+}
+
+function probabilities(state){
+  const mx = Math.max.apply(null, state.scores);
+  let total = 0;
+  const raw = state.scores.map(function(s){ const v = Math.exp(s - mx); total += v; return v; });
+  return raw.map(function(v){ return v / total; });
+}
+
+function ranking(state){
+  return PLAYERS.map(function(_, i){ return i; })
+    .sort(function(a, b){ return state.scores[b] - state.scores[a]; });
+}
+
+function topInfo(state){
+  const probs = probabilities(state);
+  const order = ranking(state);
+  const top = order[0], second = order[1];
+  return { index: top, prob: probs[top],
+           ratio: Math.exp(state.scores[top] - state.scores[second]) };
+}
+
+function chooseQuestion(state){
+  const probs = probabilities(state);
+  let best = null;
+  QUESTIONS.forEach(function(q){
+    if (state.used[q.id]) return;
+    let pYes = 0;
+    PLAYERS.forEach(function(p, i){ if (q.test(p)) pYes += probs[i]; });
+    if (pYes < 0.02 || pYes > 0.98) return; // answer already implied, do not ask
+    const entropy = -(pYes * Math.log2(pYes) + (1 - pYes) * Math.log2(1 - pYes));
+    // Small preference for natural questions first (side, position, era) over
+    // jersey-number trivia, without giving up much splitting power.
+    const catBonus = {side:0.06, pos:0.06, detail:0.03, posgroup:0.03, decade:0.04,
+                      era:0.02, honors:0.02, draft:0.02, college:-0.02, jersey:-0.06}[q.cat] || 0;
+    const utility = entropy + catBonus - 0.08 * (state.catPenalty[q.cat] || 0);
+    if (!best || utility > best.utility) best = { q: q, utility: utility };
+  });
+  return best ? best.q : null;
+}
+
+function shouldGuess(state){
+  if (state.qCount < 6) return false;
+  if (state.qCount >= state.nextForceAt) return true;
+  if (state.qCount < state.minNextGuessQ) return false;
+  const t = topInfo(state);
+  return t.prob >= 0.55 && t.ratio >= 3;
+}
+
+const EXACT_YES_CATS = {pos:true, decade:true, jersey:true, side:true};
+function isExactQuestion(q){
+  return (q.id.indexOf("pos") === 0 && q.id.length === 5) ||
+         q.id.indexOf("dec") === 0 ||
+         ["jlt20","j2049","j5079","j80","off","def","st"].indexOf(q.id) >= 0;
+}
+
+function applyAnswer(state, q, strength, label){
+  state.used[q.id] = true;
+  state.qCount += 1;
+  state.history.push({qid:q.id, label:label, strength:strength});
+  if (strength === 0){
+    // Do not know: costs a question, and this kind of question gets deprioritized.
+    state.catPenalty[q.cat] = (state.catPenalty[q.cat] || 0) + 1;
+    return;
+  }
+  const saidYes = strength > 0;
+  const weight = Math.abs(strength) === 1 ? 1.6 : 0.7;
+  PLAYERS.forEach(function(p, i){
+    // Nobody is ever fully eliminated, so the genie can recover from a wrong answer.
+    state.scores[i] += (q.test(p) === saidYes) ? weight : -weight;
+  });
+  if (Math.abs(strength) === 1){
+    const markUsed = function(ids){ ids.forEach(function(id){ state.used[id] = true; }); };
+    if (saidYes && isExactQuestion(q) && EXACT_YES_CATS[q.cat] && q.cat !== "jersey"){
+      QUESTIONS.forEach(function(other){
+        if (other.cat === q.cat) state.used[other.id] = true;
+      });
+    }
+    // A yes on a jersey bucket settles the other buckets and the under 50 question.
+    // The single digit question stays alive only for the under 20 bucket.
+    if (saidYes && ["jlt20","j2049","j5079","j80"].indexOf(q.id) >= 0){
+      markUsed(["jlt20","j2049","j5079","j80","jlt50"]);
+      if (q.id !== "jlt20") markUsed(["jlt10"]);
+    }
+    if (q.id === "jlt10" && saidYes) markUsed(["j2049","j5079","j80","jlt50"]);
+    if (q.id === "jlt20" && !saidYes) markUsed(["jlt10"]);
+    if (q.id === "jlt50" && saidYes) markUsed(["j5079","j80"]);
+    if (q.id === "jlt50" && !saidYes) markUsed(["jlt20","j2049","jlt10"]);
+    // A yes on a specific spot (tackle, cornerback, kicker, and so on) settles
+    // the broader position and side questions, so they are not asked backwards.
+    if (saidYes && q.cat === "detail"){
+      QUESTIONS.forEach(function(other){
+        if (["detail","pos","side","posgroup"].indexOf(other.cat) >= 0) state.used[other.id] = true;
+      });
+    }
+    // A yes on quarterback, running back, wide receiver, tight end, or linebacker
+    // leaves no narrower spot to ask about.
+    if (saidYes && ["posQB","posRB","posWR","posTE","posLB"].indexOf(q.id) >= 0){
+      QUESTIONS.forEach(function(other){
+        if (other.cat === "detail") state.used[other.id] = true;
+      });
+    }
+  }
+  // Plain logical implications, so the genie never asks what an answer already settled.
+  if (q.id === "first" && saidYes && Math.abs(strength) === 1) state.used["drafted"] = true;
+  if (q.id === "drafted" && !saidYes && Math.abs(strength) === 1) state.used["first"] = true;
+  if (q.id === "sb2" && saidYes && Math.abs(strength) === 1) state.used["sb1"] = true;
+  if (q.id === "sb1" && !saidYes && Math.abs(strength) === 1) state.used["sb2"] = true;
+  if (q.id === "dec2020" && saidYes && Math.abs(strength) === 1) state.used["y20"] = true;
+  if (q.id === "y20" && !saidYes && Math.abs(strength) === 1) state.used["dec2020"] = true;
+}
+
+function applyWrongGuess(state, playerIndex){
+  state.scores[playerIndex] -= 6;
+  state.guessedNames.push(PLAYERS[playerIndex].name);
+  state.nextForceAt = state.qCount + 5;
+  state.minNextGuessQ = state.qCount + 3;
+}
+
+function playerFacts(p){
+  return POS_LABEL[p.pos] + ". First played for Dallas in the " + p.decade +
+         "s. Wore number " + p.jersey + ".";
+}
+
+function mismatches(state, player){
+  const byId = {};
+  QUESTIONS.forEach(function(q){ byId[q.id] = q; });
+  const out = [];
+  state.history.forEach(function(h){
+    if (h.strength === 0) return;
+    const q = byId[h.qid];
+    const actual = q.test(player);
+    const saidYes = h.strength > 0;
+    if (actual !== saidYes){
+      out.push({ question: q.text, said: h.label, actual: actual ? "Yes" : "No" });
+    }
+  });
+  return out;
+}
+/* CORE END */
+
+/* Page wiring. Skipped when this script is run headlessly for testing. */
+if (typeof document !== "undefined" && document.getElementById("screen-start")){
+  let state = newGame();
+  let snapshots = [];
+  let currentGuessIndex = null;
+
+  const $ = function(id){ return document.getElementById(id); };
+  const screens = ["screen-start","screen-question","screen-guess","screen-win","screen-reveal","screen-result"];
+  function show(id){
+    screens.forEach(function(s){ $(s).classList.toggle("hidden", s !== id); });
+    $("genieArt").classList.toggle("small", id === "screen-question");
+    window.scrollTo(0, 0);
+  }
+  function setMouth(kind){
+    const d = kind === "guess" ? "M89 100 C95 110 105 110 111 100 C105 104 95 104 89 100 Z"
+            : kind === "win"   ? "M86 99 C93 109 107 109 114 99"
+            : "M88 101 C94 107 106 107 112 101";
+    $("mouth").setAttribute("d", d);
+  }
+
+  // Peek list, grouped by the decade each player first played for Dallas.
+  (function buildPeek(){
+    const decades = [1960,1970,1980,1990,2000,2010,2020];
+    let html = "";
+    decades.forEach(function(d){
+      const names = PLAYERS.filter(function(p){ return p.decade === d; })
+                           .map(function(p){ return p.name; });
+      html += "<h3>First played for Dallas in the " + d + "s (" + names.length + ")</h3><p>" +
+              names.join(", ") + "</p>";
+    });
+    $("peek").innerHTML = html;
+  })();
+  $("btn-peek").addEventListener("click", function(){
+    const peek = $("peek");
+    const opening = peek.classList.contains("hidden");
+    peek.classList.toggle("hidden", !opening);
+    $("btn-peek").textContent = opening ? "Hide the list" : "Peek at who the genie knows";
+  });
+
+  function startGame(){
+    state = newGame();
+    snapshots = [];
+    currentGuessIndex = null;
+    setMouth("normal");
+    nextStep();
+  }
+
+  function nextStep(){
+    if (shouldGuess(state) || state.qCount >= MAX_QUESTIONS){
+      makeGuess();
+      return;
+    }
+    const q = chooseQuestion(state);
+    if (!q){ makeGuess(); return; }
+    state.currentQid = q.id;
+    renderQuestion(q);
+  }
+
+  function renderQuestion(q){
+    show("screen-question");
+    setMouth("normal");
+    $("q-count").textContent = "Question " + (state.qCount + 1);
+    $("guess-count").textContent = state.guesses === 0 ? "No guesses yet"
+      : "Guess " + state.guesses + " of " + MAX_GUESSES + " used";
+    const t = topInfo(state);
+    const pct = Math.max(4, Math.min(100, Math.round(t.prob * 100)));
+    $("confidence").style.width = pct + "%";
+    $("confidence-label").textContent =
+      state.qCount < 3 ? "The genie is just getting started." :
+      t.prob < 0.25 ? "The genie is narrowing it down." :
+      t.prob < 0.55 ? "The genie has a few names in mind." :
+      "The genie is getting close to a guess.";
+    $("question-text").textContent = q.text;
+    $("question-note").textContent = q.note || "";
+    $("btn-undo").disabled = snapshots.length === 0;
+
+    const box = $("answers");
+    box.innerHTML = "";
+    ANSWERS.forEach(function(a){
+      const b = document.createElement("button");
+      if (a.label === "Yes") b.className = "yes";
+      if (a.label === "No") b.className = "no";
+      b.innerHTML = a.label + '<span class="hint">' + a.hint + "</span>";
+      b.addEventListener("click", function(){ answer(q, a); });
+      box.appendChild(b);
+    });
+    renderHistory();
+  }
+
+  function renderHistory(){
+    const box = $("history");
+    if (!state.history.length){ box.innerHTML = "<p>No answers yet.</p>"; return; }
+    const byId = {};
+    QUESTIONS.forEach(function(q){ byId[q.id] = q; });
+    box.innerHTML = state.history.map(function(h, i){
+      return "<p>" + (i + 1) + ". " + byId[h.qid].text + " <strong>" + h.label + "</strong></p>";
+    }).join("");
+  }
+  $("btn-history").addEventListener("click", function(){
+    const box = $("history");
+    const opening = box.classList.contains("hidden");
+    box.classList.toggle("hidden", !opening);
+    $("btn-history").textContent = opening ? "Hide answers so far" : "Show answers so far";
+  });
+
+  function answer(q, a){
+    snapshots.push(JSON.stringify(state));
+    applyAnswer(state, q, a.strength, a.label);
+    nextStep();
+  }
+
+  $("btn-undo").addEventListener("click", function(){
+    if (!snapshots.length) return;
+    state = JSON.parse(snapshots.pop());
+    const q = QUESTIONS.filter(function(x){ return x.id === state.currentQid; })[0];
+    if (q) renderQuestion(q); else nextStep();
+  });
+  $("btn-restart-q").addEventListener("click", startGame);
+  $("btn-start").addEventListener("click", startGame);
+  $("btn-again-win").addEventListener("click", startGame);
+  $("btn-again-result").addEventListener("click", startGame);
+
+  function makeGuess(){
+    const t = topInfo(state);
+    currentGuessIndex = t.index;
+    state.guesses += 1;
+    const p = PLAYERS[currentGuessIndex];
+    show("screen-guess");
+    setMouth("guess");
+    $("guess-heading").textContent = state.guesses === 1 ? "The genie has a guess"
+      : "Guess " + state.guesses + " of " + MAX_GUESSES;
+    $("guess-sub").textContent = "After " + state.qCount + " questions, the genie thinks your player is:";
+    $("guess-name").textContent = p.name;
+    $("guess-facts").textContent = playerFacts(p);
+    $("btn-guess-no").textContent = state.guesses >= MAX_GUESSES
+      ? "No, that is not him" : "No, keep going";
+  }
+
+  $("btn-guess-yes").addEventListener("click", function(){
+    const p = PLAYERS[currentGuessIndex];
+    show("screen-win");
+    setMouth("win");
+    $("win-name").textContent = p.name;
+    $("win-facts").textContent = playerFacts(p);
+    $("win-stats").textContent = "Got him in " + state.qCount + " questions" +
+      (state.guesses === 1 ? ", on the first guess." :
+       ", on guess " + state.guesses + " of " + MAX_GUESSES + ".");
+  });
+
+  $("btn-guess-no").addEventListener("click", function(){
+    applyWrongGuess(state, currentGuessIndex);
+    if (state.guesses >= MAX_GUESSES || state.qCount >= MAX_QUESTIONS){
+      showReveal();
+    } else {
+      nextStep();
+    }
+  });
+
+  function showReveal(){
+    show("screen-reveal");
+    setMouth("normal");
+    $("reveal-search").value = "";
+    renderPicker("");
+  }
+  function renderPicker(filter){
+    const list = $("reveal-list");
+    list.innerHTML = "";
+    const f = filter.trim().toLowerCase();
+    PLAYERS.filter(function(p){ return !f || p.name.toLowerCase().indexOf(f) >= 0; })
+      .forEach(function(p){
+        const b = document.createElement("button");
+        b.innerHTML = p.name + ' <span class="meta">' + POS_LABEL[p.pos] + ", " + p.decade + "s</span>";
+        b.addEventListener("click", function(){ revealPlayer(p); });
+        list.appendChild(b);
+      });
+    if (!list.children.length){
+      list.innerHTML = '<button disabled>No player by that name is in the game.</button>';
+    }
+  }
+  $("reveal-search").addEventListener("input", function(e){ renderPicker(e.target.value); });
+
+  function revealPlayer(p){
+    show("screen-result");
+    $("result-heading").textContent = "You were thinking of " + p.name;
+    const bad = mismatches(state, p);
+    let html = '<p class="facts">' + playerFacts(p) + "</p>";
+    if (!bad.length){
+      html += "<p>Your answers all matched " + p.name +
+        ". The genie just ran out of guesses before it got to him. That one is on the genie.</p>";
+    } else {
+      html += "<p>These answers pointed the genie the wrong way:</p><ul class=\"mismatch\">";
+      bad.forEach(function(m){
+        html += "<li>" + m.question + "<br>You said <strong>" + m.said +
+          "</strong>. For " + p.name + ", the answer is <strong>" + m.actual + "</strong>.</li>";
+      });
+      html += "</ul><p class=\"muted small\">If one of those looks wrong to you, the genie may have the player filed differently than you do. Position, first Dallas decade, and best known jersey number are the usual suspects.</p>";
+    }
+    $("result-body").innerHTML = html;
+  }
+
+  $("btn-not-listed").addEventListener("click", function(){
+    show("screen-result");
+    $("result-heading").textContent = "That player is not in the game yet";
+    $("result-body").innerHTML =
+      "<p>The genie only knows <strong>" + PLAYERS.length + " Cowboys players</strong> right now, " +
+      "from the 1960s to recent seasons. Your player is not one of them, so the genie never had a chance.</p>" +
+      "<p>Play again and pick a star or a fan favorite from the list on the start screen, and see if the genie can name him.</p>";
+  });
+}
+</script>
+</body>
+</html>
