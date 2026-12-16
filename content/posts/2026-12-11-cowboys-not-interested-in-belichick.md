@@ -1,11 +1,13 @@
 ---
 title: "Cowboys Not Interested in Bill Belichick. Now What?"
 date: "2026-12-11"
-author: "How Bout Wow"
+author: "How Bout Wow Staff"
 category: "episode"
 video: "XoYqPmQSXx0"
 summary: "A morning report says Dallas isn't interested in Bill Belichick. Dawson thought he was the easy button. Newbear asks who else could actually make this fan base believe."
 ---
+
+This blog is a recap of the recent episode of How Bout Wow.
 
 The morning started with a gut punch: a report from Dianna Russini says the Cowboys are not interested in Bill Belichick.
 
