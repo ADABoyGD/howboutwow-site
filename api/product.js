@@ -60,6 +60,8 @@ export async function GET(request) {
   const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZVR6LL5JE"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-7ZVR6LL5JE');</script>
 <title>${esc(product.title)} · ${esc(config.name || 'Shop')}</title>
 <meta name="description" content="${esc((product.description || '').slice(0, 160))}">
 <link id="css" rel="stylesheet" href="../store.css">
