@@ -218,7 +218,7 @@ write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', og: late
     <ul class="heads">${news.slice(0,5).map(h=>`<li><span class="tag">News</span><a href="/blog/${h.slug}/"><strong>${esc(h.title)}</strong></a><p>${esc((h.summary||'').slice(0,90))}</p></li>`).join('')}</ul>
     <p><a class="btn" href="/news/">All news</a></p></div>
 </section>
-${section('cards-band', "Newbear's Den", `<ul class="cards">${posts.filter(p=>/newbear/i.test(p.author||'')).slice(0,6).map(postCard).join('')}</ul>`, ['/features/', 'All features'])}
+${section('cards-band', "Newbear's Den", `<ul class="cards">${posts.filter(p=>/newbear/i.test((p.author||'')+' '+(p.title||'')+' '+(p.slug||''))).slice(0,6).map(postCard).join('')}</ul>`, ['/features/', 'All features'])}
 ${top10.length ? `<section class="band"><aside class="top10-box" aria-label="Cowboys Twitter Top 10"><div class="top10-head"><h2>Cowboys Twitter Live Top 10</h2></div><div class="top10-scroll"><ol class="top10-list">${top10.map(t=>`<li><span class="top10-rank">${t.rank}</span>${tweetEmbed(t.url,t.text)}<div class="top10-meta">@${esc(t.handle)} · ${t.engagement} engagement</div></li>`).join('')}</ol></div></aside></section>` : ''}
 ${section('cards-band', 'Blog', `<ul class="cards">${ep.slice(0,6).map(postCard).join('')}</ul>`, ['/blog/', 'All show blogs'])}
 <section class="band game-band"><a class="game-promo" href="/howbout20-0/" aria-label="Play HOWBOUT 20-0">
