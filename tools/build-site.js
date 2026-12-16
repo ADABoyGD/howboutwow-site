@@ -99,7 +99,7 @@ if (!videos.episodes.length) videos.episodes = JSON.parse(read(C('videos.json'))
 const latest = videos.episodes[0];
 
 // ---------- layout ----------
-const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/headlines/', 'Headlines'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/howbout20-0/', 'HOWBOUT 20-0'], ['/jerry-genie/', 'Jerry Genie'], ['/store/', 'Store'], ['/talent/', 'Talent'], ['/howbouthoward/', 'Howard Boutwow']];
+const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/blog/', 'Blog'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/howbout20-0/', 'HOWBOUT 20-0'], ['/jerry-genie/', 'Jerry Genie'], ['/store/', 'Store'], ['/talent/', 'Talent'], ['/howbouthoward/', 'Howard Boutwow']];
 const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's headlines"><div class="ribbon-track">${
   items.map(h => `<a href="${esc(h.link || '/headlines/')}"><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
 }</div></div>` : '';
@@ -220,6 +220,7 @@ write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', og: late
 </section>
 ${section('cards-band', "Newbear's Den", `<ul class="cards">${posts.filter(p=>/newbear/i.test(p.author||'')).slice(0,6).map(postCard).join('')}</ul>`, ['/features/', 'All features'])}
 ${top10.length ? `<section class="band"><aside class="top10-box" aria-label="Cowboys Twitter Top 10"><div class="top10-head"><h2>Cowboys Twitter Live Top 10</h2></div><div class="top10-scroll"><ol class="top10-list">${top10.map(t=>`<li><span class="top10-rank">${t.rank}</span>${tweetEmbed(t.url,t.text)}<div class="top10-meta">@${esc(t.handle)} · ${t.engagement} engagement</div></li>`).join('')}</ol></div></aside></section>` : ''}
+${section('cards-band', 'Blog', `<ul class="cards">${ep.slice(0,6).map(postCard).join('')}</ul>`, ['/blog/', 'All show blogs'])}
 <section class="band game-band"><a class="game-promo" href="/howbout20-0/" aria-label="Play HOWBOUT 20-0">
   <img src="/img/howbout20-logo.webp?v=official1" alt="HOWBOUT 20-0 official logo" width="240" height="240" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Draft 8 Cowboys. Chase 20-0.</strong><span>Simulate the season, faceoff with legendary playoff opponents and see if you can return this franchise to glory.</span><span class="btn">Start the draft</span></span>
@@ -248,7 +249,7 @@ const listPage = (path, title, kicker, intro, list) => write(path.slice(1) + 'in
 <section class="band"><ul class="cards">${list.map(postCard).join('')}</ul></section>` }));
 listPage('/news/', 'News', 'Cowboys News Feed', 'Cowboys news stories only, created through the Twitter workflow. Video is embedded inside each story.', news);
 listPage('/features/', 'Features', 'Long reads', 'The deep dives. Contracts, film, history and the moments in the making.', features);
-listPage('/blog/', 'The Blog', 'Everything', 'Every post on How Bout Wow, newest first.', posts);
+listPage('/blog/', 'Blog', 'Show blogs', 'Written blogs from every How Bout Wow show, newest first. Gavin, Newbear, and the long-form episode recap land here after every show.', ep);
 
 for (const p of posts) {
   const idx = posts.indexOf(p);
@@ -266,9 +267,10 @@ ${more.length ? section('cards-band', 'Keep reading', `<ul class="cards">${more.
   void idx;
 }
 
-write('headlines/index.html', page({ title: 'Headlines', path: '/headlines/', desc: 'The daily How Bout Wow headlines.', body: `
-<header class="page-head"><p class="kicker">Daily</p><h1>Headlines</h1><p>The day in Cowboys, straight off the show.</p></header>
-${headlineDays.map(d => section('heads-band', esc(fmtDate(d.date)), headlineList(d.headlines || []))).join('') || '<p class="band">Fresh headlines land every morning.</p>'}` }));
+// Legacy /headlines/ URL now shows the Blog, per Gavin Dec 16, 2026.
+write('headlines/index.html', page({ title: 'Blog', path: '/headlines/', desc: 'Written blogs from every How Bout Wow show, newest first.', body: `
+<header class="page-head"><p class="kicker">Show blogs</p><h1>Blog</h1><p>Written blogs from every How Bout Wow show, newest first. Gavin, Newbear, and the long-form episode recap land here after every show.</p></header>
+<section class="band"><ul class="cards">${ep.map(postCard).join('')}</ul></section>` }));
 
 write('reels/index.html', page({ title: 'Show Highlights', path: '/reels/', desc: 'The best moments from How Bout Wow episodes.', body: `
 <header class="page-head"><p class="kicker">Clips</p><h1>Show Highlights</h1><p>The hottest takes from each episode. Tap to play the moment.</p></header>
