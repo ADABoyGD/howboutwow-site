@@ -198,7 +198,8 @@ const postCard = p => `<li class="card"><a href="/blog/${p.slug}/">
   <span class="card-meta">${esc(p.author)} · ${esc(fmtDate(p.date))}</span></a></li>`;
 const headlineList = hs => `<ol class="heads">${hs.map(h => `<li><span class="tag">${esc(h.tag || 'Wow')}</span><a href="${esc(h.link || '#')}"><strong>${esc(h.title)}</strong></a><p>${esc(h.blurb || '')}</p></li>`).join('')}</ol>`;
 const reelTile = r => `<li class="reel">${player({ id: r.videoId, title: r.title }, { start: r.start, end: r.end })}
-  <p class="tile-title">${esc(r.title)}</p><p class="reel-cap">${esc(r.caption || '')}</p></li>`;
+  <p class="tile-title">${esc(r.title)}</p>${r.selectedBy ? `<p class="reel-cap">Show highlight selected by ${esc(r.selectedBy)}. Clip from the show, not writing by ${esc(r.host || 'the host')}.</p>` : ''}<p class="reel-cap">${esc(r.caption || '')}</p></li>`;
+const newbearHighlights = reels.filter(r => r.host === 'Newbear' && r.kind === 'show-highlight');
 const tweetEmbed = (url, text='') => `<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><p>${esc(text)}</p><a href="${esc(url)}">View on X</a></blockquote>`;
 const embedTweetsInHtml = html => html.replace(/<p><a href="(https:\/\/(?:x|twitter)\.com\/[^"]+\/status\/\d+[^"]*)"[^>]*>[^<]*<\/a><\/p>/g, (m,url)=>tweetEmbed(url));
 const section = (cls, title, inner, more) => `<section class="band ${cls}"><div class="band-head"><h2>${title}</h2>${more ? `<a class="more" href="${more[0]}">${more[1]}</a>` : ''}</div>${inner}</section>`;
@@ -218,7 +219,7 @@ write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', og: late
     <ul class="heads">${news.slice(0,5).map(h=>`<li><span class="tag">News</span><a href="/blog/${h.slug}/"><strong>${esc(h.title)}</strong></a><p>${esc((h.summary||'').slice(0,90))}</p></li>`).join('')}</ul>
     <p><a class="btn" href="/news/">All news</a></p></div>
 </section>
-${section('cards-band', "Newbear's Den", `<ul class="cards">${posts.filter(p=>p.author==='Newbear Lesniewski' && p.category!=='episode').slice(0,6).map(postCard).join('')}</ul>`, ['/features/', 'All features'])}
+${section('cards-band', "Newbear's Den", `<p>Writing here is only what Newbear personally wrote. Below that, show highlights of his top moments, selected by How Bout Wow Staff. Those clips are not shorts and are not credited as Newbear writing.</p><ul class="cards">${posts.filter(p=>p.author==='Newbear Lesniewski' && p.category!=='episode').slice(0,6).map(postCard).join('')}</ul>${newbearHighlights.length ? `<div class="band-head"><h3>Newbear top moments</h3><a class="more" href="/reels/">All show highlights</a></div><ul class="reels">${newbearHighlights.slice(0,4).map(reelTile).join('')}</ul>` : ''}`, ['/features/', 'All features'])}
 ${top10.length ? `<section class="band"><aside class="top10-box" aria-label="Cowboys Twitter Top 10"><div class="top10-head"><h2>Cowboys Twitter Live Top 10</h2></div><div class="top10-scroll"><ol class="top10-list">${top10.map(t=>`<li><span class="top10-rank">${t.rank}</span>${tweetEmbed(t.url,t.text)}<div class="top10-meta">@${esc(t.handle)} · ${t.engagement} engagement</div></li>`).join('')}</ol></div></aside></section>` : ''}
 ${section('cards-band', 'Blog', `<ul class="cards">${ep.slice(0,6).map(postCard).join('')}</ul>`, ['/blog/', 'All show blogs'])}
 <section class="band game-band"><a class="game-promo" href="/howbout20-0/" aria-label="Play HOWBOUT 20-0">
@@ -274,7 +275,7 @@ ${more.length ? section('cards-band', 'Keep reading', `<ul class="cards">${more.
 write('headlines/index.html', page({ title: 'Blog', path: '/headlines/', desc: 'Written blogs from every How Bout Wow show, newest first.', body: blogBody }));
 
 write('reels/index.html', page({ title: 'Show Highlights', path: '/reels/', desc: 'The best moments from How Bout Wow episodes.', body: `
-<header class="page-head"><p class="kicker">Clips</p><h1>Show Highlights</h1><p>The hottest takes from each episode. Tap to play the moment.</p></header>
+<header class="page-head"><p class="kicker">Clips</p><h1>Show Highlights</h1><p>The hottest takes from each episode. Tap to play the moment. Show highlights are staff selected clips, not shorts and not credited as host writing.</p></header>
 <section class="band"><ul class="reels">${reels.map(reelTile).join('')}</ul></section>
 <section class="band"><div class="band-head"><h2>Latest Shorts</h2></div><ul class="wall shorts" data-wall="shorts" data-limit="12">${videos.shorts.slice(0, 12).map(wallTile).join('')}</ul></section>
 ${wallJson}` }));
