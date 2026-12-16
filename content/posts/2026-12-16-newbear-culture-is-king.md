@@ -2,11 +2,13 @@
 title: "Culture Is King: Newbear On Jerry, Schottenheimer Twisting, And The Island Of Misfit Toys"
 date: "2026-12-16"
 published: "2026-12-16T12:58:48-06:00"
-author: "Newbear Lesniewski"
+author: "How Bout Wow Staff"
 category: "episode"
 video: "ekQa_1H8fjg"
 summary: "Newbear says rip the Band-Aid off after this run has run its course, pay Joey Porter Jr. and draft Kelley Jones, and stop letting Brian Schottenheimer twist in the wind."
 ---
+
+This blog is a recap of the recent episode of How Bout Wow.
 
 When do you rip the Band-Aid off? After this thing has run its course. Dallas has spent the better part of two decades with Tony Romo and Dak Prescott and gotten absolutely nowhere of significance in the playoffs. Let this play out for two more years and see if another round of free agents and drafting can actually hit.
 
