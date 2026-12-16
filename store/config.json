@@ -35,7 +35,12 @@
     "automatic_tax": false,
     "promo_codes": false,
     "stripe_code_box": false,
-    "codes": {}
+    "codes": {},
+    "shipping_flat": {
+      "standard_cents": 799,
+      "economy_cents": 499,
+      "free_over_cents": 10000
+    }
   },
   "inventory": {
     "low_stock_threshold": 5
