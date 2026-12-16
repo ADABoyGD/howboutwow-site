@@ -21,37 +21,12 @@ Every day a new episode drops, do all of this in order, without waiting to be as
 
 **4. Repost every reel to YouTube as a Short, same day.** Keyword-rich title, description, and caption: name the player, coach, or topic fans search for, work Dallas Cowboys / Cowboys in naturally, open with the fight or curiosity gap, end with a question that starts an argument in the comments plus a call to watch the full episode and subscribe. Update each reel's `status` and `file` once its Short is live, and keep the link. Only ever cut from HowBoutWow's own episodes.
 
-**5. Write two blogs, one for Gavin and one for Newbear,** repackaged from the transcript. Not the same recap twice: Gavin's post is built from Gavin's takes in his voice, Newbear's from Newbear's takes in his voice. Loud, funny, opinionated, Cowboys fans first.
+**5. Write staff show blogs for Blog,** repackaged from the transcript. Gavin rule Dec 16, 2026: do not credit anything to Newbear's timeline (Newbear's Den) that he did not personally write, ever. No Newbear-authored blog unless Newbear personally writes it. Same for Gavin byline: show blogs use `author: "How Bout Wow Staff"`, open with "This blog is a recap of the recent episode of How Bout Wow.", and summarize Gavin and Newbear viewpoints separately without presenting staff writing as either host's writing. Newbear's Den only lists posts with `author: "Newbear Lesniewski"` outside episode recaps, meaning his own personally written features.
 
-- `content/posts/YYYY-MM-DD-gavin-short-slug.md`, `author: "Gavin Dawson"`
-- `content/posts/YYYY-MM-DD-newbear-short-slug.md`, `author: "Newbear Lesniewski"`
+- `content/posts/YYYY-MM-DD-short-slug.md`, `author: "How Bout Wow Staff"`, `category: "episode"`
 
-```
----
-title: "Keyword-Rich Headline In Title Case"
-date: "YYYY-MM-DD"
-author: "Gavin Dawson"
-category: "episode"
-video: "YOUTUBE_VIDEO_ID"
-summary: "One or two keyword-rich sentences that make someone want to watch."
----
+**6. Blog, not Headlines.** Show blogs land in Blog at `/blog/` after every show. No daily headlines file or section.
 
-Open with the hook from his side of the show. Two to four short sections with ## headings, one per big topic,
-saying what he argued and why. Bullets are great for lists of names or reasons. End with a bold line that
-asks the reader what they think and sends them to watch the full show.
-```
-
-**6. Headlines** at `content/headlines/YYYY-MM-DD.json`. Five of them, the way a stadium ribbon board would yell them, pulled from the episode first, then any big Cowboys news of the day. Link each one to that day's Gavin or Newbear blog post.
-
-```json
-{
-  "date": "YYYY-MM-DD",
-  "headlines": [
-    { "title": "Short and loud, under 60 characters", "blurb": "One or two lines on the take.", "link": "/blog/YYYY-MM-DD-gavin-short-slug/", "video": "YOUTUBE_VIDEO_ID", "tag": "Breaking" }
-  ]
-}
-```
-
-**7. Post everything immediately.** Commit both blogs, the reels file, and the headlines to `main` the same day, message like `Wow for Fri Dec 12`. No drafts, no approval wait. Then open the live site, verify the episode and both blogs are up, verify every Short is live on the channel, and report the live links. Never claim anything is posted until you have seen it live.
+**7. Post after approval where required.** Long-form episode blog draft goes to Gavin for approval before publishing or tweeting. Verify live before claiming posted.
 
 Make it feel like game day every day.
