@@ -2,6 +2,78 @@
   "date": "2026-12-16",
   "reels": [
     {
+      "id": "newbear-rebuilding-30-years",
+      "videoId": "ekQa_1H8fjg",
+      "start": 836,
+      "end": 876,
+      "title": "Newbear: Jerry has been rebuilding for 30 years",
+      "caption": "Show highlight selected by How Bout Wow Staff. Newbear says a lame duck coach changes how players play.",
+      "host": "Newbear",
+      "kind": "show-highlight",
+      "selectedBy": "How Bout Wow Staff",
+      "platforms": [],
+      "status": "picked",
+      "file": null,
+      "hashtags": [
+        "#HowBoutWow",
+        "#Cowboys"
+      ]
+    },
+    {
+      "id": "newbear-30-years-thread",
+      "videoId": "ekQa_1H8fjg",
+      "start": 1196,
+      "end": 1279,
+      "title": "Newbear traces 30 years of Cowboys thread",
+      "caption": "Show highlight selected by How Bout Wow Staff. Newbear walks through the coaching eras and the dire stretches.",
+      "host": "Newbear",
+      "kind": "show-highlight",
+      "selectedBy": "How Bout Wow Staff",
+      "platforms": [],
+      "status": "picked",
+      "file": null,
+      "hashtags": [
+        "#HowBoutWow",
+        "#Cowboys"
+      ]
+    },
+    {
+      "id": "newbear-belichick-pickens-tomlin",
+      "videoId": "ekQa_1H8fjg",
+      "start": 1555,
+      "end": 1650,
+      "title": "Newbear on Belichick, Pickens and Tomlin",
+      "caption": "Show highlight selected by How Bout Wow Staff. Newbear on bold moves, discipline and the Tomlin myth.",
+      "host": "Newbear",
+      "kind": "show-highlight",
+      "selectedBy": "How Bout Wow Staff",
+      "platforms": [],
+      "status": "picked",
+      "file": null,
+      "hashtags": [
+        "#HowBoutWow",
+        "#Cowboys"
+      ]
+    },
+    {
+      "id": "newbear-birthday-cake-pie",
+      "videoId": "ekQa_1H8fjg",
+      "start": 265,
+      "end": 332,
+      "title": "Newbear birthday cake, pie and Porter plus Kelley Jones",
+      "caption": "Show highlight selected by How Bout Wow Staff. The birthday bit rolls into the cornerback path.",
+      "host": "Newbear",
+      "kind": "show-highlight",
+      "selectedBy": "How Bout Wow Staff",
+      "platforms": [],
+      "status": "picked",
+      "file": null,
+      "hashtags": [
+        "#HowBoutWow",
+        "#Cowboys"
+      ]
+    },
+    {
       "caption": "Gavin says he does not want to go into quarterback Siberia, and Dallas has good players to build around.",
       "end": 266,
       "file": null,
@@ -37,7 +109,10 @@
       "start": 311,
       "status": "picked",
       "title": "Newbear says pay Porter and draft Kelley Jones",
-      "videoId": "ekQa_1H8fjg"
+      "videoId": "ekQa_1H8fjg",
+      "host": "Newbear",
+      "kind": "show-highlight",
+      "selectedBy": "How Bout Wow Staff"
     },
     {
       "caption": "Gavin says Dak is the plan and the window is now, or move on now. Newbear says rip the Band-Aid off after this run.",
@@ -75,7 +150,10 @@
       "start": 1398,
       "status": "picked",
       "title": "Newbear says culture is king",
-      "videoId": "ekQa_1H8fjg"
+      "videoId": "ekQa_1H8fjg",
+      "host": "Newbear",
+      "kind": "show-highlight",
+      "selectedBy": "How Bout Wow Staff"
     }
   ]
 }
