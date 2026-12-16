@@ -30,3 +30,5 @@ Every day a new episode drops, do all of this in order, without waiting to be as
 **7. Post after approval where required.** Long-form episode blog draft goes to Gavin for approval before publishing or tweeting. Verify live before claiming posted.
 
 Make it feel like game day every day.
+
+Newbear top moments rule, Gavin Dec 16, 2026: Newbear's Den may also show show highlights of Newbear top moments that are not shorts, cued to verified transcript timestamps, clearly labeled show highlights selected by How Bout Wow Staff. Never credit those clips as Newbear writing. His written timeline remains only posts he personally wrote.
