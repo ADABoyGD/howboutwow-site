@@ -1,11 +1,13 @@
 ---
 title: "Mike Tomlin Has No Coaching Tree, and Dallas Should Notice"
 date: "2026-12-13"
-author: "Newbear Lesniewski"
+author: "How Bout Wow Staff"
 category: "episode"
 video: "3W28rTOscpk"
 summary: "Gavin wants Tomlin winning ugly in Dallas. Newbear says there is not a branch or a leaf on that coaching tree, and the middle is purgatory."
 ---
+
+This blog is a recap of the recent episode of How Bout Wow.
 
 Even in a bye week, the Cowboys give you narrative bedrock to stay plugged into. We thought this was going to be a weak news week. Instead we got Jerry versus Stephen, Bill Belichick reports going every direction, and a coaching search that is just getting started.
 
