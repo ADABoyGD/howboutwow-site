@@ -343,6 +343,7 @@ write('howbouthoward/index.html', page({ title: 'HowBoutHoward', path: '/howbout
 <header class="page-head"><p class="kicker">HowBoutHoward</p><h1>Talk Cowboys with Howard.</h1>
 <p>Tap <strong>Talk to Howard</strong> and ask him anything. Rather type? Use the box under the button.</p></header>
 <section class="band howard-stage">${howardArt(...HOWARD_ART[0])}${howardPanel('hp-page-input', true)}</section>
+<p class="band fine">Got a take so hot it has to reach the show? For $100, Howard will pass your message to Gavin and Newbear within 3 business days. No guarantee it is read on air or answered. Abusive, threatening, illegal, or spam messages will be rejected and refunded. <a href="https://buy.stripe.com/dRm3cv9BN3QT6tS2L714400" target="_blank" rel="noopener">Howard Message Pass, $100</a></p>
 <p class="band fine">Howard is an AI voice, not a real person. How Bout Wow is an independent fan show, not affiliated with the Dallas Cowboys or the NFL.</p>` }));
 
 write('404.html', page({ title: 'Not found', path: '/404', body: `<header class="page-head"><p class="kicker">Flag on the play</p><h1>That page fumbled.</h1><p><a class="btn" href="/">Back to the 50</a> <a class="btn ghost" href="/watch/">Watch the wall</a></p></header>` }));
