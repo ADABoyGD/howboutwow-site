@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T14:46:51-06:00",
+  "updated": "2026-12-17T15:47:30-06:00",
   "tweets": [
     {
       "rank": 1,
@@ -25,7 +25,7 @@
       "name": "Calvin Watkins",
       "text": "According to @JoeNFL the Cowboys face elimination this weekend:\n\nThe DALLAS @dallascowboys will be eliminated from playoff contention with:\n1) DAL loss + NYG win\n\nDallas at LA Rams\nCleveland at NY Giants",
       "url": "https://x.com/calvinwatkins/status/2132944994529067149",
-      "engagement": 833,
+      "engagement": 834,
       "created_at": "2026-12-15T21:04:49.000Z"
     },
     {
@@ -39,21 +39,21 @@
     },
     {
       "rank": 5,
+      "handle": "SportsSturm",
+      "name": "Bob Sturm",
+      "text": "This was the game when Jason Garrett was right where Brian Schottenheimer is now – which is the hottest of hot seats (we thought). Garrett would only get six more seasons before being fired. https://t.co/ogmnSsTKoQ",
+      "url": "https://x.com/SportsSturm/status/2132845065496351036",
+      "engagement": 769,
+      "created_at": "2026-12-15T14:27:44.000Z"
+    },
+    {
+      "rank": 6,
       "handle": "WerderEdNFL",
       "name": "Ed Werder",
       "text": "Dak Prescott is an excellent quarterback and nobly serves the community. https://t.co/egIsuzu1UZ",
       "url": "https://x.com/WerderEdNFL/status/2132883290604597729",
       "engagement": 622,
       "created_at": "2026-12-15T16:59:38.000Z"
-    },
-    {
-      "rank": 6,
-      "handle": "AdamSchefter",
-      "name": "Adam Schefter",
-      "text": "Jaguars placed QB Trevor Lawrence in concussion protocol after Monday night’s win over the Steelers.\n\nhttps://t.co/POewjBa2eq",
-      "url": "https://x.com/AdamSchefter/status/2132816758851711457",
-      "engagement": 2004,
-      "created_at": "2026-12-15T12:35:15.000Z"
     },
     {
       "rank": 7,
@@ -66,15 +66,6 @@
     },
     {
       "rank": 8,
-      "handle": "SportsSturm",
-      "name": "Bob Sturm",
-      "text": "This was the game when Jason Garrett was right where Brian Schottenheimer is now – which is the hottest of hot seats (we thought). Garrett would only get six more seasons before being fired. https://t.co/ogmnSsTKoQ",
-      "url": "https://x.com/SportsSturm/status/2132845065496351036",
-      "engagement": 769,
-      "created_at": "2026-12-15T14:27:44.000Z"
-    },
-    {
-      "rank": 9,
       "handle": "Brandoniswrite",
       "name": "Brandon Loree",
       "text": "The #Cowboys have had 772 combined points through 13 games this season. \n\nThat’s the 5th-highest mark through 13 games of a season by any team in the Super Bowl era. \n\nThe other teams: \n2013 Broncos (860 pts, started 11-2)\n2018 Chiefs (822 pts, started 11-2)\n2000 Rams (822 pts, https://t.co/QwJk7GSF44",
@@ -83,13 +74,22 @@
       "created_at": "2026-12-15T19:12:53.000Z"
     },
     {
+      "rank": 9,
+      "handle": "calvinwatkins",
+      "name": "Calvin Watkins",
+      "text": "Dak Prescott if he pays attention to the Giants/Commanders scores this weekend: \"Yeah, I'd be lying if I said I won't check it, but the attention and the focus is on us winning out. I mean, if we even want to have a chance or that opportunity, we have to do that.\"",
+      "url": "https://x.com/calvinwatkins/status/2133676234978603326",
+      "engagement": 6,
+      "created_at": "2026-12-17T21:30:30.000Z"
+    },
+    {
       "rank": 10,
-      "handle": "dallascowboys",
-      "name": "Dallas Cowboys",
-      "text": "back after the bye ⭐️ https://t.co/sxN9NUzYGK",
-      "url": "https://x.com/dallascowboys/status/2132613370398507405",
-      "engagement": 1332,
-      "created_at": "2026-12-14T23:07:04.000Z"
+      "handle": "tommy_yarrish",
+      "name": "Tommy Yarrish",
+      "text": "Cowboys QB Dak Prescott was asked about Matthew Stafford, who was the same age as Prescott is right now when he got traded from the Lions to the Rams, and if he considers other routes in his career:\n\n\"I'm focused on beating the L.A. Rams,  and none of that's even in my mind. https://t.co/RDW4pvQcQz",
+      "url": "https://x.com/tommy_yarrish/status/2133679159272419521",
+      "engagement": 5,
+      "created_at": "2026-12-17T21:42:08.000Z"
     }
   ]
 }
