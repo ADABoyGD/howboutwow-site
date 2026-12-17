@@ -209,6 +209,7 @@ const wallJson = `<script type="application/json" id="wall-seed">${JSON.stringif
 rmSync(join(OUT, 'blog'), { recursive: true, force: true });
 const ep = posts.filter(p => p.category === 'episode'), news = posts.filter(p => p.category === 'news'), features = posts.filter(p => p.category === 'feature');
 
+// Homepage order Dec 17, 2026 per Gavin: Cowboys Twitter Top 10 above Newbear's Den, keep it there until Newbear starts writing regularly.
 write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', og: latest ? `https://i.ytimg.com/vi/${latest.id}/maxresdefault.jpg` : brandOg, body: `
 <section class="stadium">
   <div class="jumbotron"><div class="bezel"><p class="live"><span></span> Newest episode</p>
@@ -219,8 +220,8 @@ write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', og: late
     <ul class="heads">${news.slice(0,5).map(h=>`<li><span class="tag">News</span><a href="/blog/${h.slug}/"><strong>${esc(h.title)}</strong></a><p>${esc((h.summary||'').slice(0,90))}</p></li>`).join('')}</ul>
     <p><a class="btn" href="/news/">All news</a></p></div>
 </section>
-${section('cards-band', "Newbear's Den", `<p>Writing here is only what Newbear personally wrote. Below that, show highlights of his top moments, selected by How Bout Wow Staff. Those clips are not shorts and are not credited as Newbear writing.</p><ul class="cards">${posts.filter(p=>p.author==='Newbear Lesniewski' && p.category!=='episode').slice(0,6).map(postCard).join('')}</ul>${newbearHighlights.length ? `<div class="band-head"><h3>Newbear top moments</h3><a class="more" href="/reels/">All show highlights</a></div><ul class="reels">${newbearHighlights.slice(0,4).map(reelTile).join('')}</ul>` : ''}`, ['/features/', 'All features'])}
 ${top10.length ? `<section class="band"><aside class="top10-box" aria-label="Cowboys Twitter Top 10"><div class="top10-head"><h2>Cowboys Twitter Live Top 10</h2></div><div class="top10-scroll"><ol class="top10-list">${top10.map(t=>`<li><span class="top10-rank">${t.rank}</span>${tweetEmbed(t.url,t.text)}<div class="top10-meta">@${esc(t.handle)} · ${t.engagement} engagement</div></li>`).join('')}</ol></div></aside></section>` : ''}
+${section('cards-band', "Newbear's Den", `<p>Writing here is only what Newbear personally wrote. Below that, show highlights of his top moments, selected by How Bout Wow Staff. Those clips are not shorts and are not credited as Newbear writing.</p><ul class="cards">${posts.filter(p=>p.author==='Newbear Lesniewski' && p.category!=='episode').slice(0,6).map(postCard).join('')}</ul>${newbearHighlights.length ? `<div class="band-head"><h3>Newbear top moments</h3><a class="more" href="/reels/">All show highlights</a></div><ul class="reels">${newbearHighlights.slice(0,4).map(reelTile).join('')}</ul>` : ''}`, ['/features/', 'All features'])}
 ${section('cards-band', 'Blog', `<ul class="cards">${ep.slice(0,6).map(postCard).join('')}</ul>`, ['/blog/', 'All show blogs'])}
 <section class="band game-band"><a class="game-promo" href="/howbout20-0/" aria-label="Play HOWBOUT 20-0">
   <img src="/img/howbout20-logo.webp?v=official1" alt="HOWBOUT 20-0 official logo" width="240" height="240" loading="lazy">
