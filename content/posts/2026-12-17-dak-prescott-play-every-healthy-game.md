@@ -16,6 +16,8 @@ The Cowboys are 5-8 heading to the Los Angeles Rams on Sunday. Dallas can be eli
 
 Prescott's answer, per Werder, is yes.
 
+Gavin Dawson: "this might be the most football irresponsible thing this organization would do all year"
+
 The Cowboys also released their Thursday practice report, and Nick Harris reported no changes from Wednesday. That leaves KaVontae Turpin out with a toe injury, with Jake Ferguson and Jonathan Mingo limited. Ferguson has been dealing with knee and ankle issues, and Mingo with an ankle issue.
 
 Dallas plays at the Rams on Sunday at 3:25 p.m. CT on CBS.
