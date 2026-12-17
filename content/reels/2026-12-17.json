@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-17",
+  "reels": [
+    {
+      "id": "gavin-not-a-superstar",
+      "videoId": "bnItzQ4JeDo",
+      "start": 863,
+      "end": 909,
+      "title": "Gavin: Caleb Downs is not a superstar or a total miss",
+      "caption": "Show highlight selected by How Bout Wow Staff. Gavin says Caleb Downs is not an out of the box superstar, and the draft return is the real failure.",
+      "host": "Gavin",
+      "kind": "show-highlight",
+      "selectedBy": "How Bout Wow Staff",
+      "platforms": [],
+      "status": "picked",
+      "file": null,
+      "hashtags": ["#HowBoutWow", "#Cowboys"]
+    },
+    {
+      "id": "newbear-expectation-problem",
+      "videoId": "bnItzQ4JeDo",
+      "start": 543,
+      "end": 589,
+      "title": "Newbear: the Caleb Downs expectation is the problem",
+      "caption": "Show highlight selected by How Bout Wow Staff. Newbear says Derwin James, Nick Emmanwori and Kyle Hamilton are literally unicorns.",
+      "host": "Newbear",
+      "kind": "show-highlight",
+      "selectedBy": "How Bout Wow Staff",
+      "platforms": [],
+      "status": "picked",
+      "file": null,
+      "hashtags": ["#HowBoutWow", "#Cowboys"]
+    },
+    {
+      "id": "gavin-only-two-foundational",
+      "videoId": "bnItzQ4JeDo",
+      "start": 1323,
+      "end": 1369,
+      "title": "Gavin: only two foundational players on this defense",
+      "caption": "Show highlight selected by How Bout Wow Staff. Gavin says only Quinnen Williams and Joey Porter Jr. are foundational right now.",
+      "host": "Gavin",
+      "kind": "show-highlight",
+      "selectedBy": "How Bout Wow Staff",
+      "platforms": [],
+      "status": "picked",
+      "file": null,
+      "hashtags": ["#HowBoutWow", "#Cowboys"]
+    },
+    {
+      "id": "newbear-worst-defense",
+      "videoId": "bnItzQ4JeDo",
+      "start": 1238,
+      "end": 1275,
+      "title": "Newbear: do not be the worst defense again",
+      "caption": "Show highlight selected by How Bout Wow Staff. Newbear says Dallas cannot be the worst defense in the league for a third year in a row.",
+      "host": "Newbear",
+      "kind": "show-highlight",
+      "selectedBy": "How Bout Wow Staff",
+      "platforms": [],
+      "status": "picked",
+      "file": null,
+      "hashtags": ["#HowBoutWow", "#Cowboys"]
+    }
+  ]
+}
