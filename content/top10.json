@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T23:45:12-06:00",
+  "updated": "2026-12-17T00:44:58-06:00",
   "tweets": [
     {
       "rank": 1,
@@ -7,35 +7,35 @@
       "name": "RJ Ochoa",
       "text": "Just about every Dallas Cowboys fan wanted Jacob Rodriguez \n\nI asked him if he was aware of that https://t.co/JHd8fNHqlA",
       "url": "https://x.com/rjochoa/status/2132981665311916325",
-      "engagement": 1002,
+      "engagement": 1003,
       "created_at": "2026-12-15T23:30:32.000Z"
     },
     {
       "rank": 2,
+      "handle": "calvinwatkins",
+      "name": "Calvin Watkins",
+      "text": "According to @JoeNFL the Cowboys face elimination this weekend:\n\nThe DALLAS @dallascowboys will be eliminated from playoff contention with:\n1) DAL loss + NYG win\n\nDallas at LA Rams\nCleveland at NY Giants",
+      "url": "https://x.com/calvinwatkins/status/2132944994529067149",
+      "engagement": 825,
+      "created_at": "2026-12-15T21:04:49.000Z"
+    },
+    {
+      "rank": 3,
+      "handle": "dallascowboys",
+      "name": "Dallas Cowboys",
+      "text": "Making spirits bright this holiday season! 🎄💙\n\n @dak and his @FFFfoundation4 brought holiday joy to the children of Jonathan’s Place, connecting youth and law enforcement through the PLAY mentorship program and surprising the kids with new bikes courtesy of @raisingcanes! https://t.co/jHJUGQXQE2",
+      "url": "https://x.com/dallascowboys/status/2132968777977561378",
+      "engagement": 1001,
+      "created_at": "2026-12-15T22:39:19.000Z"
+    },
+    {
+      "rank": 4,
       "handle": "JosinaAnderson",
       "name": "JosinaAnderson",
       "text": "AGAIN: Bill &amp; Jerry have great mutual admiration &amp; respect. If you think they won’t talk (whether it’s admitted to or not) I got an ocean to easily sell you in landlocked Nebraska. \n\nBelichick has similar respect elsewhere too….. https://t.co/OreXmTAUbx",
       "url": "https://x.com/JosinaAnderson/status/2133224373964206209",
       "engagement": 118,
       "created_at": "2026-12-16T15:34:58.000Z"
-    },
-    {
-      "rank": 3,
-      "handle": "calvinwatkins",
-      "name": "Calvin Watkins",
-      "text": "According to @JoeNFL the Cowboys face elimination this weekend:\n\nThe DALLAS @dallascowboys will be eliminated from playoff contention with:\n1) DAL loss + NYG win\n\nDallas at LA Rams\nCleveland at NY Giants",
-      "url": "https://x.com/calvinwatkins/status/2132944994529067149",
-      "engagement": 821,
-      "created_at": "2026-12-15T21:04:49.000Z"
-    },
-    {
-      "rank": 4,
-      "handle": "dallascowboys",
-      "name": "Dallas Cowboys",
-      "text": "Making spirits bright this holiday season! 🎄💙\n\n @dak and his @FFFfoundation4 brought holiday joy to the children of Jonathan’s Place, connecting youth and law enforcement through the PLAY mentorship program and surprising the kids with new bikes courtesy of @raisingcanes! https://t.co/jHJUGQXQE2",
-      "url": "https://x.com/dallascowboys/status/2132968777977561378",
-      "engagement": 997,
-      "created_at": "2026-12-15T22:39:19.000Z"
     },
     {
       "rank": 5,
@@ -88,7 +88,7 @@
       "name": "Dallas Cowboys",
       "text": "back after the bye ⭐️ https://t.co/sxN9NUzYGK",
       "url": "https://x.com/dallascowboys/status/2132613370398507405",
-      "engagement": 1330,
+      "engagement": 1332,
       "created_at": "2026-12-14T23:07:04.000Z"
     }
   ]
