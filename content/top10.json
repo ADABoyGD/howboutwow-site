@@ -1,26 +1,44 @@
 {
-  "updated": "2026-12-18T09:46:06-06:00",
+  "updated": "2026-12-18T10:45:41-06:00",
   "tweets": [
     {
       "rank": 1,
+      "handle": "jonmachota",
+      "name": "Jon Machota",
+      "text": "Cowboys owner Jerry Jones on @1053thefan said they won't be playing young players in these last four games just to get them more work. \"We'll be out there doing everything we can to win these ballgames.\"",
+      "url": "https://x.com/jonmachota/status/2133964679382987145",
+      "engagement": 23,
+      "created_at": "2026-12-18T16:36:41.000Z"
+    },
+    {
+      "rank": 2,
       "handle": "WerderEdNFL",
       "name": "Ed Werder",
       "text": "#Cowboys OC Klayton Adams said inconsistency in the running game has been the most frustrating issue, especially early in the season.\n\n“I’ve been places where we've been the number one rushing team in the league or the number 10 rushing team in the league. You’re going to have https://t.co/ZmIrkOUYVb",
       "url": "https://x.com/WerderEdNFL/status/2133933593810419979",
-      "engagement": 18,
+      "engagement": 46,
       "created_at": "2026-12-18T14:33:09.000Z"
     },
     {
-      "rank": 2,
+      "rank": 3,
+      "handle": "toddarcher",
+      "name": "Todd Archer",
+      "text": "Jerry Jones on @1053thefan on what winning the final four games would mean for Brian Schottenheimer's future: 'Well, let me put it like this these last four games are very, very important. They’re important for everyone concerned, our fans, for any decisions we’re making, the",
+      "url": "https://x.com/toddarcher/status/2133965533636612532",
+      "engagement": 14,
+      "created_at": "2026-12-18T16:40:05.000Z"
+    },
+    {
+      "rank": 4,
       "handle": "calvinwatkins",
       "name": "Calvin Watkins",
       "text": "Dak Prescott if he pays attention to the Giants/Commanders scores this weekend: \"Yeah, I'd be lying if I said I won't check it, but the attention and the focus is on us winning out. I mean, if we even want to have a chance or that opportunity, we have to do that.\"",
       "url": "https://x.com/calvinwatkins/status/2133676234978603326",
-      "engagement": 160,
+      "engagement": 168,
       "created_at": "2026-12-17T21:30:30.000Z"
     },
     {
-      "rank": 3,
+      "rank": 5,
       "handle": "NickHarrisFWST",
       "name": "Nick Harris",
       "text": "A couple of Cowboys defenders all alone in the upper right portions of these graphs. Translation: Quinnen Williams and Joey Porter Jr. have both been really good this season.\n\nJust so baffling to see on a defense that has struggled so badly everywhere else.\n\n(Graphs per @PFF) https://t.co/zej6sVvuYF",
@@ -29,67 +47,49 @@
       "created_at": "2026-12-17T23:31:56.000Z"
     },
     {
-      "rank": 4,
+      "rank": 6,
+      "handle": "JoeJHoyt",
+      "name": "Joseph Hoyt",
+      "text": "Jerry Jones said on @1053thefan about the defensive changes: “We took a shot. We took a risk.”\n\nAnd the fact that a lot of these changes haven’t led to success?\n\n“That doesn’t keep us from trying to make it work out. As a matter of fact, it makes us have all the resolve to do",
+      "url": "https://x.com/JoeJHoyt/status/2133965668588388360",
+      "engagement": 11,
+      "created_at": "2026-12-18T16:40:37.000Z"
+    },
+    {
+      "rank": 7,
       "handle": "tommy_yarrish",
       "name": "Tommy Yarrish",
       "text": "Cowboys QB Dak Prescott was asked about Matthew Stafford, who was the same age as Prescott is right now when he got traded from the Lions to the Rams, and if he considers other routes in his career:\n\n\"I'm focused on beating the L.A. Rams,  and none of that's even in my mind. https://t.co/RDW4pvQcQz",
       "url": "https://x.com/tommy_yarrish/status/2133679159272419521",
-      "engagement": 53,
+      "engagement": 55,
       "created_at": "2026-12-17T21:42:08.000Z"
     },
     {
-      "rank": 5,
+      "rank": 8,
       "handle": "1053thefan",
       "name": "105.3 The FAN",
       "text": "Cowboys head coach Brian Schottenheimer breaks down on @1053SS, @rjchoppy and @BobbyBeltTX where things stand with Shavon Revel, Jaishawn Barham, and Malachi Lawrence heading into this week vs. the Rams:\n\n\"We are playing to win, but if these guys are earning ops, it's because https://t.co/90lRgGYeoh",
       "url": "https://x.com/1053thefan/status/2133951673362190594",
-      "engagement": 0,
+      "engagement": 7,
       "created_at": "2026-12-18T15:45:00.000Z"
     },
     {
-      "rank": 6,
+      "rank": 9,
       "handle": "dallascowboys",
       "name": "Dallas Cowboys",
       "text": "Making spirits bright this holiday season! 🎄💙\n\n @dak and his @FFFfoundation4 brought holiday joy to the children of Jonathan’s Place, connecting youth and law enforcement through the PLAY mentorship program and surprising the kids with new bikes courtesy of @raisingcanes! https://t.co/jHJUGQXQE2",
       "url": "https://x.com/dallascowboys/status/2132968777977561378",
-      "engagement": 1023,
+      "engagement": 1022,
       "created_at": "2026-12-15T22:39:19.000Z"
     },
     {
-      "rank": 7,
+      "rank": 10,
       "handle": "rjochoa",
       "name": "RJ Ochoa",
       "text": "Just about every Dallas Cowboys fan wanted Jacob Rodriguez \n\nI asked him if he was aware of that https://t.co/JHd8fNHqlA",
       "url": "https://x.com/rjochoa/status/2132981665311916325",
       "engagement": 1020,
       "created_at": "2026-12-15T23:30:32.000Z"
-    },
-    {
-      "rank": 8,
-      "handle": "calvinwatkins",
-      "name": "Calvin Watkins",
-      "text": "According to @JoeNFL the Cowboys face elimination this weekend:\n\nThe DALLAS @dallascowboys will be eliminated from playoff contention with:\n1) DAL loss + NYG win\n\nDallas at LA Rams\nCleveland at NY Giants",
-      "url": "https://x.com/calvinwatkins/status/2132944994529067149",
-      "engagement": 834,
-      "created_at": "2026-12-15T21:04:49.000Z"
-    },
-    {
-      "rank": 9,
-      "handle": "SportsSturm",
-      "name": "Bob Sturm",
-      "text": "This was the game when Jason Garrett was right where Brian Schottenheimer is now – which is the hottest of hot seats (we thought). Garrett would only get six more seasons before being fired. https://t.co/ogmnSsTKoQ",
-      "url": "https://x.com/SportsSturm/status/2132845065496351036",
-      "engagement": 768,
-      "created_at": "2026-12-15T14:27:44.000Z"
-    },
-    {
-      "rank": 10,
-      "handle": "WerderEdNFL",
-      "name": "Ed Werder",
-      "text": "Dak Prescott is an excellent quarterback and nobly serves the community. https://t.co/egIsuzu1UZ",
-      "url": "https://x.com/WerderEdNFL/status/2132883290604597729",
-      "engagement": 622,
-      "created_at": "2026-12-15T16:59:38.000Z"
     }
   ]
 }
