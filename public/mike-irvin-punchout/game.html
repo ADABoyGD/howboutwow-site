@@ -445,7 +445,7 @@
       </div>
       <div class="note">
         <h3><span class="ic">▼</span> READ THE GUARD</h3>
-        <p>Gloves up over his face? His head's covered but his ribs are wide open — dig in the <b>BODY BLOW</b> (<b>C</b>) to crack the guard. Elbows down over his ribs? Then his head is the target. Whatever he covers, hit the other one — and when the <b>flashing target</b> is up, that shot <b>always connects</b>, even if 88 is winded; folding the guard earns a heart back. The tougher rivals need two body shots to fold that guard — Reggie White and the elite men from Rice on need three, and Jerry needs four. Late men offer the guard less often, so don't wait around for it. If his gloves drop to mid-chest with elbows tucked, he's <b>shelled up</b> — both targets are covered, so wait for his tell instead of feeding him counters. But the body blow is a <b>setup, not a finisher</b>: once he's folded, go to the head. The first three men sometimes leave their ribs open for one more low shot — Green most often, McNabb less, Romanowski rarely — and the banner and his wide gloves will say so. Keep digging low past that and he'll drop his elbows, read it, and counter — and these rivals learn. Spam one punch — even mashing one glove in a combo — and the higher-ranked men will read the rhythm, block it, slip it, and make you pay. Alternate hands. If a showboat's gloves aren't all the way up, he's <b>baiting</b> you.</p>
+        <p>Gloves up over his face? His head's covered but his ribs are wide open — dig in the <b>BODY BLOW</b> (<b>C</b>) to crack the guard. Elbows down over his ribs? Then his head is the target. Whatever he covers, hit the other one — and when the <b>flashing target</b> is up, that shot <b>always connects</b>, even if 88 is winded; folding the guard earns a heart back. The tougher rivals need two body shots to fold that guard — Reggie White and the elite men from Rice on need three, and Jerry needs four. Late men offer the guard less often, so don't wait around for it. If his gloves drop to mid-chest with elbows tucked, he's <b>shelled up</b> — both targets are covered, so wait for his tell instead of feeding him counters. But the body blow is a <b>setup, not a finisher</b>: once he's folded, go to the head. The first three men sometimes leave their ribs open for one more low shot — Green most often, McNabb less, Romanowski rarely — and a BODY OPEN target on his ribs will say so. Keep digging low past that and he'll drop his elbows, read it, and counter — and these rivals learn. Spam one punch — even mashing one glove in a combo — and the higher-ranked men will read the rhythm, block it, slip it, and make you pay. Alternate hands. If a showboat's gloves aren't all the way up, he's <b>baiting</b> you.</p>
       </div>
       <div class="note">
         <h3><span class="ic">★</span> EARN THE STAR</h3>
@@ -1212,7 +1212,8 @@ var G = {
   time:0,
   round:1, roundTime:0, corner:null,
   fightStats:null,
-  saveEmail:"", newsletter:false, saveCode:"", savedAtIndex:-1
+  saveEmail:"", newsletter:false, saveCode:"", savedAtIndex:-1,
+  showFirstHints:false, firstHintsDone:false, hintMove:null
 };
 var ROUND_LENGTH = 60;   // real seconds; the clock shows a 3:00 round
 var P = null;   // player state for current fight
@@ -1360,8 +1361,8 @@ function enterStunned(dur, hits, bodyUsed){
   // the first three men on the ladder. Green often leaves his ribs open
   // for another (occasionally a third), McNabb sometimes does, and
   // Romanowski rarely does. From L.T. on, the second dig low gets read.
-  // The allowance is rolled here, once per opening, and the banner and
-  // his gloves announce it, so the extra shot is a read, not a gamble.
+  // The allowance is rolled here, once per opening, and the BODY OPEN
+  // target on his ribs announces it, so the extra shot is a read, not a gamble.
   O.bodyInStun = bodyUsed ? 1 : 0;
   O.bodyAllowance = 1;
   if(Math.random() < (O.def.extraBody || 0)){
@@ -1482,14 +1483,16 @@ function startFight(){
   G.fightTime = 0;
   G.screen = "fight"; G.paused = false;
   G.banner = null; G.buffered = null; G.particles = []; G.floaters = []; G.confetti = []; G.impacts = []; G.puffs = [];
+  // minimal one-time hints on the very first fight only; after that
+  // the fight screen stays quiet (instructions live on the title,
+  // intro, how-to and Coach Jimmy's corner)
+  G.showFirstHints = G.oppIndex === 0 && !G.firstHintsDone;
+  if(G.showFirstHints) G.firstHintsDone = true;
+  G.hintMove = null;
   hideOverlay();
   Sound.ensure(); Sound.bell();
   Voice.say("Round one! Playmaker time, baby!", {priority:true});
-  var charges = starChargesNeeded();
-  setBanner("ROUND 1 — " + (charges > 1 ?
-    def.short + " IS SHOWBOATING — " + (charges === 3 ? "THREE" : "TWO") +
-      " CLEAN PLAYS EARN A ★!" :
-    def.short + " IS SHOWBOATING — POP HIM FOR A ★!"), "#ffd34d", 2.2);
+  setBanner("ROUND 1", "#ffd34d", 1.6, true);
   updateHud(true); renderLadder();
 }
 function resetRun(){
@@ -1499,10 +1502,19 @@ function resetRun(){
 }
 
 /* ---------------- banners / fx ---------------- */
-function setBanner(text, color, dur){
+/* Quiet fight screen: during a fight only essentials show — the HUD,
+   the DODGE/DUCK badge by his glove, the BODY/HEAD OPEN target, the
+   knockdown count, and big moments (round bell, STAR EARNED, a man
+   down, KO/TKO). Play-by-play banners and floating chatter are
+   suppressed here at the source; callers pass essential=true for a
+   big moment. Outside the fight (title, celebration) banners show
+   as before. */
+function setBanner(text, color, dur, essential){
+  if(G.screen === "fight" && !essential) return;
   G.banner = { text:text, color:color||"#ffffff", t:dur||1.6, total:dur||1.6 };
 }
-function floater(x, y, text, color, size){
+function floater(x, y, text, color, size, essential){
+  if(G.screen === "fight" && !essential) return;
   G.floaters.push({x:x, y:y, text:text, color:color||"#fff", size:size||34, t:0.95, vy:-72, rot:rand(-0.09,0.09)});
 }
 function burst(x, y, n, colors, power){
@@ -1624,9 +1636,8 @@ function landPunch(dmg, isStar, isBody){
     O.pendingCleanKO = Math.random() < koChance;
     if(O.pendingCleanKO){ O.hp = 0; O.pendingDown = true; }
     O.hitsLeft = 0; O.guardLeft = 0;
-    setBanner(O.pendingCleanKO ?
-      "✂ SNIP! THAT ONE MIGHT KEEP HIM DOWN…" :
-      "✂ SNIP! " + O.def.short + " GOT CUT DOWN TO SIZE!", "#ffd34d", 1.6);
+    setBanner(O.pendingCleanKO ? "✂ CLEAN KNOCKOUT!" : "✂ PLAYMAKER PUNCH!",
+              "#ffd34d", 1.5, true);
   } else if(isBody){
     Sound.body();
     G.hitstop = Math.max(G.hitstop, reducedMotion ? 0.015 : 0.045);
@@ -1659,7 +1670,7 @@ function earnStar(why){
     IrvinClips.play("stupid", { cooldown:9000 });
   if(P.stars >= 3){
     P.starCharge = 0;
-    setBanner("STAR METER FULL — UNLEASH IT!", "#ffd34d", 1.3);
+    setBanner("★ STAR METER FULL!", "#ffd34d", 1.2, true);
     updateHud();
     return;
   }
@@ -1671,14 +1682,13 @@ function earnStar(why){
     P.stars++;
     Sound.star();
     burst(f.x, f.y-70, 14, ["#ffd34d","#fff3cf"], 220);
-    setBanner("★ STAR EARNED — " + why + "!", "#ffd34d", 1.5);
+    setBanner("★ STAR EARNED!", "#ffd34d", 1.5, true);
     Voice.say(pick(["How 'bout that! Star earned!", "Playmaker time! Let the scissors fly!", "That's how you do it, baby!"]));
   } else {
     Sound.tone(988, 0.12, "triangle", 0.16);
     Sound.tone(1318, 0.14, "triangle", 0.14, null, 0.08);
     burst(f.x, f.y-70, 7, ["#ffd34d","#fff3cf"], 160);
-    setBanner("★ " + why + " — CHARGE " + P.starCharge + "/" + need +
-              " FOR THE PLAYMAKER!", "#ffd34d", 1.5);
+    // charge progress shows in the HUD stars line, not a banner
   }
   updateHud();
 }
@@ -1752,11 +1762,9 @@ function opponentDown(cleanKO){
   Voice.say(O.cleanKO ? "Clean knockout! How 'bout that!" :
             isTKO ? "That's three this round! It's over, baby!" :
             "Down he goes! First down, Playmaker style!", {priority:true});
-  setBanner(O.cleanKO ? "✂ CLEAN KNOCKOUT BLOW — COUNT HIM OUT!" :
-            isTKO ? "DOWN GOES " + O.def.short + " FOR THE THIRD TIME THIS ROUND!" :
-            (O.roundDowns === 2 ? "DOWN AGAIN — ONE MORE THIS ROUND IS A TKO!" :
-             "DOWN GOES " + O.def.short + "!"),
-            "#ffd34d", (isTKO || O.cleanKO) ? 2.4 : 2.0);
+  if(!isTKO && !O.cleanKO)
+    setBanner(O.roundDowns === 2 ? "DOWN AGAIN!" :
+              "DOWN GOES " + O.def.short + "!", "#ffd34d", 1.8, true);
   dropConfetti((isTKO || O.cleanKO) ? 130 : 45);
   if(!reducedMotion) G.shake = 12;
   updateHud();
@@ -1792,9 +1800,9 @@ function playerDown(){
   IrvinClips.play("pain", { cooldown:8000, priority:true });
   Voice.say(isTKO ? "Oh no. That's three times down this round." :
             "Get up, champ! The Playmaker always gets up!", {priority:true});
-  setBanner(isTKO ? "88 DOWN FOR THE THIRD TIME THIS ROUND!" :
-            (P.roundDowns === 2 ? "DOWN GOES 88 — ONE MORE THIS ROUND IS A TKO!" : "DOWN GOES 88!"),
-            "#ff5d73", isTKO ? 2.4 : 1.8);
+  if(!isTKO)
+    setBanner(P.roundDowns === 2 ? "88 DOWN AGAIN!" : "DOWN GOES 88!",
+              "#ff5d73", 1.8, true);
   updateHud();
 }
 function winFight(result){
@@ -1911,10 +1919,8 @@ function startNextRound(){
   O.enraged = O.hp < O.maxHp * (O.def.enrageAt || 0.35);
   Sound.bell();
   Voice.say("Round " + G.round + "! Let's go, Playmaker!", {priority:true});
-  setBanner("ROUND " + G.round + " — BOX!" +
-    (boost.hp > 0 ? "  +" + boost.hp + " HEALTH FROM THE CORNER!" : ""),
-    "#ffd34d", 1.8);
-  if(boost.hp > 0) floater(W/2, 420, "+" + boost.hp + " HEALTH!", "#7be495", 38);
+  setBanner("ROUND " + G.round, "#ffd34d", 1.6, true);
+  if(boost.hp > 0) floater(W/2, 420, "+" + boost.hp + " HEALTH!", "#7be495", 38, true);
   updateHud(true);
 }
 function decisionResult(){
@@ -2032,7 +2038,7 @@ function opponentDownMash(kind, side){
     if(Math.floor(O.mashHp / 2.5) > milestonesBefore){
       Sound.tone(659, 0.12, "triangle", 0.15);
       Sound.tone(988, 0.16, "triangle", 0.15, null, 0.07);
-      floater(W/2 + rand(-50,50), 385, "+HEALTH", "#7be495", 36);
+      floater(W/2 + rand(-50,50), 385, "+HEALTH", "#7be495", 36, true);
       burst(W/2, 430, 10, ["#7be495","#ffffff","#ffd34d"], 200);
     }
   }
@@ -2048,7 +2054,7 @@ function opponentDownMash(kind, side){
       P.hearts++;
       Sound.tone(784, 0.12, "triangle", 0.16);
       Sound.tone(1047, 0.16, "triangle", 0.16, null, 0.07);
-      floater(W/2 + rand(-50,50), 430, "+♥", "#ff8fa3", 38);
+      floater(W/2 + rand(-50,50), 430, "+♥", "#ff8fa3", 38, true);
       burst(W/2, 470, 10, ["#ff8fa3","#ffffff","#ffd34d"], 200);
     }
     if(O.mashHearts >= MASH_MAX_HEARTS) O.mashPoints = 0;
@@ -2120,7 +2126,7 @@ function doPunch(side){
      O.state !== "windup" && O.state !== "tell");
   if(P.hearts <= 0 && !openHead){
     // winded stops neutral pokes — never a shot at a target he's left open
-    setBanner("WINDED! SLIP A PUNCH TO CATCH YOUR BREATH", "#ff9d5c", 1.3);
+    setBanner("WINDED — SLIP A PUNCH!", "#ff9d5c", 1.2, true);
     Sound.block();
     return;
   }
@@ -2257,7 +2263,7 @@ function doBody(){
   if(P.hearts <= 0 && !openBody){
     // winded stops neutral pokes — never a shot at a target he's left open.
     // In particular: guard up, target flashing, body blow connects. Always.
-    setBanner("WINDED! SLIP A PUNCH TO CATCH YOUR BREATH", "#ff9d5c", 1.3);
+    setBanner("WINDED — SLIP A PUNCH!", "#ff9d5c", 1.2, true);
     Sound.block();
     return;
   }
@@ -2389,15 +2395,13 @@ function doStar(){
   if(P.cooldown > 0) return;
   flashButton("btnStar");
   if(P.stars <= 0){
-    setBanner(P.starCharge > 0 ?
-      "NO ★ YET — KEEP BANKING CLEAN COUNTERS AND SHOWBOAT POPS!" :
-      "NO ★ — COUNTER HIM OR POP HIM SHOWBOATING", "#c7ccd4", 1.2);
+    setBanner("NO ★ YET", "#c7ccd4", 1.0, true);
     Sound.block();
     return;
   }
   if(O.state === "down" || O.state === "getup" || O.state === "starReel"){
     // never burn a star on a man who isn't standing
-    setBanner("HOLD THE ★ — HE'S NOT ON HIS FEET!", "#c7ccd4", 1.2);
+    setBanner("HOLD THE ★!", "#c7ccd4", 1.0, true);
     Sound.block();
     return;
   }
@@ -2410,8 +2414,7 @@ function doStar(){
   O.vulnerableHits = 0; O.hitsLeft = 0; O.blockT = 0; O.blockReward = false;
   // still a truck — just a smaller one against the armored late men
   landPunch(Math.round(38 * (1.05 - (O.def.ramp || 0) * 0.22)), true);
-  if(wasGuard && O.state === "starReel")
-    setBanner("✂ SCISSORS CUT RIGHT THROUGH THE GUARD!", "#ffd34d", 1.7);
+  // (the PLAYMAKER PUNCH banner in landPunch already covers it)
   updateHud();
 }
 /* The longer 88 stays down, the more energy he regains — timing the
@@ -2439,9 +2442,8 @@ function mashUp(){
     P.punchT = 0; P.starPunchT = 0; P.bodyPunchT = 0; P.hitT = 0;
     G.buffered = null;
     holdOpponentNeutral();   // rival stays in his corner while 88 rises
-    setBanner("88 BEATS THE COUNT AT " + Math.max(P.count, 1) +
-              " — " + rec.hp + " ENERGY BACK!", "#ffd34d", 1.6);
-    floater(W/2, 360, "+" + rec.hp + " ENERGY!", "#7be495", 36);
+    setBanner("88 BEATS THE COUNT!", "#ffd34d", 1.5, true);
+    floater(W/2, 360, "+" + rec.hp + " ENERGY!", "#7be495", 36, true);
     Sound.cheer();
     // beats the count — and he's had enough of this
     IrvinClips.play("sick", { cooldown:8000, delay:true });
@@ -2475,6 +2477,7 @@ function startWindup(move, speedScale, opts){
   O.t = O.tellTotal;
   O.cueTotal = O.tellTotal + O.windTotal;
   O.hitsLeft = opts.hitsLeft != null ? opts.hitsLeft : (move.hits || 1) - 1;
+  if(G.showFirstHints && !G.hintMove) G.hintMove = move;
   Sound.tell(move.tellPose || O.def.tellPose);
   updateHud();
 }
@@ -2717,7 +2720,7 @@ function updatePlayer(dt){
       holdOpponentNeutral();
       O.neutralT = 0;
       O.t = rand(0.45, 0.75) / O.speedUp;   // BOX: he may come in now
-      setBanner("BOX! BACK AT IT, 88!", "#7be495", 0.9);
+      setBanner("BOX!", "#7be495", 0.9, true);
       Sound.bell();
       updateHud();
     }
@@ -3449,7 +3452,7 @@ function drawOpponent(t){
     ctx.fillStyle = "rgba(255,179,123," + pulse2 + ")";
     ctx.font = "700 25px 'Barlow Condensed', sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("▼ BODY OPEN ▼", 0, -208);
+    ctx.fillText(O.guardLeft > 1 ? "▼ BODY OPEN ×" + O.guardLeft + " ▼" : "▼ BODY OPEN ▼", 0, -208);
     if(O.guardLeft < def.guardHp){
       ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 3.5; ctx.lineCap = "round";
       ctx.beginPath();
@@ -3457,6 +3460,20 @@ function drawOpponent(t){
       ctx.moveTo(56,-376); ctx.lineTo(40,-350); ctx.lineTo(54,-330);
       ctx.stroke();
     }
+    ctx.restore();
+  }
+  // extra low shot still available (first three men): the ribs say so
+  if(st === "stunned" && O.bodyAllowance > 1 && O.bodyInStun < O.bodyAllowance){
+    var bpulse = reducedMotion ? 0.8 : 0.55 + 0.4*Math.sin(t*9);
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,179,123," + bpulse + ")";
+    ctx.lineWidth = 5; ctx.setLineDash([12,9]);
+    ctx.beginPath(); ctx.arc(0, -208, 48 + Math.sin(t*9)*3, 0, 6.29); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(255,179,123," + bpulse + ")";
+    ctx.font = "700 23px 'Barlow Condensed', sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("▼ BODY OPEN ▼", 0, -208);
     ctx.restore();
   }
   // scissors impact burst + slash marks while he reels
@@ -4670,74 +4687,44 @@ function drawFx(dt){
   }
 }
 function drawBannerAndHints(t){
-  // hints sit under the jumbotron when it's on screen, else near the top edge
+  // quiet fight screen: one-time first-fight hints, big-moment
+  // banners, and the knockdown count — nothing else talks
   var hintY = VIEW.visY < 24 ? 88 : VIEW.visY + 44;
   var bannerY = hintY + 58;
   var countY = VIEW.visY + VIEW.visH * 0.46;
-  // punch cue text: his tell first (learn it), then WAIT, then MOVE NOW
-  if(G.screen === "fight" && (O.state === "tell" || O.state === "windup") &&
-     P.state === "up" && O.move){
-    var sweep = O.move.type === "sweep";
-    var moveNow2 = O.state === "windup";
-    var hint, sub2, hintCol;
-    if(O.state === "tell"){
-      hint = (O.move.tellLabel || O.def.tellLabel).toUpperCase() + "…";
-      sub2 = O.move.name + " COMING — " + (sweep ? "▼ DUCK" : "◀▶ DODGE") + " WHEN IT FLASHES";
-      hintCol = "#ffd34d";
-    } else if(!moveNow2){
-      hint = "WAIT FOR IT…";
-      sub2 = O.move.name + " — " + (sweep ? "▼ DUCK" : "◀▶ DODGE") + " ON THE FLASH";
-      hintCol = "#ff9d5c";
-    } else {
-      hint = sweep ? "▼ DUCK NOW! ▼" : "◀ DODGE NOW! ▶";
-      sub2 = O.move.name + " INCOMING";
-      hintCol = sweep ? "#ff9d5c" : "#ffd34d";
-    }
-    var flash = (moveNow2 && !reducedMotion) ? (Math.sin(t*18) > 0 ? 1 : 0.4) : 1;
+  function topLine(text, color, size, alpha){
     ctx.save();
-    ctx.globalAlpha = flash;
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.font = (moveNow2 ? 42 : 31) + "px 'Archivo Black', sans-serif";
-    var hScale = Math.min(1, (VIEW.visW - 36) / ctx.measureText(hint).width);
-    ctx.save();
-    ctx.translate(W/2, hintY); ctx.scale(hScale, hScale);
+    ctx.font = size + "px 'Archivo Black', sans-serif";
+    var sc = Math.min(1, (VIEW.visW - 36) / ctx.measureText(text).width);
+    ctx.translate(W/2, hintY); ctx.scale(sc, sc);
     ctx.lineWidth = 9; ctx.strokeStyle = "#041e42";
-    ctx.strokeText(hint, 0, 0);
-    ctx.fillStyle = hintCol;
-    ctx.fillText(hint, 0, 0);
-    ctx.restore();
-    ctx.font = "700 22px 'Barlow Condensed', sans-serif";
-    var sScale = Math.min(1, (VIEW.visW - 36) / ctx.measureText(sub2).width);
-    ctx.save();
-    ctx.translate(W/2, hintY + 33); ctx.scale(sScale, sScale);
-    ctx.lineWidth = 6; ctx.strokeStyle = "#041e42";
-    ctx.strokeText(sub2, 0, 0);
-    ctx.fillStyle = "#ffffff";
-    ctx.fillText(sub2, 0, 0);
-    ctx.restore();
+    ctx.strokeText(text, 0, 0);
+    ctx.fillStyle = color;
+    ctx.fillText(text, 0, 0);
     ctx.restore();
   }
-  if(G.screen === "fight" && O.state === "guard" && P.state === "up"){
-    var gflash = reducedMotion ? 1 : (Math.sin(t*10) > 0 ? 1 : 0.45);
-    ctx.save();
-    ctx.globalAlpha = gflash;
-    ctx.font = "38px 'Archivo Black', sans-serif";
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.lineWidth = 9; ctx.strokeStyle = "#041e42";
-    var ghint = O.guardLeft > 1 ? "▼ BODY OPEN — DIG IN " + O.guardLeft + " TIMES! ▼" : "▼ BODY OPEN — BODY BLOW! ▼";
-    var gScale = Math.min(1, (VIEW.visW - 36) / ctx.measureText(ghint).width);
-    ctx.translate(W/2, hintY); ctx.scale(gScale, gScale); ctx.translate(-W/2, -hintY);
-    ctx.strokeText(ghint, W/2, hintY);
-    ctx.fillStyle = "#ffb37b";
-    ctx.fillText(ghint, W/2, hintY);
-    ctx.restore();
+  // first fight only: pop the opening showboat, then wait / move now
+  // on the first tell — after that the badge by his glove is the cue
+  if(G.screen === "fight" && G.showFirstHints && P.state === "up"){
+    if(O.state === "taunt" && O.tauntCount <= 1){
+      topLine("POP HIM ★", "#ffd34d", 34);
+    } else if((O.state === "tell" || O.state === "windup") &&
+              O.move && O.move === G.hintMove){
+      var sweep = O.move.type === "sweep";
+      if(O.state === "tell") topLine("WAIT FOR THE FLASH…", "#ffd34d", 30);
+      else topLine(sweep ? "▼ DUCK NOW! ▼" : "◀ DODGE NOW! ▶",
+                   sweep ? "#ff9d5c" : "#ffd34d", 40,
+                   reducedMotion ? 1 : (Math.sin(t*18) > 0 ? 1 : 0.45));
+    }
   }
   if(G.banner){
     var b = G.banner;
     var a = clamp(Math.min(b.t, b.total-b.t+0.15)/0.18, 0, 1);
     ctx.save();
     ctx.globalAlpha = a;
-    ctx.font = "34px 'Archivo Black', sans-serif";
+    ctx.font = "38px 'Archivo Black', sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     var tw = ctx.measureText(b.text).width;
     var scale = Math.min(1, (VIEW.visW-56)/tw);
@@ -4756,7 +4743,7 @@ function drawBannerAndHints(t){
   }
   if(G.screen === "fight" && P.state === "down" && P.count > 0){
     count = P.count;
-    countLabel = "MASH TO RISE — LATER = MORE ENERGY!";
+    countLabel = P.tko ? "" : "MASH TO RISE";
   }
   if(count !== null){
     ctx.save();
@@ -4765,38 +4752,31 @@ function drawBannerAndHints(t){
     ctx.lineWidth = 14; ctx.strokeStyle = "#041e42";
     ctx.strokeText(String(count), W/2, countY);
     ctx.fillStyle = "#ffffff"; ctx.fillText(String(count), W/2, countY);
-    ctx.font = "700 28px 'Barlow Condensed', sans-serif";
-    var clScale = Math.min(1, (VIEW.visW - 110) / ctx.measureText(countLabel).width);
-    ctx.save();
-    ctx.translate(W/2, countY + 82); ctx.scale(clScale, clScale);
-    ctx.lineWidth = 7;
-    ctx.strokeText(countLabel, 0, 0);
-    ctx.fillStyle = "#ffd34d"; ctx.fillText(countLabel, 0, 0);
-    ctx.restore();
-    if(P.state === "down"){
+    if(countLabel){
+      ctx.font = "700 28px 'Barlow Condensed', sans-serif";
+      ctx.lineWidth = 7;
+      ctx.strokeText(countLabel, W/2, countY + 82);
+      ctx.fillStyle = "#ffd34d"; ctx.fillText(countLabel, W/2, countY + 82);
+    }
+    if(P.state === "down" && !P.tko){
       // get-up meter for 88 only — nothing on screen while the rival is
       // down hints at the secret stamina mash
       var mw = Math.min(340, VIEW.visW - 80);
       var frac = clamp(P.mash/P.mashNeed, 0, 1);
-      var meterColor = "#37d67a";
       var rec = riseRecovery(P.count);
-      var meterText = "RISE NOW: " + rec.hp + " ENERGY · " +
-                  Math.max(P.hearts, rec.hearts) + "♥ — BEAT 10!";
+      var meterText = "RISE: " + rec.hp + " ENERGY · " +
+                  Math.max(P.hearts, rec.hearts) + "♥";
       ctx.fillStyle = "rgba(4,30,66,0.85)";
       roundRect(W/2-mw/2, countY + 108, mw, 22, 11); ctx.fill();
-      ctx.fillStyle = meterColor;
+      ctx.fillStyle = "#37d67a";
       if(frac > 0){ roundRect(W/2-mw/2+3, countY + 111, (mw-6)*frac, 16, 8); ctx.fill(); }
       ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5;
       roundRect(W/2-mw/2, countY + 108, mw, 22, 11); ctx.stroke();
       ctx.font = "700 25px 'Barlow Condensed', sans-serif";
-      var mtScale = Math.min(1, (VIEW.visW - 110) / ctx.measureText(meterText).width);
-      ctx.save();
-      ctx.translate(W/2, countY + 150); ctx.scale(mtScale, mtScale);
       ctx.lineWidth = 6; ctx.strokeStyle = "#041e42";
-      ctx.strokeText(meterText, 0, 0);
+      ctx.strokeText(meterText, W/2, countY + 150);
       ctx.fillStyle = "#ffffff";
-      ctx.fillText(meterText, 0, 0);
-      ctx.restore();
+      ctx.fillText(meterText, W/2, countY + 150);
     }
     ctx.restore();
   }
@@ -4809,27 +4789,6 @@ function drawBannerAndHints(t){
     ctx.strokeText("TKO!", W/2, countY);
     ctx.fillStyle = (P.state === "down" && P.tko) ? "#ff5d73" : "#ffd34d";
     ctx.fillText("TKO!", W/2, countY);
-    ctx.font = "700 28px 'Barlow Condensed', sans-serif";
-    var tkoLine = "THREE KNOCKDOWNS THIS ROUND — THAT'S THE FIGHT";
-    var tkoScale = Math.min(1, (VIEW.visW - 110) / ctx.measureText(tkoLine).width);
-    ctx.save();
-    ctx.translate(W/2, countY + 82); ctx.scale(tkoScale, tkoScale);
-    ctx.lineWidth = 7;
-    ctx.strokeText(tkoLine, 0, 0);
-    ctx.fillStyle = "#ffffff";
-    ctx.fillText(tkoLine, 0, 0);
-    ctx.restore();
-    ctx.restore();
-  }
-  // combo meter
-  if(G.screen === "fight" && P.combo >= 3 && (O.state === "stunned" || O.state === "starReel")){
-    ctx.save();
-    ctx.font = "30px 'Archivo Black', sans-serif";
-    ctx.textAlign = "right"; ctx.textBaseline = "middle";
-    ctx.lineWidth = 8; ctx.strokeStyle = "#041e42";
-    var ct = P.combo + " HIT COMBO!";
-    ctx.strokeText(ct, VIEW.visX + VIEW.visW - 26, VIEW.visY + VIEW.visH * 0.3);
-    ctx.fillStyle = "#ffd34d"; ctx.fillText(ct, VIEW.visX + VIEW.visW - 26, VIEW.visY + VIEW.visH * 0.3);
     ctx.restore();
   }
 }
@@ -4889,21 +4848,18 @@ function updateHud(force){
   setText(el.hearts, "hearts", hStr);
   var sStr = "";
   for(var j=0;j<3;j++) sStr += j < stars ? "★" : "☆";
-  if(P && P.starCharge > 0) sStr += " ½★";   // one of two charges banked
+  if(P && P.starCharge > 0) sStr += " " + P.starCharge + "/" + starChargesNeeded();
   setText(el.stars, "stars", sStr);
   el.btnStar.classList.toggle("no-stars", stars <= 0);
-  setText(el.score, "score", (G.screen === "fight" || G.screen === "corner" ? "ROUND " + G.round + "/3 · " : "") + "SCORE " + G.score.toLocaleString());
+  setText(el.score, "score", (G.screen === "fight" || G.screen === "corner") ? "ROUND " + G.round + "/3" : "SCORE " + G.score.toLocaleString());
   var def = OPPONENTS[G.oppIndex];
   setText(el.oppName, "oppName", def.short + " " + def.number);
   var sub = def.era;
   if(G.screen === "title") sub = "★ FINAL BOSS ★";
-  if((G.screen === "fight" || G.screen === "corner") && O) sub = "R" + G.round + " · DOWN " + O.roundDowns + "/" + def.downs + " THIS RD";
-  if(G.screen === "fight" && O && O.state === "guard") sub = "GUARDED · GO LOW ▼";
-  if(G.screen === "fight" && O && O.state === "tell") sub = "TELL! GET READY…";
-  if(G.screen === "fight" && O && O.state === "windup")
-    sub = O.t <= 0.42 ? (O.move && O.move.type === "sweep" ? "▼ DUCK NOW!" : "◀▶ DODGE NOW!") : "WAIT FOR THE FLASH…";
-  if(G.screen === "fight" && O && O.state === "starReel") sub = "✂ HE'S REELING";
-  if(G.screen === "fight" && P && P.state === "getup") sub = "88 IS UP · RESET…";
+  // stable during the fight: knockdown count only — the glove badge
+  // and the BODY OPEN target carry the moment-to-moment cues
+  if((G.screen === "fight" || G.screen === "corner") && O)
+    sub = "DOWN " + O.roundDowns + "/" + def.downs + " THIS RD";
   setText(el.oppSub, "oppSub", sub);
 }
 function renderLadder(){
