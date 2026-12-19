@@ -99,7 +99,7 @@ if (!videos.episodes.length) videos.episodes = JSON.parse(read(C('videos.json'))
 const latest = videos.episodes[0];
 
 // ---------- layout ----------
-const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/blog/', 'Blog'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/howbout20-0/', 'HOWBOUT 20-0'], ['/jerry-genie/', 'Jerry Genie'], ['/mike-irvin-punchout/', 'Mike Irvin Punchout'], ['/howbout-word/', 'HOWBOUT WORD'], ['/store/', 'Store'], ['/talent/', 'Talent'], ['/howbouthoward/', 'Howard Boutwow']];
+const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/blog/', 'Blog'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/arcade/', 'Arcade'], ['/store/', 'Store'], ['/talent/', 'Talent'], ['/howbouthoward/', 'Howard Boutwow']];
 const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's headlines"><div class="ribbon-track">${
   items.map(h => `<a href="${esc(h.link || '/headlines/')}"><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
 }</div></div>` : '';
@@ -161,7 +161,7 @@ function page({ title, desc, path, body, og, icon, bodyClass = '', extraHead = '
 <header class="top">
   <a class="brand" href="/" aria-label="How Bout Wow home"><img src="${esc(site.logo)}" alt="How Bout Wow" width="92" height="92"></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav">${NAV.map(([h, t]) => h === '/howbout20-0/' ? `<span class="game-nav"><a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${t}</a><a class="game-nav-logo" href="/howbout20-0/" aria-label="Play HOWBOUT 20-0"><img src="/img/howbout20-logo.webp?v=official1" alt="" width="36" height="36"></a></span>` : `<a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
+  <nav id="nav">${NAV.map(([h, t]) => `<a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
   <a class="sub" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe</a></nav>
 </header>
 ${ticker([{tag:'RSS',title:'Podcast RSS',link:site.podcast?.rss||'/feed.xml'},{tag:'♪ TikTok',title:'@howboutwowcowboys',link:'https://www.tiktok.com/@howboutwowcowboys'},{tag:'𝕏',title:'@howboutwow',link:'https://x.com/howboutwow'}])}
@@ -298,6 +298,30 @@ write('82-0-leaderboard/index.html', page({ title: '82-0 Leaderboard', path: '/8
 <header class="page-head"><p class="kicker">HowBout82-0</p><h1>82-0 Leaderboard</h1><p>Top 10 coming soon.</p></header>
 <section class="band"><ol class="heads">${Array.from({length:10},(_,i)=>`<li><span class="tag">${i+1}</span><strong>Coming soon</strong></li>`).join('')}</ol></section>` }));
 
+write('arcade/index.html', page({
+  title: 'Arcade',
+  path: '/arcade/',
+  desc: 'The How Bout Wow Arcade. HOWBOUT 20-0, Jerry Genie, Mike Irvin Punchout, and HOWBOUT WORD, all in one place.',
+  body: `
+<header class="page-head"><p class="kicker">How Bout Wow Arcade</p><h1>Pick your game.</h1><p>Four Cowboys games, one tab. Draft a perfect season, stump Jerry Genie, fight thru the villains, or keep your daily word streak alive.</p></header>
+<section class="band game-band"><a class="game-promo" href="/howbout-word/" aria-label="Play HOWBOUT WORD">
+  <img src="/img/howbout-word.svg" alt="HOWBOUT WORD letter tiles" width="240" height="240" loading="lazy">
+  <span class="game-promo-copy"><span class="kicker">Daily game</span><strong>HOWBOUT WORD. One Cowboys word. Six guesses.</strong><span>A new 5-letter Cowboys word every day, with a category clue. Blue means right spot, gold means wrong spot.</span><span class="btn">Play today</span></span>
+</a></section>
+<section class="band game-band"><a class="game-promo" href="/mike-irvin-punchout/" aria-label="Play Mike Irvin's Punchout">
+  <img src="/img/mike-irvin-punchout.webp" alt="Coach Jimmy cartoon art" width="240" height="305" loading="lazy">
+  <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Mike Irvin's Punchout. Fight thru historic Cowboys villains all the way to the final boss.</strong><span>Play as 88 against 13 Cowboys rivals with Coach Jimmy in your corner, then face Jerry Jones for the title.</span><span class="btn">Play Punchout</span></span>
+</a></section>
+<section class="band game-band"><a class="game-promo" href="/howbout20-0/" aria-label="Play HOWBOUT 20-0">
+  <img src="/img/howbout20-logo.webp?v=official1" alt="HOWBOUT 20-0 official logo" width="240" height="240" loading="lazy">
+  <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Draft 8 Cowboys. Chase 20-0.</strong><span>Simulate the season, faceoff with legendary playoff opponents and see if you can return this franchise to glory.</span><span class="btn">Start the draft</span></span>
+</a></section>
+<section class="band game-band"><a class="game-promo" href="/jerry-genie/" aria-label="Play Jerry Genie">
+  <img src="/img/jerry-genie.webp" alt="Jerry Genie cartoon art" width="240" height="300" loading="lazy">
+  <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Think of a Cowboy. Jerry Genie will guess him.</strong><span>Answer a few questions and see if Jerry Genie can name your player from 826 Cowboys starters going back to 1960, or try Deep Cut with all 1,300 Cowboys who ever played a game.</span><span class="btn">Play Jerry Genie</span></span>
+</a></section>`,
+}));
+
 write('howbout20-0/index.html', page({
   title: 'howbout20-0',
   path: '/howbout20-0/',
@@ -431,7 +455,7 @@ writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>How Bout Wow</title><link>${site.url}</link><description>${esc(site.tagline)}</description>
 ${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/${p.slug}/</link><guid>${site.url}/blog/${p.slug}/</guid><pubDate>${rfc(String(p.published || p.date))}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}
 </channel></rss>`);
-const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/howbout20-0/', '/jerry-genie/', '/player-genie/', '/mike-irvin-punchout/', '/howbout-word/', '/talent/', '/about/', '/store/', '/howbouthoward/', ...posts.map(p => `/blog/${p.slug}/`)];
+const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/arcade/', '/howbout20-0/', '/jerry-genie/', '/player-genie/', '/mike-irvin-punchout/', '/howbout-word/', '/talent/', '/about/', '/store/', '/howbouthoward/', ...posts.map(p => `/blog/${p.slug}/`)];
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${site.url}${u}</loc></url>`).join('')}</urlset>`);
 
