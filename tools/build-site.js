@@ -327,9 +327,20 @@ write('mike-irvin-punchout/index.html', page({
   desc: "Play as 88 in Mike Irvin's Punchout. Fight thru historic Cowboys villains all the way to the final boss, with Coach Jimmy in your corner.",
   bodyClass: 'mike-irvin-punchout',
   og: 'https://howboutwow.com/img/mike-irvin-punchout.webp',
+  extraHead: `<style>
+body.mike-irvin-punchout{background:#070d1a;overscroll-behavior:none}
+body.mike-irvin-punchout .top,body.mike-irvin-punchout .ribbon,body.mike-irvin-punchout .sky{display:none!important}
+body.mike-irvin-punchout main{max-width:none;margin:0;padding:0}
+.punchout-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.punchout-frame{display:block;width:100%;height:100vh;height:100svh;height:100dvh;border:0;background:#101b33}
+.punchout-below{padding:14px 18px 22px;text-align:center;color:var(--muted);font-size:.92rem}
+.punchout-below a{font-weight:700}
+@media(min-width:700px){.punchout-frame{max-width:600px;height:min(940px,100dvh);margin:0 auto}}
+</style>`,
   fine: `© ${new Date().getFullYear()} How Bout Wow. Mike Irvin's Punchout is an unofficial fan game with original cartoon art, not affiliated with or endorsed by Michael Irvin, Jerry Jones, the Dallas Cowboys or the NFL.`,
-  body: `<header class="page-head"><p class="kicker">Mike Irvin's Punchout</p><h1>Fight thru historic Cowboys villains all the way to the final boss.</h1><p>13 rivals stand between 88 and the title fight. Coach Jimmy has your corner.</p></header>
-<section class="band"><iframe title="How Bout Wow Mike Irvin's Punchout game" src="/mike-irvin-punchout/game.html" style="display:block;width:100%;max-width:600px;height:min(940px,calc(100svh - 16px));min-height:640px;margin:0 auto;border:0;border-radius:18px;background:#101b33" loading="eager"></iframe></section>`,
+  body: `<h1 class="punchout-sr">Mike Irvin's Punchout. Fight thru historic Cowboys villains all the way to the final boss.</h1>
+<iframe class="punchout-frame" title="How Bout Wow Mike Irvin's Punchout game" src="/mike-irvin-punchout/game.html" loading="eager"></iframe>
+<div class="punchout-below"><a href="/">Back to How Bout Wow</a><p>13 rivals stand between 88 and the title fight. Coach Jimmy has your corner. Unofficial fan game, not affiliated with or endorsed by Michael Irvin, Jerry Jones, the Dallas Cowboys or the NFL.</p></div>`,
 }));
 
 write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet Gavin Dawson and Newbear Lesniewski.', body: `
