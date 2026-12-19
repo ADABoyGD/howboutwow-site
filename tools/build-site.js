@@ -308,6 +308,10 @@ write('arcade/index.html', page({
   desc: 'The How Bout Wow Arcade. HOWBOUT RUNNER, HOWBOUT WORD, Mike Irvin Punchout, HOWBOUT 20-0, and Jerry Genie, all in one place.',
   body: `
 <header class="page-head"><p class="kicker">How Bout Wow Arcade</p><h1>Pick your game.</h1><p>Five Cowboys games, one tab. Run thru the NFC East, draft a perfect season, stump Jerry Genie, fight thru the villains, or keep your daily word streak alive.</p></header>
+<section class="band game-band"><a class="game-promo" href="/howbout-runner/" aria-label="Play HOWBOUT RUNNER">
+  <img src="/img/howbout-runner.svg" alt="HOWBOUT RUNNER art" width="240" height="240" loading="lazy">
+  <span class="game-promo-copy"><span class="kicker">Speed game</span><strong>HOWBOUT RUNNER. Dodge the NFC East.</strong><span>Jump ground tacklers, slide under divers, collect stars, and score a touchdown every 100 yards.</span><span class="btn">Kick off</span></span>
+</a></section>
 <section class="band game-band"><a class="game-promo" href="/howbout-word/" aria-label="Play HOWBOUT WORD">
   <img src="/img/howbout-word.svg" alt="HOWBOUT WORD letter tiles" width="240" height="240" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Daily game</span><strong>HOWBOUT WORD. One Cowboys word. Six guesses.</strong><span>A new 5-letter Cowboys word every day, with a category clue. Blue means right spot, gold means wrong spot.</span><span class="btn">Play today</span></span>
