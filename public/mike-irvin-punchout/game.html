@@ -134,6 +134,7 @@
   .vs-card .who{font-family:"Archivo Black",sans-serif;font-size:clamp(19px,4.4vw,30px);line-height:1.02;}
   .vs-card .team{font-weight:700;letter-spacing:.16em;font-size:clamp(12px,2.6vw,15px);color:var(--silver);text-transform:uppercase;margin-top:3px;}
   .vs-card .bignum{font-family:"Archivo Black",sans-serif;font-size:clamp(40px,9vw,64px);line-height:1;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.5);}
+  .vs-card .snark{margin-top:6px;font-size:clamp(14px,2.9vw,17px);font-weight:600;font-style:italic;line-height:1.15;letter-spacing:.02em;color:var(--gold);}
   .vs-mid{align-self:center;font-family:"Archivo Black",sans-serif;font-size:clamp(24px,6vw,40px);color:var(--red);text-shadow:2px 2px 0 #fff,-1px -1px 0 #fff;}
   .difficulty{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 8px;font-weight:700;letter-spacing:.18em;font-size:clamp(13px,2.6vw,16px);color:var(--silver);text-transform:uppercase;}
   .difficulty .pips{display:inline-flex;gap:4px;}
@@ -292,6 +293,8 @@
   }
   .chip .nm{font-weight:700;font-size:17px;line-height:1.05;letter-spacing:.02em;}
   .chip .tm{font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;line-height:1.1;}
+  .chip .snark{display:block;max-width:360px;margin-top:2px;font-size:14.5px;font-weight:600;font-style:italic;line-height:1.15;color:#9a6700;}
+  @media (prefers-color-scheme: dark){ .chip .snark{color:var(--gold);} }
   .chip.current{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold);}
   .chip.done{opacity:.72;}
   .chip.done .nm::after{content:" ✓ KO";color:#1d9e57;font-size:14px;}
@@ -341,6 +344,7 @@
     .vs-card .bignum{font-size:21px;}
     .vs-card .who{font-size:14.5px;}
     .vs-card .team{font-size:10.5px;margin-top:1px;}
+    .vs-card .snark{font-size:12.5px;margin-top:3px;line-height:1.1;}
     .difficulty{gap:6px;margin:1px 0 3px;font-size:11.5px;flex-wrap:nowrap;white-space:nowrap;}
     .difficulty>span:first-child{display:none;}
     .difficulty .pip{width:9px;height:7px;}
@@ -428,7 +432,7 @@
 
   <section class="ladder" aria-label="Rival ladder">
     <h2><span class="star-i">★</span> THE RIVAL LADDER</h2>
-    <p class="ladder-sub">Thirteen rivals, thirteen different problems — a speedster, a scrambler, a tank, a replay official in stripes, a showboat, a Hail Mary artist — then Jerry. Buffed across the board: more health, heavier hands, quicker counters every rung up. Fights run up to <b>3 rounds</b> — Coach Jimmy works your corner between them, and every 3 fighters you hit training camp to save your run — and again right before Jerry, so that code drops you straight into the title fight.</p>
+    <p class="ladder-sub">Thirteen rivals, thirteen different problems — a speedster, a scrambler, a tank, a replay official in stripes, a showboat, a Hail Mary artist — then Jerry. Green teaches you the game; from McNabb on, every rung compounds harder — more health, heavier hands, quicker counters, sharper reads, and from Lott on a second signature hook with its own tell. Jerry is a week-long project. Fights run up to <b>3 rounds</b> — Coach Jimmy works your corner between them, and every 3 fighters you hit training camp to save your run — and again right before Jerry, so that code drops you straight into the title fight.</p>
     <div class="chips" id="chips"></div>
   </section>
 
@@ -437,19 +441,19 @@
     <div class="howto-grid">
       <div class="note">
         <h3><span class="ic">◀ ▶</span> SLIP THE PUNCH</h3>
-        <p>Every rival has a <b>signature tell</b> before he throws — Green's feet dance, Moss points at the sky, Blandino waves it off — no catch — T.O. spreads his arms on the star, Jerry's glasses glint — with his own sound to match. The badge by his glove tells you what's coming: <b>◀▶ DODGE</b> a punch, <b>▼ DUCK</b> a sweep. Don't jump on the tell, though: <b>move when it flashes NOW</b>, slip it clean, and he's wide open. Dodge early against a feinter and he'll hold the punch until you're back in front of it.</p>
+        <p>Every rival has a <b>signature tell</b> before he throws — Green's feet dance, Moss points at the sky, Blandino waves it off — no catch — T.O. spreads his arms on the star, Jerry's glasses glint — with his own sound to match. The badge by his glove tells you what's coming: <b>◀▶ DODGE</b> a punch, <b>▼ DUCK</b> a sweep. Don't jump on the tell, though: <b>move when it flashes NOW</b>, slip it clean, and he's wide open. Dodge early against a feinter and he'll hold the punch until your dodge dies and you're back in front of it — and you can't chain dodges, so every move is a commitment. From Lott on, each man has a <b>second signature hook</b> with its own tell: most coil low and come under (that's a <b>duck</b>), but Montana and Jerry wind a <b>big hook</b> way back over the shoulder (that's a <b>dodge</b>, and it's fast).</p>
       </div>
       <div class="note">
         <h3><span class="ic">▼</span> READ THE GUARD</h3>
-        <p>Gloves up over his face? His head's covered but his ribs are wide open — dig in the <b>BODY BLOW</b> (<b>C</b>) to crack the guard. Elbows down over his ribs? Then his head is the target. Whatever he covers, hit the other one — and when the <b>flashing target</b> is up, that shot <b>always connects</b>, even if 88 is winded; a correct read earns a heart back. The tougher rivals need two body shots to fold that guard — Reggie White and the final boss need three. If his gloves drop to mid-chest with elbows tucked, he's <b>shelled up</b> — both targets are covered, so wait for his tell instead of feeding him counters. But the body blow is a <b>setup, not a finisher</b>: once he's folded, go to the head. The first three men sometimes leave their ribs open for one more low shot — Green most often, McNabb less, Romanowski rarely — and the banner and his wide gloves will say so. Keep digging low past that and he'll drop his elbows, read it, and counter — and these rivals learn. Spam one punch and the higher-ranked men will block it, slip it, and make you pay. If a showboat's gloves aren't all the way up, he's <b>baiting</b> you.</p>
+        <p>Gloves up over his face? His head's covered but his ribs are wide open — dig in the <b>BODY BLOW</b> (<b>C</b>) to crack the guard. Elbows down over his ribs? Then his head is the target. Whatever he covers, hit the other one — and when the <b>flashing target</b> is up, that shot <b>always connects</b>, even if 88 is winded; folding the guard earns a heart back. The tougher rivals need two body shots to fold that guard — Reggie White and the elite men from Rice on need three, and Jerry needs four. Late men offer the guard less often, so don't wait around for it. If his gloves drop to mid-chest with elbows tucked, he's <b>shelled up</b> — both targets are covered, so wait for his tell instead of feeding him counters. But the body blow is a <b>setup, not a finisher</b>: once he's folded, go to the head. The first three men sometimes leave their ribs open for one more low shot — Green most often, McNabb less, Romanowski rarely — and the banner and his wide gloves will say so. Keep digging low past that and he'll drop his elbows, read it, and counter — and these rivals learn. Spam one punch — even mashing one glove in a combo — and the higher-ranked men will read the rhythm, block it, slip it, and make you pay. Alternate hands. If a showboat's gloves aren't all the way up, he's <b>baiting</b> you.</p>
       </div>
       <div class="note">
         <h3><span class="ic">★</span> EARN THE STAR</h3>
-        <p>Pop a rival while he's showboating, or counter him mid-windup, to earn a <b>★</b> — through Lawrence Taylor one clean play does it, but <b>from Reggie White on it takes two</b>, so the scissors stay special. Cash it in with <b>SPACE</b> and 88 pulls the scissors for the Playmaker Punch: it lands whenever he's on his feet, cuts right through a head guard, and hits far harder than it used to. Better still, a Playmaker that drops him <b>sometimes keeps him down for the full ten</b> — a clean knockout before a three-knockdowns-in-one-round TKO, likelier the more he's already been down.</p>
+        <p>Pop a rival while he's showboating, or counter him mid-windup, to earn a <b>★</b> — through Lawrence Taylor one clean play does it, Reggie through Blandino it takes two, and <b>from Lott on it takes three</b>, so the scissors stay special. Only one earned star carries into the next fight. Cash it in with <b>SPACE</b> and 88 pulls the scissors for the Playmaker Punch: it lands whenever he's on his feet and cuts right through a head guard. Better still, a Playmaker that drops him <b>sometimes keeps him down for the full ten</b> — a clean knockout before a three-knockdowns-in-one-round TKO, likelier the more he's already been down, and rarer against the top men.</p>
       </div>
       <div class="note">
         <h3><span class="ic">♥</span> MIND YOUR HEARTS</h3>
-        <p>Fights last up to <b>3 rounds</b> before the judges decide — knockdowns and damage swing their cards, so don't coast. <b>Between rounds</b> Coach Jimmy gives you the word in the corner: <b>mash any fight buttons</b> while he talks to come out with a health boost (he recovers a little too). Punching into a block and eating shots costs <b>♥</b>; hit zero and you're winded — slip a punch to catch your breath. When <b>88 goes down</b>, staying down longer regains more energy — if you beat the ten-count. <b>Three knockdowns in the same round is a TKO</b> — the knockdown count resets every round — and a clean ten-count ends it any round, either way. Every 3 fighters — and again right before Jerry — training camp lets you <b>save the run</b>; the pre-Jerry code restores straight to the title fight.</p>
+        <p>Fights last up to <b>3 rounds</b> before the judges decide — knockdowns swing their cards, coasting doesn't, and from Blandino on the judges lean house. Against Jerry they work for the owner: <b>put him down or lose on points</b>. <b>Between rounds</b> Coach Jimmy gives you the word in the corner: <b>mash any fight buttons</b> while he talks to come out with a health boost (his corner works too, and late men recover more). Punching into a block and eating shots costs <b>♥</b>; hit zero and you're winded — slip a punch to catch your breath. When <b>88 goes down</b>, staying down longer regains more energy — if you beat the ten-count. <b>Three knockdowns in the same round is a TKO</b> — the knockdown count resets every round — and a clean ten-count ends it any round, either way. Every 3 fighters — and again right before Jerry — training camp lets you <b>save the run</b>; the pre-Jerry code restores straight to the title fight.</p>
       </div>
     </div>
   </section>
@@ -624,7 +628,7 @@ var OPPONENTS = [
     rival:["Dallas had to go through Reggie three straight postseasons, 1993 to 1995, on the road to those Super Bowls.",
            "Before Green Bay he anchored the Eagles' defense, including the 1989 Thanksgiving shutout of Dallas in the infamous Bounty Bowl.",
            "The Minister of Defense: 198 career sacks of quarterbacks who thought the play was over."],
-    hp:156, dmg:20, gap:0.74, windup:0.58, downs:3, feint:0.28, taunt:0.08, counter:0.36, guard:0.58, guardTime:1.5, guardHp:3,
+    hp:148, dmg:20, gap:0.74, windup:0.58, downs:3, feint:0.28, taunt:0.08, counter:0.36, guard:0.58, guardTime:1.5, guardHp:3,
     slip:0.12, readMult:1.05, stunHits:3, stunMult:0.78, enrageAt:0.35, armor:0.74, getup:[0.64,0.50],
     quote:"The Minister of Defense is in session, son. Say your prayers.",
     sig:"Hump Move Haymaker", tellPose:"raise", tellLabel:"Reggie raises both gloves like a club", tip:"His head guard takes <b>three body blows</b> to fold, and he only sits still for a short combo. Dig low, pop him, get out.",
@@ -664,7 +668,7 @@ var OPPONENTS = [
     rival:["January 2015, divisional round at Green Bay: Dez Bryant's fourth-down catch was overturned on replay and Dallas lost 26–21. Cowboys fans have never forgiven it — or him.",
            "As the NFL's VP of Officiating, Blandino oversaw the replay system and defended the reversal: Bryant, he said, never completed the process of the catch.",
            "“Dez Caught It” became a Cowboys rallying cry for years — and the league later rewrote the catch rule, which only made it sting more."],
-    hp:144, dmg:18, gap:0.74, windup:0.56, downs:3, feint:0.46, taunt:0.09, counter:0.44, guard:0.56, guardTime:1.5, guardHp:2,
+    hp:138, dmg:18, gap:0.71, windup:0.56, downs:3, feint:0.46, taunt:0.09, counter:0.44, guard:0.56, guardTime:1.5, guardHp:2,
     slip:0.28, readMult:1.18, adaptRate:1.45, stunHits:3, stunMult:0.84, armor:0.9, baitBonus:0.06, counterSpeed:0.94, getup:[0.57,0.43],
     quote:"Upon further review, Michael... it was never a catch.",
     sig:"Upon Further Review", tellPose:"nocatch", tellLabel:"Blandino waves it off — no catch", tip:"He <b>feints</b> and <b>learns repeats off the tape</b> — mix head and body, wait for the <b>flash</b>, and never throw the same punch twice.",
@@ -684,15 +688,17 @@ var OPPONENTS = [
     rival:["The enforcer of the 49ers dynasty that blocked Dallas in the early 80s, starting with the 1981 NFC title game.",
            "Won four Super Bowls in San Francisco while the Cowboys rebuilt from scratch.",
            "Famously had part of a fingertip amputated rather than miss time — that was the standard Dallas had to match."],
-    hp:140, dmg:17, gap:0.78, windup:0.56, downs:3, feint:0.34, taunt:0.07, counter:0.42, guard:0.52, guardTime:1.5, guardHp:2,
+    hp:136, dmg:18, gap:0.74, windup:0.56, downs:3, feint:0.34, taunt:0.07, counter:0.42, guard:0.52, guardTime:1.5, guardHp:2,
     slip:0.20, readMult:1.15, adaptRate:1.5, stunHits:3, stunMult:0.84, armor:0.88, counterSpeed:0.94, getup:[0.56,0.42],
     quote:"I gave up a fingertip to keep playing. You think I'm scared of you?",
-    sig:"Enforcer Cross", tellPose:"point", tellLabel:"Lott points a glove right at 88", tip:"He counters blocked punches and <b>learns repeats fast</b>. Mix head and body or he'll be waiting for it.",
+    sig:"Enforcer Cross", tellPose:"point", tellLabel:"Lott points a glove right at 88", tip:"He counters blocked punches and <b>learns repeats fast</b>. And watch the coil: his <b>NO-FINGERTIP HOOK</b> comes low — <b>duck</b> that one, dodge the cross.",
     winLine:"The enforcer just got enforced upon.",
     moves:[
       {name:"ENFORCER CROSS", type:"punch", side:1, dmg:1.25, wind:0.92, w:3},
       {name:"HEADHUNTER HOOK", type:"punch", side:-1, dmg:1.1, wind:0.88, w:2},
-      {name:"CUT BLOCK SWEEP", type:"sweep", side:1, dmg:1.15, wind:1.02, w:2}
+      {name:"CUT BLOCK SWEEP", type:"sweep", side:1, dmg:1.15, wind:1.02, w:2},
+      {name:"NO-FINGERTIP HOOK", type:"sweep", side:-1, dmg:1.5, wind:0.9, w:3, alt:true,
+       tellPose:"coil", tellLabel:"Lott coils low — that hook comes UNDER"}
     ]
   },
   {
@@ -704,15 +710,17 @@ var OPPONENTS = [
     rival:["September 2000: scored twice at Texas Stadium and celebrated on the midfield star both times, until George Teague knocked him off it.",
            "Then tormented Dallas again as an Eagle, the face of the 2004 team that ran the NFC East.",
            "Later became a Cowboy himself — but Cowboys fans met him first as the man who disrespected the star."],
-    hp:146, dmg:18, gap:0.82, windup:0.60, downs:3, feint:0.36, taunt:0.16, counter:0.34, guard:0.46, guardTime:1.5, guardHp:2,
+    hp:140, dmg:19, gap:0.78, windup:0.60, downs:3, feint:0.36, taunt:0.16, counter:0.34, guard:0.46, guardTime:1.5, guardHp:2,
     slip:0.30, readMult:1.05, stunHits:4, stunMult:0.95, enrageAt:0.45, tauntTime:1.25, baitBonus:0.18, getup:[0.55,0.40],
     quote:"Get your popcorn ready, 88. And stay off my star.",
-    sig:"Star Celebration Haymaker", tellPose:"starpose", tellLabel:"T.O. spreads his arms on the star", tip:"He <b>showboats often</b> — pop the honest one for star charge. Gloves not all the way up? That's <b>bait</b>, and the haymaker is real.",
+    sig:"Star Celebration Haymaker", tellPose:"starpose", tellLabel:"T.O. spreads his arms on the star", tip:"He <b>showboats often</b> — pop the honest one for star charge. Gloves not all the way up? That's <b>bait</b>. Shoulder drops low? <b>POPCORN HOOK</b> — duck it.",
     winLine:"The star is safe. T.O. just got shown the door.",
     moves:[
       {name:"STAR HAYMAKER", type:"punch", side:1, dmg:1.4, wind:1.05, w:3},
       {name:"POPCORN COMBO", type:"punch", side:-1, dmg:0.85, wind:0.88, hits:2, w:2},
-      {name:"SHARPIE SWEEP", type:"sweep", side:1, dmg:1.15, wind:1.0, w:2}
+      {name:"SHARPIE SWEEP", type:"sweep", side:1, dmg:1.15, wind:1.0, w:2},
+      {name:"POPCORN HOOK", type:"sweep", side:-1, dmg:1.45, wind:0.95, w:3, alt:true,
+       tellPose:"coil", tellLabel:"T.O. drops that shoulder — hook comes LOW"}
     ]
   },
   {
@@ -724,15 +732,17 @@ var OPPONENTS = [
     rival:["Scored in the 1994 NFC title game as San Francisco ended Dallas' three-peat bid, 38–28.",
            "The other name in every greatest-receiver argument — the measuring stick Irvin's whole career gets judged against.",
            "Tormented Dallas secondaries for 15 years in the rivalry that defined the NFC."],
-    hp:150, dmg:16, gap:0.74, windup:0.54, downs:3, feint:0.40, taunt:0.08, counter:0.32, guard:0.54, guardTime:1.45, guardHp:2,
+    hp:144, dmg:18.5, gap:0.71, windup:0.54, downs:3, feint:0.40, taunt:0.08, counter:0.32, guard:0.54, guardTime:1.45, guardHp:2,
     slip:0.40, readMult:1.1, adaptRate:1.2, stunHits:3, stunMult:0.84, getup:[0.55,0.40],
     quote:"Records don't lie, Michael. Greatest receiver ever — and it ain't close.",
-    sig:"Precision Combo", tellPose:"tap", tellLabel:"Rice taps his gloves together — twice", tip:"His combo throws <b>three times</b>. Slip the first shot and he's yours — eat it and you have to move twice more, fast.",
+    sig:"Precision Combo", tellPose:"tap", tellLabel:"Rice taps his gloves together — twice", tip:"His combo throws <b>three times</b> — slip the first shot. But when the tapping stops and he coils low, that's the <b>GOAT HOOK</b>: <b>duck</b>, don't dodge.",
     winLine:"Records are made to be broken. So are rivals.",
     moves:[
       {name:"PRECISION COMBO", type:"punch", side:-1, dmg:0.72, wind:0.88, hits:3, w:3},
       {name:"SLANT STRIKE", type:"punch", side:1, dmg:1.05, wind:0.88, w:2},
-      {name:"YAC SWEEP", type:"sweep", side:-1, dmg:1.1, wind:0.98, w:2}
+      {name:"YAC SWEEP", type:"sweep", side:-1, dmg:1.1, wind:0.98, w:2},
+      {name:"GOAT HOOK", type:"sweep", side:1, dmg:1.4, wind:0.88, w:3, alt:true,
+       tellPose:"coil", tellLabel:"Rice stops tapping and coils LOW"}
     ]
   },
   {
@@ -744,15 +754,17 @@ var OPPONENTS = [
     rival:["January 2008: walked into Texas Stadium and beat the 13–3 Cowboys 21–17 in the divisional round, on the way to a Super Bowl.",
            "December 2011: rallied the Giants from 12 down in the final minutes at Dallas, 37–34 — the blocked-field-goal game.",
            "Closed that season by beating Dallas 31–14 in a win-and-in finale for the NFC East, then won another Super Bowl."],
-    hp:152, dmg:17, gap:0.73, windup:0.55, downs:3, feint:0.38, taunt:0.09, counter:0.38, guard:0.52, guardTime:1.45, guardHp:2,
+    hp:146, dmg:18, gap:0.70, windup:0.55, downs:3, feint:0.38, taunt:0.09, counter:0.38, guard:0.52, guardTime:1.45, guardHp:2,
     slip:0.25, readMult:1.05, adaptRate:1.1, stunHits:3, stunMult:0.90, enrageAt:0.55, tauntTime:1.1, getup:[0.58,0.44],
     quote:"You never know which Eli is showing up, Michael. That's the problem.",
-    sig:"Helmet Catch Haymaker", tellPose:"helmet", tellLabel:"Eli raises both gloves over his head", tip:"He's <b>sloppy early, lethal late</b> — he turns dangerous at half health and gets up strong. Bank stars while he's cold.",
+    sig:"Helmet Catch Haymaker", tellPose:"helmet", tellLabel:"Eli raises both gloves over his head", tip:"He's <b>sloppy early, lethal late</b> and gets up strong. Gloves drop to his belt? <b>FOURTH-QUARTER HOOK</b> comes low — duck it.",
     winLine:"Fourth quarter's over, Eli. 88 just ran out your clock.",
     moves:[
       {name:"HELMET CATCH HAYMAKER", type:"punch", side:1, dmg:1.4, wind:1.08, w:2},
       {name:"MANNINGHAM SIDELINE", type:"punch", side:-1, dmg:0.85, wind:0.88, hits:2, w:3},
-      {name:"ESCAPE-THE-SACK SWEEP", type:"sweep", side:1, dmg:1.15, wind:0.98, w:2}
+      {name:"ESCAPE-THE-SACK SWEEP", type:"sweep", side:1, dmg:1.15, wind:0.98, w:2},
+      {name:"FOURTH-QUARTER HOOK", type:"sweep", side:-1, dmg:1.5, wind:1.0, w:3, alt:true,
+       tellPose:"coil", tellLabel:"Eli's gloves drop to his belt — hook comes LOW"}
     ]
   },
   {
@@ -764,15 +776,17 @@ var OPPONENTS = [
     rival:["January 2015: beat Dallas 26–21 in the divisional round on one leg — the Dez Bryant catch game.",
            "January 2017: his impossible sideline throw to Jared Cook with three seconds left set up the kick that ended Dallas' season, 34–31.",
            "Later that year he drove Green Bay down the field in the final minute at AT&T Stadium and threw the winner with 11 seconds left."],
-    hp:154, dmg:18, gap:0.72, windup:0.54, downs:3, feint:0.50, taunt:0.07, counter:0.42, guard:0.56, guardTime:1.45, guardHp:2,
+    hp:148, dmg:19, gap:0.68, windup:0.54, downs:3, feint:0.50, taunt:0.07, counter:0.42, guard:0.56, guardTime:1.45, guardHp:2,
     slip:0.35, readMult:1.15, adaptRate:1.35, stunHits:3, stunMult:0.82, baitBonus:0.08, getup:[0.56,0.42],
     quote:"Relax, Michael. I only need three seconds and one sideline.",
-    sig:"Hail Mary Haymaker", tellPose:"belt", tellLabel:"Rodgers mimes the championship belt", tip:"He <b>feints and baits</b> like Montana, then throws the bomb. Wait for the <b>flash</b> — and never throw the same punch twice.",
+    sig:"Hail Mary Haymaker", tellPose:"belt", tellLabel:"Rodgers mimes the championship belt", tip:"He <b>feints and baits</b>, then throws the bomb. Belt hand dips? <b>DISCOUNT-DOUBLE HOOK</b> comes low — duck. Wait for the <b>flash</b>, mix your punches.",
     winLine:"No Hail Mary this time, Aaron. 88 knocked it down.",
     moves:[
       {name:"HAIL MARY", type:"punch", side:1, dmg:1.45, wind:1.12, w:2},
       {name:"BACK-SHOULDER COMBO", type:"punch", side:-1, dmg:0.85, wind:0.88, hits:2, w:3},
-      {name:"FREE-PLAY SWEEP", type:"sweep", side:1, dmg:1.15, wind:0.98, w:2}
+      {name:"FREE-PLAY SWEEP", type:"sweep", side:1, dmg:1.15, wind:0.98, w:2},
+      {name:"DISCOUNT-DOUBLE HOOK", type:"sweep", side:-1, dmg:1.5, wind:0.92, w:3, alt:true,
+       tellPose:"coil", tellLabel:"Rodgers dips that belt hand — hook comes LOW"}
     ]
   },
   {
@@ -784,15 +798,17 @@ var OPPONENTS = [
     rival:["Drove San Francisco 89 yards in the 1981 NFC title game and threw The Catch to Dwight Clark, beating Dallas 28–27.",
            "Four Super Bowl rings with the 49ers dynasty that kept Dallas out of the big game through the 80s.",
            "Joe Cool: the quarterback every Cowboys fan of the era measured heartbreak against."],
-    hp:160, dmg:18, gap:0.70, windup:0.52, downs:3, feint:0.52, taunt:0.07, counter:0.52, guard:0.58, guardTime:1.45, guardHp:2,
+    hp:154, dmg:19, gap:0.66, windup:0.50, downs:3, feint:0.52, taunt:0.07, counter:0.52, guard:0.58, guardTime:1.45, guardHp:2,
     slip:0.30, readMult:1.2, adaptRate:1.4, stunHits:3, stunMult:0.80, baitBonus:0.10, getup:[0.56,0.42],
     quote:"Cool under pressure, Michael. Two minutes, no timeouts — that's my whole life.",
-    sig:"The Catch Counter", tellPose:"quiet", tellLabel:"Joe goes quiet and his eyes narrow", tip:"Joe feints, counters, and <b>baits</b> like a surgeon — gloves not all the way up on a showboat means trap. Wait for the <b>flash</b>, then move.",
+    sig:"The Catch Counter", tellPose:"quiet", tellLabel:"Joe goes quiet and his eyes narrow", tip:"Joe feints, counters, and <b>baits</b> like a surgeon. Glove coils way back? That <b>BIG HOOK</b> is fast and heavy — dodge on the flash, no early jump.",
     winLine:"Joe Cool just got iced by 88.",
     moves:[
       {name:"TWO-MINUTE DRILL", type:"punch", side:1, dmg:0.9, wind:0.88, hits:2, w:3},
-      {name:"BACK-SHOULDER BOMB", type:"punch", side:-1, dmg:1.35, wind:1.02, w:2},
-      {name:"BOOTLEG SWEEP", type:"sweep", side:1, dmg:1.15, wind:0.98, w:2}
+      {name:"BACK-SHOULDER BOMB", type:"punch", side:-1, dmg:1.45, wind:0.92, w:2},
+      {name:"BOOTLEG SWEEP", type:"sweep", side:1, dmg:1.15, wind:0.98, w:2},
+      {name:"JOE COOL BIG HOOK", type:"punch", side:1, dmg:1.55, wind:0.82, w:3, alt:true,
+       tellPose:"bigcoil", tellLabel:"Joe coils that glove WAY back — BIG HOOK"}
     ]
   },
   {
@@ -801,20 +817,23 @@ var OPPONENTS = [
     skin:"#eec39e", hair:"jerry", hairColor:"#d8dce2", suit:true, old:true, glasses:true,
     scale:0.98, width:1.04,
     diff:1.0, styleKey:"boss", style:"FINAL BOSS",
-    styleDesc:"Everything the other thirteen taught you, at once, harder. Feints constantly, reads repeats, baits the showboat, three-shot guard. He is not getting any easier.",
+    styleDesc:"Everything the other thirteen taught you, at once, harder. Feints constantly, reads repeats, baits the showboat, four-shot guard, a big hook that comes out of nowhere — and the judges are on his payroll. He is not getting any easier.",
+    cardNote:"Holding the team back since 1994, still trying to prove he can win his way.",
     rival:["Bought the Cowboys in 1989 and fired Tom Landry — the most powerful man in the building ever since.",
-           "Has held the team back since 1994 trying to prove he can win his way, and the trophy case has been quiet ever since.",
+           "Built the 90s dynasty Irvin starred on — then spent since 1994 holding the team back trying to prove he can win his way without Jimmy. The drought is the receipt.",
            "Owner, general manager, final boss: to finish the gauntlet, 88 has to beat the man who signs the checks."],
-    hp:205, dmg:21, gap:0.55, windup:0.44, downs:3, feint:0.65, taunt:0.10, counter:0.55,
+    hp:185, dmg:20, gap:0.66, windup:0.47, downs:3, feint:0.65, taunt:0.10, counter:0.55,
     guard:0.62, guardTime:1.35, guardHp:3, getup:[0.55, 0.42],
     slip:0.45, stunHits:3, stunMult:0.76,
     quote:"I bought this team, Michael. Owner, GM, coach — and tonight, final boss. I'm all in!",
-    sig:"All-In Haymaker", tellPose:"glint", tellLabel:"Jerry's glasses glint as he rubs those gold gloves", tip:"The final boss, and he's <b>super hard</b> for an old man. He feints constantly, reads repeated punches, baits the showboat, and his head guard takes <b>three body blows</b> to fold. Catching him off guard is nearly impossible — slip late, mix head and body, and save the scissors.",
+    sig:"All-In Haymaker", tellPose:"glint", tellLabel:"Jerry's glasses glint as he rubs those gold gloves", tip:"The final boss, and he's <b>brutal</b> for an old man. He feints constantly, reads repeats, baits the showboat, his guard takes <b>four body blows</b> to fold, and that gold glove coiling way back is the <b>HOSTILE TAKEOVER HOOK</b> — fast, heavy, dodge on the flash. The judges work for him, too: knockdowns win this fight, not coasting. Slip late, mix head and body, save the scissors.",
     winLine:"The owner just got owned. HOW 'BOUT THEM COWBOYS!",
     moves:[
-      {name:"OWNER'S BOX COMBO", type:"punch", side:-1, dmg:0.95, wind:0.9, hits:2, w:3},
+      {name:"OWNER'S BOX COMBO", type:"punch", side:-1, dmg:0.9, wind:0.9, hits:2, w:3},
       {name:"HELICOPTER SWEEP", type:"sweep", side:1, dmg:1.3, wind:1.0, w:2},
-      {name:"ALL-IN HAYMAKER", type:"punch", side:1, dmg:1.4, wind:1.0, w:2}
+      {name:"ALL-IN HAYMAKER", type:"punch", side:1, dmg:1.45, wind:0.95, w:2},
+      {name:"HOSTILE TAKEOVER HOOK", type:"punch", side:-1, dmg:1.5, wind:0.84, w:3, alt:true,
+       tellPose:"bigcoil", tellLabel:"Jerry winds that gold glove WAY back — BIG HOOK"}
     ]
   }
 ];
@@ -933,6 +952,8 @@ var Sound = {
     else if(kind === "helmet"){ this.tone(587,0.14,"triangle",0.11,880); this.noise(0.12,0.1,1600,"bandpass",0.05,2600); }
     else if(kind === "belt"){ this.tone(659,0.12,"triangle",0.11); this.tone(659,0.12,"triangle",0.11,null,0.15); this.noise(0.05,0.14,4200,"highpass",0.28); }
     else if(kind === "glint"){ this.tone(1760,0.12,"triangle",0.13); this.tone(2637,0.17,"triangle",0.13,null,0.09); this.noise(0.1,0.06,7000,"highpass",0.05); }
+    else if(kind === "coil"){ this.grunt(98,52,0.24,0.22); this.noise(0.2,0.12,500,"lowpass"); this.tone(147,0.2,"sawtooth",0.06,98,0.02); }
+    else if(kind === "bigcoil"){ this.grunt(130,64,0.26,0.26); this.tone(392,0.22,"triangle",0.12,784); this.noise(0.16,0.1,900,"bandpass",0.05,2400); }
     else this.warn();
   },
   flashCue:function(type){
@@ -1200,30 +1221,56 @@ var O = null;   // opponent state for current fight
 function newPlayer(hp){
   return {
     hp:hp, maxHp:100, hearts:10, maxHearts:10, stars:0, starCharge:0,
-    dodgeT:0, dodgeDir:0, duckT:0, punchT:0, punchSide:-1, starPunchT:0,
+    dodgeT:0, dodgeDir:0, duckT:0, evadeRecT:0, punchT:0, punchSide:-1, starPunchT:0,
     bodyPunchT:0, bodySide:1,
     cooldown:0, staggerT:0, invulnT:0, hitT:0, downs:0, roundDowns:0, combo:0, bestCombo:0,
     state:"up", count:0, countT:0, mash:0, mashNeed:14, fall:0, tko:false, getupT:0
   };
 }
 function newOpponent(def){
-  // Buffed ladder: every man carries more health and heavier hands than
-  // he used to, scaled by his rank — and Jerry gets an extra boss bump
-  // on top. Fights are meant to be losable now, all the way up.
+  // Compound ramp: Green stays the tutorial. McNabb steps up ~10%
+  // harder than he used to be, and every rung after him compounds a
+  // little more — health, damage, pace, reads, counters, getups —
+  // until Jerry is brutal. `ramp` (0 at Green, 0.10 at McNabb,
+  // ~0.64 at Jerry) drives every system below so the whole ladder
+  // tunes from one curve and ports cleanly to the site build.
   var boss = def.styleKey === "boss";
-  var hpMult = (1.10 + def.diff * 0.38) * (boss ? 1.16 : 1);
+  var idx = OPPONENTS.indexOf(def);
+  if(idx < 0) idx = OPPONENTS.length - 1;
+  var ramp = idx === 0 ? 0 : 0.10 + (idx - 1) * 0.045;
+  var hpMult = (1.10 + def.diff * 0.38) * (boss ? 1.16 : 1) * (1 + ramp * 0.18);
   var scaled = {};
   for(var k in def) scaled[k] = def[k];
+  scaled.rank = idx; scaled.ramp = ramp;
   scaled.hp = Math.round(def.hp * hpMult);
-  scaled.dmg = Math.round(def.dmg * (1.08 + def.diff * 0.27) * (boss ? 1.10 : 1) * 10) / 10;
-  scaled.gap = def.gap * (0.93 - def.diff * 0.11) * (boss ? 0.92 : 1);
-  scaled.windup = def.windup * (0.97 - def.diff * 0.07);
+  scaled.dmg = Math.round(def.dmg * (1.08 + def.diff * 0.27) *
+                 (boss ? 0.98 : 1) * (1 + ramp * 0.34) * 10) / 10;
+  scaled.gap = def.gap * (0.93 - def.diff * 0.11) * (boss ? 0.92 : 1) / (1 + ramp * 0.28);
+  scaled.windup = def.windup * (0.97 - def.diff * 0.07) / (1 + ramp * 0.22);
+  // sharper reads, faster counters, shorter stuns, stronger getups
+  scaled.feint = clamp((def.feint || 0) + ramp * 0.12, 0, 0.78);
+  scaled.counter = clamp((def.counter || 0) + ramp * 0.15, 0, 0.75);
+  scaled.slip = clamp((def.slip || 0) + ramp * 0.11, 0, 0.68);
+  scaled.readMult = (def.readMult || 1) * (1 + ramp * 0.22);
+  scaled.adaptRate = (def.adaptRate || 1) * (1 + ramp * 0.45);
+  scaled.stunMult = (def.stunMult || 0.9) * (1 - ramp * 0.15);
+  if(idx === 8) scaled.stunHits = Math.max(3, (def.stunHits || 4) - 1);
+  // the guard is a free opening, so late men offer it less often,
+  // for less time, and it takes more digging to fold
+  scaled.guard = (def.guard || 0.4) * (1 - ramp * 0.28);
+  scaled.guardTime = (def.guardTime || 1.5) * (1 - ramp * 0.18);
+  scaled.guardHp = (def.guardHp || 1) + (idx >= 9 ? 1 : 0) + (boss ? 1 : 0);
+  var gu0 = def.getup || [0.55, 0.4];
+  scaled.getup = [Math.min(0.70, gu0[0] + ramp * 0.07),
+                  Math.min(0.58, gu0[1] + ramp * 0.07)];
+  if(idx >= 9) scaled.enrageAt = Math.max(def.enrageAt || 0, 0.42);
   if(boss){
     // The owner is a week-long project: he feints more, counters more,
-    // slips more, guards more, and sits still for less than anybody.
-    scaled.feint = 0.72; scaled.counter = 0.62; scaled.guard = 0.68;
-    scaled.slip = 0.52; scaled.stunMult = 0.72; scaled.taunt = 0.08;
-    scaled.getup = [0.60, 0.47];
+    // slips more, and sits still for less than anybody.
+    scaled.feint = 0.72; scaled.counter = 0.66; scaled.guard = 0.52;
+    scaled.slip = 0.54; scaled.stunMult = 0.70; scaled.taunt = 0.07;
+    scaled.stunHits = 2;
+    scaled.getup = [0.64, 0.50]; scaled.enrageAt = 0.48;
   }
   def = scaled;
   return {
@@ -1238,7 +1285,7 @@ function newOpponent(def){
     // adaptation: he learns what you keep throwing and starts reading it
     adaptHead:0, adaptBody:0, lastMoveKind:null, sameMoveStreak:0, lastMoveAt:-99,
     bodyInStun:0, bodyAllowance:1, guardCooldown:0, afterCombo:false, blockReward:false,
-    counterClosed:false, neutralT:0,
+    counterClosed:false, neutralT:0, stunHitCount:0, lastJabSide:0, sameJabStreak:0,
     tauntBait:false, tauntCount:1,   // the opening showboat is always honest
     tellTotal:0, cueTotal:0, cueCombo:false
   };
@@ -1251,16 +1298,26 @@ function reactSkill(){
   // driven by each fighter's own diff rating, so the curve can be tuned
   // man by man: Green is sharp now, Montana is nearly Jerry, and Jerry
   // himself (diff 1.0) sits exactly where he always has
-  return clamp(0.20 + O.def.diff * 0.70 + (O.enraged ? 0.07 : 0), 0, 0.94);
+  return clamp(0.20 + O.def.diff * 0.70 + (O.def.ramp || 0) * 0.08 +
+               (O.enraged ? 0.07 : 0), 0, 0.97);
 }
 function pickMove(){
   // each style leans on its signature shots: L.T. clotheslines, Moss
-  // goes over the top, Rice runs the combo — learn the tendency
-  var moves = O.def.moves, total = 0, i;
-  for(i=0;i<moves.length;i++) total += moves[i].w || 1;
+  // goes over the top, Rice runs the combo — learn the tendency.
+  // Up the ladder the multi-hit combos and the alternate big hook
+  // come out more often, and a hurt man leans on them hardest.
+  var moves = O.def.moves, total = 0, i, w;
+  var ramp = O.def.ramp || 0;
+  function weight(m){
+    w = m.w || 1;
+    if(m.hits) w *= 1 + ramp * 0.9;
+    if(m.alt) w *= 1 + ramp * 0.8 + (O.enraged ? 0.5 : 0);
+    return w;
+  }
+  for(i=0;i<moves.length;i++) total += weight(moves[i]);
   var roll = Math.random() * total;
   for(i=0;i<moves.length;i++){
-    roll -= moves[i].w || 1;
+    roll -= weight(moves[i]);
     if(roll <= 0) return moves[i];
   }
   return moves[moves.length-1];
@@ -1271,11 +1328,12 @@ function stunCap(){
 }
 /* counterattacks get quicker up the ladder, but stay dodgeable */
 function counterScale(){
-  return clamp((1.0 - O.def.diff * 0.28) * (O.def.counterSpeed || 1), 0.62, 1.0);
+  return clamp((1.02 - O.def.diff * 0.34 - (O.def.ramp || 0) * 0.08) *
+               (O.def.counterSpeed || 1), 0.54, 1.0);
 }
 /* how long the other target stays open after he covers one of them */
 function blockWindow(){
-  return clamp(0.68 - O.def.diff * 0.27, 0.4, 0.68);
+  return clamp(0.68 - O.def.diff * 0.27 - (O.def.ramp || 0) * 0.08, 0.34, 0.68);
 }
 /* chance he reads a punch thrown at him while he's on guard (neutral,
    recovering, showboating) — grows with rank and with how often that
@@ -1283,7 +1341,7 @@ function blockWindow(){
 function readChance(kind){
   var adapt = kind === "body" ? O.adaptBody : O.adaptHead;
   var streak = O.lastMoveKind === kind ? Math.max(0, O.sameMoveStreak - 1) : 0;
-  return clamp((reactSkill() * (0.35 + 0.18 * adapt) + streak * 0.12) * (O.def.readMult || 1), 0, 0.94);
+  return clamp((reactSkill() * (0.35 + 0.22 * adapt) + streak * 0.16) * (O.def.readMult || 1), 0, 0.96);
 }
 function notePlayerMove(kind){
   if(O.lastMoveKind === kind && G.time - O.lastMoveAt < 3.2) O.sameMoveStreak++;
@@ -1295,7 +1353,8 @@ function notePlayerMove(kind){
    the player can fold again without him ever swinging */
 function enterStunned(dur, hits, bodyUsed){
   O.state = "stunned";
-  O.t = dur * (O.def.stunMult || 0.9);
+  O.t = dur * (O.def.stunMult || 0.9) * (1 - (O.def.ramp || 0) * 0.10);
+  O.stunHitCount = 0; O.lastJabSide = 0; O.sameJabStreak = 0;
   O.vulnerableHits = hits || 0;
   // One low shot per opening is the rule — with a graded exception for
   // the first three men on the ladder. Green often leaves his ribs open
@@ -1318,7 +1377,7 @@ function shellUp(bannerText, bannerColor){
   if(P.state !== "up"){ holdOpponentNeutral(); return; }
   P.combo = 0;
   O.state = "recover";
-  O.t = clamp(0.66 - O.def.diff * 0.35, 0.3, 0.66);
+  O.t = clamp(0.64 - O.def.diff * 0.38 - (O.def.ramp || 0) * 0.06, 0.24, 0.64);
   O.afterCombo = true;
   O.blockT = Math.max(O.blockT, 0.55);
   O.blockKind = "shell";   // gloves mid-chest, elbows tucked: BOTH targets covered
@@ -1363,7 +1422,7 @@ function readBlock(kind, opts){
     O.counterClosed = true;
     if(reactSkill() > 0.45) O.t = Math.max(0.12, O.t * 0.82);
   } else if(opts.alwaysCounter ||
-            Math.random() < clamp(0.35 + reactSkill() * 0.65, 0, 0.95)){
+            Math.random() < clamp(0.35 + reactSkill() * 0.65 + (O.def.ramp || 0) * 0.05, 0, 0.97)){
     startWindup(pickMove(), counterScale());
   } else {
     O.state = "idle";
@@ -1414,10 +1473,10 @@ function startFight(){
   G.fightStats = { dealt:0, taken:0, slips:0 };
   setScrollLock(true);
   var def = OPPONENTS[G.oppIndex];
-  var carryHp = P ? clamp(P.hp, 45, 100) : 100;
+  var carryHp = P ? clamp(P.hp, 32, 100) : 100;
   if(G.screen === "intro" && G.freshRun) carryHp = 100;
   P = newPlayer(carryHp);
-  P.stars = G.carryStars || 0;
+  P.stars = Math.min(1, G.carryStars || 0);
   O = newOpponent(def);
   G.scoreAtFightStart = G.score;
   G.fightTime = 0;
@@ -1426,8 +1485,10 @@ function startFight(){
   hideOverlay();
   Sound.ensure(); Sound.bell();
   Voice.say("Round one! Playmaker time, baby!", {priority:true});
-  setBanner("ROUND 1 — " + (starChargesNeeded() > 1 ?
-    def.short + " IS SHOWBOATING — TWO CLEAN PLAYS EARN A ★!" :
+  var charges = starChargesNeeded();
+  setBanner("ROUND 1 — " + (charges > 1 ?
+    def.short + " IS SHOWBOATING — " + (charges === 3 ? "THREE" : "TWO") +
+      " CLEAN PLAYS EARN A ★!" :
     def.short + " IS SHOWBOATING — POP HIM FOR A ★!"), "#ffd34d", 2.2);
   updateHud(true); renderLadder();
 }
@@ -1499,15 +1560,32 @@ function oppBodyPos(){
 /* ---------------- combat ---------------- */
 var POW_WORDS = ["POW!","BAM!","88!","FIRST DOWN!","PLAYMAKER!","HOW 'BOUT THAT!","TOUCHDOWN!"];
 var BODY_WORDS = ["BODY BLOW!","TO THE RIBS!","GUT SHOT!","HE FELT THAT!","TIMBER!"];
+/* 88's hands do less work the higher he climbs: late rivals are
+   armored, and successive hits in the same opening fall off, so a
+   stun window is a couple of honest shots — not a health-bar delete. */
+function punchScale(){
+  var rank = O.def.rank || 0;
+  return 1 - Math.max(0, rank - 3) * 0.011 - (O.def.styleKey === "boss" ? 0.02 : 0);
+}
 function landPunch(dmg, isStar, isBody){
+  if(!isStar){
+    dmg *= punchScale();
+    if(O.state === "stunned"){
+      var fall = [1, 0.88, 0.74, 0.62];
+      var gentle = (O.def.rank || 0) < 4;
+      dmg *= gentle ? Math.max(0.8, 1 - (O.stunHitCount || 0) * 0.08)
+                    : fall[Math.min(O.stunHitCount || 0, 3)];
+      O.stunHitCount = (O.stunHitCount || 0) + 1;
+    }
+  }
   var f = isBody ? oppBodyPos() : oppFacePos();
   if(G.fightStats) G.fightStats.dealt += dmg;
   O.hp -= dmg; O.hitT = 0.28; O.hitSide = P.punchSide || 1;
   // he files that punch away — throw it all night and he'll be waiting
   if(!isStar){
-    var learn = 0.7 * (O.def.adaptRate || 1);
-    if(isBody) O.adaptBody = Math.min(5, O.adaptBody + learn);
-    else O.adaptHead = Math.min(5, O.adaptHead + learn);
+    var learn = (0.75 + (O.def.rank || 0) * 0.04) * (O.def.adaptRate || 1);
+    if(isBody) O.adaptBody = Math.min(6, O.adaptBody + learn);
+    else O.adaptHead = Math.min(6, O.adaptHead + learn);
   }
   if(isBody) O.bodyHitT = 0.5;
   P.combo++; P.bestCombo = Math.max(P.bestCombo, P.combo);
@@ -1539,9 +1617,9 @@ function landPunch(dmg, isStar, isBody){
     // last legs can do it too.
     var koChance = 0;
     if(O.roundDowns < 2){
-      var koScale = 1.12 - O.def.diff * 0.34;
-      if(O.hp <= 0) koChance = (0.26 + Math.min(O.downs, 2) * 0.16) * koScale;
-      else if(O.hp <= 8) koChance = 0.20 * koScale;
+      var koScale = 1.10 - O.def.diff * 0.55;
+      if(O.hp <= 0) koChance = (0.20 + Math.min(O.downs, 2) * 0.12) * koScale;
+      else if(O.hp <= 8) koChance = 0.14 * koScale;
     }
     O.pendingCleanKO = Math.random() < koChance;
     if(O.pendingCleanKO){ O.hp = 0; O.pendingDown = true; }
@@ -1568,11 +1646,12 @@ function missFeedback(isBody, big){
   var f = isBody ? oppBodyPos() : oppFacePos();
   floater(f.x + rand(-40,40), f.y - 34, "WHIFF!", "#c7ccd4", big ? 30 : 24);
 }
-/* Through Lawrence Taylor one clean play earns the star. From Reggie
-   White on it takes two — the Playmaker hits harder now, so it has to
-   stay special instead of raining down every exchange. */
+/* Through Lawrence Taylor one clean play earns the star. Reggie
+   through Blandino it takes two, and from Lott on it takes three —
+   the scissors stay special instead of raining down every exchange,
+   and only one earned star carries into the next fight. */
 function starChargesNeeded(){
-  return G.oppIndex >= 4 ? 2 : 1;
+  return G.oppIndex >= 7 ? 3 : (G.oppIndex >= 4 ? 2 : 1);
 }
 function earnStar(why){
   // popped him showboating — 88 lets him know about it
@@ -1599,7 +1678,7 @@ function earnStar(why){
     Sound.tone(1318, 0.14, "triangle", 0.14, null, 0.08);
     burst(f.x, f.y-70, 7, ["#ffd34d","#fff3cf"], 160);
     setBanner("★ " + why + " — CHARGE " + P.starCharge + "/" + need +
-              ", ONE MORE FOR THE PLAYMAKER!", "#ffd34d", 1.5);
+              " FOR THE PLAYMAKER!", "#ffd34d", 1.5);
   }
   updateHud();
 }
@@ -1647,7 +1726,7 @@ function resetFightersToNeutral(){
     P.state = "up"; P.fall = 0;
     P.count = 0; P.countT = 0; P.tko = false; P.getupT = 0; P.mash = 0;
     P.combo = 0; P.cooldown = 0; P.staggerT = 0;
-    P.dodgeT = 0; P.duckT = 0;
+    P.dodgeT = 0; P.duckT = 0; P.evadeRecT = 0;
     P.punchT = 0; P.starPunchT = 0; P.bodyPunchT = 0; P.hitT = 0;
     P.roundDowns = 0;   // knockdown count resets every round
   }
@@ -1663,7 +1742,9 @@ function opponentDown(cleanKO){
   O.cleanKO = !!cleanKO && !isTKO;   // Playmaker kept him down: count to ten
   O.mashPoints = 0; O.mashHearts = 0; O.mashHp = 0; O.lastMashAt = -99;
   O.state = "down"; O.fall = 0; O.count = 0; O.countT = isTKO ? 1.6 : 0.55;
-  O.countTarget = O.cleanKO ? 10 : Math.floor(rand(6,8.4));
+  var rampC = O.def.ramp || 0;
+  O.countTarget = O.cleanKO ? 10 :
+    Math.floor(rand(6 - rampC * 1.2, 8.4 - rampC * 1.6));
   P.combo = 0;
   G.score += O.cleanKO ? 2000 : 1000;
   Sound.cheer(); Sound.bell();
@@ -1683,8 +1764,10 @@ function opponentDown(cleanKO){
 function playerHit(dmg){
   if(P.invulnT > 0 || P.state !== "up") return;
   if(G.fightStats) G.fightStats.taken += dmg;
-  P.hp -= dmg; P.hearts = Math.max(0, P.hearts - 2);
-  P.hitT = 0.3; P.staggerT = 0.5; P.invulnT = 0.45; P.combo = 0;
+  P.hp -= dmg;
+  P.hearts = Math.max(0, P.hearts - ((O.def.rank || 0) >= 7 ? 3 : 2));
+  P.hitT = 0.3; P.staggerT = 0.5 + (O.def.ramp || 0) * 0.08;
+  P.invulnT = 0.45; P.combo = 0;
   G.flashRed = 0.4;
   if(!reducedMotion) G.shake = Math.max(G.shake, 10);
   Sound.hurt();
@@ -1700,7 +1783,7 @@ function playerDown(){
   P.state = "down"; P.fall = 0; P.count = 0; P.countT = isTKO ? 1.6 : 0.6;
   P.mash = 0; P.mashNeed = 10 + P.downs*7;
   P.combo = 0; P.cooldown = 0; P.staggerT = 0;
-  P.dodgeT = 0; P.duckT = 0;
+  P.dodgeT = 0; P.duckT = 0; P.evadeRecT = 0;
   P.punchT = 0; P.starPunchT = 0; P.bodyPunchT = 0;
   // the man who dropped him goes to a neutral corner for the count
   O.neutralT = 0;
@@ -1720,8 +1803,8 @@ function winFight(result){
   G.unlocked = Math.max(G.unlocked, Math.min(OPPONENTS.length-1, G.oppIndex+1));
   var timeBonus = Math.max(0, Math.round((210 - G.fightTime) * 8));
   if(!byDecision) G.score += timeBonus;
-  G.carryStars = P.stars;
-  P.hp = clamp(P.hp + 40, 0, 100);   // heal between fights
+  G.carryStars = Math.min(1, P.stars);   // one star carries, no banked arsenal
+  P.hp = clamp(P.hp + 26, 0, 100);   // heal between fights
   Sound.cheer(); dropConfetti(160);
   renderLadder(); updateHud(true);
   beginCelebration(true, result, timeBonus);
@@ -1738,19 +1821,23 @@ var COACH_TIPS = [
   "L.T. sinks into his stance before the clothesline — duck it. Don't body-blow him out of his rush; he runs through it.",
   "Reggie's a mountain: three to the body folds the guard, short combos, get out. His punches are slow — don't eat one.",
   "Moss points at the sky before the bomb. Move on the flash. He showboats long — pop him and bank the star.",
-  "Blandino reviews tape — same punch twice and he's seen it. Mix head and body, wait for the flash, don't bite when he waves it off. And son... Dez caught it.",
-  "Lott learns your habits fast. Mix head and body, never the same punch twice, don't feed his counter.",
-  "T.O. showboats for a living — gloves not all the way up means trap. Pop the honest one, respect the bait.",
-  "Rice taps his gloves twice, then three shots, same spot. Slip the first or you eat all three.",
-  "Eli's sloppy early, lethal late. Bank stars while he's cold and finish him before the fourth-quarter stuff.",
-  "Rodgers feints, baits, waits for you to relax. Never relax. Wait for the flash and mix your punches.",
-  "Joe Cool has no weakness — beat him on patience. Perfect slips, mixed punches, don't bite on the bait.",
-  "Jerry's got every trick the other thirteen taught you. Slip late, mix head and body, save the scissors. This one's earned, son."
+  "Blandino reviews tape — same punch twice and he's seen it. Mix head and body, wait for the flash. Judges start leaning house here, so win rounds big. And son... Dez caught it.",
+  "Lott learns your habits fast — alternate hands, never the same punch twice. Coils low? That hook comes under: duck it.",
+  "T.O. showboats for a living — gloves not all the way up means trap. Shoulder drops, hook comes low: duck.",
+  "Rice taps twice, then three shots, same spot — slip the first. Tapping stops and he coils low? Duck the hook.",
+  "Eli's sloppy early, lethal late, and he gets up strong. Gloves at his belt means the low hook — duck it.",
+  "Rodgers feints, baits, waits for you to relax. Belt hand dips, hook comes low — duck. Never relax, son.",
+  "Joe Cool has no weakness — beat him on patience. Glove coils way back, that big hook is coming fast: dodge on the flash, not before. And the judges lean his way — knockdowns, son.",
+  "Jerry's got every trick the other thirteen taught you, plus a big hook and judges on his payroll. Four to the body folds his guard. Slip late, alternate hands, save the scissors, and put him DOWN — you won't win this one on points coasting. This one's earned, son."
 ];
 function judgesPoints(){
+  // Knockdowns swing cards; coasting doesn't. And from Blandino on
+  // the judges lean house — by Jerry they work for the owner, so a
+  // passive slip-and-chip night loses on points. Put him down.
   var st = G.fightStats || {dealt:0,taken:0,slips:0};
-  var mine = Math.round(st.dealt + (O ? O.downs*70 : 0) + st.slips*4 + (P ? P.stars*12 : 0));
-  var his = Math.round(st.taken + (P ? P.downs*70 : 0));
+  var bias = G.oppIndex <= 5 ? 0 : (G.oppIndex - 5) * 24;
+  var mine = Math.round(st.dealt + (O ? O.downs*130 : 0) + st.slips*3);
+  var his = Math.round(st.taken*1.3 + (P ? P.downs*150 : 0) + bias);
   return { mine:mine, his:his };
 }
 function coachAdvice(){
@@ -1765,7 +1852,7 @@ function coachAdvice(){
   else if(pts.mine > pts.his) extra = "Up on the cards, but judges forget fast — win it like it's tied.";
   else extra = "Dead even on the cards — make the next exchange yours.";
   if(P.stars > 0) extra += " Scissors in your pocket — spend 'em standing tall.";
-  else if(P.starCharge > 0) extra += " One more clean play earns the star.";
+  else if(P.starCharge > 0) extra += " Keep banking clean plays for that star.";
   return { tip:tip, extra:extra, pts:pts };
 }
 function endRound(){
@@ -1786,8 +1873,8 @@ function endRound(){
 function cornerBoost(){
   if(!G.corner) return { hp:0, hearts:0 };
   return {
-    hp: Math.min(26, Math.floor(G.corner.mash * 0.55)),
-    hearts: Math.min(3, Math.floor(G.corner.mash / 14))
+    hp: Math.min(15, Math.floor(G.corner.mash * 0.32)),
+    hearts: Math.min(2, Math.floor(G.corner.mash / 22))
   };
 }
 function cornerMash(){
@@ -1817,10 +1904,10 @@ function startNextRound(){
   // again here, not just at the bell, so no pose can leak through
   resetFightersToNeutral();
   P.invulnT = 1.1;
-  var oppHeal = Math.round(O.maxHp * 0.09);
+  var oppHeal = Math.round(O.maxHp * (0.07 + (O.def.ramp || 0) * 0.04));
   O.hp = Math.min(O.maxHp, O.hp + oppHeal);
   O.state = "idle"; O.t = rand(0.55, 0.85);
-  O.speedUp *= 1.06;   // championship rounds come quicker
+  O.speedUp = Math.min(1.65, O.speedUp * (1.06 + (O.def.ramp || 0) * 0.05));   // championship rounds come quicker
   O.enraged = O.hp < O.maxHp * (O.def.enrageAt || 0.35);
   Sound.bell();
   Voice.say("Round " + G.round + "! Let's go, Playmaker!", {priority:true});
@@ -1849,7 +1936,7 @@ function beginCelebration(won, result, timeBonus){
   G.celebrationPose = null;
   hideOverlay();
   setScrollLock(true);
-  P.punchT = 0; P.starPunchT = 0; P.bodyPunchT = 0; P.dodgeT = 0; P.duckT = 0;
+  P.punchT = 0; P.starPunchT = 0; P.bodyPunchT = 0; P.dodgeT = 0; P.duckT = 0; P.evadeRecT = 0;
   if(won){
     if(O.state !== "down"){ O.state = "stunned"; O.t = 9999; }
     setBanner("88 TAKES IT — HOW 'BOUT THEM COWBOYS!", "#ffd34d", G.celebration.dur);
@@ -1907,14 +1994,14 @@ function queueIfBusy(fn, btnId, onlyStagger){
 }
 /* SECRET: rival on the canvas? Mashing the punch buttons claws back
    real health AND stamina — every tap ticks 88's health bar up a
-   little (faster mashing, faster ticks), capped at +9 health and
-   +3♥ per knockdown so it's a breather, never a full refill.
+   little (faster mashing, faster ticks), capped at +5 health and
+   +2♥ per knockdown so it's a breather, never a full refill.
    Deliberately NOT advertised anywhere on screen (no banner, label,
    meter, or how-to mention) so players discover it; the rising bar
    and the +HEALTH / +♥ floaters are the only tell, after the fact.
    The Playmaker button mashes too and never burns a star on a man
    who's already down. */
-var MASH_POINTS_PER_HEART = 18, MASH_MAX_HEARTS = 3, MASH_MAX_HP = 9;
+var MASH_POINTS_PER_HEART = 26, MASH_MAX_HEARTS = 2, MASH_MAX_HP = 5;
 function opponentDownMash(kind, side){
   if(G.screen !== "fight" || G.paused || !P || P.state !== "up" ||
      !O || O.state !== "down") return false;
@@ -1934,18 +2021,18 @@ function opponentDownMash(kind, side){
   O.lastMashAt = G.time;
   var rapid = gap <= 10 && gap < 0.16, brisk = gap <= 10 && gap < 0.28;
   // real health first: every tap moves the bar, rapid taps move it
-  // more — a good mash over one knockdown is worth most of the +9 cap,
+  // more — a good mash over one knockdown is worth most of the +5 cap,
   // and it pays out even when hearts are already full
   if(O.mashHp < MASH_MAX_HP && P.hp < P.maxHp){
-    var heal = Math.min(rapid ? 0.5 : (brisk ? 0.4 : 0.3),
+    var heal = Math.min(rapid ? 0.32 : (brisk ? 0.26 : 0.2),
                         MASH_MAX_HP - O.mashHp, P.maxHp - P.hp);
-    var milestonesBefore = Math.floor(O.mashHp / 3);
+    var milestonesBefore = Math.floor(O.mashHp / 2.5);
     P.hp += heal;
     O.mashHp += heal;
-    if(Math.floor(O.mashHp / 3) > milestonesBefore){
+    if(Math.floor(O.mashHp / 2.5) > milestonesBefore){
       Sound.tone(659, 0.12, "triangle", 0.15);
       Sound.tone(988, 0.16, "triangle", 0.15, null, 0.07);
-      floater(W/2 + rand(-50,50), 385, "+3 HEALTH", "#7be495", 36);
+      floater(W/2 + rand(-50,50), 385, "+HEALTH", "#7be495", 36);
       burst(W/2, 430, 10, ["#7be495","#ffffff","#ffd34d"], 200);
     }
   }
@@ -1975,8 +2062,10 @@ function doDodge(dir){
   if(G.screen === "fight" && P && P.state === "down"){ mashUp(); return; }
   if(queueIfBusy(function(){ doDodge(dir); }, dir < 0 ? "btnDodgeL" : "btnDodgeR", true)) return;
   if(!canAct()) return;
-  if(P.dodgeT > 0.18) return;
-  P.dodgeDir = dir; P.dodgeT = 0.5; P.duckT = 0;
+  // one committed move: no re-dodging mid-dodge, and a recovery beat
+  // after it ends — mashing dodge is standing still with extra steps
+  if(P.dodgeT > 0 || P.duckT > 0 || P.evadeRecT > 0) return;
+  P.dodgeDir = dir; P.dodgeT = 0.44; P.duckT = 0;
   Sound.whoosh();
   flashButton(dir < 0 ? "btnDodgeL" : "btnDodgeR");
   feintCheck();
@@ -1984,14 +2073,16 @@ function doDodge(dir){
 function feintCheck(){
   // moving on the tell (or well before the flash) against a feinter:
   // he holds the punch until 88 is back in front of it
-  if(O.state === "tell" && !O.cueCombo && O.t > 0.12 &&
-     Math.random() < O.def.feint * 0.7){
-    O.t += 0.42; O.tellTotal += 0.42; O.cueTotal += 0.42;
+  if(O.state === "tell" && !O.cueCombo && O.t > 0.1 &&
+     Math.random() < O.def.feint * 0.9){
+    O.t += 0.5; O.tellTotal += 0.5; O.cueTotal += 0.5;
     setBanner(O.def.short + " HELD IT — WAIT FOR THE FLASH!", "#ff9d5c", 1.1);
     Sound.warn();
-  } else if(O.state === "windup" && !O.feinted && O.t > 0.42 &&
-            Math.random() < O.def.feint){
-    O.feinted = true; O.t += 0.55; O.windTotal += 0.55; O.cueTotal += 0.55;
+  } else if(O.state === "windup" && !O.feinted && !O.cueCombo &&
+            O.t > O.windTotal * 0.88 &&
+            Math.random() < O.def.feint * 0.75){
+    // jumped the flash itself: he holds it until the dodge dies
+    O.feinted = true; O.t += 0.48; O.windTotal += 0.48; O.cueTotal += 0.48;
     setBanner(O.def.short + " FEINTED — HE HELD IT!", "#ff9d5c", 1.1);
     Sound.warn();
   }
@@ -2002,8 +2093,8 @@ function doDuck(){
   if(G.screen === "fight" && P && P.state === "down"){ mashUp(); return; }
   if(queueIfBusy(doDuck, "btnDuck", true)) return;
   if(!canAct()) return;
-  if(P.duckT > 0.18) return;
-  P.duckT = 0.55; P.dodgeT = 0;
+  if(P.dodgeT > 0 || P.duckT > 0 || P.evadeRecT > 0) return;
+  P.duckT = 0.48; P.dodgeT = 0;
   Sound.whoosh();
   flashButton("btnDuck");
   feintCheck();
@@ -2016,12 +2107,12 @@ function doPunch(side){
   if(queueIfBusy(function(){ doPunch(side); }, side < 0 ? "btnJabL" : "btnJabR")) return;
   if(!canAct()) return;
   if(P.cooldown > 0) return;
-  P.cooldown = 0.27; P.punchT = 0.24; P.punchSide = side;
+  P.cooldown = 0.29; P.punchT = 0.24; P.punchSide = side;
   flashButton(side < 0 ? "btnJabL" : "btnJabR");
   if(O.state === "down" || O.state === "getup" || O.state === "starReel"){ missFeedback(false); return; }
   var counterWindow = O.state === "windup" && !O.counterClosed &&
-    O.t <= O.windTotal * (0.56 - O.def.diff*0.21) *
-           (1 - Math.min(0.15, O.adaptHead*0.03));
+    O.t <= O.windTotal * (0.56 - O.def.diff*0.22) *
+           (1 - Math.min(0.22, O.adaptHead*0.045));
   var openHead = O.state === "stunned" ||
     (O.state === "taunt" && !O.tauntBait) || counterWindow ||
     (O.state === "recover" && !O.afterCombo) ||
@@ -2054,10 +2145,20 @@ function doPunch(side){
     updateHud();
   } else if(O.state === "stunned"){
     O.vulnerableHits++;
-    landPunch(5.2 + P.combo*0.35, false);
-    if(O.state === "stunned" && O.vulnerableHits >= stunCap()){
+    // mashing one glove: he reads the rhythm — same-side repeats do
+    // less, and from Lott on the third one ends the opening early.
+    // Alternate hands like a combination, not a metronome.
+    if(side === O.lastJabSide) O.sameJabStreak++;
+    else { O.lastJabSide = side; O.sameJabStreak = 1; }
+    var jabDmg = 5.2 + P.combo*0.35;
+    if(O.sameJabStreak >= 2 && (O.def.rank || 0) >= 4) jabDmg *= 0.6;
+    landPunch(jabDmg, false);
+    if(O.state === "stunned" &&
+       (O.vulnerableHits >= stunCap() ||
+        (O.sameJabStreak >= 3 && (O.def.rank || 0) >= 7))){
       // combo's over — he shells up and takes his turn, no free re-guard
-      shellUp();
+      shellUp(O.sameJabStreak >= 3 && (O.def.rank || 0) >= 7 ?
+        "HE READ THE RHYTHM — ALTERNATE HANDS!" : undefined);
     }
   } else if(O.state === "taunt" && O.tauntBait){
     // gloves weren't all the way up: that showboat was a trap
@@ -2111,7 +2212,8 @@ function doPunch(side){
     O.blockedStreak++;
     if(O.blockedStreak >= 3){ O.blockedStreak = 0; O.forceTaunt = true; }
     var counterChance = clamp(O.def.counter + reactSkill()*0.35 +
-                              Math.max(0, O.sameMoveStreak-1)*0.12, 0, 0.95);
+                              Math.max(0, O.sameMoveStreak-1)*0.16 +
+                              (O.def.ramp || 0)*0.12, 0, 0.97);
     if((O.state === "idle" || O.state === "recover") &&
        Math.random() < counterChance){
       startWindup(pickMove(), counterScale());
@@ -2135,7 +2237,7 @@ function doBody(){
   if(queueIfBusy(doBody, "btnBody")) return;
   if(!canAct()) return;
   if(P.cooldown > 0) return;
-  P.cooldown = 0.4; P.bodyPunchT = 0.36; P.punchT = 0.36;
+  P.cooldown = 0.44; P.bodyPunchT = 0.36; P.punchT = 0.36;
   P.bodySide = -P.bodySide; P.punchSide = P.bodySide;
   flashButton("btnBody");
   if(O.state === "down" || O.state === "getup" || O.state === "starReel"){ missFeedback(true); return; }
@@ -2145,8 +2247,8 @@ function doBody(){
   var bodyRead = O.lastMoveKind === "body" && O.sameMoveStreak >= 2 &&
                  G.time - O.lastMoveAt < 3.2;
   var interruptWindow = O.state === "windup" && !bodyRead &&
-    O.t <= O.windTotal * (0.64 - O.def.diff*0.21) * (O.def.armor || 1) *
-           (1 - Math.min(0.15, O.adaptBody*0.03));
+    O.t <= O.windTotal * (0.62 - O.def.diff*0.24) * (O.def.armor || 1) *
+           (1 - Math.min(0.22, O.adaptBody*0.045));
   var openBody = O.state === "guard" ||
     (O.state === "stunned" && O.bodyInStun < O.bodyAllowance) ||
     (O.state === "taunt" && !O.tauntBait) || interruptWindow ||
@@ -2164,19 +2266,19 @@ function doBody(){
     // the whole point of the guard: ribs are wide open and the target is
     // flashing, so this connects — winded or not, no exceptions. Cracking
     // it is chip damage; the payoff is the head combo after it folds.
-    P.hearts = Math.min(P.maxHearts, P.hearts + 1);   // correct read, heart back
     O.guardLeft--; O.guardBlocks = 0;
     if(O.guardLeft > 0){
-      O.t = Math.max(O.t, 1.05);
-      landPunch(4, false, true);
+      O.t = Math.max(O.t, 0.95);
+      landPunch(3.2, false, true);   // chip only — the fold is the payoff
       if(O.state === "guard")
         setBanner(O.guardLeft > 1 ?
           "GUARD CRACKED — " + O.guardLeft + " MORE TO THE BODY!" :
           "GUARD CRACKED — ONE MORE TO THE BODY!", "#ffb37b", 1.3);
     } else {
       O.guardCooldown = 4.5;   // he won't shell up again until he's swung
+      P.hearts = Math.min(P.maxHearts, P.hearts + 1);   // folded it: heart back
       enterStunned(1.65, 0, true);
-      landPunch(9, false, true);
+      landPunch(7, false, true);
       if(O.state === "stunned")
         setBanner(O.bodyAllowance > 1 ?
           "GUARD FOLDED — RIBS STILL OPEN, ONE MORE LOW!" :
@@ -2263,7 +2365,8 @@ function doBody(){
     impactFx(bf.x, bf.y, "block");
     floater(bf.x, bf.y - 40, "ELBOWS DOWN!", "#c7ccd4", 26);
     var counterChance = clamp(O.def.counter + reactSkill()*0.4 +
-                              Math.max(0, O.sameMoveStreak-1)*0.14, 0, 0.96);
+                              Math.max(0, O.sameMoveStreak-1)*0.18 +
+                              (O.def.ramp || 0)*0.12, 0, 0.97);
     if((O.state === "idle" || O.state === "recover") &&
        Math.random() < counterChance){
       startWindup(pickMove(), counterScale());
@@ -2287,7 +2390,7 @@ function doStar(){
   flashButton("btnStar");
   if(P.stars <= 0){
     setBanner(P.starCharge > 0 ?
-      "NO ★ YET — ONE MORE CLEAN COUNTER OR SHOWBOAT POP!" :
+      "NO ★ YET — KEEP BANKING CLEAN COUNTERS AND SHOWBOAT POPS!" :
       "NO ★ — COUNTER HIM OR POP HIM SHOWBOATING", "#c7ccd4", 1.2);
     Sound.block();
     return;
@@ -2305,19 +2408,20 @@ function doStar(){
   if(wasGuard) O.guardCooldown = 4.5;
   O.lastMoveKind = null; O.sameMoveStreak = 0;
   O.vulnerableHits = 0; O.hitsLeft = 0; O.blockT = 0; O.blockReward = false;
-  landPunch(38, true);   // rarer now, so it lands like a truck
+  // still a truck — just a smaller one against the armored late men
+  landPunch(Math.round(38 * (1.05 - (O.def.ramp || 0) * 0.22)), true);
   if(wasGuard && O.state === "starReel")
     setBanner("✂ SCISSORS CUT RIGHT THROUGH THE GUARD!", "#ffd34d", 1.7);
   updateHud();
 }
 /* The longer 88 stays down, the more energy he regains — timing the
    rise late is rewarded, but the ten-count is unforgiving. Rising at
-   3 gets him 42 energy; gambling to 9 gets him 69 and a fuller tank
+   3 gets him 32 energy; gambling to 9 gets him 53 and a fuller tank
    of hearts. The count display previews exactly what he'd get up with. */
 function riseRecovery(count){
   return {
-    hp: clamp(Math.round(28 + count * 4.5), 32, 70),
-    hearts: clamp(4 + Math.ceil(count / 2), 5, 9)
+    hp: clamp(Math.round(22 + count * 3.4), 26, 54),
+    hearts: clamp(3 + Math.ceil(count / 2), 4, 8)
   };
 }
 function mashUp(){
@@ -2331,7 +2435,7 @@ function mashUp(){
     P.state = "getup"; P.getupT = 1.6;
     P.hp = rec.hp; P.hearts = Math.max(P.hearts, rec.hearts);
     P.invulnT = 1.6; P.fall = 1;
-    P.cooldown = 0; P.staggerT = 0; P.dodgeT = 0; P.duckT = 0;
+    P.cooldown = 0; P.staggerT = 0; P.dodgeT = 0; P.duckT = 0; P.evadeRecT = 0;
     P.punchT = 0; P.starPunchT = 0; P.bodyPunchT = 0; P.hitT = 0;
     G.buffered = null;
     holdOpponentNeutral();   // rival stays in his corner while 88 rises
@@ -2358,14 +2462,20 @@ function startWindup(move, speedScale, opts){
   O.afterCombo = false; O.blockReward = false; O.tauntBait = false;
   O.counterClosed = false;
   O.cueCombo = !!opts.combo;
-  O.windTotal = Math.max(0.36,
+  var ramp = O.def.ramp || 0;
+  // windup floor shrinks up the ladder but never below a human
+  // reaction: hard because the window is honest and tight, and
+  // because feinters vary the tell so rhythm-jumping gets held
+  O.windTotal = Math.max(0.40 - O.def.diff * 0.07,
     O.def.windup * move.wind * scale / O.speedUp);
-  O.tellTotal = opts.combo ? 0.34 :
-    Math.max(0.32, (0.54 - O.def.diff * 0.18) * scale / Math.sqrt(O.speedUp));
+  O.tellTotal = opts.combo ? Math.max(0.24, 0.30 - ramp * 0.06) :
+    Math.max(0.30, (0.54 - O.def.diff * 0.18) * scale / Math.sqrt(O.speedUp));
+  if(!opts.combo && O.def.feint > 0.35)
+    O.tellTotal *= rand(0.9, 1.3);   // no metronome to jump
   O.t = O.tellTotal;
   O.cueTotal = O.tellTotal + O.windTotal;
   O.hitsLeft = opts.hitsLeft != null ? opts.hitsLeft : (move.hits || 1) - 1;
-  Sound.tell(O.def.tellPose);
+  Sound.tell(move.tellPose || O.def.tellPose);
   updateHud();
 }
 function startGuard(force){
@@ -2375,7 +2485,7 @@ function startGuard(force){
   // has taken his turn swinging — no guard-fold-guard loop.
   if(!force && O.guardCooldown > 0) return false;
   O.state = "guard";
-  O.t = O.def.guardTime * rand(0.9, 1.15) + 0.35;   // time to see it and dig in
+  O.t = O.def.guardTime * rand(0.9, 1.15) + 0.5;   // time to see it and dig in
   O.guardLeft = O.def.guardHp;
   O.guardBlocks = 0;
   O.afterCombo = false; O.blockReward = false; O.tauntBait = false;
@@ -2390,8 +2500,8 @@ function startGuard(force){
 function guardChance(){
   // he guards his head more when you hunt it, and stops offering the
   // guard at all when you've shown you'll dig to the body every time
-  return clamp(O.def.guard + (O.enraged ? 0.15 : 0) +
-               O.adaptHead * 0.04 - O.adaptBody * 0.05, 0.08, 0.78);
+  return clamp(O.def.guard + (O.enraged ? 0.12 : 0) +
+               O.adaptHead * 0.04 - O.adaptBody * 0.06, 0.06, 0.72);
 }
 function startTaunt(forced){
   if(P.state !== "up"){ holdOpponentNeutral(); return; }
@@ -2400,10 +2510,12 @@ function startTaunt(forced){
   // showboats get shorter up the ladder, and the sharp ones are bait:
   // gloves not all the way up means he's waiting to slip and counter.
   // The first showboat of a fight and an earned one are always honest.
-  O.t = Math.max(0.7, 1.45 - O.def.diff * 0.58) * (O.def.tauntTime || 1) * rand(0.9, 1.1);
+  O.t = Math.max(0.62, 1.45 - O.def.diff * 0.58 - (O.def.ramp || 0) * 0.18) *
+        (O.def.tauntTime || 1) * rand(0.9, 1.1);
   var baitChance = (forced || O.tauntCount <= 1) ? 0 :
     clamp((reactSkill() - 0.38) * 0.85 + (O.def.baitBonus || 0) +
-          Math.max(O.adaptHead, O.adaptBody) * 0.04, 0, 0.65);
+          (O.def.ramp || 0) * 0.08 +
+          Math.max(O.adaptHead, O.adaptBody) * 0.04, 0, 0.70);
   O.tauntBait = Math.random() < baitChance;
   O.afterCombo = false; O.blockReward = false;
   if(!O.tauntBait)
@@ -2428,8 +2540,8 @@ function resolveStrike(){
     if(O.hitsLeft > 0 && P.state === "up"){
       var remaining = O.hitsLeft - 1;
       // quick next shot of the combo (Rice throws three)
-      var m2 = {name:move.name, type:move.type, side:-move.side, dmg:move.dmg, wind:0.55};
-      startWindup(m2, 0.8, {combo:true, hitsLeft:remaining});   // every shot gets its cue
+      var m2 = {name:move.name, type:move.type, side:-move.side, dmg:move.dmg, wind:0.5};
+      startWindup(m2, 0.72, {combo:true, hitsLeft:remaining});   // every shot gets its cue
       setBanner(remaining > 0 ? "HERE COMES ANOTHER ONE — MOVE ON THE FLASH!" :
                 "HERE COMES THE LAST ONE — MOVE ON THE FLASH!", "#ff9d5c", 0.9);
     }
@@ -2445,8 +2557,9 @@ function updateOpponent(dt){
   if(O.guardCooldown > 0) O.guardCooldown -= dt;
   // what he's learned about your punches fades slowly — mix it up and
   // he has to start reading you all over again
-  O.adaptHead = Math.max(0, O.adaptHead - dt * 0.05);
-  O.adaptBody = Math.max(0, O.adaptBody - dt * 0.05);
+  var adaptDecay = Math.max(0.025, 0.05 - (O.def.ramp || 0) * 0.03);
+  O.adaptHead = Math.max(0, O.adaptHead - dt * adaptDecay);
+  O.adaptBody = Math.max(0, O.adaptBody - dt * adaptDecay);
   if(P.state !== "up"){
     // 88 down or rising: rival holds his neutral corner for the
     // whole count — his AI does not cycle tell/windup/strike at a
@@ -2459,7 +2572,7 @@ function updateOpponent(dt){
     return;
   }
   if(!O.enraged && O.hp > 0 && O.hp < O.maxHp * (O.def.enrageAt || 0.35) && O.state !== "down" && O.state !== "starReel"){
-    O.enraged = true; O.speedUp *= 1.22;
+    O.enraged = true; O.speedUp = Math.min(1.65, O.speedUp * (1.20 + (O.def.ramp || 0) * 0.06));
     setBanner(O.def.short + " IS HURT — AND DANGEROUS!", "#ff9d5c", 1.3);
   }
   switch(O.state){
@@ -2497,7 +2610,7 @@ function updateOpponent(dt){
           O.pendingCleanKO = false;
           opponentDown(cleanKO);
         } else {
-          enterStunned(1.7, 0);
+          enterStunned(1.55, 0);
           setBanner(O.def.short + " IS STILL SEEING STARS — FINISH THE COMBO!", "#ffd34d", 1.2);
         }
         updateHud();
@@ -2526,7 +2639,7 @@ function updateOpponent(dt){
       break;
     case "strike":
       O.t -= dt;
-      if(O.t <= 0){ O.state = "recover"; O.t = 0.38; }
+      if(O.t <= 0){ O.state = "recover"; O.t = Math.max(0.27, 0.38 - (O.def.ramp || 0) * 0.11); }
       break;
     case "recover":
       O.t -= dt;
@@ -2567,7 +2680,7 @@ function updateOpponent(dt){
       if(O.t <= 0){
         var gu = O.def.getup || [0.55, 0.4];
         O.hp = Math.round(O.maxHp * (O.downs === 1 ? gu[0] : gu[1]));
-        O.speedUp *= 1.18; O.enraged = false;
+        O.speedUp = Math.min(1.65, O.speedUp * (1.16 + (O.def.ramp || 0) * 0.08)); O.enraged = false;
         O.guardCooldown = 0;
         setBanner(O.def.short + " BEATS THE COUNT — AND GUARDS HIS HEAD!", "#ff9d5c", 1.4);
         Sound.cheer();
@@ -2577,9 +2690,14 @@ function updateOpponent(dt){
   }
 }
 function updatePlayer(dt){
-  ["dodgeT","duckT","punchT","starPunchT","bodyPunchT","cooldown","staggerT","invulnT","hitT"].forEach(function(k){
+  var wasEvading = P.dodgeT > 0 || P.duckT > 0;
+  ["dodgeT","duckT","evadeRecT","punchT","starPunchT","bodyPunchT","cooldown","staggerT","invulnT","hitT"].forEach(function(k){
     if(P[k] > 0) P[k] -= dt;
   });
+  // evade just ended: a short recovery where 88 is back in front of
+  // the punch — feinters hold their shot for exactly this moment
+  if(wasEvading && P.dodgeT <= 0 && P.duckT <= 0 && P.state === "up")
+    P.evadeRecT = Math.max(P.evadeRecT, 0.16);
   if(G.buffered){
     if(G.time > G.buffered.until || P.state !== "up") G.buffered = null;
     else if(canAct()){   // punches re-queue themselves if still cooling down
@@ -2805,7 +2923,7 @@ function drawOpponent(t){
     var tside = O.move ? O.move.side : 1;
     eyes = "angry"; mouth = "grimace";
     bob = Math.sin(t*3.2)*3;
-    var pose = def.tellPose;
+    var pose = (O.move && O.move.tellPose) || def.tellPose;
     if(pose === "speed"){
       bob = -Math.abs(Math.sin(t*14))*11;
       gl.y += Math.sin(t*14)*17; gr.y += Math.cos(t*14)*17;
@@ -2867,6 +2985,21 @@ function drawOpponent(t){
       gl = {x:-30 + Math.sin(t*10)*11, y:-218};
       gr = {x:30 - Math.sin(t*10)*11, y:-218};
       headDY = -8; mouth = "grin";
+    } else if(pose === "coil"){
+      // alternate hook loading LOW: punching glove pulled wide and
+      // down by his hip, whole body twisted — this one you DUCK
+      lean = tside * 0.22 * tprog; headDY = 16 * tprog;
+      bodyDY = 14 * tprog;
+      if(tside < 0){ gl = {x:-172*wd, y:-150}; glR = 42; gr = {x:36, y:-252}; }
+      else { gr = {x:172*wd, y:-150}; grR = 42; gl = {x:-36, y:-252}; }
+      mouth = "grimace";
+    } else if(pose === "bigcoil"){
+      // alternate BIG hook loading HIGH: glove wound way back over
+      // his shoulder, elbow cocked — this one you DODGE, on the flash
+      lean = tside * 0.26 * tprog; headDY = -6 * tprog;
+      if(tside < 0){ gl = {x:-186*wd, y:-404}; glR = 44; gr = {x:34, y:-230}; }
+      else { gr = {x:186*wd, y:-404}; grR = 44; gl = {x:-34, y:-230}; }
+      mouth = "shout";
     }
   } else if(st === "windup"){
     var prog = 1 - clamp(O.t / O.windTotal, 0, 1);
@@ -2876,7 +3009,15 @@ function drawOpponent(t){
     eyes = "angry"; mouth = "grimace";
     // the non-punching glove tucks over the ribs: body covered, honestly
     if(side < 0) gr = {x:28, y:-214}; else gl = {x:-28, y:-214};
-    if(O.move.type === "sweep"){
+    if(O.move.alt && O.move.type === "sweep"){
+      // low hook whipping across at waist height — duck under it
+      if(side < 0){ gl = {x:-196*wd, y:-196}; glR = 46; }
+      else { gr = {x:196*wd, y:-196}; grR = 46; }
+    } else if(O.move.alt){
+      // big hook arcing in from way outside — dodge it
+      if(side < 0){ gl = {x:-198*wd, y:-356}; glR = 46; }
+      else { gr = {x:198*wd, y:-356}; grR = 46; }
+    } else if(O.move.type === "sweep"){
       if(side < 0) gl = {x:-178*wd, y:-268}; else gr = {x:178*wd, y:-268};
     } else {
       if(side < 0){ gl = {x:-158*wd, y:-322}; glR = 40; }
@@ -3359,7 +3500,7 @@ function drawOpponent(t){
   if((st === "tell" || st === "windup") && O.move){
     var side2 = O.move.side;
     var gp = side2 < 0 ? gl : gr;
-    var moveNow = st === "windup" && O.t <= 0.42;
+    var moveNow = st === "windup";   // the flash IS the windup
     var strobe = reducedMotion ? 0 : Math.sin(t*26);
     var pulse = reducedMotion ? 0.65 :
       (moveNow ? 0.75 + 0.25*strobe : 0.45 + 0.35*Math.sin(t*(st === "tell" ? 10 : 18)));
@@ -3634,11 +3775,11 @@ function drawIrvinBack(t, sx){
   var cx = W/2, baseY = 676;
   var dodgeX = 0, lean = 0, duckY = 0;
   if(P.dodgeT > 0){
-    var dp = Math.sin((0.5 - P.dodgeT)/0.5 * Math.PI);
+    var dp = Math.sin((0.44 - P.dodgeT)/0.44 * Math.PI);
     dodgeX = dp * 168 * P.dodgeDir;
     lean = dp * 0.2 * P.dodgeDir;
   }
-  if(P.duckT > 0) duckY = Math.sin((0.55 - P.duckT)/0.55 * Math.PI) * 52;
+  if(P.duckT > 0) duckY = Math.sin((0.48 - P.duckT)/0.48 * Math.PI) * 52;
   var shakeX = 0, shakeY = 0;
   if(P.hitT > 0 && !reducedMotion){ shakeX = rand(-7,7); shakeY = rand(-5,5); }
   var bob = (G.screen === "fight" && P.state === "up") ? Math.sin(t*3.4)*4 : Math.sin(t*2)*3;
@@ -4537,10 +4678,10 @@ function drawBannerAndHints(t){
   if(G.screen === "fight" && (O.state === "tell" || O.state === "windup") &&
      P.state === "up" && O.move){
     var sweep = O.move.type === "sweep";
-    var moveNow2 = O.state === "windup" && O.t <= 0.42;
+    var moveNow2 = O.state === "windup";
     var hint, sub2, hintCol;
     if(O.state === "tell"){
-      hint = O.def.tellLabel.toUpperCase() + "…";
+      hint = (O.move.tellLabel || O.def.tellLabel).toUpperCase() + "…";
       sub2 = O.move.name + " COMING — " + (sweep ? "▼ DUCK" : "◀▶ DODGE") + " WHEN IT FLASHES";
       hintCol = "#ffd34d";
     } else if(!moveNow2){
@@ -4787,6 +4928,11 @@ function renderLadder(){
     tm.textContent = i > G.unlocked ? "Beat the rival before him" :
       def.team + " · " + def.era + " · " + def.style + " · LVL " + (i+1) + "/" + OPPONENTS.length;
     txt.appendChild(nm); txt.appendChild(document.createElement("br")); txt.appendChild(tm);
+    if(def.cardNote && i <= G.unlocked){
+      var sn = document.createElement("span"); sn.className = "snark";
+      sn.textContent = def.cardNote;
+      txt.appendChild(sn);
+    }
     b.appendChild(badge); b.appendChild(txt);
     b.addEventListener("click", function(){
       Sound.ensure();
@@ -4873,7 +5019,7 @@ function showTitle(){
     STAR_SVG +
     '<div class="kicker">Mike Irvin\'s</div>' +
     '<div class="game-title">PUNCH<span class="punch">OUT</span></div>' +
-    '<p class="tagline">Thirteen of the toughest Cowboys rivals ever — then the man who signs the checks. <b>One Playmaker.</b><br>Slip their best shot, then let 88 eat.</p>' +
+    '<p class="tagline">Fight thru historic Cowboys villains all the way to the final boss. <b>One Playmaker.</b><br>Slip their best shot, then let 88 eat.</p>' +
     '<button type="button" class="big-btn" data-act="start">★ START THE GAUNTLET</button>' +
     '<div><button type="button" class="ghost-btn" style="margin:12px 6px 0 0" data-act="continue-code">CONTINUE WITH SAVE CODE</button>' +
     '<button type="button" class="ghost-btn" style="margin:12px 0 0" data-act="ladder">▼ RIVAL LADDER &amp; HOW TO FIGHT</button></div>' +
@@ -4894,7 +5040,8 @@ function showIntro(){
     '<div class="vs-row">' +
       '<div class="vs-card"><div class="bignum">88</div><div class="who">MIKE IRVIN</div><div class="team">Dallas · The Playmaker</div></div>' +
       '<div class="vs-mid">VS</div>' +
-      '<div class="vs-card opp" style="--opp-bg:' + def.jersey + '"><div class="bignum">' + def.number + '</div><div class="who">' + def.name + '</div><div class="team">' + def.team + " · " + def.era + "</div></div>" +
+      '<div class="vs-card opp" style="--opp-bg:' + def.jersey + '"><div class="bignum">' + def.number + '</div><div class="who">' + def.name + '</div><div class="team">' + def.team + " · " + def.era + "</div>" +
+        (def.cardNote ? '<div class="snark">' + def.cardNote + "</div>" : "") + "</div>" +
     "</div>" +
     '<p class="quote">“' + def.quote + '”<span class="who-said">— ' + def.name + "</span></p>" +
     '<div class="intro-grid">' +
@@ -5006,7 +5153,7 @@ function updateCornerHud(){
   meter.style.width = Math.min(100, G.corner.mash / 48 * 100) + "%";
   boostEl.textContent = "+" + boost.hp + " HEALTH" +
     (boost.hearts ? " · +" + boost.hearts + "♥" : "") +
-    (boost.hp >= 26 ? " — MAXED!" : "");
+    (boost.hp >= 15 ? " — MAXED!" : "");
   timerEl.textContent = Math.max(0, Math.ceil(G.corner.t)) + "s";
 }
 /* Save codes: a classic password save. The code carries the run —
@@ -5278,13 +5425,13 @@ function showContinue(){
     for(var i=0;i<vals[1];i++) G.beaten[i] = true;
     G.unlocked = vals[1];
     G.score = vals[2];
-    G.carryStars = clamp(vals[3], 0, 3);
+    G.carryStars = clamp(vals[3], 0, 1);
     G.totalTime = Math.max(0, vals[5]);
     G.playerDownsTotal = Math.max(0, vals[6]);
     G.punchesLanded = Math.max(0, vals[7]);
     G.newsletter = !!vals[8];
     G.freshRun = false;
-    P = newPlayer(clamp(vals[4], 45, 100));
+    P = newPlayer(clamp(vals[4], 32, 100));
     P.stars = G.carryStars;
     startIntro(vals[1]);
   });
