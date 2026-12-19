@@ -60,7 +60,7 @@
   }
   .hud .side{flex:1;min-width:0;}
   .hud .side.right{text-align:right;}
-  .hud .name{font-family:"Archivo Black",sans-serif;font-size:clamp(13px,2.6vw,20px);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .hud .name{font-family:"Archivo Black",sans-serif;font-size:clamp(13px,2.6vw,20px);letter-spacing:.04em;white-space:nowrap;}
   .hud .name .num{color:var(--gold);}
   .bar{height:14px;background:#1b1f27;border:2px solid #e8edf6;border-radius:8px;overflow:hidden;margin-top:3px;}
   .bar > i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#37d67a,#a6e34d);transition:width .18s ease;}
@@ -255,19 +255,25 @@
     width:100%;max-width:100vw;
     grid-template-areas:"dodgel duck jabl body star jabr dodger";
     background:linear-gradient(180deg,#0a2d5c,#041e42);
-    padding:10px max(12px, calc((100% - 1120px)/2)) 12px;
+    padding:8px max(12px, calc((100% - 1120px)/2)) 9px;
     border-top:3px solid var(--gold);
   }
   #btnDodgeL{grid-area:dodgel;} #btnDuck{grid-area:duck;} #btnJabL{grid-area:jabl;}
   #btnBody{grid-area:body;} #btnStar{grid-area:star;} #btnJabR{grid-area:jabr;} #btnDodgeR{grid-area:dodger;}
+  /* short, wide buttons — the saved height goes to the ring above.
+     Labels always show in full: they wrap to two lines on phones
+     (the <br> in .ctl-main) instead of truncating with an ellipsis. */
   .ctl{
-    min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    min-width:0;white-space:normal;text-align:center;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
     border:3px solid rgba(255,255,255,.85);border-radius:14px;color:#fff;
-    font-family:"Archivo Black",sans-serif;font-size:clamp(12px,2.7vw,17px);letter-spacing:.03em;
-    padding:12px 4px 9px;min-height:64px;line-height:1.15;
+    font-family:"Archivo Black",sans-serif;font-size:clamp(12px,2.4vw,16px);letter-spacing:.02em;
+    padding:6px 4px 5px;min-height:56px;line-height:1.08;
     box-shadow:0 5px 0 rgba(0,0,0,.5);touch-action:none;user-select:none;-webkit-user-select:none;
   }
-  .ctl small{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12px;letter-spacing:.14em;opacity:.75;margin-top:2px;}
+  .ctl-main{display:block;}
+  .ctl-main br{display:none;}
+  .ctl small{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.14em;opacity:.75;margin-top:1px;}
   .ctl.dodge{background:linear-gradient(180deg,#5b6b82,#39465c);}
   .ctl.duck{background:linear-gradient(180deg,#4a5a72,#2e3a4e);}
   .ctl.jab{background:linear-gradient(180deg,#1663c7,#0a3f86);}
@@ -315,30 +321,34 @@
   footer{margin-top:20px;font-size:15px;font-weight:500;color:var(--muted);text-align:center;letter-spacing:.03em;}
   @media (max-width:640px){
     .howto-grid{grid-template-columns:1fr;}
+    /* beta proportions: two rows of short wide buttons (48px), so the
+       ring gets the extra height; labels wrap to two full lines */
     .controls{
-      gap:7px;padding:9px 8px 10px;
+      gap:6px;padding:7px 8px 8px;
       grid-template-columns:repeat(12,minmax(0,1fr));
+      grid-auto-rows:48px;
       grid-template-areas:
         "dodgel dodgel dodgel dodgel duck duck duck duck dodger dodger dodger dodger"
         "jabl jabl jabl body body body star star star jabr jabr jabr";
     }
-    .ctl{min-height:62px;padding:10px 1px 8px;font-size:clamp(10px,3vw,12.5px);letter-spacing:0;border-radius:13px;white-space:nowrap;}
-    .ctl.dodge,.ctl.duck{font-size:clamp(12.5px,4.1vw,16px);}
-    .ctl.star,.ctl.body{font-size:clamp(9.5px,2.8vw,11.5px);}
+    .ctl{height:48px;min-height:48px;padding:4px 2px;font-size:12.5px;letter-spacing:0;border-radius:12px;line-height:1.05;}
+    .ctl-main br{display:block;}
+    .ctl.dodge,.ctl.duck{font-size:15px;}
+    .ctl.jab,.ctl.body,.ctl.star{font-size:13px;}
     .ctl small{display:none;}
-    .hud{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;padding:7px 8px;}
-    .hud .side{min-width:0;overflow:hidden;}
+    .hud{display:grid;grid-template-columns:minmax(0,1.12fr) auto minmax(0,1fr);gap:5px;padding:6px 8px;}
+    .hud .side{min-width:0;}
     .hud .mid{min-width:0;}
-    .hud .name{font-size:clamp(11.5px,3.6vw,15px);letter-spacing:.01em;}
-    .hud .sub{font-size:11px;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;}
-    .hud .sub .hearts{font-size:.82em;letter-spacing:0;}
-    .hud .sub .stars{letter-spacing:.04em;}
-    .hud .clock{font-size:clamp(17px,5.2vw,21px);}
-    .hud .score{font-size:11.5px;letter-spacing:.08em;white-space:nowrap;}
-    .hud .tools{gap:4px;}
-    .hud .tools button{font-size:10.5px;padding:2px 5px;min-height:28px;letter-spacing:.04em;white-space:nowrap;}
+    .hud .name{font-size:clamp(11px,3.4vw,14px);letter-spacing:0;}
+    .bar{height:12px;}
+    .hud .sub{font-size:11px;letter-spacing:0;}
+    .hud .sub .hearts{font-size:.84em;letter-spacing:-.03em;}
+    .hud .sub .stars{letter-spacing:0;}
+    .hud .clock{font-size:clamp(17px,5vw,20px);}
+    .hud .score{font-size:11px;letter-spacing:.06em;white-space:nowrap;}
+    .hud .tools{gap:4px;margin-top:3px;}
+    .hud .tools button{font-size:10px;padding:2px 6px;min-height:26px;letter-spacing:.04em;white-space:nowrap;}
     .vs-row{gap:7px;margin:3px 0 4px;}
-    .hud .sub{font-size:10.5px;}
     .ghost-btn{margin-left:6px;margin-top:0;min-height:40px;padding:6px 12px;font-size:14px;vertical-align:top;}
     .overlay{padding:8px;}
     .panel .star-badge{width:30px;height:30px;}
@@ -382,7 +392,7 @@
       grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.1fr);
       grid-template-areas:"dodgel duck jabl body star jabr dodger";
     }
-    .ctl{min-height:46px;padding:6px 2px;font-size:12px;}
+    .ctl{height:44px;min-height:44px;padding:4px 2px;font-size:12px;}
     .ctl small{display:none;}
     .panel .star-badge{width:28px;height:28px;}
     .game-title{font-size:38px;}
@@ -420,7 +430,7 @@
       <div class="side right">
         <div class="name" id="oppName">THE RIVALS</div>
         <div class="bar" id="oppBarWrap"><i id="oppBar"></i></div>
-        <div class="sub" id="oppSub">13 RIVALS + THE OWNER</div>
+        <div class="sub" id="oppSub">13 RIVALS + OWNER</div>
       </div>
     </div>
 
@@ -430,13 +440,13 @@
     </div>
 
     <div class="controls" aria-label="Fight controls">
-      <button type="button" class="ctl dodge" id="btnDodgeL" aria-label="Dodge left">◀ DODGE<small>◀ / A</small></button>
-      <button type="button" class="ctl duck" id="btnDuck" aria-label="Duck">▼ DUCK<small>▼ / S</small></button>
-      <button type="button" class="ctl jab" id="btnJabL" aria-label="Left jab to the head">LEFT JAB<small>JAB · Z / J</small></button>
-      <button type="button" class="ctl body" id="btnBody" aria-label="Low body blow">▼ BODY BLOW<small>C / L</small></button>
-      <button type="button" class="ctl star no-stars" id="btnStar" aria-label="Playmaker scissors star punch">★ PLAYMAKER<small>✂ SPACE</small></button>
-      <button type="button" class="ctl jab" id="btnJabR" aria-label="Right jab to the head">RIGHT JAB<small>JAB · X / K</small></button>
-      <button type="button" class="ctl dodge" id="btnDodgeR" aria-label="Dodge right">DODGE ▶<small>▶ / D</small></button>
+      <button type="button" class="ctl dodge" id="btnDodgeL" aria-label="Dodge left"><span class="ctl-main">◀ DODGE</span><small>◀ / A</small></button>
+      <button type="button" class="ctl duck" id="btnDuck" aria-label="Duck"><span class="ctl-main">▼ DUCK</span><small>▼ / S</small></button>
+      <button type="button" class="ctl jab" id="btnJabL" aria-label="Left jab to the head"><span class="ctl-main">LEFT <br>JAB</span><small>JAB · Z / J</small></button>
+      <button type="button" class="ctl body" id="btnBody" aria-label="Low body blow"><span class="ctl-main">▼ BODY <br>BLOW</span><small>C / L</small></button>
+      <button type="button" class="ctl star no-stars" id="btnStar" aria-label="Playmaker scissors star punch"><span class="ctl-main">★ PLAY<br>MAKER</span><small>✂ SPACE</small></button>
+      <button type="button" class="ctl jab" id="btnJabR" aria-label="Right jab to the head"><span class="ctl-main">RIGHT <br>JAB</span><small>JAB · X / K</small></button>
+      <button type="button" class="ctl dodge" id="btnDodgeR" aria-label="Dodge right"><span class="ctl-main">DODGE ▶</span><small>▶ / D</small></button>
     </div>
   </section>
 
@@ -4869,7 +4879,7 @@ function updateHud(force){
   // stable during the fight: knockdown count only — the glove badge
   // and the BODY OPEN target carry the moment-to-moment cues
   if((G.screen === "fight" || G.screen === "corner") && O)
-    sub = "DOWN " + O.roundDowns + "/" + def.downs + " THIS RD";
+    sub = "DOWN " + O.roundDowns + "/" + def.downs;
   setText(el.oppSub, "oppSub", sub);
 }
 function renderLadder(){
