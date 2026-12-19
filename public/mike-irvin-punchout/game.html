@@ -68,13 +68,16 @@
   .hud .sub{font-size:clamp(13px,2.4vw,17px);font-weight:600;letter-spacing:.06em;margin-top:2px;color:var(--silver);white-space:nowrap;}
   .hud .sub .hearts{color:#ff5d73;letter-spacing:.04em;font-size:.88em;}
   .hud .sub .stars{color:var(--gold);letter-spacing:.12em;}
-  .hud .mid{flex:0 0 auto;text-align:center;display:flex;flex-direction:column;justify-content:center;min-width:104px;}
-  .hud .clock{font-family:"Archivo Black",sans-serif;font-size:clamp(18px,4vw,28px);line-height:1;color:#fff;}
-  .hud .score{font-size:clamp(13px,2.4vw,16px);font-weight:700;letter-spacing:.14em;color:var(--gold);}
-  .hud .tools{display:flex;gap:6px;justify-content:center;margin-top:4px;}
+  .hud .mid{flex:0 0 auto;text-align:center;display:flex;flex-direction:column;justify-content:center;min-width:118px;}
+  /* the round timer: big, centered, never squeezed or truncated —
+     ROUND x/3 sits directly under it */
+  .hud .clock{font-family:"Archivo Black",sans-serif;font-size:clamp(22px,4vw,31px);line-height:1;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 rgba(0,0,0,.55);}
+  .hud .clock.low-time{color:#ff5d73;}
+  .hud .score{font-size:clamp(13px,2.4vw,16px);font-weight:700;letter-spacing:.14em;color:var(--gold);white-space:nowrap;line-height:1.15;}
+  .hud .tools{display:flex;gap:6px;justify-content:center;margin-top:3px;}
   .hud .tools button{
     background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.45);
-    border-radius:8px;font-weight:700;letter-spacing:.08em;font-size:13px;padding:3px 10px;min-height:32px;
+    border-radius:8px;font-weight:700;letter-spacing:.08em;font-size:13px;padding:2px 10px;min-height:28px;
   }
   .hud .tools button:active{background:rgba(255,255,255,.3);}
 
@@ -255,7 +258,7 @@
     width:100%;max-width:100vw;
     grid-template-areas:"dodgel duck jabl body star jabr dodger";
     background:linear-gradient(180deg,#0a2d5c,#041e42);
-    padding:8px max(12px, calc((100% - 1120px)/2)) 9px;
+    padding:6px max(12px, calc((100% - 1120px)/2)) 7px;
     border-top:3px solid var(--gold);
   }
   #btnDodgeL{grid-area:dodgel;} #btnDuck{grid-area:duck;} #btnJabL{grid-area:jabl;}
@@ -268,8 +271,8 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     border:3px solid rgba(255,255,255,.85);border-radius:14px;color:#fff;
     font-family:"Archivo Black",sans-serif;font-size:clamp(12px,2.4vw,16px);letter-spacing:.02em;
-    padding:6px 4px 5px;min-height:56px;line-height:1.08;
-    box-shadow:0 5px 0 rgba(0,0,0,.5);touch-action:none;user-select:none;-webkit-user-select:none;
+    padding:4px 4px;min-height:48px;line-height:1.05;
+    box-shadow:0 4px 0 rgba(0,0,0,.5);touch-action:none;user-select:none;-webkit-user-select:none;
   }
   .ctl-main{display:block;}
   .ctl-main br{display:none;}
@@ -321,33 +324,34 @@
   footer{margin-top:20px;font-size:15px;font-weight:500;color:var(--muted);text-align:center;letter-spacing:.03em;}
   @media (max-width:640px){
     .howto-grid{grid-template-columns:1fr;}
-    /* beta proportions: two rows of short wide buttons (48px), so the
-       ring gets the extra height; labels wrap to two full lines */
+    /* two rows of short wide buttons (42px each), so the ring gets
+       the saved height; labels still wrap to two full lines */
     .controls{
-      gap:6px;padding:7px 8px 8px;
+      gap:5px;padding:5px 6px 6px;
       grid-template-columns:repeat(12,minmax(0,1fr));
-      grid-auto-rows:48px;
+      grid-auto-rows:42px;
       grid-template-areas:
         "dodgel dodgel dodgel dodgel duck duck duck duck dodger dodger dodger dodger"
         "jabl jabl jabl body body body star star star jabr jabr jabr";
     }
-    .ctl{height:48px;min-height:48px;padding:4px 2px;font-size:12.5px;letter-spacing:0;border-radius:12px;line-height:1.05;}
+    .ctl{height:42px;min-height:42px;padding:2px;font-size:12.5px;letter-spacing:0;border-width:2.5px;border-radius:11px;line-height:1.02;box-shadow:0 3px 0 rgba(0,0,0,.5);}
+    .ctl:active,.ctl.pressed{transform:translateY(3px);}
     .ctl-main br{display:block;}
-    .ctl.dodge,.ctl.duck{font-size:15px;}
-    .ctl.jab,.ctl.body,.ctl.star{font-size:13px;}
+    .ctl.dodge,.ctl.duck{font-size:14.5px;}
+    .ctl.jab,.ctl.body,.ctl.star{font-size:12.5px;}
     .ctl small{display:none;}
-    .hud{display:grid;grid-template-columns:minmax(0,1.12fr) auto minmax(0,1fr);gap:5px;padding:6px 8px;}
-    .hud .side{min-width:0;}
-    .hud .mid{min-width:0;}
-    .hud .name{font-size:clamp(11px,3.4vw,14px);letter-spacing:0;}
+    .hud{display:grid;grid-template-columns:minmax(0,1.12fr) auto minmax(0,1fr);gap:5px;padding:5px 8px;}
+    .hud .side{min-width:0;overflow:hidden;}
+    .hud .mid{min-width:96px;}
+    .hud .name{font-size:clamp(11px,3.4vw,14px);letter-spacing:0;overflow:hidden;text-overflow:ellipsis;}
     .bar{height:12px;}
-    .hud .sub{font-size:11px;letter-spacing:0;}
+    .hud .sub{font-size:11px;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;}
     .hud .sub .hearts{font-size:.84em;letter-spacing:-.03em;}
     .hud .sub .stars{letter-spacing:0;}
-    .hud .clock{font-size:clamp(17px,5vw,20px);}
-    .hud .score{font-size:11px;letter-spacing:.06em;white-space:nowrap;}
+    .hud .clock{font-size:clamp(21px,6vw,24px);}
+    .hud .score{font-size:12px;letter-spacing:.08em;white-space:nowrap;}
     .hud .tools{gap:4px;margin-top:3px;}
-    .hud .tools button{font-size:10px;padding:2px 6px;min-height:26px;letter-spacing:.04em;white-space:nowrap;}
+    .hud .tools button{font-size:10px;padding:1px 6px;min-height:24px;letter-spacing:.04em;white-space:nowrap;}
     .vs-row{gap:7px;margin:3px 0 4px;}
     .ghost-btn{margin-left:6px;margin-top:0;min-height:40px;padding:6px 12px;font-size:14px;vertical-align:top;}
     .overlay{padding:8px;}
@@ -420,8 +424,8 @@
         <div class="sub"><span class="hearts" id="hearts"></span> <span class="stars" id="stars"></span></div>
       </div>
       <div class="mid">
-        <div class="clock" id="clock">0:00</div>
-        <div class="score" id="score">SCORE 0</div>
+        <div class="clock" id="clock" aria-label="Round timer">3:00</div>
+        <div class="score" id="score">ROUND 1/3</div>
         <div class="tools">
           <button type="button" id="pauseBtn" aria-label="Pause game">PAUSE</button>
           <button type="button" id="soundBtn" aria-label="Toggle sound">SOUND ON</button>
@@ -948,7 +952,21 @@ var Sound = {
     this.noise(big?0.24:0.16, 0.08, 900, "bandpass", 0.05, 3400);
   },
   whoosh:function(){ this.noise(0.16,0.11,1400,"bandpass",0,420); },
-  hurt:function(){ this.tone(160,0.22,"sawtooth",0.16,70); this.noise(0.15,0.25,700); },
+  hurt:function(dmg){
+    // MIKE GETS HIT: unmistakable and nothing like landing one — a
+    // leather crack, a deep chest thud, and 88's own winded "oof"
+    // dropping in pitch, with a short pain buzz under it. Heavier
+    // shots land lower and louder. Landing a punch is bright and
+    // rising; getting hit is low, heavy, and falling.
+    if(this.muted || (typeof G !== "undefined" && G.paused)) return;
+    this.ensure();
+    var heavy = clamp((dmg || 12) / 22, 0.55, 1.25);
+    this.noise(0.07, 0.42, 2400, "highpass");                 // glove crack
+    this.noise(0.2, 0.55 * heavy, 620);                       // body of the blow
+    this.tone(96 - heavy * 14, 0.34, "sine", 0.68 * heavy, 36); // chest thud
+    this.grunt(215, 66, 0.3, 0.36, 0.012);                    // 88's "oof"
+    this.tone(320, 0.2, "sawtooth", 0.11, 104, 0.01);         // pain buzz, falling
+  },
   star:function(){ this.tone(1318,0.14,"triangle",0.2); this.tone(1760,0.22,"triangle",0.2,null,0.09); },
   bell:function(){ for(var i=0;i<3;i++){ this.tone(1175,0.5,"triangle",0.18,null,i*0.28); this.tone(1568,0.4,"sine",0.08,null,i*0.28);} },
   count:function(){ this.tone(660,0.12,"triangle",0.14); },
@@ -1477,6 +1495,7 @@ function startIntro(idx){
   if(!P) P = newPlayer(100);
   O = newOpponent(def);
   O.state = "idle"; O.t = 9999;         // pose behind the VS card
+  G.round = 1; G.roundTime = 0;         // HUD clock back to 3:00
   G.screen = "intro"; G.paused = false;
   G.banner = null; G.particles = []; G.floaters = []; G.impacts = []; G.puffs = [];
   updateHud(true); renderLadder();
@@ -1798,7 +1817,7 @@ function playerHit(dmg){
   P.invulnT = 0.45; P.combo = 0;
   G.flashRed = 0.4;
   if(!reducedMotion) G.shake = Math.max(G.shake, 10);
-  Sound.hurt();
+  Sound.hurt(dmg);   // distinct get-hit sound, scaled by the shot
   floater(W/2 + rand(-60,60), 330, pick(["OUCH!","THAT'S GOTTA HURT!","88 IS ROCKED!","HE FELT THAT ONE!"]), "#ff5d73", 32);
   if(P.hp <= 0) playerDown();
   updateHud();
@@ -4871,7 +4890,12 @@ function updateHud(force){
   if(P && P.starCharge > 0) sStr += " " + P.starCharge + "/" + starChargesNeeded();
   setText(el.stars, "stars", sStr);
   el.btnStar.classList.toggle("no-stars", stars <= 0);
-  setText(el.score, "score", (G.screen === "fight" || G.screen === "corner") ? "ROUND " + G.round + "/3" : "SCORE " + G.score.toLocaleString());
+  // round timer lives in the HUD center at all times: 3:00 at the
+  // bell, counting down through the round, ROUND x/3 right under it
+  var clockLeft = Math.max(0, (ROUND_LENGTH - (G.roundTime || 0)) * 3);
+  setText(el.clock, "clock", fmtTime(clockLeft));
+  el.clock.classList.toggle("low-time", G.screen === "fight" && clockLeft <= 10);
+  setText(el.score, "score", (G.screen === "fight" || G.screen === "corner" || G.screen === "intro") ? "ROUND " + G.round + "/3" : "SCORE " + G.score.toLocaleString());
   var def = OPPONENTS[G.oppIndex];
   setText(el.oppName, "oppName", window.innerWidth <= 430 ? def.short : def.short + " " + def.number);
   var sub = def.era;
@@ -5550,7 +5574,9 @@ function frame(ts){
       G.roundTime += dt;
     }
     // 60 real seconds a round, shown as a 3:00 round clock counting down
-    setText(el.clock, "clock", fmtTime(Math.max(0, (ROUND_LENGTH - G.roundTime) * 3)));
+    var clockLeft = Math.max(0, (ROUND_LENGTH - G.roundTime) * 3);
+    setText(el.clock, "clock", fmtTime(clockLeft));
+    el.clock.classList.toggle("low-time", clockLeft <= 10);
     // the bell waits out a knockdown count AND the getup that
     // follows it — ringing it mid-getup left the rival's fall pose
     // on him into the next round, fighting flat on his back
