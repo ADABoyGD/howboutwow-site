@@ -233,7 +233,7 @@ ${section('cards-band', 'Blog', `<ul class="cards">${ep.slice(0,6).map(postCard)
 </a></section>
 <section class="band game-band"><a class="game-promo" href="/mike-irvin-punchout/" aria-label="Play Mike Irvin's Punchout">
   <img src="/img/mike-irvin-punchout.webp" alt="Coach Jimmy cartoon art" width="240" height="305" loading="lazy">
-  <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Mike Irvin's Punchout. Fight your way to Jerry.</strong><span>Play as 88 against 13 Cowboys rivals with Coach Jimmy in your corner, then face Jerry Jones for the title.</span><span class="btn">Play Punchout</span></span>
+  <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Mike Irvin's Punchout. Fight thru historic Cowboys villains all the way to the final boss.</strong><span>Play as 88 against 13 Cowboys rivals with Coach Jimmy in your corner, then face Jerry Jones for the title.</span><span class="btn">Play Punchout</span></span>
 </a></section>
 ${section('listen-band','Listen to the podcast',`<p><a class="btn" href="${esc(site.podcast?.spotify||'#')}" target="_blank" rel="noopener">Spotify</a> <a class="btn ghost" href="${esc(site.podcast?.rss||'/feed.xml')}">RSS Feed</a></p>`)}
 ${section('wall-band', 'The Video Wall', `<ul class="wall" data-wall="episodes" data-limit="8">${videos.episodes.slice(1, 9).map(wallTile).join('')}</ul>`, ['/watch/', 'Every episode'])}
@@ -324,11 +324,11 @@ jerryGeniePage('/player-genie/');
 write('mike-irvin-punchout/index.html', page({
   title: "Mike Irvin's Punchout",
   path: '/mike-irvin-punchout/',
-  desc: "Play as 88 in Mike Irvin's Punchout. Fight 13 Cowboys rivals with Coach Jimmy in your corner, then face Jerry Jones for the title.",
+  desc: "Play as 88 in Mike Irvin's Punchout. Fight thru historic Cowboys villains all the way to the final boss, with Coach Jimmy in your corner.",
   bodyClass: 'mike-irvin-punchout',
   og: 'https://howboutwow.com/img/mike-irvin-punchout.webp',
   fine: `© ${new Date().getFullYear()} How Bout Wow. Mike Irvin's Punchout is an unofficial fan game with original cartoon art, not affiliated with or endorsed by Michael Irvin, Jerry Jones, the Dallas Cowboys or the NFL.`,
-  body: `<header class="page-head"><p class="kicker">Mike Irvin's Punchout</p><h1>Fight your way to Jerry.</h1><p>13 rivals stand between 88 and the title fight. Coach Jimmy has your corner.</p></header>
+  body: `<header class="page-head"><p class="kicker">Mike Irvin's Punchout</p><h1>Fight thru historic Cowboys villains all the way to the final boss.</h1><p>13 rivals stand between 88 and the title fight. Coach Jimmy has your corner.</p></header>
 <section class="band"><iframe title="How Bout Wow Mike Irvin's Punchout game" src="/mike-irvin-punchout/game.html" style="display:block;width:100%;max-width:600px;height:min(940px,calc(100svh - 16px));min-height:640px;margin:0 auto;border:0;border-radius:18px;background:#101b33" loading="eager"></iframe></section>`,
 }));
 
