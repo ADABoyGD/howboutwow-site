@@ -235,6 +235,10 @@ ${section('cards-band', 'Blog', `<ul class="cards">${ep.slice(0,6).map(postCard)
   <img src="/img/mike-irvin-punchout.webp" alt="Coach Jimmy cartoon art" width="240" height="305" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Mike Irvin's Punchout. Fight thru historic Cowboys villains all the way to the final boss.</strong><span>Play as 88 against 13 Cowboys rivals with Coach Jimmy in your corner, then face Jerry Jones for the title.</span><span class="btn">Play Punchout</span></span>
 </a></section>
+<section class="band game-band"><a class="game-promo" href="/howbout-runner/" aria-label="Play HOWBOUT RUNNER">
+  <img src="/img/howbout-runner.svg" alt="HOWBOUT RUNNER art" width="240" height="240" loading="lazy">
+  <span class="game-promo-copy"><span class="kicker">Speed game</span><strong>HOWBOUT RUNNER. Dodge the NFC East.</strong><span>Jump ground tacklers, slide under divers, collect stars, and score a touchdown every 100 yards.</span><span class="btn">Kick off</span></span>
+</a></section>
 <section class="band game-band"><a class="game-promo" href="/howbout-word/" aria-label="Play HOWBOUT WORD">
   <img src="/img/howbout-word.svg" alt="HOWBOUT WORD letter tiles" width="240" height="240" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Daily game</span><strong>HOWBOUT WORD. One Cowboys word. Six guesses.</strong><span>A new 5-letter Cowboys word every day, with a category clue. Blue means right spot, gold means wrong spot. Keep your streak alive and share your grid.</span><span class="btn">Play today</span></span>
@@ -301,9 +305,9 @@ write('82-0-leaderboard/index.html', page({ title: '82-0 Leaderboard', path: '/8
 write('arcade/index.html', page({
   title: 'Arcade',
   path: '/arcade/',
-  desc: 'The How Bout Wow Arcade. HOWBOUT 20-0, Jerry Genie, Mike Irvin Punchout, and HOWBOUT WORD, all in one place.',
+  desc: 'The How Bout Wow Arcade. HOWBOUT RUNNER, HOWBOUT WORD, Mike Irvin Punchout, HOWBOUT 20-0, and Jerry Genie, all in one place.',
   body: `
-<header class="page-head"><p class="kicker">How Bout Wow Arcade</p><h1>Pick your game.</h1><p>Four Cowboys games, one tab. Draft a perfect season, stump Jerry Genie, fight thru the villains, or keep your daily word streak alive.</p></header>
+<header class="page-head"><p class="kicker">How Bout Wow Arcade</p><h1>Pick your game.</h1><p>Five Cowboys games, one tab. Run thru the NFC East, draft a perfect season, stump Jerry Genie, fight thru the villains, or keep your daily word streak alive.</p></header>
 <section class="band game-band"><a class="game-promo" href="/howbout-word/" aria-label="Play HOWBOUT WORD">
   <img src="/img/howbout-word.svg" alt="HOWBOUT WORD letter tiles" width="240" height="240" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Daily game</span><strong>HOWBOUT WORD. One Cowboys word. Six guesses.</strong><span>A new 5-letter Cowboys word every day, with a category clue. Blue means right spot, gold means wrong spot.</span><span class="btn">Play today</span></span>
@@ -393,6 +397,29 @@ body.howbout-word main{max-width:none;margin:0;padding:0}
 <div class="word-below"><a href="/">Back to How Bout Wow</a><p>One 5-letter Cowboys word a day, six guesses, and a category clue to get you started. Unofficial fan game, not affiliated with or endorsed by the Dallas Cowboys or the NFL.</p></div>`,
 }));
 
+
+write('howbout-runner/index.html', page({
+  title: 'HOWBOUT RUNNER',
+  path: '/howbout-runner/',
+  desc: 'HOWBOUT RUNNER is the How Bout Wow speed game. Jump and slide past NFC East tacklers, collect stars, and score every 100 yards.',
+  bodyClass: 'howbout-runner',
+  og: 'https://howboutwow.com/img/howbout-runner.svg',
+  extraHead: `<style>
+body.howbout-runner{background:#070d1a;overscroll-behavior:none}
+body.howbout-runner .top,body.howbout-runner .ribbon,body.howbout-runner .sky{display:none!important}
+body.howbout-runner main{max-width:none;margin:0;padding:0}
+.runner-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.runner-frame{display:block;width:100%;height:100vh;height:100svh;height:100dvh;border:0;background:#07142e}
+.runner-below{padding:14px 18px 22px;text-align:center;color:var(--muted);font-size:.92rem}
+.runner-below a{font-weight:700}
+@media(min-width:700px){.runner-frame{max-width:820px;height:min(920px,100dvh);margin:0 auto}}
+</style>`,
+  fine: `© ${new Date().getFullYear()} How Bout Wow. HOWBOUT RUNNER is an unofficial fan game, not affiliated with or endorsed by the Dallas Cowboys or the NFL.`,
+  body: `<h1 class="runner-sr">HOWBOUT RUNNER. Dodge NFC East tacklers and score every 100 yards.</h1>
+<iframe class="runner-frame" title="How Bout Wow HOWBOUT RUNNER game" src="/howbout-runner/game.html" loading="eager"></iframe>
+<div class="runner-below"><a href="/arcade/">Back to Arcade</a><p>Jump ground tacklers, slide under divers, collect stars, and score every 100 yards. Unofficial fan game, not affiliated with or endorsed by the Dallas Cowboys or the NFL.</p></div>`,
+}));
+
 write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet Gavin Dawson and Newbear Lesniewski.', body: `
 <header class="page-head"><p class="kicker">The Crew</p><h1>Talent</h1></header>
 <section class="band">${site.hosts.map(h => `<article class="bio" id="${h.slug}"><img src="${esc(h.photo)}" alt="${esc(h.name)}" loading="lazy" width="320" height="320">
@@ -455,7 +482,7 @@ writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>How Bout Wow</title><link>${site.url}</link><description>${esc(site.tagline)}</description>
 ${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/${p.slug}/</link><guid>${site.url}/blog/${p.slug}/</guid><pubDate>${rfc(String(p.published || p.date))}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}
 </channel></rss>`);
-const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/arcade/', '/howbout20-0/', '/jerry-genie/', '/player-genie/', '/mike-irvin-punchout/', '/howbout-word/', '/talent/', '/about/', '/store/', '/howbouthoward/', ...posts.map(p => `/blog/${p.slug}/`)];
+const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/arcade/', '/howbout20-0/', '/jerry-genie/', '/player-genie/', '/mike-irvin-punchout/', '/howbout-word/', '/howbout-runner/', '/talent/', '/about/', '/store/', '/howbouthoward/', ...posts.map(p => `/blog/${p.slug}/`)];
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${site.url}${u}</loc></url>`).join('')}</urlset>`);
 
