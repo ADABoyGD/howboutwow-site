@@ -64,7 +64,7 @@ function dayNumber(key){
 const todayKey=chicagoDay();
 const dayNum=dayNumber(todayKey);
 // Deterministic shuffle-step so consecutive days jump around the pool.
-const answer=ANSWERS[((dayNum*37)%ANSWERS.length+ANSWERS.length)%ANSWERS.length];
+const answer=ANSWERS[((dayNum*37+20)%ANSWERS.length+ANSWERS.length)%ANSWERS.length];
 document.getElementById("cat").textContent="Today's category: "+answer.cat;
 
 const board=document.getElementById("board"),msg=document.getElementById("msg"),statsEl=document.getElementById("stats"),shareBtn=document.getElementById("share");
