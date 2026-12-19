@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>HOWBOUT RUNNER</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#07142e;color:#fff;font-family:Inter,system-ui,sans-serif}body{display:flex;flex-direction:column}
+header{padding:10px 14px 4px;text-align:center}h1{margin:0;font-size:clamp(28px,7vw,44px);letter-spacing:.04em}h1 span{color:#9fc2ff}.sub{margin:2px 0 8px;color:#c9d6ee;font-weight:600}
+#hud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 10px 8px}.pill{background:#102653;border:1px solid #31579c;border-radius:999px;padding:6px 12px;font-weight:800}
+#wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 8px}canvas{width:100%;max-width:760px;height:100%;max-height:560px;background:linear-gradient(#0a214d 0 62%,#146b3a 62%);border:2px solid #31579c;border-radius:18px;touch-action:none}
+#controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;max-width:760px;width:100%;margin:0 auto}button{border:0;border-radius:14px;padding:16px;font-size:20px;font-weight:900;background:#fff;color:#07142e;cursor:pointer}button:active{transform:scale(.98)}#start{grid-column:1/-1;background:#f5c542}
+#msg{text-align:center;min-height:24px;font-weight:800;color:#f5c542;padding:0 10px}
+</style></head><body>
+<header><h1>HOWBOUT <span>RUNNER</span></h1><p class="sub">Jump the tacklers. Slide under the divers. Score every 100 yards.</p></header>
+<div id="hud"><span class="pill" id="yards">0 yards</span><span class="pill" id="stars">Stars 0</span><span class="pill" id="tds">TDs 0</span><span class="pill" id="best">Best 0</span></div>
+<div id="msg">Tap KICK OFF to run.</div>
+<div id="wrap"><canvas id="game" width="760" height="460" aria-label="HOWBOUT RUNNER game"></canvas></div>
+<div id="controls"><button id="start">KICK OFF</button><button id="jump">JUMP</button><button id="slide">SLIDE</button></div>
+<script>
+const c=document.getElementById('game'),x=c.getContext('2d'),W=c.width,H=c.height,ground=360;
+let run=false,over=false,t=0,dist=0,stars=0,tds=0,speed=6,obs=[],pick=[],nextObs=70,nextStar=180,vy=0,y=0,slide=0,banner=0;
+let best=+localStorage.getItem('howboutRunnerBest')||0;
+const teams=[['PHI','#046a38'],['NYG','#2447a8'],['WAS','#7a1f2b']];
+const $=id=>document.getElementById(id);
+function hud(){$('yards').textContent=Math.floor(dist)+' yards';$('stars').textContent='Stars '+stars;$('tds').textContent='TDs '+tds;$('best').textContent='Best '+best}
+function reset(){run=true;over=false;t=0;dist=0;stars=0;tds=0;speed=6;obs=[];pick=[];nextObs=80;nextStar=200;vy=0;y=0;slide=0;banner=0;$('start').textContent='RUNNING';$('msg').textContent='Jump ground tacklers. Slide under divers.';hud()}
+function jump(){if(!run){reset();return}if(y===0){vy=-15;slide=0}}
+function doSlide(){if(!run){reset();return}if(y===0)slide=34;else vy=Math.max(vy,14)}
+function spawn(){const dive=Math.random()<.38,[label,col]=teams[Math.floor(Math.random()*3)];obs.push({x:W+40,dive,label,col});nextObs=65+Math.random()*55}
+function spawnStar(){pick.push({x:W+40,y:ground-95-Math.random()*80});nextStar=170+Math.random()*160}
+function rect(a,b,w,h,col){x.fillStyle=col;x.fillRect(a,b,w,h)}
+function player(){const px=105,py=ground-y;const h=slide>0?42:78,w=slide>0?74:44,top=py-h;
+ rect(px,top+18,w,34,'#e8edf5');rect(px+4,top,34,24,'#c7cedb');rect(px+10,top+5,20,8,'#123a7a');
+ x.fillStyle='#123a7a';x.font='900 18px system-ui';x.fillText('88',px+10,top+43);
+ const leg=Math.sin(t*.45)*10;rect(px+6,py-28,12,28,'#123a7a');rect(px+w-20,py-28+(slide>0?8:leg*.4),12,28,'#123a7a');
+ return{x:px+5,y:top+4,w:w-8,h:h-6}}
+function tackler(o){const w=o.dive?82:48,h=o.dive?42:82,top=o.dive?ground-92:ground-h;
+ rect(o.x,top+16,w,h-16,o.col);rect(o.x+5,top,34,24,'#222');x.fillStyle='#fff';x.font='900 17px system-ui';x.fillText(o.label,o.x+8,top+43);
+ return{x:o.x+5,y:top+4,w:w-10,h:h-6}}
+function draw(){x.clearRect(0,0,W,H);x.fillStyle='#0a214d';x.fillRect(0,0,W,285);x.fillStyle='#146b3a';x.fillRect(0,285,W,H-285);
+ x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=3;for(let i=0;i<9;i++){const lx=((i*110-(dist*8%110))+W)%W;x.beginPath();x.moveTo(lx,300);x.lineTo(lx-35,H);x.stroke()}
+ x.fillStyle='rgba(255,255,255,.9)';x.font='900 22px system-ui';x.fillText(Math.floor(dist%100),W-55,335);
+ const p=player();let hit=false;
+ for(const o of obs){const b=tackler(o);if(p.x<b.x+b.w&&p.x+p.w>b.x&&p.y<b.y+b.h&&p.y+p.h>b.y)hit=true}
+ for(const s of pick){x.fillStyle='#f5c542';x.font='34px system-ui';x.fillText('★',s.x,s.y)}
+ if(banner>0){x.fillStyle='rgba(7,20,46,.82)';x.fillRect(150,120,460,86);x.fillStyle='#f5c542';x.font='900 52px system-ui';x.textAlign='center';x.fillText('TOUCHDOWN',W/2,178);x.textAlign='left'}
+ if(!run){x.fillStyle='rgba(7,20,46,.72)';x.fillRect(130,130,500,120);x.fillStyle='#fff';x.font='900 38px system-ui';x.textAlign='center';x.fillText(over?'TACKLED':'READY TO RUN?',W/2,180);x.font='700 22px system-ui';x.fillText(over?Math.floor(dist)+' yards, '+stars+' stars, '+tds+' TDs':'Dodge PHI, NYG and WAS',W/2,218);x.textAlign='left'}
+ return hit}
+function step(){if(run){t++;dist+=speed/18;speed=6+dist/180;if(y>0||vy<0){y-=vy;vy+=.85;if(y<=0){y=0;vy=0}}if(slide>0)slide--;if(banner>0)banner--;
+ if(--nextObs<=0)spawn();if(--nextStar<=0)spawnStar();
+ obs.forEach(o=>o.x-=speed);pick.forEach(s=>s.x-=speed);obs=obs.filter(o=>o.x>-110);pick=pick.filter(s=>s.x>-50);
+ const p={x:110,y:ground-y-(slide>0?38:74),w:slide>0?66:36,h:slide>0?36:70};
+ pick=pick.filter(s=>{const got=s.x>p.x-20&&s.x<p.x+p.w+20&&s.y>p.y-10&&s.y<p.y+p.h+25;if(got)stars++;return!got});
+ const nt=Math.floor(dist/100);if(nt>tds){tds=nt;banner=75;$('msg').textContent='Touchdown. Keep running.'}
+ hud()}
+ const hit=draw();
+ if(run&&hit){run=false;over=true;best=Math.max(best,Math.floor(dist));localStorage.setItem('howboutRunnerBest',best);$('start').textContent='RUN IT BACK';$('msg').textContent='Tackled at '+Math.floor(dist)+' yards. Best '+best+'.';hud()}
+ requestAnimationFrame(step)}
+$('start').onclick=reset;$('jump').onclick=jump;$('slide').onclick=doSlide;
+addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();jump()}if(e.code==='ArrowDown'){e.preventDefault();doSlide()}});
+let ty=0;c.addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});
+c.addEventListener('touchend',e=>{const dy=e.changedTouches[0].clientY-ty;if(dy>35)doSlide();else jump()},{passive:true});
+hud();step();
+</script></body></html>
