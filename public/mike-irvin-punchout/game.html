@@ -20,7 +20,8 @@
     :root{ --page:#070d1a; --page-ink:#e8edf6; --card:#0d1626; --muted:#93a2ba; --line:#24334d; }
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  html,body{margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;}
   body{
     background:
       repeating-linear-gradient(45deg, transparent 0 46px, rgba(120,140,175,.07) 46px 47px),
@@ -250,7 +251,8 @@
   /* ---------- touch controls ---------- */
   .controls{
     flex:0 0 auto;
-    display:grid;grid-template-columns:1.1fr .8fr 1fr 1.1fr 1.25fr 1fr 1.1fr;gap:8px;
+    display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.1fr);gap:8px;
+    width:100%;max-width:100vw;
     grid-template-areas:"dodgel duck jabl body star jabr dodger";
     background:linear-gradient(180deg,#0a2d5c,#041e42);
     padding:10px max(12px, calc((100% - 1120px)/2)) 12px;
@@ -259,6 +261,7 @@
   #btnDodgeL{grid-area:dodgel;} #btnDuck{grid-area:duck;} #btnJabL{grid-area:jabl;}
   #btnBody{grid-area:body;} #btnStar{grid-area:star;} #btnJabR{grid-area:jabr;} #btnDodgeR{grid-area:dodger;}
   .ctl{
+    min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
     border:3px solid rgba(255,255,255,.85);border-radius:14px;color:#fff;
     font-family:"Archivo Black",sans-serif;font-size:clamp(12px,2.7vw,17px);letter-spacing:.03em;
     padding:12px 4px 9px;min-height:64px;line-height:1.15;
@@ -314,22 +317,26 @@
     .howto-grid{grid-template-columns:1fr;}
     .controls{
       gap:7px;padding:9px 8px 10px;
-      grid-template-columns:repeat(12,1fr);
+      grid-template-columns:repeat(12,minmax(0,1fr));
       grid-template-areas:
         "dodgel dodgel dodgel dodgel duck duck duck duck dodger dodger dodger dodger"
         "jabl jabl jabl body body body star star star jabr jabr jabr";
     }
-    .ctl{min-height:62px;padding:10px 1px 8px;font-size:11.5px;letter-spacing:0;border-radius:13px;white-space:nowrap;}
-    .ctl.dodge,.ctl.duck{font-size:15px;}
-    .ctl.star,.ctl.body{font-size:10.5px;}
+    .ctl{min-height:62px;padding:10px 1px 8px;font-size:clamp(10px,3vw,12.5px);letter-spacing:0;border-radius:13px;white-space:nowrap;}
+    .ctl.dodge,.ctl.duck{font-size:clamp(12.5px,4.1vw,16px);}
+    .ctl.star,.ctl.body{font-size:clamp(9.5px,2.8vw,11.5px);}
     .ctl small{display:none;}
-    .hud{gap:6px;padding:7px 8px;}
-    .hud .mid{min-width:74px;}
-    .hud .name{font-size:12.5px;}
-    .hud .sub{font-size:11.5px;letter-spacing:.02em;}
-    .hud .clock{font-size:19px;}
-    .hud .score{font-size:12px;}
-    .hud .tools button{font-size:11px;padding:2px 6px;min-height:30px;}
+    .hud{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;padding:7px 8px;}
+    .hud .side{min-width:0;overflow:hidden;}
+    .hud .mid{min-width:0;}
+    .hud .name{font-size:clamp(11.5px,3.6vw,15px);letter-spacing:.01em;}
+    .hud .sub{font-size:11px;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;}
+    .hud .sub .hearts{font-size:.82em;letter-spacing:0;}
+    .hud .sub .stars{letter-spacing:.04em;}
+    .hud .clock{font-size:clamp(17px,5.2vw,21px);}
+    .hud .score{font-size:11.5px;letter-spacing:.08em;white-space:nowrap;}
+    .hud .tools{gap:4px;}
+    .hud .tools button{font-size:10.5px;padding:2px 5px;min-height:28px;letter-spacing:.04em;white-space:nowrap;}
     .vs-row{gap:7px;margin:3px 0 4px;}
     .hud .sub{font-size:10.5px;}
     .ghost-btn{margin-left:6px;margin-top:0;min-height:40px;padding:6px 12px;font-size:14px;vertical-align:top;}
@@ -363,13 +370,16 @@
     .result-stats .stat .v{font-size:18px;}
     .belt{font-size:14px;padding:5px 16px;}
   }
-  @media (max-height:540px){
+  /* short screens only when wide/landscape — a portrait phone with a
+     short CSS viewport (browser chrome, display zoom) must keep the
+     two-row phone controls above, not collapse back to one wide row */
+  @media (max-height:540px) and (min-width:641px), (max-height:540px) and (orientation:landscape){
     .hud{padding:4px 8px;}
     .bar{height:9px;}
     .hud .tools button{min-height:26px;padding:1px 8px;}
     .controls{
       gap:5px;padding:6px 8px;
-      grid-template-columns:1.1fr .8fr 1fr 1.1fr 1.25fr 1fr 1.1fr;
+      grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.1fr);
       grid-template-areas:"dodgel duck jabl body star jabr dodger";
     }
     .ctl{min-height:46px;padding:6px 2px;font-size:12px;}
@@ -4853,7 +4863,7 @@ function updateHud(force){
   el.btnStar.classList.toggle("no-stars", stars <= 0);
   setText(el.score, "score", (G.screen === "fight" || G.screen === "corner") ? "ROUND " + G.round + "/3" : "SCORE " + G.score.toLocaleString());
   var def = OPPONENTS[G.oppIndex];
-  setText(el.oppName, "oppName", def.short + " " + def.number);
+  setText(el.oppName, "oppName", window.innerWidth <= 430 ? def.short : def.short + " " + def.number);
   var sub = def.era;
   if(G.screen === "title") sub = "★ FINAL BOSS ★";
   // stable during the fight: knockdown count only — the glove badge
