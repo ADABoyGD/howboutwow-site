@@ -178,6 +178,22 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .gradecard .big{background:#173952;color:#fae8b6;border:2px solid #d3b56b;border-radius:6px;height:54px;width:54px;display:grid;place-items:center;font-size:27px;padding:0}
 @media(max-width:1150px){.workspace{grid-template-columns:minmax(250px,.85fr) minmax(430px,1.4fr)}.rightrail{grid-column:1/-1}}
 @media(max-width:760px){.workspace{display:flex;flex-direction:column}.bestpanel{order:-1}}
+
+/* Right rail fix Dec 19 2026: trade offers visible, no Draft Log */
+.rightrail{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0}
+.rightrail .haulpanel{flex:none}
+.rightrail .tradepanel{display:flex;flex-direction:column;min-height:0}
+.rightrail .tradepanel #offers{flex:1;min-height:0;max-height:none;overflow:auto;padding:10px 12px;margin:0;scrollbar-gutter:stable}
+.rightrail .tradepanel #offers h3{margin:2px 0 8px;font-size:14px}
+.rightrail .tradepanel .offer{margin:0 0 10px;padding:11px}
+.rightrail .tradepanel .offer button{margin-top:8px;min-height:36px;padding:8px 18px}
+.rightrail .gradecard{padding:8px 12px 2px}.rightrail .gradecard .big{height:44px;width:44px;font-size:23px}
+.rightrail .haulmeta{padding:0 12px 10px}
+.rightrail #haul{max-height:88px;overflow:auto;margin:6px 0 0}
+.rightrail .remaining span{padding:3px 8px}
+@media(min-width:1151px){.rightrail{overflow:hidden}.workspace{min-height:0}}
+@media(max-width:1150px){.rightrail{display:grid;grid-template-columns:1fr 1.35fr;grid-template-rows:minmax(300px,auto)}.rightrail .tradepanel #offers{max-height:420px}}
+@media(max-width:760px){.rightrail{display:flex;flex-direction:column}.rightrail .tradepanel #offers{max-height:60dvh}}
 </style></head><body>
 <nav class="topnav"><span class="brand">HOWBOUTWOW.COM</span><a class="active" href="/draftcaster/">DraftCaster</a><a href="/arcade/">Tools</a><a href="#bestPanel">Rankings</a><a href="#bestPanel">Prospects</a><a href="#takenPanel">Teams</a><a href="#" onclick="document.getElementById('tradeRoomBtn').click();return false">Trades</a><a href="/arcade/">Resources</a><span class="spacer"></span><a href="/arcade/">Arcade</a><span>My Account</span></nav>
 <div class="masthead"><img src="https://howboutwow.com/img/draftcaster-masthead.jpg" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
@@ -209,9 +225,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 <nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
 <div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside><section class="panel bestpanel" id="bestPanel"><h2>BEST AVAILABLE</h2>
 <div class="controls"><label>Search<input id="q" placeholder="Search prospects"></label><label>Position<select id="pos"><option value="">All</option></select></label></div><div class="poschips" id="posChips"></div>
-<div class="scroll bestscroll"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Draft Range</th><th>Need</th><th></th></tr></thead><tbody id="board"></tbody></table></div></section><div class="rightrail"><section class="panel"><h2>YOUR HAUL</h2><div class="gradecard"><div><div class="small">DRAFT GRADE</div><div class="big" id="gradeBig">-</div></div><div id="grade" class="gold"></div></div><div class="small" style="margin:8px 0 4px">REMAINING PICKS</div><div class="remaining" id="remaining"></div><div id="haul" class="stripscroll" style="max-height:220px;overflow:auto;margin-top:8px">No picks yet.</div></section>
-<section class="panel"><h2>TRADE DESK</h2><div id="offers"><p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p></div></section>
-<section class="panel"><h2>Draft Log</h2><div id="log" class="scroll stripscroll" style="max-height:180px;overflow:auto"></div></section></div></div>
+<div class="scroll bestscroll"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Draft Range</th><th>Need</th><th></th></tr></thead><tbody id="board"></tbody></table></div></section><div class="rightrail"><section class="panel haulpanel"><h2>YOUR HAUL</h2><div class="gradecard"><div><div class="small">DRAFT GRADE</div><div class="big" id="gradeBig">-</div></div><div id="grade" class="gold"></div></div><div class="haulmeta"><div class="small" style="margin:4px 0">REMAINING PICKS</div><div class="remaining" id="remaining"></div><div id="haul" class="stripscroll">No picks yet.</div></div></section>
+<section class="panel tradepanel" id="tradeDesk"><h2>TRADE DESK</h2><div id="offers" aria-live="polite"><p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p></div></section></div></div>
 <p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: How Bout Wow consensus board, team needs, GM tendencies, trade pricing in ADABoyGD/howboutwow-sim-machine.</p>
 </div>
 <dialog id="card"></dialog>
@@ -282,7 +297,7 @@ function tradeOffers(){
    if(sweet)offers.push({from:target.team,give:pick.o,get:[target.o,sweet.o],diff:Math.round(chartVal(target.o)+chartVal(sweet.o)-chartVal(pick.o))});
  }
  $('offers').innerHTML=offers.length?`<h3>Trade-down offers (${$('chart').selectedOptions[0].text} chart)</h3>`+offers.map((o,i)=>`<div class="offer"><b>${D.teams[o.from].name}</b> offer picks ${o.get.join(' + ')} for pick ${o.give}. Chart: ${o.diff>=0?'+':''}${o.diff} for you.<br><span class="small">${compFor(o.give)?.on_screen_line||''}</span><br><button onclick="acceptOffer(${i})">Accept</button></div>`).join(''):'';
- state.offers=offers;
+ state.offers=offers;$('offers').scrollTop=0;
 }
 window.acceptOffer=function(i){let o=state.offers[i],pick=cur();
  // swap owners: current pick to other team, their picks to user
@@ -302,7 +317,7 @@ function proposeTradeUp(){
 }
 function finish(){state.done=true;$('status').textContent='Draft complete.';$('share').disabled=false;renderAll()}
 function classGrade(){if(!state?.grades.length)return'';let a=state.grades.reduce((x,y)=>x+y,0)/state.grades.length;return a>=85?'A':a>=70?'B':a>=55?'C':a>=40?'D':'F'}
-function renderAll(){renderBoard();renderLog();renderHaul();intel();renderDraftBoard()}
+function renderAll(){renderBoard();renderHaul();intel();renderDraftBoard()}
 
 let audioMaster=null;
 function updateSoundBtn(){let b=$('soundBtn');if(b)b.textContent='Sound: '+(soundOn?'On':'Off')}
@@ -345,7 +360,6 @@ window.card=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank),sr=
  ${sr.scheme_fit?`<p><b>Scheme fit:</b> ${sr.scheme_fit}</p>`:''}${links?`<p>${links}</p>`:''}
  <button onclick="document.getElementById('card').close()">Close</button>`;$('card').showModal();
 }
-function renderLog(){$('log').innerHTML=state?state.log.slice().reverse().map(x=>`<div class="pick ${x.team==state.team?'mine':''}"><b>${x.pick}. ${x.team}</b> ${x.player.name} (${x.player.position}, ${x.player.school}) <span class="badge">${x.grade}</span></div>`).join(''):''}
 function renderHaul(){
  if(!state||!state.haul.length){$('haul').textContent='No picks yet.';$('grade').textContent='';return}
  $('grade').textContent='Class grade '+classGrade();
@@ -432,8 +446,8 @@ document.addEventListener('click',e=>{
 });
 document.getElementById('settingsBtn').onclick=()=>document.getElementById('settingsSheet').classList.toggle('roomhidden');
 document.getElementById('restartBtn').onclick=()=>document.getElementById('start').click();
-document.getElementById('offersBtn').onclick=()=>document.getElementById('offers').scrollIntoView({behavior:'smooth',block:'center'});
-document.getElementById('tradeDownBtn').onclick=()=>document.getElementById('offers').scrollIntoView({behavior:'smooth',block:'center'});
+document.getElementById('offersBtn').onclick=()=>{let o=document.getElementById('offers');o.scrollTop=0;document.getElementById('tradeDesk').scrollIntoView({behavior:'smooth',block:'nearest'});o.querySelector('button')?.focus()};
+document.getElementById('tradeDownBtn').onclick=()=>document.getElementById('offersBtn').click();
 document.getElementById('creatorToggle').onchange=e=>document.body.classList.toggle('creator',e.target.checked);
 // position chips + right rail sync, once data loads
 let chipTimer=setInterval(()=>{
