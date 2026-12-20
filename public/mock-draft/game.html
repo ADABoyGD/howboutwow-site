@@ -382,7 +382,7 @@ html,body{overflow-x:hidden;max-width:100%}
  .wrap{height:auto;overflow:visible}
  .workspace{flex:none;height:calc(100dvh - var(--dc-workspace-offset,315px));min-height:520px}
 }
-</style><style>/* Gavin Dec 20: hide inner panel scrollbars, panels still scroll by wheel/touch */.boardscroll,.bestscroll,#draftBoard,#offers,#haul,.rightrail,.scroll{scrollbar-width:none!important}.boardscroll::-webkit-scrollbar,.bestscroll::-webkit-scrollbar,#draftBoard::-webkit-scrollbar,#offers::-webkit-scrollbar,#haul::-webkit-scrollbar,.rightrail::-webkit-scrollbar,.scroll::-webkit-scrollbar{display:none!important;width:0;height:0}#offers{scrollbar-gutter:auto!important}</style></head><body>
+</style><style>/* Gavin Dec 20: hide inner panel scrollbars, panels still scroll by wheel/touch */.boardscroll,.bestscroll,#draftBoard,#offers,#haul,.rightrail,.scroll{scrollbar-width:none!important}.boardscroll::-webkit-scrollbar,.bestscroll::-webkit-scrollbar,#draftBoard::-webkit-scrollbar,#offers::-webkit-scrollbar,#haul::-webkit-scrollbar,.rightrail::-webkit-scrollbar,.scroll::-webkit-scrollbar{display:none!important;width:0;height:0}#offers{scrollbar-gutter:auto!important}#draftBoard[data-round="live"]:has(>.brow[data-pick])::after{content:'';display:block;height:45%}</style></head><body>
 <div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
 <div class="wrap">
 <section class="toolbar" aria-label="Draft toolbar">
@@ -698,20 +698,10 @@ function scrollBoardToPick(pickNo){
  if(window.__tab&&window.__tab!='order')return 0;
  let row=el.querySelector(`[data-pick="${pickNo}"]`);if(!row)return 0;
  let focusTop=boardRowOffset(el,row),focusH=row.offsetHeight,view=el.clientHeight;
- let target=Math.max(0,focusTop-Math.round(view*0.28));
- let userNo=nextUserPickNo();
- if(userNo&&userNo!=pickNo){
-  let userRow=el.querySelector(`[data-pick="${userNo}"]`);
-  if(userRow){
-   let userTop=boardRowOffset(el,userRow),userBot=userTop+userRow.offsetHeight,span=userBot-focusTop;
-   if(span<=view-16){
-    target=Math.max(0,focusTop-8);
-    if(userBot-target>view-8)target=Math.max(0,userBot-view+8);
-   }
-  }
- }else{
-  target=Math.max(0,focusTop-Math.round(view*0.38));
- }
+ // Gavin Dec 20: current pick lights in the middle of the live window, previous picks stay visible above.
+ // Pure centering naturally keeps picks 1-5 at the top (target clamps to 0) and starts centering around pick 5/6.
+ let target=focusTop+focusH/2-view/2;
+ if(pickNo<6&&nextUserPickNo()!=pickNo)target=Math.min(target,0);
  let maxScroll=Math.max(0,el.scrollHeight-view);
  target=Math.min(maxScroll,Math.max(0,target));
  let dist=Math.abs(target-el.scrollTop);
@@ -779,6 +769,7 @@ function renderDraftBoard(){
  boardPaintKey=key;
  let hint=$('boardHint');
  if(hint)hint.textContent=boardHintText(picks,shown,idx,team);
+ el.dataset.round=boardRound;
  syncRoundTabs();
 }
 function renderAll(){renderBoard();renderHaul();intel();if(!window.__tab||window.__tab=='order')renderDraftBoard();else if(typeof renderTab=='function')renderTab()}
