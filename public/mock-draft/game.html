@@ -18,7 +18,7 @@ a{color:#8fc1ff}.offer{border:1px solid #c8a84b;border-radius:10px;padding:10px;
 .topgrid{display:grid;grid-template-columns:minmax(320px,1fr) minmax(360px,1.15fr);gap:14px;align-items:start}@media(max-width:900px){.topgrid{grid-template-columns:1fr}}
 .draftboard{background:linear-gradient(180deg,#081f3d,#050f1f);border:2px solid #c8a84b;border-radius:14px;padding:10px;box-shadow:0 0 24px #c8a84b33}
 .draftboard h2{margin:2px 0 8px;font-family:Oswald,Impact,sans-serif;letter-spacing:.6px}
-.boardscroll{max-height:560px;overflow:auto;scroll-behavior:smooth;padding-right:2px}
+.boardscroll{position:relative;max-height:560px;overflow:auto;overflow-y:auto;scroll-behavior:smooth;padding-right:2px}
 .brow{display:grid;grid-template-columns:44px 58px 1fr auto;gap:8px;align-items:center;padding:8px;border:1px solid #23456e;border-radius:10px;margin:6px 0;background:#0b213d;opacity:.82}
 .brow .num{font-size:20px;font-weight:900;color:#e8c766}.brow .tm{font-weight:900}.brow .pl{font-weight:800}.brow .meta{font-size:11px;color:#bcd0ea}
 .brow.upcoming{opacity:.65}.brow.mine{border-color:#8fc1ff;background:#12325a;opacity:1}.brow.onclock{border-color:#e8c766;box-shadow:0 0 0 2px #e8c76666,0 0 18px #e8c76655;opacity:1;animation:clockPulse 1s infinite alternate}
@@ -148,7 +148,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .toolbar button{background:#fffefa;border-color:#ccd5d9;min-height:36px}
 .toolbar button.primary{background:#071c31;color:#fffefa;border-color:#071c31}
 .clockstrip{background:#071c31;border-left:5px solid #d3b56b;border-bottom:0;border-radius:9px;min-height:84px;box-shadow:0 2px 6px #071c3110}
-.draftboard{background:#071c31;border-color:#183b56;border-radius:9px;padding:0;overflow:hidden}
+.draftboard{position:relative;background:#071c31;border-color:#183b56;border-radius:9px;padding:0;overflow:hidden}
 .draftboard h2{font-size:18px;padding:14px 15px 0}
 .boardtabs{background:#0e2941;padding:0 14px;height:42px;align-items:center;border-bottom:1px solid #345168;margin:8px 0 0}
 .boardtabs button{background:transparent;color:#b7c8d4;border-bottom:3px solid transparent;border-radius:0;padding:10px 2px}
@@ -287,7 +287,8 @@ html,body{overflow-x:hidden;max-width:100%}
  .draftcomplete{margin-top:0;padding:10px 14px;flex:none}.draftcomplete h2{font-size:24px}.draftcomplete button{font-size:20px;padding:12px 28px}
  .workspace{flex:1;min-height:0;margin-top:0;gap:8px;grid-template-columns:minmax(285px,.9fr) minmax(500px,1.45fr) minmax(240px,.75fr)}
  .draftboard,.bestpanel{display:flex;flex-direction:column;min-height:0}
- .boardscroll,.bestscroll{flex:1;min-height:0;max-height:none;height:auto}
+ .boardscroll,.bestscroll{flex:1;min-height:0;max-height:none;height:auto;overflow-y:auto}
+ #draftBoard{position:relative;overflow-y:auto}
  .draftboard h2{padding:10px 12px 0;font-size:17px}.boardtabs{height:36px;margin-top:6px;padding:0 12px}.boardtabs button{padding:7px 2px}
  #boardHint{padding:5px 12px;font-size:12px}
  .brow{min-height:58px;padding:10px 12px}.brow .num{font-size:17px}.brow .pl{font-size:16px;line-height:1.25}.brow .meta{font-size:12px;margin-top:2px}.brow .tm{font-size:13px;padding:6px 0}
@@ -359,7 +360,7 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <dialog id="card"></dialog>
 <script>
-let D,state=null,timer=null,audioCtx=null,soundOn=localStorage.getItem('draftcasterSound')!='off',lastLitPick=null,lastClockChimePick=null,boardRound='live',boardFollow=true,clockArrivedPick=null,clockTimer=null;
+let D,state=null,timer=null,audioCtx=null,soundOn=localStorage.getItem('draftcasterSound')!='off',lastLitPick=null,lastClockChimePick=null,boardRound='live',boardFollow=true,clockArrivedPick=null,clockTimer=null,litTimer=null,boardAutoScrollUntil=0,boardPaintKey='';
 const $=id=>document.getElementById(id);
 fetch('data.json?v=20261220c',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}).then(d=>{D=d;init()}).catch(e=>{console.error(e);let s=$('status');if(s)s.textContent='DraftCaster data failed to load. Hard refresh the page and try again.';let b=$('start');if(b)b.textContent='Data failed to load';});
 function init(){
@@ -373,7 +374,8 @@ function init(){
 function showRoom(name){let panel=$('v2');if(!panel)return;let opening=panel.classList.contains('roomhidden')||panel.dataset.room!=name;panel.classList.toggle('roomhidden',!opening);panel.dataset.room=opening?name:'';$('tradeRoomBtn').classList.toggle('roomactive',opening&&name=='trade');panel.querySelectorAll('[data-room]').forEach(el=>el.classList.toggle('roomhidden',opening&&el.dataset.room!=name&&el.dataset.room!='always'));if(opening)panel.scrollIntoView({behavior:'smooth',block:'start'})}
 function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<span class="needslabel">Needs:</span> ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}`}
 $('team').onchange=()=>{if(!D)return;intel();renderBoard();renderDraftBoard()};
-function start(){if(!D){$('status').textContent='DraftCaster is still loading. One second, then hit Start Draft.';return}let sh=$('settingsSheet');if(sh)sh.classList.add('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;boardRound='live';boardFollow=true;syncRoundTabs();let db=$('draftBoard');if(db)db.scrollTop=0;
+function resetBoardLiveView(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs();let db=$('draftBoard');if(db){boardAutoScrollUntil=Date.now()+120;db.scrollTop=0}}
+function start(){if(!D){$('status').textContent='DraftCaster is still loading. One second, then hit Start Draft.';return}let sh=$('settingsSheet');if(sh)sh.classList.add('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
  let rounds=+$('rounds').value;
  state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[]};
  $('pause').disabled=$('jump').disabled=false;syncPauseBtn();$('share').disabled=true;$('offers').innerHTML='';
@@ -402,15 +404,15 @@ function makePick(player,pick,byUser=false){
  let score=50+value*1.2+need*.25; let grade=score>=85?'A':score>=70?'B':score>=55?'C':score>=40?'D':'F';
  let rec={pick:pick.o,round:pick.r,team:pick.team,player,grade,value,need};
  state.log.push(rec); if(pick.team==state.team){state.haul.push(rec);state.grades.push(score)}
- state.idx++; lastLitPick=pick.o; renderAll(); playPickSound(pick.team==state.team); if(boardFollow&&boardRound=='live')scrollBoardToPick(pick.o); setTimeout(()=>{if(lastLitPick==pick.o){lastLitPick=null;renderDraftBoard()}},1250);
+ state.idx++; lastLitPick=pick.o; renderAll(); playPickSound(pick.team==state.team); if(boardFollow&&boardRound=='live'&&window.__tab=='order')scrollBoardToPick(pick.o); clearTimeout(litTimer); litTimer=setTimeout(()=>{if(lastLitPick==pick.o){lastLitPick=null;let row=$('draftBoard')?.querySelector(`[data-pick="${pick.o}"]`);if(row)row.classList.remove('lit')}},1250);
 }
 function run(jump){
  clearTimeout(timer); if(!state||state.paused)return;
  let pick=cur();
  if(!pick){finish();return}
- if(pick.team==state.team){renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();arriveOnClock(pick);return}
+ if(pick.team==state.team){if(window.__tab=='order')renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();arriveOnClock(pick);return}
  $('offers').innerHTML='';$('status').textContent=`Pick ${pick.o}: ${D.teams[pick.team].name} (${D.teams[pick.team].gm}) is picking...`;
- if(boardFollow&&boardRound=='live')scrollBoardToPick(pick.o);
+ if(boardFollow&&boardRound=='live'&&window.__tab=='order')scrollBoardToPick(pick.o);
  let delay=jump?180:+$('speed').value;
  let pre=Math.max(50,delay-320),post=delay<=100?90:340;
  timer=setTimeout(()=>{if(!state||state.paused||state.done)return;makePick(cpuPick(pick),pick);timer=setTimeout(()=>run(jump),post)},pre);
@@ -419,10 +421,10 @@ function arriveOnClock(pick){
  clearTimeout(clockTimer);
  if(clockArrivedPick==pick.o)return;
  let wait=0;
- if(boardFollow&&boardRound=='live')wait=scrollBoardToPick(pick.o);
+ if(boardFollow&&boardRound=='live'&&window.__tab=='order')wait=scrollBoardToPick(pick.o);
  clockTimer=setTimeout(()=>{
    if(!state||state.paused||cur()?.o!=pick.o||cur()?.team!=state.team)return;
-   clockArrivedPick=pick.o;renderDraftBoard();playClockSound(pick.o);
+   clockArrivedPick=pick.o;if(window.__tab=='order')renderDraftBoard();playClockSound(pick.o);
  },wait);
 }
 function syncPauseBtn(){let b=$('pause');if(!b)return;let paused=!!state?.paused;b.textContent=paused?'▶ RESUME DRAFT':'❚❚ PAUSE DRAFT';b.classList.toggle('paused',paused);b.setAttribute('aria-pressed',paused?'true':'false');b.setAttribute('aria-label',paused?'Resume draft':'Pause draft');document.querySelector('.clockstrip')?.classList.toggle('paused',paused)}
@@ -458,40 +460,100 @@ function proposeTradeUp(){
  }else alert(`Rejected. ${gm.gm} wants more. Your package is ${(ratio*100).toFixed(0)}% of chart value for pick ${target.o}. Historical comp: ${compFor(target.o)?.on_screen_line||''}`);
 }
 function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}renderAll()}
-function restartDraft(){clearTimeout(timer);clearTimeout(clockTimer);state=null;lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;boardRound='live';boardFollow=true;syncRoundTabs();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings (open)';$('status').textContent='Pick your team. Cowboys default. Jerry is waiting.';$('offers').innerHTML='<p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p>';$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st)st.focus({preventScroll:true})}
+function restartDraft(){clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings (open)';$('status').textContent='Pick your team. Cowboys default. Jerry is waiting.';$('offers').innerHTML='<p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p>';$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st)st.focus({preventScroll:true})}
 function classGrade(){if(!state?.grades.length)return'';let a=state.grades.reduce((x,y)=>x+y,0)/state.grades.length;return a>=85?'A':a>=70?'B':a>=55?'C':a>=40?'D':'F'}
 
 function syncRoundTabs(){document.querySelectorAll('[data-round]').forEach(b=>b.classList.toggle('sel',String(boardRound)==b.dataset.round))}
+function boardRowOffset(el,row){return row.getBoundingClientRect().top-el.getBoundingClientRect().top+el.scrollTop}
+function nextUserPickNo(){if(!state)return null;let p=state.picks.slice(state.idx).find(x=>x.team==state.team);return p?p.o:null}
 function scrollBoardToPick(pickNo){
  let el=$('draftBoard');if(!el)return 0;
+ if(window.__tab&&window.__tab!='order')return 0;
  let row=el.querySelector(`[data-pick="${pickNo}"]`);if(!row)return 0;
- let target=Math.max(0,row.offsetTop-el.clientHeight/2+row.offsetHeight/2);
+ let focusTop=boardRowOffset(el,row),focusH=row.offsetHeight,view=el.clientHeight;
+ let target=Math.max(0,focusTop-Math.round(view*0.28));
+ let userNo=nextUserPickNo();
+ if(userNo&&userNo!=pickNo){
+  let userRow=el.querySelector(`[data-pick="${userNo}"]`);
+  if(userRow){
+   let userTop=boardRowOffset(el,userRow),userBot=userTop+userRow.offsetHeight,span=userBot-focusTop;
+   if(span<=view-16){
+    target=Math.max(0,focusTop-8);
+    if(userBot-target>view-8)target=Math.max(0,userBot-view+8);
+   }
+  }
+ }else{
+  target=Math.max(0,focusTop-Math.round(view*0.38));
+ }
+ let maxScroll=Math.max(0,el.scrollHeight-view);
+ target=Math.min(maxScroll,Math.max(0,target));
  let dist=Math.abs(target-el.scrollTop);
  if(dist<4)return 0;
+ let wait=Math.min(520,Math.max(180,dist*.55));
+ boardAutoScrollUntil=Date.now()+wait+400;
  el.scrollTo({top:target,behavior:'smooth'});
- return Math.min(520,Math.max(180,dist*.55));
+ return wait;
+}
+function boardHintText(picks,shown,idx,team){
+ if(!state)return 'Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.';
+ if(boardRound!='live')return `Round ${boardRound} results: all ${shown.length} picks. Hit Live to follow the board again.`;
+ if(!boardFollow)return `All ${picks.length} picks. Board paused where you left it. Hit Live to follow again.`;
+ return `All ${picks.length} picks. Following live. Your next pick is #${(picks.slice(idx).find(p=>p.team==team)||{}).o||'done'}.`;
+}
+function paintBoardRow(row,p,rec,curPick,team){
+ let title=rec?rec.player.name:(curPick&&p.team==team?'YOU ARE ON THE CLOCK':D.teams[p.team].name);
+ let meta=rec?`${rec.player.position} · ${rec.player.school} · Consensus #${rec.player.consensus_rank}`:(curPick?D.teams[p.team].name:'Round '+p.r);
+ let wantLit=lastLitPick==p.o,wasLit=row.classList.contains('lit');
+ row.classList.toggle('done',!!rec);
+ row.classList.toggle('mine',p.team==team);
+ row.classList.toggle('onclock',!!curPick);
+ row.classList.toggle('clocklit',!!(curPick&&clockArrivedPick==p.o));
+ row.classList.toggle('upcoming',!rec&&!curPick);
+ if(wantLit&&!wasLit)row.classList.add('lit');
+ if(!wantLit&&wasLit)row.classList.remove('lit');
+ let num=row.querySelector('.num');if(num)num.textContent=p.o;
+ let tm=row.querySelector('.tm');if(tm&&tm.firstChild)tm.firstChild.textContent=p.team;
+ let metas=row.querySelectorAll('.meta');
+ if(metas[0])metas[0].textContent='Round '+p.r;
+ let pl=row.querySelector('.pl');if(pl)pl.textContent=title;
+ if(metas[1])metas[1].textContent=meta;
+ let grade=row.querySelector('.grade');if(grade)grade.innerHTML=rec?`<span class="badge">${rec.grade}</span>`:'';
+}
+function makeBoardRow(p){
+ let row=document.createElement('div');
+ row.className='brow';
+ row.dataset.pick=p.o;
+ row.innerHTML=`<div class="num">${p.o}</div><div class="tm">${p.team}<div class="meta">Round ${p.r}</div></div><div><span class="pl"></span><div class="meta"></div></div><div class="grade"></div>`;
+ return row;
 }
 function renderDraftBoard(){
  let el=$('draftBoard');if(!el||!D)return;
+ if(window.__tab&&window.__tab!='order')return;
  let picks=state?state.picks:D.picks,idx=state?state.idx:0,team=state?state.team:$('team').value;
  let keepScroll=el.scrollTop;
  let shown=boardRound=='live'?picks:picks.filter(p=>p.r==+boardRound);
  let log={};(state?.log||[]).forEach(x=>log[x.pick]=x);
- el.innerHTML=shown.map(p=>{let n=picks.indexOf(p),rec=log[p.o],curPick=state&&n==idx;
-  let title=rec?rec.player.name:(curPick&&p.team==team?'YOU ARE ON THE CLOCK':D.teams[p.team].name);
-  let meta=rec?`${rec.player.position} · ${rec.player.school} · Consensus #${rec.player.consensus_rank}`:(curPick?D.teams[p.team].name:'Round '+p.r);
-  return `<div data-pick="${p.o}" class="brow ${rec?'done':''} ${p.team==team?'mine':''} ${curPick?'onclock':''} ${curPick&&clockArrivedPick==p.o?'clocklit':''} ${lastLitPick==p.o?'lit':''}"><div class="num">${p.o}</div><div class="tm">${p.team}<div class="meta">Round ${p.r}</div></div><div><span class="pl">${title}</span><div class="meta">${meta}</div></div><div class="grade">${rec?`<span class="badge">${rec.grade}</span>`:''}</div></div>`}).join('')||'<p class="small">No picks in this round in the current draft setup.</p>';
- el.scrollTop=keepScroll;
- let hint=$('boardHint');
- if(hint){
-  if(!state)hint.textContent='Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.';
-  else if(boardRound!='live')hint.textContent=`Round ${boardRound} results: all ${shown.length} picks. Hit Live to follow the board again.`;
-  else if(!boardFollow)hint.textContent=`All ${picks.length} picks. Board paused where you left it. Hit Live to follow again.`;
-  else hint.textContent=`All ${picks.length} picks. Following live. Your next pick is #${(picks.slice(idx).find(p=>p.team==team)||{}).o||'done'}.`;
+ let key=boardRound+'|'+shown.map(p=>p.o).join(',')+'|'+team;
+ let rows=[...el.querySelectorAll('.brow[data-pick]')];
+ let same=rows.length==shown.length&&rows.every((r,i)=>r.dataset.pick==String(shown[i].o));
+ if(!same){
+  el.innerHTML='';
+  if(!shown.length)el.innerHTML='<p class="small">No picks in this round in the current draft setup.</p>';
+  else shown.forEach(p=>el.appendChild(makeBoardRow(p)));
+  rows=[...el.querySelectorAll('.brow[data-pick]')];
+  boardAutoScrollUntil=Date.now()+120;
+  el.scrollTop=keepScroll;
  }
+ shown.forEach((p,i)=>{
+  let rec=log[p.o],curPick=!!(state&&cur()&&cur().o==p.o);
+  if(rows[i])paintBoardRow(rows[i],p,rec,curPick,team);
+ });
+ boardPaintKey=key;
+ let hint=$('boardHint');
+ if(hint)hint.textContent=boardHintText(picks,shown,idx,team);
  syncRoundTabs();
 }
-function renderAll(){renderBoard();renderHaul();intel();renderDraftBoard()}
+function renderAll(){renderBoard();renderHaul();intel();if(!window.__tab||window.__tab=='order')renderDraftBoard();else if(typeof renderTab=='function')renderTab()}
 
 let audioMaster=null;
 function updateSoundBtn(){let b=$('soundBtn');if(b)b.textContent='Sound: '+(soundOn?'On':'Off')}
@@ -630,11 +692,14 @@ function renderTab(){
 }
 document.addEventListener('click',e=>{
  let tab=e.target.closest('[data-tab]');if(tab){window.__tab=tab.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b==tab));renderTab()}
- let rt=e.target.closest('[data-round]');if(rt){boardRound=rt.dataset.round;boardFollow=boardRound=='live';window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));renderDraftBoard();let el=document.getElementById('draftBoard');if(boardRound=='live'){let p=state?cur():null;if(p)scrollBoardToPick(p.o)}else if(el)el.scrollTop=0}
+ let rt=e.target.closest('[data-round]');if(rt){boardRound=rt.dataset.round;boardFollow=boardRound=='live';window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));renderDraftBoard();let el=document.getElementById('draftBoard');if(boardRound=='live'){let p=state?(lastLitPick?{o:lastLitPick}:cur()):null;if(p)scrollBoardToPick(p.o)}else if(el)el.scrollTop=0}
  let seg=e.target.closest('#speedSeg button');if(seg){document.getElementById('speed').value=seg.dataset.speed;document.querySelectorAll('#speedSeg button').forEach(b=>b.classList.toggle('sel',b==seg))}
 });
-document.getElementById('draftBoard').addEventListener('wheel',()=>{if(boardRound=='live'&&boardFollow){boardFollow=false;renderDraftBoard()}},{passive:true});
-document.getElementById('draftBoard').addEventListener('touchmove',()=>{if(boardRound=='live'&&boardFollow){boardFollow=false}},{passive:true});
+function pauseBoardFollow(){if(boardRound=='live'&&boardFollow){boardFollow=false;let hint=document.getElementById('boardHint');if(hint&&state)hint.textContent=`All ${state.picks.length} picks. Board paused where you left it. Hit Live to follow again.`}}
+document.getElementById('draftBoard').addEventListener('wheel',pauseBoardFollow,{passive:true});
+document.getElementById('draftBoard').addEventListener('touchmove',pauseBoardFollow,{passive:true});
+document.getElementById('draftBoard').addEventListener('scroll',()=>{if(Date.now()<boardAutoScrollUntil)return;pauseBoardFollow()},{passive:true});
+document.getElementById('draftBoard').addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'&&e.offsetX>e.currentTarget.clientWidth-16)pauseBoardFollow()},{passive:true});
 document.getElementById('settingsBtn').onclick=()=>document.getElementById('settingsSheet').classList.toggle('roomhidden');
 if(window.matchMedia('(max-width:900px)').matches){document.getElementById('settingsSheet').classList.add('roomhidden');document.getElementById('settingsBtn').textContent='Draft settings'}
 document.getElementById('restartBtn').onclick=restartDraft;
