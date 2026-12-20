@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Bout Wow Mock Draft Simulator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#061527;color:#eef4ff}
+header{padding:14px 16px;background:linear-gradient(90deg,#04101f,#0a2a52);border-bottom:3px solid #c8a84b;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-family:Oswald,Impact,sans-serif;margin:0;letter-spacing:.5px} .sub{color:#bcd0ea;font-size:13px}
+.wrap{max-width:1280px;margin:auto;padding:12px}body.creator .wrap{max-width:1600px}
+.panel{background:#0b213d;border:1px solid #23456e;border-radius:14px;padding:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 360px;gap:12px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+label{font-size:12px;color:#bcd0ea;display:block}select,input{width:100%;padding:9px;border-radius:8px;border:1px solid #335b87;background:#071a30;color:#fff}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+button{background:#c8a84b;color:#111;border:0;padding:10px 14px;border-radius:9px;font-weight:800;cursor:pointer}button.ghost{background:#17365c;color:#fff}button:disabled{opacity:.45}
+.clock{font-size:22px;font-weight:900}.gold{color:#e8c766}.small{font-size:12px;color:#bcd0ea}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px;border-bottom:1px solid #1d3d63;text-align:left}tr:hover{background:#102c4e}
+.badge{background:#17365c;padding:2px 7px;border-radius:99px;font-size:11px}.need{background:#7a1f1f}.crit{background:#a11}
+.scroll{max-height:520px;overflow:auto}.pick{padding:7px;border-bottom:1px solid #1d3d63;font-size:13px}.mine{background:#12325a}
+dialog{max-width:640px;width:92%;background:#0b213d;color:#fff;border:1px solid #c8a84b;border-radius:14px}dialog::backdrop{background:#000a}
+a{color:#8fc1ff}.offer{border:1px solid #c8a84b;border-radius:10px;padding:10px;margin:8px 0;background:#102a4a}
+</style></head><body>
+<header><div><h1>HOW BOUT WOW MOCK DRAFT SIMULATOR</h1><div class="sub">2027 consensus board: 300 prospects, 23 boards, 19 mocks. GM tendencies, real trade charts, historical comps. Updated Dec 19, 2026.</div></div>
+<div><button class="ghost" onclick="document.body.classList.toggle('creator')">Creator Mode</button> <a href="/arcade/"><button class="ghost">Arcade</button></a></div></header>
+<div class="wrap">
+<section class="panel"><div class="controls">
+<label>Your team<select id="team"></select></label>
+<label>Rounds<select id="rounds"><option>1</option><option>2</option><option>3</option><option selected>7</option></select></label>
+<label>Speed<select id="speed"><option value="900">Slow</option><option value="350" selected>Medium</option><option value="60">Fast</option></select></label>
+<label>Need vs BPA <span id="needVal">60</span><input id="needW" type="range" min="0" max="100" value="60"></label>
+<label>Chaos <span id="chaosVal">35</span><input id="chaos" type="range" min="0" max="100" value="35"></label>
+<label>Trade chart<select id="chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
+</div><p><button id="start">Start Draft</button> <button class="ghost" id="pause" disabled>Pause</button> <button class="ghost" id="jump" disabled>Jump to my pick</button> <button class="ghost" id="tradeUp" disabled>Trade Up</button> <button class="ghost" id="share" disabled>Copy Results</button></p>
+<div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><div id="offers"></div></section>
+<div class="grid"><section class="panel"><h2>Best Available</h2>
+<div class="controls"><label>Search<input id="q" placeholder="Name or school"></label><label>Position<select id="pos"><option value="">All</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Range</th><th></th></tr></thead><tbody id="board"></tbody></table></div></section>
+<aside><section class="panel"><h2>Your Haul <span id="grade" class="gold"></span></h2><div id="haul">No picks yet.</div></section>
+<section class="panel"><h2>Draft Log</h2><div id="log" class="scroll"></div></section></aside></div>
+<p class="small">Unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: How Bout Wow consensus board, team needs, GM tendencies, trade pricing in ADABoyGD/howboutwow-sim-machine.</p>
+</div>
+<dialog id="card"></dialog>
+<script>
+let D,state=null,timer=null;
+const $=id=>document.getElementById(id);
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;init()});
+function init(){
+ $('team').innerHTML=Object.entries(D.teams).map(([a,t])=>`<option value="${a}" ${a=='DAL'?'selected':''}>${t.name}</option>`).join('');
+ [...new Set(D.prospects.map(p=>p.position))].sort().forEach(p=>$('pos').innerHTML+=`<option>${p}</option>`);
+ ['q','pos'].forEach(id=>$(id).oninput=renderBoard);
+ $('needW').oninput=e=>$('needVal').textContent=e.target.value;$('chaos').oninput=e=>$('chaosVal').textContent=e.target.value;
+ $('start').onclick=start;$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);$('tradeUp').onclick=proposeTradeUp;$('share').onclick=share;
+ renderBoard();intel();
+}
+function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<b>${t.gm}</b> · ${t.params.archetype_label}<br>Needs: ${t.needs.map(n=>`<span class="badge ${n.weight>75?'crit':''}">${n.pos} ${n.weight}</span>`).join(' ')}<br>${(t.tend||[]).join(' ')}`}
+$('team').onchange=()=>{intel();renderBoard()};
+function start(){
+ let rounds=+$('rounds').value;
+ state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[]};
+ $('pause').disabled=$('jump').disabled=$('tradeUp').disabled=false;$('share').disabled=true;$('offers').innerHTML='';
+ renderAll();run(false);
+}
+function cur(){return state?.picks[state.idx]}
+function avail(){return D.prospects.filter(p=>!state?.taken.has(p.consensus_rank))}
+function needWeight(team,pos){let n=D.teams[team].needs.find(x=>x.pos==pos);return n?n.weight:0}
+function cpuPick(pick){
+ let pool=avail().slice(0,45),t=D.teams[pick.team],chaos=+$('chaos').value/100,needBias=(+$('needW').value/100)*.7+(t.params.bpa_vs_need_bias/100)*.3;
+ let scored=pool.map(p=>{
+   let rankScore=Math.max(0,60-(p.consensus_rank-pick.o));
+   let need=needWeight(pick.team,p.position)/100*55*needBias;
+   let trench=['OT','IOL','EDGE','DT'].includes(p.position)?t.params.trench_priority/100*10:0;
+   let qb=p.position=='QB'?t.params.qb_urgency_2027/100*25:0;
+   let noise=(Math.random()-.5)*70*chaos;
+   // avoid drafting same position repeatedly early
+   let already=state.log.filter(x=>x.team==pick.team&&x.player.position==p.position).length;
+   return {p,s:rankScore+need+trench+qb+noise-already*18};
+ }).sort((a,b)=>b.s-a.s);
+ return scored[0].p;
+}
+function makePick(player,pick,byUser=false){
+ state.taken.add(player.consensus_rank);
+ let value=pick.o-player.consensus_rank, need=needWeight(pick.team,player.position);
+ let score=50+value*1.2+need*.25; let grade=score>=85?'A':score>=70?'B':score>=55?'C':score>=40?'D':'F';
+ let rec={pick:pick.o,round:pick.r,team:pick.team,player,grade,value,need};
+ state.log.push(rec); if(pick.team==state.team){state.haul.push(rec);state.grades.push(score)}
+ state.idx++; renderAll();
+}
+function run(jump){
+ clearTimeout(timer); if(!state||state.paused)return;
+ let pick=cur();
+ if(!pick){finish();return}
+ if(pick.team==state.team){$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();return}
+ $('offers').innerHTML='';$('status').textContent=`Pick ${pick.o}: ${D.teams[pick.team].name} (${D.teams[pick.team].gm}) is picking...`;
+ let delay=jump?10:+$('speed').value;
+ timer=setTimeout(()=>{makePick(cpuPick(pick),pick);run(jump)},delay);
+}
+function togglePause(){state.paused=!state.paused;$('pause').textContent=state.paused?'Resume':'Pause';if(!state.paused)run(false)}
+function chartVal(o){let c=D.charts.find(x=>x.pick==o)||D.charts[D.charts.length-1];return c[$('chart').value]}
+function compFor(target){return D.comps.slice().sort((a,b)=>Math.abs(a.target_pick-target)-Math.abs(b.target_pick-target))[0]}
+function tradeOffers(){
+ let pick=cur(); if(!pick||pick.team!=state.team)return;
+ let offers=[];
+ for(let back of [3,6,10]){let target=state.picks[state.idx+back]; if(!target||target.team==state.team)continue;
+   let diff=chartVal(pick.o)-chartVal(target.o);
+   // find a later pick from that team to balance
+   let sweet=state.picks.slice(state.idx+back+1).find(p=>p.team==target.team&&chartVal(p.o)>=diff*.55&&chartVal(p.o)<=diff*1.5);
+   if(sweet)offers.push({from:target.team,give:pick.o,get:[target.o,sweet.o],diff:Math.round(chartVal(target.o)+chartVal(sweet.o)-chartVal(pick.o))});
+ }
+ $('offers').innerHTML=offers.length?`<h3>Trade-down offers (${$('chart').selectedOptions[0].text} chart)</h3>`+offers.map((o,i)=>`<div class="offer"><b>${D.teams[o.from].name}</b> offer picks ${o.get.join(' + ')} for pick ${o.give}. Chart: ${o.diff>=0?'+':''}${o.diff} for you.<br><span class="small">${compFor(o.give)?.on_screen_line||''}</span><br><button onclick="acceptOffer(${i})">Accept</button></div>`).join(''):'';
+ state.offers=offers;
+}
+window.acceptOffer=function(i){let o=state.offers[i],pick=cur();
+ // swap owners: current pick to other team, their picks to user
+ state.picks.forEach(p=>{if(p.o==o.give)p.team=o.from; if(o.get.includes(p.o))p.team=state.team});
+ $('offers').innerHTML='';renderAll();run(false);
+}
+function proposeTradeUp(){
+ if(!state)return; let nextUser=state.picks.slice(state.idx).find(p=>p.team==state.team); if(!nextUser){alert('No picks left to trade up with.');return}
+ let target=cur(); if(!target||target.team==state.team){alert('You are already on the clock. Trade down offers are shown.');return}
+ let need=chartVal(target.o)-chartVal(nextUser.o);
+ let sweet=state.picks.slice(state.idx).filter(p=>p.team==state.team&&p.o!=nextUser.o).sort((a,b)=>Math.abs(chartVal(a.o)-need)-Math.abs(chartVal(b.o)-need))[0];
+ let pay=chartVal(nextUser.o)+(sweet?chartVal(sweet.o):0), ratio=pay/chartVal(target.o);
+ let gm=D.teams[target.team];
+ if(ratio>=1.05){state.picks.forEach(p=>{if(p.o==target.o)p.team=state.team; if(p.o==nextUser.o||(sweet&&p.o==sweet.o))p.team=target.team});
+   alert(`Accepted. ${gm.name} (${gm.gm}) takes ${nextUser.o}${sweet?' + '+sweet.o:''} for ${target.o}. Chart ratio ${ratio.toFixed(2)}.`);renderAll();run(false);
+ }else alert(`Rejected. ${gm.gm} wants more. Your package is ${(ratio*100).toFixed(0)}% of chart value for pick ${target.o}. Historical comp: ${compFor(target.o)?.on_screen_line||''}`);
+}
+function finish(){state.done=true;$('status').textContent='Draft complete.';$('share').disabled=false;renderAll()}
+function classGrade(){if(!state?.grades.length)return'';let a=state.grades.reduce((x,y)=>x+y,0)/state.grades.length;return a>=85?'A':a>=70?'B':a>=55?'C':a>=40?'D':'F'}
+function renderAll(){renderBoard();renderLog();renderHaul();intel()}
+function renderBoard(){
+ let list=(state?avail():D.prospects).filter(p=>(!$('pos').value||p.position==$('pos').value)&&(! $('q').value||(p.name+' '+p.school).toLowerCase().includes($('q').value.toLowerCase()))).slice(0,80);
+ let myTeam=$('team').value;
+ $('board').innerHTML=list.map(p=>`<tr><td>${p.consensus_rank}</td><td><a href="#" onclick="card(${p.consensus_rank});return false"><b>${p.name}</b></a><br><span class="small">${p.position_rank} · ${p.height||''} ${p.weight||''} · mock avg ${p.avg_mock||'-'}</span></td><td><span class="badge ${needWeight(myTeam,p.position)>60?'need':''}">${p.position}</span></td><td>${p.school}</td><td>${p.projected_range||''}</td><td>${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</td></tr>`).join('');
+}
+window.draft=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);$('offers').innerHTML='';makePick(p,cur(),true);run(false)}
+window.card=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank),sr=p.sr||{};
+ let links=(sr.media_links||sr.links||[]).map(l=>typeof l=='string'?`<a href="${l}" target="_blank">${l}</a>`:`<a href="${l.url}" target="_blank">${l.label||l.title||l.url}</a>`).join('<br>');
+ $('card').innerHTML=`<h2>#${p.consensus_rank} ${p.name} · ${p.position_rank}</h2><p>${p.school} · ${p.class_year||''} · ${p.height||''} ${p.weight||''}<br>${p.draft_status||''} · Projected ${p.projected_range||''}</p>
+ ${sr.broadcast_hook?`<p><b>${sr.broadcast_hook}</b></p>`:''}${sr.production?`<p>${sr.production}</p>`:''}
+ ${sr.strengths?`<h3>Strengths</h3><ul>${sr.strengths.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+ ${sr.weaknesses?`<h3>Weaknesses</h3><ul>${sr.weaknesses.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+ ${sr.scheme_fit?`<p><b>Scheme fit:</b> ${sr.scheme_fit}</p>`:''}${links?`<p>${links}</p>`:''}
+ <button onclick="document.getElementById('card').close()">Close</button>`;$('card').showModal();
+}
+function renderLog(){$('log').innerHTML=state?state.log.slice().reverse().map(x=>`<div class="pick ${x.team==state.team?'mine':''}"><b>${x.pick}. ${x.team}</b> ${x.player.name} (${x.player.position}, ${x.player.school}) <span class="badge">${x.grade}</span></div>`).join(''):''}
+function renderHaul(){
+ if(!state||!state.haul.length){$('haul').textContent='No picks yet.';$('grade').textContent='';return}
+ $('grade').textContent='Class grade '+classGrade();
+ let next=state.picks.slice(state.idx).find(p=>p.team==state.team);
+ let odds='';
+ if(next){let top=avail().slice(0,5);odds=`<p class="small">Next pick ${next.o}. Availability watch: ${top.map(p=>`${p.name} ${Math.max(5,Math.min(95,Math.round(100-(next.o-p.consensus_rank)*4)))}%`).join(' · ')}</p>`}
+ $('haul').innerHTML=state.haul.map(x=>`<div class="pick"><b>R${x.round} #${x.pick}</b> ${x.player.name} (${x.player.position}) <span class="badge">${x.grade}</span><br><span class="small">Consensus #${x.player.consensus_rank}, value ${x.value>=0?'+':''}${x.value}, need weight ${x.need}</span></div>`).join('')+odds;
+}
+function share(){
+ let txt=`How Bout Wow Mock Draft: ${D.teams[state.team].name} class grade ${classGrade()}\n`+state.haul.map(x=>`R${x.round} #${x.pick} ${x.player.name} (${x.player.position}, ${x.player.school}) ${x.grade}`).join('\n')+`\nhttps://howboutwow.com/mock-draft/`;
+ navigator.clipboard.writeText(txt);alert('Results copied. Paste it anywhere.');
+}
+</script></body></html>
