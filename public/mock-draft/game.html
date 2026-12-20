@@ -380,7 +380,7 @@ html,body{overflow-x:hidden;max-width:100%}
  .wrap{height:auto;overflow:visible}
  .workspace{flex:none;height:calc(100dvh - var(--dc-workspace-offset,315px));min-height:520px}
 }
-</style></head><body>
+</style><style>/* Gavin Dec 20: hide inner panel scrollbars, panels still scroll by wheel/touch */.boardscroll,.bestscroll,#draftBoard,#offers,#haul,.rightrail,.scroll{scrollbar-width:none!important}.boardscroll::-webkit-scrollbar,.bestscroll::-webkit-scrollbar,#draftBoard::-webkit-scrollbar,#offers::-webkit-scrollbar,#haul::-webkit-scrollbar,.rightrail::-webkit-scrollbar,.scroll::-webkit-scrollbar{display:none!important;width:0;height:0}#offers{scrollbar-gutter:auto!important}</style></head><body>
 <div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
 <div class="wrap">
 <section class="toolbar" aria-label="Draft toolbar">
@@ -446,16 +446,16 @@ const TUNE={blendEds:0.55,scoutSwing:44,noiseSwing:30,blueChip:12,blueFall:6,aff
 const TEAM_HASH={};function teamHash(t){if(TEAM_HASH[t]!==undefined)return TEAM_HASH[t];let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return TEAM_HASH[t]=h>>>0}
 function scoutVar(team,rank){let h=(state.seed^Math.imul(teamHash(team),0x9E3779B1)^Math.imul(rank+1,0x85EBCA6B))>>>0;h^=h>>>16;h=Math.imul(h,0x7FEB352D)>>>0;h^=h>>>15;h=Math.imul(h,0x846CA68B)>>>0;h^=h>>>16;return (h>>>0)/4294967296-.5}
 function boardSlot(p){let eds=p.expected_draft_slot||p.consensus_rank;return TUNE.blendEds*eds+(1-TUNE.blendEds)*p.consensus_rank}
-function affinityBonus(team,pos,round){let a=D.teams[team].pos_affinity;if(!a||!a[pos]||round>TUNE.affinityRounds)return 0;return Math.min(9,a[pos].bonus||0)}
+function affinityBonus(team,pos,round){let a=D.teams[team].pos_affinity;if(!a||!a[pos]||round>TUNE.affinityRounds)return 0;return Math.min(5,a[pos].bonus||0)}
 function cpuPick(pick){
  let pool=avail().slice(0,45),t=D.teams[pick.team],chaos=+$('chaos').value/100,needBias=(+$('needW').value/100)*.7+(t.params.bpa_vs_need_bias/100)*.3;
  let posCount={};for(let k=0;k<state.log.length;k++){let x=state.log[k];if(x.team==pick.team)posCount[x.player.position]=(posCount[x.player.position]||0)+1}
  let scored=pool.map(p=>{
    let slot=boardSlot(p);
    let rankScore=Math.max(0,60-(slot-pick.o));
-   let need=needWeight(pick.team,p.position)/100*55*needBias;
-   let trench=['OT','IOL','EDGE','DT'].includes(p.position)?t.params.trench_priority/100*10:0;
-   let qb=p.position=='QB'?t.params.qb_urgency_2027/100*25:0;
+   let need=needWeight(pick.team,p.position)/100*22*needBias; // capped Dec 20: need is a bump (~11 slots max at default), not a reach engine
+   let trench=['OT','IOL','EDGE','DT'].includes(p.position)?t.params.trench_priority/100*5:0;
+   let qb=p.position=='QB'?t.params.qb_urgency_2027/100*15:0;
    // blue-chip pull: falling top-10 talent gets extra love, more from BPA-leaning teams
    let blue=0;if(p.consensus_rank<=10){let fall=Math.max(0,pick.o-slot);blue=(11-p.consensus_rank)/10*TUNE.blueChip*(1-.5*Math.min(1,needBias))*(1+Math.min(1,fall/TUNE.blueFall))}
    let aff=affinityBonus(pick.team,p.position,pick.r);
