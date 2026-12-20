@@ -1305,6 +1305,42 @@ var IrvinClips = {
 };
 IrvinClips.init();
 
+/* Coach Jimmy shout cue: original synthesized voice, not a clone.
+   Plays on the tell so ears learn dodge vs duck. Respects mute,
+   pause, and never talks over a real Irvin clip. */
+var CoachShout = {
+  els:{}, current:null,
+  init:function(){
+    var self=this;
+    ["dodge","duck"].forEach(function(n){
+      try{ var a=new Audio("coach-"+n+".mp3"); a.preload="auto"; a.volume=1; self.els[n]=a; a.load(); }catch(e){}
+    });
+    document.addEventListener("pointerdown",function(){self.prime();},true);
+    document.addEventListener("keydown",function(){self.prime();},true);
+  },
+  primed:false,
+  prime:function(){
+    if(this.primed) return; this.primed=true;
+    for(var n in this.els){ (function(el){ try{ el.muted=true; var p=el.play();
+      function d(){ if(el!==CoachShout.current){ try{el.pause();el.currentTime=0;}catch(e){} } el.muted=false; }
+      if(p&&p.then) p.then(d,function(){el.muted=false;}); else d();
+    }catch(e){ el.muted=false; } })(this.els[n]); }
+  },
+  stop:function(){
+    if(this.current){ try{this.current.pause();this.current.currentTime=0;}catch(e){} this.current=null; }
+  },
+  shout:function(type){
+    if(Sound.muted || (typeof G!=="undefined" && G.paused)) return;
+    if(typeof IrvinClips!=="undefined" && IrvinClips.busy()) return;
+    var el=this.els[type==="sweep"?"duck":"dodge"];
+    if(!el) return;
+    this.stop(); this.current=el;
+    try{ el.muted=false; el.currentTime=0; var p=el.play(); if(p&&p.catch)p.catch(function(){}); }catch(e){}
+  }
+};
+CoachShout.init();
+
+
 /* Synthesized ringside announcer for the lines that aren't Irvin
    clips, spoken by the device speech synth. Respects the SOUND
    toggle, stays quiet while a real clip is talking, and is
@@ -2637,6 +2673,7 @@ function startWindup(move, speedScale, opts){
   O.hitsLeft = opts.hitsLeft != null ? opts.hitsLeft : (move.hits || 1) - 1;
   if(G.showFirstHints && !G.hintMove) G.hintMove = move;
   Sound.tell(move.tellPose || O.def.tellPose);
+  CoachShout.shout(move.type);
   updateHud();
 }
 function startGuard(force){
@@ -3693,26 +3730,34 @@ function drawOpponent(t){
       ctx.fillText("!", headDX + 92, bangY);
     }
     // evade badge beside his head, on the punching side
-    var bx = side2 < 0 ? -134 : 134, by = -362;
+    var bx = side2 < 0 ? -152 : 152, by = -368;
     ctx.save();
     ctx.translate(bx, by);
+    var bScale = moveNow && !reducedMotion ? 1 + 0.07*Math.abs(strobe) : 1;
+    ctx.scale(bScale, bScale);
+    ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
     ctx.fillStyle = moveNow ? (strobe > 0 ? "#d7263d" : "#ffffff") :
       (st === "tell" ? "#f5b921" : "#e85d26");
-    roundRect(-70, -25, 140, 50, 25); ctx.fill();
-    ctx.strokeStyle = "#041e42"; ctx.lineWidth = 4; ctx.stroke();
-    ctx.fillStyle = moveNow && strobe <= 0 ? "#d7263d" : "#231600";
+    roundRect(-108, -44, 216, 88, 44); ctx.fill();
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.strokeStyle = "#041e42"; ctx.lineWidth = 7; ctx.stroke();
+    ctx.fillStyle = moveNow && strobe <= 0 ? "#d7263d" : (moveNow ? "#ffffff" : "#231600");
     if(st !== "tell" && !moveNow) ctx.fillStyle = "#ffffff";
-    ctx.font = "700 25px 'Barlow Condensed', sans-serif";
+    ctx.font = "40px 'Archivo Black', sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(O.move.type === "sweep" ? "▼ DUCK" : "◀▶ DODGE", 0, 1);
+    ctx.fillText(O.move.type === "sweep" ? "▼ DUCK" : "◀▶ DODGE", 0, moveNow ? -13 : 2);
+    if(moveNow){
+      ctx.font = "30px 'Archivo Black', sans-serif";
+      ctx.fillText("NOW!", 0, 24);
+    }
     // timing bar: drains to the strike; empty + strobing means move
     var remain = st === "tell" ? O.t + O.windTotal : O.t;
     var frac = clamp(remain / Math.max(O.cueTotal, 0.01), 0, 1);
     ctx.fillStyle = "rgba(4,30,66,0.85)";
-    roundRect(-56, 32, 112, 11, 5); ctx.fill();
+    roundRect(-88, 52, 176, 16, 8); ctx.fill();
     if(frac > 0){
       ctx.fillStyle = moveNow ? "#ff5d73" : "#ffd34d";
-      roundRect(-53, 34.5, 106*frac, 6, 3); ctx.fill();
+      roundRect(-84, 55.5, 168*frac, 9, 4); ctx.fill();
     }
     ctx.restore();
   }
@@ -5795,14 +5840,14 @@ var soundBtn = document.getElementById("soundBtn");
 function togglePause(){
   if(G.screen !== "fight") return;
   G.paused = !G.paused;
-  if(G.paused){ IrvinClips.stop(); showPause(); } else hideOverlay();
+  if(G.paused){ IrvinClips.stop(); CoachShout.stop(); showPause(); } else hideOverlay();
 }
 pauseBtn.addEventListener("click", function(){ Sound.ensure(); togglePause(); });
 soundBtn.addEventListener("click", function(){
   Sound.ensure();
   Sound.muted = !Sound.muted;
   if(Sound.muted){
-    IrvinClips.stop();
+    IrvinClips.stop(); CoachShout.stop();
     if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
   }
   soundBtn.textContent = Sound.muted ? "SOUND OFF" : "SOUND ON";
