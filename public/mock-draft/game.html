@@ -83,14 +83,9 @@ a{color:#8fc1ff}.offer{border:1px solid #c8a84b;border-radius:10px;padding:10px;
 
 /* War Room dashboard skin Dec 19 2026, per DraftCaster-Skin-Handoff.md */
 body{background:#e7ebeb;color:#10283e;font-family:Inter,system-ui,sans-serif}
-.topnav{background:#061525;color:#fff;display:flex;gap:22px;align-items:center;padding:9px 18px;font-weight:700;font-size:14px;flex-wrap:wrap}
-.topnav .brand{font-family:Oswald,Impact,sans-serif;letter-spacing:1px;font-size:18px}
-.topnav a{color:#dbe7f5;text-decoration:none}.topnav a.active{color:#d3b56b;border-bottom:3px solid #d3b56b;padding-bottom:3px}
-.topnav .spacer{flex:1}
-.masthead{position:relative;background:#071c31;border-bottom:3px solid #d3b56b;line-height:0}
-.betabadge{position:absolute;left:calc(50% + 150px);top:14px;color:#ff1f2d;font-family:Oswald,Impact,sans-serif;font-weight:900;font-size:22px;letter-spacing:1.5px;line-height:1;text-shadow:0 1px 3px #000;white-space:nowrap;z-index:2}
-@media(max-width:760px){.betabadge{left:auto;right:10px;top:8px;font-size:15px}}
-.masthead img{width:100%;height:112px;object-fit:cover;object-position:center 42%}
+.masthead{position:relative;background:#071324;border-bottom:3px solid #d3b56b;line-height:0;padding:8px 16px 10px;text-align:center}
+.betabadge{position:absolute;right:14px;top:10px;color:#ff1f2d;font-family:Oswald,Impact,sans-serif;font-weight:900;font-size:16px;letter-spacing:1.5px;line-height:1;text-shadow:0 1px 3px #000;white-space:nowrap;z-index:2}
+.masthead img{display:block;width:auto;max-width:100%;max-height:108px;height:auto;margin:0 auto;object-fit:contain;object-position:center;background:#071324}
 .wrap{max-width:1600px;padding:10px 14px}
 .toolbar{background:#f7f5ef;border:1px solid #dbe1e3;border-radius:10px;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 8px #10283e14}
 .toolbar button{background:#fffefa;color:#10283e;border:1px solid #dbe1e3;border-radius:8px;padding:8px 12px;font-weight:700}
@@ -138,15 +133,14 @@ body{background:#e7ebeb;color:#10283e;font-family:Inter,system-ui,sans-serif}
 .remaining{display:flex;gap:6px;flex-wrap:wrap}.remaining span{border:1px solid #dbe1e3;border-radius:8px;padding:5px 10px;font-weight:800;background:#f7f5ef}
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #d3b56b;outline-offset:1px}
 @media(min-width:1151px){
- body{overflow:hidden}.wrap{height:calc(100dvh - 150px);display:flex;flex-direction:column}
+ body{overflow:hidden}.wrap{height:calc(100dvh - 132px);display:flex;flex-direction:column}
  .workspace{flex:1;min-height:0}
  .draftboard,.bestpanel{display:flex;flex-direction:column;min-height:0}
  .boardscroll,.bestscroll{flex:1;min-height:0;max-height:none}
  .rightrail{min-height:0;overflow:auto}
- .masthead img{height:104px}
 }
 @media(max-width:1150px){.workspace{grid-template-columns:38% 62%}.rightrail{grid-column:1/-1;flex-direction:row}.rightrail .panel{flex:1}}
-@media(max-width:760px){.workspace{grid-template-columns:1fr}.rightrail{flex-direction:column}.masthead img{height:78px}.topnav{gap:12px;font-size:12px}.clockstrip .clock{font-size:17px}}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.rightrail{flex-direction:column}.clockstrip .clock{font-size:17px}}
 
 /* Exact War Room skin values */
 .workspace{grid-template-columns:minmax(285px,.86fr) minmax(480px,1.38fr) minmax(235px,.72fr);gap:13px}
@@ -200,8 +194,6 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 /* Mobile load/layout fix Dec 20 2026 */
 html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img{max-width:100%}
 @media(max-width:760px){
- .topnav{flex-wrap:nowrap;overflow-x:auto;gap:14px;padding:8px 10px;scrollbar-width:none}.topnav::-webkit-scrollbar{display:none}.topnav a,.topnav span{white-space:nowrap}.topnav .spacer{display:none}
- .masthead img{height:64px}.betabadge{font-size:13px;top:6px;right:8px}
  .wrap{padding:8px;width:100%}
  .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:6px}.toolbar button{min-height:42px;padding:8px 6px;font-size:13px}.toolbar .seg{grid-column:span 2}.toolbar .seg button{flex:1}.toolbar label{grid-column:span 2}
  #start{grid-column:span 2;font-size:16px}
@@ -247,10 +239,9 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img{max-width:100%}
 html,body{overflow-x:hidden;max-width:100%}
 @media(max-width:900px){
  html,body{overflow-x:hidden}
- .topnav{max-width:100%}
- .masthead{background:#071324;line-height:0}
- .masthead img{width:100%;height:auto;max-width:100%;object-fit:contain;object-position:center;background:#071324}
- .betabadge{position:static;display:block;padding:6px 10px 8px;text-align:right;font-size:12px;letter-spacing:1px;line-height:1;background:#071324}
+ .masthead{background:#071324;padding:8px 10px 10px;line-height:0}
+ .masthead img{width:100%;max-width:460px;max-height:none;height:auto;margin:0 auto;object-fit:contain;display:block;background:#071324}
+ .betabadge{position:static;display:block;padding:0 0 8px;text-align:center;font-size:12px;letter-spacing:1px;line-height:1;background:transparent;text-shadow:none}
  .wrap{padding:8px 10px;width:100%;max-width:100%}
  .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#071c31;border:1px solid #183b56;border-radius:10px;padding:8px}
  .toolbar button{min-height:40px;padding:7px 8px;font-size:12px;border-radius:999px;background:#102b46;color:#eef4ff;border:1px solid #2b4d6d;font-weight:800}
@@ -284,8 +275,7 @@ html,body{overflow-x:hidden;max-width:100%}
  .bestcard .name{font-size:16px}
 }
 </style></head><body>
-<nav class="topnav"><span class="brand">HOWBOUTWOW.COM</span><a class="active" href="/draftcaster/">DraftCaster</a><a href="/arcade/">Tools</a><a href="#bestPanel">Rankings</a><a href="#bestPanel">Prospects</a><a href="#takenPanel">Teams</a><a href="#" onclick="document.getElementById('tradeRoomBtn').click();return false">Trades</a><a href="/arcade/">Resources</a><span class="spacer"></span><a href="/arcade/">Arcade</a><span>My Account</span></nav>
-<div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-masthead.jpg" width="1586" height="193" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
+<div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
 <div class="wrap">
 <section class="toolbar" aria-label="Draft toolbar">
 <button type="button" id="settingsBtn">Draft settings (open)</button>
