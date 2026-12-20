@@ -329,6 +329,49 @@ html,body{overflow-x:hidden;max-width:100%}
 .clockstrip #tradeDownBtn{flex:0 0 auto;width:auto;min-height:46px;margin:0;padding:8px 14px;font-weight:900;border-radius:10px;white-space:nowrap}
 @media(max-width:900px){.clockstrip #pause,.clockstrip #restartBtn{min-width:150px;font-size:15px;padding:8px 10px}.clockstrip #tradeDownBtn{padding:8px 10px}}
 @media(max-width:760px){.clockstrip{flex-wrap:wrap}.clockstrip #intel{order:-1;flex:1 1 100%;white-space:normal}.clockstrip #pause,.clockstrip #restartBtn{flex:1 1 0;min-width:0;width:auto;min-height:50px;font-size:15px}.clockstrip #tradeDownBtn{flex:1 1 100%;width:auto;min-height:42px}}
+
+/* Living Weekly Board + Recap Export Dec 20 2026 */
+.weeklypulse{padding:5px 12px;background:#071c31;color:#dbe7f5;font-size:11px;line-height:1.35;border-bottom:1px solid #183b56;white-space:normal}
+.weeklypulse b{color:#e8c766}
+.stockpill{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:99px;font-size:10px;font-weight:900;letter-spacing:.02em;vertical-align:middle;line-height:1.45;white-space:nowrap}
+.stockpill.riser{background:#166534;color:#fff}
+.stockpill.faller{background:#991b1b;color:#fff}
+.stockpill.watch{background:#b45309;color:#fff}
+.poschips button.movers{flex:0 0 auto!important;min-width:62px;padding:4px 8px;white-space:nowrap;border-color:#d3b56b;color:#8a6d1f;font-weight:900}
+.poschips button.movers.sel{background:#8a6d1f;color:#fff;border-color:#8a6d1f}
+.buzzbox{margin:10px 0;padding:10px 12px;border:1px solid #c8a84b;border-radius:10px;background:#102a4a}
+.buzzbox h3{margin:0 0 6px;font-size:13px;color:#e8c766;letter-spacing:.06em;text-transform:uppercase}
+.buzzbox p{margin:4px 0;line-height:1.4}
+.draftcomplete{align-items:stretch;flex-direction:column;gap:10px}
+.draftcomplete .dcmain{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;width:100%}
+.draftcomplete .dcgrade{display:flex;gap:10px;align-items:center}
+.draftcomplete .dcgrade .lbl{font-size:11px;letter-spacing:.08em;color:#e8c766;font-weight:900}
+.draftcomplete .dcgrade .big{font-size:34px;font-weight:900;background:#d3b56b;color:#071c31;border-radius:8px;padding:2px 14px;min-width:52px;text-align:center;line-height:1.2}
+.howardbox{width:100%;background:#0a2138;border:1px solid #d3b56b;border-radius:10px;padding:10px 12px}
+.howardbox .lbl{font-size:11px;letter-spacing:.08em;color:#e8c766;font-weight:900}
+.howardbox p{margin:4px 0 0;color:#fff;font-weight:700;line-height:1.4}
+.dcactions{display:flex;gap:10px;flex-wrap:wrap;width:100%}
+.dcactions button{font-size:15px;padding:10px 16px;letter-spacing:.02em;text-transform:none;min-height:44px;border-width:2px}
+.dcactions button.restartkeep{font-size:20px;padding:12px 28px;text-transform:uppercase;letter-spacing:1px}
+#recapModal{max-width:980px;width:94%;padding:14px;background:#0b213d;color:#fff;margin:12px auto}
+#recapModal h2{margin:0 0 10px;color:#e8c766}
+#recapModal canvas{width:100%;height:auto;display:block;border:1px solid #c8a84b;border-radius:8px;background:#061527}
+#recapModal .recapbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:760px){
+ .weeklypulse{white-space:normal;padding:7px 10px}
+ .poschips button.movers{min-width:68px;min-height:34px}
+ .bestcard .name{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0}
+ .bestcard .stockpill{margin-left:6px}
+ .dcactions button,.dcactions button.restartkeep{width:100%;font-size:16px;padding:12px 16px}
+ .draftcomplete .dcgrade .big{font-size:30px}
+}
+@media(min-width:901px){
+ .weeklypulse{padding:4px 10px;flex:none}
+ .bestpanel .weeklypulse{flex:none}
+ .draftcomplete{padding:10px 14px}
+ .draftcomplete h2{font-size:22px}
+ .dcactions button.restartkeep{font-size:18px;padding:10px 22px}
+}
 </style></head><body>
 <div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
 <div class="wrap">
@@ -339,7 +382,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <span class="small" style="color:#536578">Speed</span><span class="seg" id="speedSeg"><button type="button" data-speed="900">Slow</button><button type="button" data-speed="350" class="sel">Normal</button><button type="button" data-speed="60">Fast</button></span>
 <button class="primary" id="start" disabled>Loading DraftCaster...</button>
 <button type="button" id="jump" disabled>Jump to my pick</button>
-<button type="button" id="share" disabled>Copy Results</button>
+<button type="button" id="share" disabled>Share / Recap</button>
 <button type="button" id="tradeRoomBtn">Trade Room</button>
 <button type="button" id="soundBtn">Sound: On</button>
 </section>
@@ -350,28 +393,31 @@ html,body{overflow-x:hidden;max-width:100%}
 <label>Need vs BPA <span id="needVal">50</span><input id="needW" type="range" min="0" max="100" value="50"></label>
 <label>Chaos <span id="chaosVal">45</span><input id="chaos" type="range" min="0" max="100" value="45"></label>
 <label>Trade chart<select id="chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
-</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="primary" id="startSettings" disabled style="font-size:18px;padding:12px 22px">Start Draft</button><span class="small" style="color:#536578">Pick your team, rounds and speed, then hit Start Draft.</span></div><p class="small" style="color:#536578">2027 consensus board: 300 prospects. GM tendencies, real trade charts, historical comps. Updated Dec 19, 2026.</p></section>
+</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="primary" id="startSettings" disabled style="font-size:18px;padding:12px 22px">Start Draft</button><span class="small" style="color:#536578">Pick your team, rounds and speed, then hit Start Draft.</span></div><p class="small" style="color:#536578">2027 consensus board: 300 prospects. GM tendencies, real trade charts, historical comps. Updated Dec 20, 2026.</p></section>
 <section class="clockstrip" aria-label="Team needs and draft controls"><div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><div id="cpuTradeNote" class="small" hidden></div><button type="button" id="pause" disabled aria-pressed="false" aria-label="Pause draft">❚❚ PAUSE DRAFT</button><button type="button" id="restartBtn" aria-label="Restart draft">↻ RESTART DRAFT</button><button type="button" id="tradeDownBtn" style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
-<section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div><h2>DRAFT COMPLETE</h2><p>Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><button type="button" id="restartDraftBtn">Restart Draft</button></section>
+<section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div class="dcmain"><div><h2>DRAFT COMPLETE</h2><p id="dcSummary">Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><div class="dcgrade"><div><div class="lbl">CLASS GRADE</div><div class="big" id="dcGrade">-</div></div></div></div><div class="howardbox" id="howardBox"><div class="lbl">HOWARD'S VERDICT</div><p id="howardVerdictText">Howard files the call as soon as the last pick is in.</p></div><div class="dcactions"><button type="button" id="viewRecapBtn">View &amp; Download Recap Card (PNG)</button><button type="button" id="copyRecapBtn">Copy Text Recap</button><button type="button" class="restartkeep" id="restartDraftBtn">Restart Draft</button></div></section>
 <nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
 <div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="roundtabs" id="roundTabs" aria-label="Draft results by round"><button type="button" data-round="live" class="sel">Live</button><button type="button" data-round="1">R1</button><button type="button" data-round="2">R2</button><button type="button" data-round="3">R3</button><button type="button" data-round="4">R4</button><button type="button" data-round="5">R5</button><button type="button" data-round="6">R6</button><button type="button" data-round="7">R7</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside><section class="panel bestpanel" id="bestPanel"><h2>BEST AVAILABLE</h2>
+<div class="weeklypulse" id="weeklyPulse">Loading weekly stock...</div>
 <div class="controls"><label>Search<input id="q" placeholder="Search prospects"></label><label>Position<select id="pos"><option value="">All</option></select></label></div><div class="poschips" id="posChips"></div>
 <div class="scroll bestscroll"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Draft Range</th><th>Need</th><th></th></tr></thead><tbody id="board"></tbody></table><div class="bestcards" id="boardCards"></div></div></section><div class="rightrail"><section class="panel haulpanel"><h2>YOUR HAUL</h2><div class="gradecard"><div><div class="small">DRAFT GRADE</div><div class="big" id="gradeBig">-</div></div><div id="grade" class="gold"></div></div><div class="haulmeta"><div class="small" style="margin:4px 0">REMAINING PICKS</div><div class="remaining" id="remaining"></div><div id="haul" class="stripscroll">No picks yet.</div></div></section>
 <section class="panel tradepanel" id="tradeDesk"><h2>TRADE DESK</h2><div id="offers" aria-live="polite"><p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p></div></section></div></div>
 <p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: How Bout Wow consensus board, team needs, GM tendencies, trade pricing in ADABoyGD/howboutwow-sim-machine.</p>
 </div>
 <dialog id="card"></dialog>
+<dialog id="recapModal" aria-label="Draft recap card"><h2>Draft Recap Card</h2><canvas id="recapCanvas" width="1200" height="675"></canvas><div class="recapbtns"><button type="button" id="downloadRecapPng">Download PNG</button><button type="button" class="ghost" id="closeRecapModal">Close</button></div></dialog>
 <script>
 let D,state=null,timer=null,audioCtx=null,soundOn=localStorage.getItem('draftcasterSound')!='off',lastLitPick=null,lastClockChimePick=null,boardRound='live',boardFollow=true,clockArrivedPick=null,clockTimer=null,litTimer=null,boardAutoScrollUntil=0,boardPaintKey='';
 const $=id=>document.getElementById(id);
-fetch('data.json?v=20261220d',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}).then(d=>{D=d;init()}).catch(e=>{console.error(e);let s=$('status');if(s)s.textContent='DraftCaster data failed to load. Hard refresh the page and try again.';let b=$('start');if(b)b.textContent='Data failed to load';});
+fetch('data.json?v=20261220e',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}).then(d=>{D=d;init()}).catch(e=>{console.error(e);let s=$('status');if(s)s.textContent='DraftCaster data failed to load. Hard refresh the page and try again.';let b=$('start');if(b)b.textContent='Data failed to load';});
 function init(){
  let curTeam=$('team').value||'DAL';$('team').innerHTML=Object.entries(D.teams).sort((x,y)=>x[1].name.localeCompare(y[1].name)).map(([a,t])=>`<option value="${a}" ${a==curTeam?'selected':''}>${t.name}</option>`).join('');
  [...new Set(D.prospects.map(p=>p.position))].sort().forEach(p=>$('pos').innerHTML+=`<option>${p}</option>`);
  ['q','pos'].forEach(id=>$(id).oninput=renderBoard);
  $('needW').oninput=e=>$('needVal').textContent=e.target.value;$('chaos').oninput=e=>$('chaosVal').textContent=e.target.value;
  let sb=$('start');sb.disabled=false;sb.textContent='Start Draft';sb.onclick=start;let ss=$('startSettings');if(ss){ss.disabled=false;ss.onclick=start}$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);$('proposeBtn').onclick=proposeTradeUp;$('share').onclick=share;
- renderBoard();intel();renderDraftBoard();updateSoundBtn();$('tradeRoomBtn').onclick=()=>showRoom('trade');$('soundBtn').onclick=toggleSound;
+ renderWeeklyPulse();renderBoard();intel();renderDraftBoard();updateSoundBtn();$('tradeRoomBtn').onclick=()=>showRoom('trade');$('soundBtn').onclick=toggleSound;
+ bindRecapUi();
 }
 function showRoom(name){let panel=$('v2');if(!panel)return;let opening=panel.classList.contains('roomhidden')||panel.dataset.room!=name;panel.classList.toggle('roomhidden',!opening);panel.dataset.room=opening?name:'';$('tradeRoomBtn').classList.toggle('roomactive',opening&&name=='trade');panel.querySelectorAll('[data-room]').forEach(el=>el.classList.toggle('roomhidden',opening&&el.dataset.room!=name&&el.dataset.room!='always'));if(opening)panel.scrollIntoView({behavior:'smooth',block:'start'})}
 function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<span class="needslabel">Needs:</span> ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}`}
@@ -477,9 +523,116 @@ function proposeTradeUp(){
    alert(`Accepted. ${gm.name} (${gm.gm}) takes ${nextUser.o}${sweet?' + '+sweet.o:''} for ${target.o}. Chart ratio ${ratio.toFixed(2)}.`);renderAll();run(false);
  }else alert(`Rejected. ${gm.gm} wants more. Your package is ${(ratio*100).toFixed(0)}% of chart value for pick ${target.o}. Historical comp: ${compFor(target.o)?.on_screen_line||''}`);
 }
-function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}renderAll()}
-function restartDraft(){clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings (open)';$('status').textContent='Pick your team. Cowboys default. Jerry is waiting.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';$('offers').innerHTML='<p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p>';$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st)st.focus({preventScroll:true})}
+function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;window.__movers=false;document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',!x.dataset.movers&&x.dataset.pos==($('pos').value||'')));paintDraftComplete();let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}renderAll()}
+function restartDraft(){clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();let recap=$('recapModal');if(recap&&recap.open)recap.close();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings (open)';$('status').textContent='Pick your team. Cowboys default. Jerry is waiting.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';$('offers').innerHTML='<p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p>';$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st)st.focus({preventScroll:true})}
 function classGrade(){if(!state?.grades.length)return'';let a=state.grades.reduce((x,y)=>x+y,0)/state.grades.length;return a>=85?'A':a>=70?'B':a>=55?'C':a>=40?'D':'F'}
+function escHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function stockPill(p){if(!p||!p.stock_tag)return'';let tag=p.stock_tag,d=Number(p.stock_delta)||0;if(tag=='Riser')return `<span class="stockpill riser">${d?`▲ +${d}`:'▲ RISER'}</span>`;if(tag=='Faller')return `<span class="stockpill faller">${d?`▼ ${d}`:'▼ FALLER'}</span>`;return `<span class="stockpill watch">WATCH</span>`}
+function renderWeeklyPulse(){let el=$('weeklyPulse');if(!el||!D||!D.board_meta)return;let m=D.board_meta,risers=(m.top_risers||[]).map(x=>x.name).join(', '),fallers=(m.top_fallers||[]).map(x=>x.name).slice(0,2).join(', ');el.innerHTML=`Updated ${escHtml(m.updated_label||'Dec 20, 2026')} · Risers: ${escHtml(risers)} · Fallers: ${escHtml(fallers)}`;el.title=el.textContent}
+function topNeeds(team){return (D.teams[team].needs||[]).slice().sort((a,b)=>(b.weight??b.w??0)-(a.weight??a.w??0)).slice(0,3)}
+function userTradeMoves(st){if(!st)return {gained:[],lost:[],moved:false};let rounds=st.picks.reduce((m,p)=>Math.max(m,p.r),0),orig=D.picks.filter(p=>p.r<=rounds),gained=[],lost=[];for(let p of st.picks){let o=orig.find(x=>x.o===p.o);if(!o)continue;if(p.team===st.team&&o.team!==st.team)gained.push(p.o);if(p.team!==st.team&&o.team===st.team)lost.push(p.o)}return {gained,lost,moved:!!(gained.length||lost.length)}}
+function howardVerdict(st){
+ st=st||state;
+ if(!st||!st.haul||!st.haul.length)return 'Howard needs a finished class on the board before he files a verdict. Make the picks, then come back for the call.';
+ let team=D.teams[st.team],name=team.name,grade=classGrade()||'-';
+ let ranked=[...st.haul].sort((a,b)=>b.value-a.value),steal=ranked[0],reach=ranked[ranked.length-1];
+ let stealSlot=steal.player.expected_draft_slot||steal.player.consensus_rank,reachSlot=reach.player.expected_draft_slot||reach.player.consensus_rank;
+ let needs=topNeeds(st.team),got=new Set(st.haul.map(x=>x.player.position));
+ let hit=needs.filter(n=>got.has(n.pos)).map(n=>n.pos),miss=needs.filter(n=>!got.has(n.pos)).map(n=>n.pos);
+ let counts={};st.haul.forEach(x=>counts[x.player.position]=(counts[x.player.position]||0)+1);
+ let topPos=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0],trades=userTradeMoves(st);
+ let s1=steal.value>0?`Howard's verdict on the ${name}: this is a ${grade} class, and the steal is ${steal.player.name} at No. ${steal.pick}, a ${steal.player.position} with expected slot ${stealSlot} on the consensus board.`:`Howard's verdict on the ${name}: this is a ${grade} class, led by ${steal.player.name} at No. ${steal.pick}, the best value on a board that did not hand them a clear steal.`;
+ let bits=[];
+ if(hit.length)bits.push(`they addressed ${hit.join(', ')} among the top three needs`);
+ if(miss.length)bits.push(`${miss.join(' and ')} remain open`);
+ if(reach.value<=-8&&reach!==steal)bits.push(`the reach is ${reach.player.name} at No. ${reach.pick}, ${Math.abs(reach.value)} spots ahead of expected slot ${reachSlot}`);
+ else if(st.haul.length>1)bits.push('no pick jumped far enough ahead of its expected slot to count as a reach');
+ if(topPos&&topPos[1]>=3)bits.push(`the class is heavy at ${topPos[0]} with ${topPos[1]} picks`);
+ else if(st.haul.length>=3)bits.push(`the class is spread across ${Object.keys(counts).length} positions`);
+ if(trades.moved)bits.push(`they traded, adding ${trades.gained.length?'pick'+(trades.gained.length===1?' ':'s ')+trades.gained.join(', '):'no new picks'} and sending ${trades.lost.join(', ')||'none'}`);
+ let s2=bits.length?(bits[0].charAt(0).toUpperCase()+bits[0].slice(1)+(bits.length>1?', and '+bits.slice(1).join(', and '):'')+'.'):`${name} left the board with ${st.haul.length} pick${st.haul.length===1?'':'s'} and a ${grade} grade.`;
+ return (s1+' '+s2).replace(/\u2014/g,', ');
+}
+function recapText(){
+ if(!state||!state.haul.length)return '';
+ let team=D.teams[state.team].name,lines=[`${team} 2027 DraftCaster Recap`,`Class Grade: ${classGrade()}`,`Howard's Verdict: ${howardVerdict(state)}`,''];
+ let rounds=[...new Set(state.haul.map(x=>x.round))];
+ rounds.forEach(r=>{lines.push('Round '+r);state.haul.filter(x=>x.round===r).forEach(x=>lines.push(`#${x.pick} ${x.player.name} (${x.player.position}, ${x.player.school}) ${x.grade}`))});
+ lines.push('','howboutwow.com/draftcaster');
+ return lines.join('\n');
+}
+function recapFileName(){return `draftcaster-${(state?.team||$('team').value||'team').toLowerCase()}-2027-recap.png`}
+function paintDraftComplete(){
+ if(!state)return;
+ let g=$('dcGrade');if(g)g.textContent=classGrade()||'-';
+ let s=$('dcSummary');if(s)s.textContent=`${D.teams[state.team].name} class is in. Grade ${classGrade()||'-'}.`;
+ let v=$('howardVerdictText');if(v)v.textContent=howardVerdict(state);
+}
+function wrapCanvasText(ctx,text,x,y,maxW,lineH,maxLines){
+ let words=String(text||'').split(/\s+/),line='',lines=[];
+ for(let w of words){let test=line?line+' '+w:w;if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w}else line=test}
+ if(line)lines.push(line);
+ if(lines.length>maxLines){lines=lines.slice(0,maxLines);let last=lines[maxLines-1];while(last.length&&ctx.measureText(last+'...').width>maxW)last=last.slice(0,-1);lines[maxLines-1]=last+'...'}
+ lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineH));
+ return lines.length;
+}
+function gradeColor(g){return g=='A'?'#22c55e':g=='B'?'#d3b56b':g=='C'?'#f59e0b':g=='D'?'#fb923c':'#ef4444'}
+function drawCard(w,h,name,targetCanvas){
+ let c=targetCanvas||document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');
+ let grd=x.createLinearGradient(0,0,w,h);grd.addColorStop(0,'#04101f');grd.addColorStop(.55,'#0a2344');grd.addColorStop(1,'#061527');
+ x.fillStyle=grd;x.fillRect(0,0,w,h);
+ x.strokeStyle='#d3b56b';x.lineWidth=Math.max(6,w*.008);x.strokeRect(x.lineWidth/2,x.lineWidth/2,w-x.lineWidth,h-x.lineWidth);
+ x.fillStyle='#d3b56b';x.fillRect(0,0,w,h*.09);
+ x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.028)}px Arial`;x.fillText('DRAFTCASTER · 2027 NFL DRAFT RECAP',w*.04,h*.058);
+ let team=state?D.teams[state.team].name:D.teams[document.getElementById('team').value].name;
+ let grade=classGrade()||'-';
+ x.fillStyle='#fff';x.font=`800 ${Math.round(w*.032)}px Arial`;x.fillText(team,w*.04,h*.16);
+ let badgeW=w*.09,badgeH=h*.11,bx=w-w*.04-badgeW,by=h*.105;
+ x.fillStyle=gradeColor(grade);x.fillRect(bx,by,badgeW,badgeH);
+ x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.045)}px Arial`;x.textAlign='center';x.fillText(grade,bx+badgeW/2,by+badgeH*.72);x.textAlign='left';
+ x.fillStyle='#0a2138';x.fillRect(w*.04,h*.20,w*.92,h*.20);
+ x.strokeStyle='#d3b56b';x.lineWidth=2;x.strokeRect(w*.04,h*.20,w*.92,h*.20);
+ x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.016)}px Arial`;x.fillText("HOWARD'S VERDICT",w*.055,h*.235);
+ x.fillStyle='#fff';x.font=`600 ${Math.round(w*.0165)}px Arial`;
+ wrapCanvasText(x,state&&state.haul.length?howardVerdict(state):'Start a draft, make picks, then download your recap.',w*.055,h*.265,w*.89,h*.038,4);
+ let haul=state?.haul||[],show=haul.slice(0,10),extra=Math.max(0,haul.length-10);
+ x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.015)}px Arial`;x.fillText('PICK BY PICK',w*.04,h*.44);
+ let colW=w*.45,rowH=h*.085,top=h*.47;
+ show.forEach((p,i)=>{
+  let col=i<5?0:1,row=i%5,px=w*.04+col*(colW+w*.02),py=top+row*rowH;
+  x.fillStyle=i%2?'#0d273f':'#102b46';x.fillRect(px,py,colW,rowH-6);
+  x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.016)}px Arial`;x.fillText('#'+p.pick,px+10,py+rowH*.42);
+  x.fillStyle='#fff';x.font=`800 ${Math.round(w*.016)}px Arial`;
+  let label=p.player.name;if(x.measureText(label).width>colW*.58){while(label.length&&x.measureText(label+'...').width>colW*.58)label=label.slice(0,-1);label+='...'}
+  x.fillText(label,px+58,py+rowH*.40);
+  x.fillStyle='#bcd0ea';x.font=`600 ${Math.round(w*.013)}px Arial`;x.fillText(`${p.player.position} · ${p.player.school}`,px+58,py+rowH*.68);
+  x.fillStyle=gradeColor(p.grade);x.fillRect(px+colW-36,py+10,26,22);
+  x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.014)}px Arial`;x.textAlign='center';x.fillText(p.grade,px+colW-23,py+26);x.textAlign='left';
+ });
+ if(!show.length){x.fillStyle='#bcd0ea';x.font=`600 ${Math.round(w*.018)}px Arial`;x.fillText('No picks yet.',w*.04,h*.52)}
+ if(extra){x.fillStyle='#e8c766';x.font=`800 ${Math.round(w*.016)}px Arial`;x.fillText(`+${extra} more picks`,w*.04,h*.90)}
+ x.fillStyle='#e8c766';x.font=`700 ${Math.round(w*.014)}px Arial`;x.fillText('howboutwow.com/draftcaster · Consensus 300-Player Big Board · Updated Dec 20, 2026',w*.04,h*.955);
+ if(name){let a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');a.click()}
+ return c;
+}
+function openRecapModal(){
+ if(!state||!state.haul.length){alert('Finish a draft to open the recap card.');return}
+ paintDraftComplete();
+ let canvas=$('recapCanvas');drawCard(1200,675,null,canvas);
+ let dlg=$('recapModal');if(dlg.open)dlg.close();dlg.showModal();
+}
+async function copyTextRecap(btn){
+ if(!state||!state.haul.length){alert('Finish a draft to copy the recap.');return}
+ let txt=recapText();
+ try{await navigator.clipboard.writeText(txt)}catch(e){let ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
+ let b=btn||$('copyRecapBtn');if(b){let old=b.textContent;b.textContent='Copied!';setTimeout(()=>{b.textContent=old},1600)}
+}
+function bindRecapUi(){
+ let view=$('viewRecapBtn');if(view)view.onclick=openRecapModal;
+ let copy=$('copyRecapBtn');if(copy)copy.onclick=()=>copyTextRecap(copy);
+ let dl=$('downloadRecapPng');if(dl)dl.onclick=()=>{let canvas=$('recapCanvas');drawCard(1200,675,null,canvas);let a=document.createElement('a');a.download=recapFileName();a.href=canvas.toDataURL('image/png');a.click()};
+ let close=$('closeRecapModal');if(close)close.onclick=()=>$('recapModal').close();
+}
 
 function syncRoundTabs(){document.querySelectorAll('[data-round]').forEach(b=>b.classList.toggle('sel',String(boardRound)==b.dataset.round))}
 function boardRowOffset(el,row){return row.getBoundingClientRect().top-el.getBoundingClientRect().top+el.scrollTop}
@@ -612,18 +765,21 @@ function playClockSound(pickNo){if(!soundOn)return;if(pickNo!=null&&lastClockChi
  });}
 function roleLabel(p){return p.role_detail||({QB:'pocket passer QB',RB:'early-down RB',WR:'outside WR',TE:'move TE',OT:'tackle',IOL:'guard',EDGE:'speed/bend rusher',DT:'interior DT',LB:'off-ball LB',CB:'outside CB',S:'split-field safety'})[p.position]||p.position}
 function renderBoard(){
- let list=(state?avail():D.prospects).filter(p=>(!$('pos').value||p.position==$('pos').value)&&(! $('q').value||(p.name+' '+p.school).toLowerCase().includes($('q').value.toLowerCase()))).slice(0,innerWidth<=760?35:80);
+ let moversOn=!!window.__movers;
+ let list=(state?avail():D.prospects).filter(p=>(!moversOn||p.stock_tag)&&(!$('pos').value||p.position==$('pos').value)&&(! $('q').value||(p.name+' '+p.school).toLowerCase().includes($('q').value.toLowerCase())));
+ if(!moversOn)list=list.slice(0,innerWidth<=760?35:80);
  let myTeam=$('team').value;
- $('board').innerHTML=list.map(p=>`<tr><td>${p.consensus_rank}</td><td><a href="#" onclick="card(${p.consensus_rank});return false"><b>${p.name}</b></a><br><span class="small">${p.position_rank} · ${p.height||''} ${p.weight||''} · ${roleLabel(p)}</span></td><td><span class="badge ${needWeight(myTeam,p.position)>60?'need':''}">${p.position}</span></td><td>${p.school}</td><td>${p.projected_range||''}</td><td><span class="badge ${needWeight(myTeam,p.position)>75?'crit':''}">${needWeight(myTeam,p.position)||'-'}</span></td><td><button class="queuebtn ${window.__queue?.has(p.consensus_rank)?'on':''}" title="Queue" onclick="toggleQueue(${p.consensus_rank})">+</button> ${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</td></tr>`).join('');
- let cards=document.getElementById('boardCards');if(cards)cards.innerHTML=list.map(p=>{let nw=needWeight(myTeam,p.position);return `<article class="bestcard"><div class="rank">${p.consensus_rank}</div><div class="main"><a class="name" href="#" onclick="card(${p.consensus_rank});return false">${p.name}</a><span class="meta">${p.position} \u00b7 ${p.school} \u00b7 ${p.projected_range||''}</span><span class="meta">${p.position_rank} \u00b7 ${p.height||''} ${p.weight||''} \u00b7 ${roleLabel(p)}</span><span class="meta needline">Need <span class="badge ${nw>75?'crit':nw>60?'need':''}">${nw||'-'}</span></span></div><div class="actions"><button class="queuebtn ${window.__queue?.has(p.consensus_rank)?'on':''}" title="Queue" onclick="toggleQueue(${p.consensus_rank})">+ Queue</button>${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</div></article>`}).join('');
+ $('board').innerHTML=list.map(p=>`<tr><td>${p.consensus_rank}</td><td><a href="#" onclick="card(${p.consensus_rank});return false"><b>${p.name}</b></a>${stockPill(p)}<br><span class="small">${p.position_rank} · ${p.height||''} ${p.weight||''} · ${roleLabel(p)}</span></td><td><span class="badge ${needWeight(myTeam,p.position)>60?'need':''}">${p.position}</span></td><td>${p.school}</td><td>${p.projected_range||''}</td><td><span class="badge ${needWeight(myTeam,p.position)>75?'crit':''}">${needWeight(myTeam,p.position)||'-'}</span></td><td><button class="queuebtn ${window.__queue?.has(p.consensus_rank)?'on':''}" title="Queue" onclick="toggleQueue(${p.consensus_rank})">+</button> ${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</td></tr>`).join('')||`<tr><td colspan="7" class="small">No matching prospects on this filter.</td></tr>`;
+ let cards=document.getElementById('boardCards');if(cards)cards.innerHTML=list.map(p=>{let nw=needWeight(myTeam,p.position);return `<article class="bestcard"><div class="rank">${p.consensus_rank}</div><div class="main"><a class="name" href="#" onclick="card(${p.consensus_rank});return false">${p.name}${stockPill(p)}</a><span class="meta">${p.position} \u00b7 ${p.school} \u00b7 ${p.projected_range||''}</span><span class="meta">${p.position_rank} \u00b7 ${p.height||''} ${p.weight||''} \u00b7 ${roleLabel(p)}</span><span class="meta needline">Need <span class="badge ${nw>75?'crit':nw>60?'need':''}">${nw||'-'}</span></span></div><div class="actions"><button class="queuebtn ${window.__queue?.has(p.consensus_rank)?'on':''}" title="Queue" onclick="toggleQueue(${p.consensus_rank})">+ Queue</button>${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</div></article>`}).join('')||'<p class="small" style="padding:12px">No matching prospects on this filter.</p>';
 }
 let __lastMobile=innerWidth<=760;addEventListener('resize',()=>{let m=innerWidth<=760;if(m!==__lastMobile){__lastMobile=m;if(window.D)renderBoard()}});
 window.draft=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);$('offers').innerHTML='';makePick(p,cur(),true);run(false)}
 let __scoutP=null;function loadScouting(){return __scoutP||(__scoutP=fetch('scouting.json?v=20261220b',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})))}
 window.card=async function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);if(p.has_scouting&&!p.sr){let s=await loadScouting();p.sr=s[rank]||{}}let sr=p.sr||{};
  let links=(sr.media_links||sr.links||[]).map(l=>typeof l=='string'?`<a href="${l}" target="_blank">${l}</a>`:`<a href="${l.url}" target="_blank">${l.label||l.title||l.url}</a>`).join('<br>');
+ let buzz=p.latest_buzz?`<div class="buzzbox"><h3>Weekly Stock &amp; Buzz ${stockPill(p)}</h3><p>${escHtml(p.latest_buzz)}</p><p class="small">${escHtml(p.buzz_date||'')} · ${escHtml(p.source||'')}</p></div>`:'';
  $('card').innerHTML=`<h2>#${p.consensus_rank} ${p.name} · ${p.position_rank}</h2><p>${p.school} · ${p.class_year||''} · ${p.height||''} ${p.weight||''}<br>${p.draft_status||''} · Projected ${p.projected_range||''}${p.realistic_range?' ('+p.realistic_range+')':''}<br><span class="small">Role: ${roleLabel(p)} · Consensus #${p.consensus_rank} · expected slot ${p.expected_draft_slot||p.consensus_rank}</span></p>
- ${sr.broadcast_hook?`<p><b>${sr.broadcast_hook}</b></p>`:''}${sr.production?`<p>${sr.production}</p>`:''}
+ ${buzz}${sr.broadcast_hook?`<p><b>${sr.broadcast_hook}</b></p>`:''}${sr.production?`<p>${sr.production}</p>`:''}
  ${sr.strengths?`<h3>Strengths</h3><ul>${sr.strengths.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  ${sr.weaknesses?`<h3>Weaknesses</h3><ul>${sr.weaknesses.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  ${sr.scheme_fit?`<p><b>Scheme fit:</b> ${sr.scheme_fit}</p>`:''}${links?`<p>${links}</p>`:''}
@@ -638,8 +794,10 @@ function renderHaul(){
  $('haul').innerHTML=state.haul.map(x=>`<div class="pick"><b>R${x.round} #${x.pick}</b> ${x.player.name} (${x.player.position}) <span class="badge">${x.grade}</span><br><span class="small">Consensus #${x.player.consensus_rank}, value ${x.value>=0?'+':''}${x.value}, need weight ${x.need}</span></div>`).join('')+odds;
 }
 function share(){
- let txt=`DraftCaster: The Ultimate NFL Draft Simulator: ${D.teams[state.team].name} class grade ${classGrade()}\n`+state.haul.map(x=>`R${x.round} #${x.pick} ${x.player.name} (${x.player.position}, ${x.player.school}) ${x.grade}`).join('\n')+`\nhttps://howboutwow.com/draftcaster/`;
- navigator.clipboard.writeText(txt);alert('Results copied. Paste it anywhere.');
+ if(!state||!state.done)return;
+ paintDraftComplete();
+ let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}
+ openRecapModal();
 }
 </script>
 <style>
@@ -665,7 +823,6 @@ function payload(){return {t:state?.team||document.getElementById('team').value,
 function shareURL(){return 'https://howboutwow.com/draftcaster/#r='+enc(payload())}
 document.getElementById('shareLink').onclick=async()=>{await navigator.clipboard.writeText(shareURL());alert('Share link copied. It encodes team, picks and grades in the URL.')};
 if(location.hash.startsWith('#r=')){try{let r=dec(location.hash.slice(3));let names=r.h.map(x=>{let p=D?.prospects.find(y=>y.consensus_rank==x[1]);return `#${x[0]} ${p?p.name+' ('+p.position+', '+p.school+')':'Rank '+x[1]} ${x[2]}`});document.getElementById('sharedRecap').innerHTML='<b>Shared recap:</b> '+r.t+' grade '+(r.g||'-')+'<br>'+names.join('<br>')}catch(e){}}
-function drawCard(w,h,name){let c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');x.fillStyle='#061527';x.fillRect(0,0,w,h);x.fillStyle='#c8a84b';x.fillRect(0,0,w,h*.08);x.fillStyle='#fff';x.font=`900 ${w*.045}px Arial`;x.fillText('DRAFTCASTER',w*.05,h*.16);x.font=`700 ${w*.035}px Arial`;let t=state?D.teams[state.team].name:document.getElementById('team').value;x.fillText(t+'  Class Grade '+(classGrade()||'-'),w*.05,h*.23);x.font=`${w*.028}px Arial`;let lines=(state?.haul||[]).map(p=>`R${p.round} #${p.pick}  ${p.player.name}  ${p.player.position}  ${p.grade}`);if(!lines.length)lines=['Start a draft, make picks, then download your recap.'];lines.slice(0,14).forEach((l,i)=>x.fillText(l,w*.05,h*.32+i*h*.045));x.fillStyle='#e8c766';x.fillText('howboutwow.com/draftcaster',w*.05,h*.94);let a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');a.click()}
 document.getElementById('card169').onclick=()=>drawCard(1920,1080,'draftcaster-16x9.png');
 document.getElementById('card916').onclick=()=>drawCard(1080,1920,'draftcaster-9x16.png');
 // Ledger + voting refresh
@@ -761,7 +918,7 @@ window.card=async function(rank){await oldCard(rank);let p=D.prospects.find(x=>x
 
 <script>
 // War Room dashboard wiring Dec 19 2026
-window.__queue=new Set();window.__tab='order';
+window.__queue=new Set();window.__tab='order';window.__movers=false;window.howardVerdict=howardVerdict;window.drawCard=drawCard;
 window.toggleQueue=function(r){window.__queue.has(r)?window.__queue.delete(r):window.__queue.add(r);renderBoard();if(window.__tab=='queue')renderTab()};
 function renderTab(){
  let el=document.getElementById('draftBoard');if(!el||!window.D&&typeof D=='undefined')return;
@@ -790,8 +947,13 @@ document.getElementById('tradeDownBtn').onclick=()=>document.getElementById('off
 let chipTimer=setInterval(()=>{
  if(typeof D=='undefined'||!D)return;clearInterval(chipTimer);
  let positions=['',...new Set(D.prospects.map(p=>p.position))].sort((a,b)=>a==''?-1:b==''?1:a.localeCompare(b));
- document.getElementById('posChips').innerHTML=positions.map(p=>`<button type="button" data-pos="${p}" class="${p==''?'sel':''}">${p||'All'}</button>`).join('');
- document.querySelectorAll('#posChips button').forEach(b=>b.onclick=()=>{document.getElementById('pos').value=b.dataset.pos;document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',x==b));renderBoard()});
+ document.getElementById('posChips').innerHTML=`<button type="button" class="movers" data-movers="1">Movers</button>`+positions.map(p=>`<button type="button" data-pos="${p}" class="${p==''?'sel':''}">${p||'All'}</button>`).join('');
+ document.querySelectorAll('#posChips button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.movers){window.__movers=!window.__movers;if(window.__movers)document.getElementById('pos').value='';}
+  else{window.__movers=false;document.getElementById('pos').value=b.dataset.pos}
+  document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',window.__movers?x.dataset.movers=='1':(!x.dataset.movers&&x.dataset.pos==document.getElementById('pos').value)));
+  renderBoard();
+ });
  setInterval(()=>{
    let oc=document.getElementById('offerCount');let n=state?.offers?.length||0;oc.textContent=n?'('+n+')':'';
    let gb=document.getElementById('gradeBig');if(gb)gb.textContent=(typeof classGrade=='function'&&classGrade())||'-';
