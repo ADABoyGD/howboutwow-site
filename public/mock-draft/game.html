@@ -405,7 +405,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <label>Trade chart<select id="chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
 </div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="primary" id="startSettings" disabled style="font-size:18px;padding:12px 22px">Start Draft</button><span class="small" style="color:#536578">Pick your team, rounds and speed, then hit Start Draft.</span></div><p class="small" style="color:#536578">2027 consensus board: 300 prospects. GM tendencies, real trade charts, historical comps. Updated Dec 20, 2026.</p></section>
 <section class="clockstrip" aria-label="Team needs and draft controls"><div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><div id="cpuTradeNote" class="small" hidden></div><button type="button" id="pause" disabled aria-pressed="false" aria-label="Pause draft">❚❚ PAUSE DRAFT</button><button type="button" id="restartBtn" aria-label="Restart draft">↻ RESTART DRAFT</button><button type="button" id="tradeDownBtn" style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
-<section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div class="dcmain"><div><h2>DRAFT COMPLETE</h2><p id="dcSummary">Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><div class="dcgrade"><div><div class="lbl">CLASS GRADE</div><div class="big" id="dcGrade">-</div></div></div></div><div class="howardbox" id="howardBox"><div class="lbl">HOWARD'S VERDICT</div><p id="howardVerdictText">Howard files the call as soon as the last pick is in.</p></div><div class="dcactions"><button type="button" id="viewRecapBtn">View &amp; Download Recap Card (PNG)</button><button type="button" id="copyRecapBtn">Copy Text Recap</button><button type="button" class="restartkeep" id="restartDraftBtn">Restart Draft</button></div></section>
+<section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div class="dcmain"><div><h2>DRAFT COMPLETE</h2><p id="dcSummary">Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><div class="dcgrade"><div><div class="lbl">CLASS GRADE</div><div class="big" id="dcGrade">-</div></div></div></div><div class="howardbox" id="howardBox"><div class="lbl">OUR VERDICT</div><p id="howardVerdictText">Our verdict lands as soon as the last pick is in.</p></div><div class="dcactions"><button type="button" id="viewRecapBtn">View &amp; Download Recap Card (PNG)</button><button type="button" id="copyRecapBtn">Copy Text Recap</button><button type="button" class="restartkeep" id="restartDraftBtn">Restart Draft</button></div></section>
 <nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
 <div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="roundtabs" id="roundTabs" aria-label="Draft results by round"><button type="button" data-round="live" class="sel">Live</button><button type="button" data-round="1">R1</button><button type="button" data-round="2">R2</button><button type="button" data-round="3">R3</button><button type="button" data-round="4">R4</button><button type="button" data-round="5">R5</button><button type="button" data-round="6">R6</button><button type="button" data-round="7">R7</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside><section class="panel bestpanel" id="bestPanel"><h2>BEST AVAILABLE</h2>
 <div class="weeklypulse" id="weeklyPulse">Loading weekly stock...</div>
@@ -588,7 +588,7 @@ function topNeeds(team){return (D.teams[team].needs||[]).slice().sort((a,b)=>(b.
 function userTradeMoves(st){if(!st)return {gained:[],lost:[],moved:false};let rounds=st.picks.reduce((m,p)=>Math.max(m,p.r),0),orig=D.picks.filter(p=>p.r<=rounds),gained=[],lost=[];for(let p of st.picks){let o=orig.find(x=>x.o===p.o);if(!o)continue;if(p.team===st.team&&o.team!==st.team)gained.push(p.o);if(p.team!==st.team&&o.team===st.team)lost.push(p.o)}return {gained,lost,moved:!!(gained.length||lost.length)}}
 function howardVerdict(st){
  st=st||state;
- if(!st||!st.haul||!st.haul.length)return 'Howard needs a finished class on the board before he files a verdict. Make the picks, then come back for the call.';
+ if(!st||!st.haul||!st.haul.length)return 'We need a finished class on the board before we file our verdict. Make the picks, then come back for the call.';
  let team=D.teams[st.team],name=team.name,grade=classGrade()||'-';
  let ranked=[...st.haul].sort((a,b)=>b.value-a.value),steal=ranked[0],reach=ranked[ranked.length-1];
  let stealSlot=steal.player.expected_draft_slot||steal.player.consensus_rank,reachSlot=reach.player.expected_draft_slot||reach.player.consensus_rank;
@@ -596,7 +596,7 @@ function howardVerdict(st){
  let hit=needs.filter(n=>got.has(n.pos)).map(n=>n.pos),miss=needs.filter(n=>!got.has(n.pos)).map(n=>n.pos);
  let counts={};st.haul.forEach(x=>counts[x.player.position]=(counts[x.player.position]||0)+1);
  let topPos=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0],trades=userTradeMoves(st);
- let s1=steal.value>0?`Howard's verdict on the ${name}: this is a ${grade} class, and the steal is ${steal.player.name} at No. ${steal.pick}, a ${steal.player.position} with expected slot ${stealSlot} on the consensus board.`:`Howard's verdict on the ${name}: this is a ${grade} class, led by ${steal.player.name} at No. ${steal.pick}, the best value on a board that did not hand them a clear steal.`;
+ let s1=steal.value>0?`Our verdict on the ${name}: this is a ${grade} class, and the steal is ${steal.player.name} at No. ${steal.pick}, a ${steal.player.position} with expected slot ${stealSlot} on the consensus board.`:`Our verdict on the ${name}: this is a ${grade} class, led by ${steal.player.name} at No. ${steal.pick}, the best value on a board that did not hand them a clear steal.`;
  let bits=[];
  if(hit.length)bits.push(`they addressed ${hit.join(', ')} among the top three needs`);
  if(miss.length)bits.push(`${miss.join(' and ')} remain open`);
@@ -610,7 +610,7 @@ function howardVerdict(st){
 }
 function recapText(){
  if(!state||!state.haul.length)return '';
- let team=D.teams[state.team].name,lines=[`${team} 2027 DraftCaster Recap`,`Class Grade: ${classGrade()}`,`Howard's Verdict: ${howardVerdict(state)}`,''];
+ let team=D.teams[state.team].name,lines=[`${team} 2027 DraftCaster Recap`,`Class Grade: ${classGrade()}`,`Our Verdict: ${howardVerdict(state)}`,''];
  let rounds=[...new Set(state.haul.map(x=>x.round))];
  rounds.forEach(r=>{lines.push('Round '+r);state.haul.filter(x=>x.round===r).forEach(x=>lines.push(`#${x.pick} ${x.player.name} (${x.player.position}, ${x.player.school}) ${x.grade}`))});
  if(state.cpuTrades?.length){lines.push('','CPU trades');state.cpuTrades.forEach(t=>lines.push(t.line))}
@@ -648,7 +648,7 @@ function drawCard(w,h,name,targetCanvas){
  x.fillStyle='#071c31';x.font=`900 ${Math.round(w*.045)}px Arial`;x.textAlign='center';x.fillText(grade,bx+badgeW/2,by+badgeH*.72);x.textAlign='left';
  x.fillStyle='#0a2138';x.fillRect(w*.04,h*.20,w*.92,h*.20);
  x.strokeStyle='#d3b56b';x.lineWidth=2;x.strokeRect(w*.04,h*.20,w*.92,h*.20);
- x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.016)}px Arial`;x.fillText("HOWARD'S VERDICT",w*.055,h*.235);
+ x.fillStyle='#e8c766';x.font=`900 ${Math.round(w*.016)}px Arial`;x.fillText("OUR VERDICT",w*.055,h*.235);
  x.fillStyle='#fff';x.font=`600 ${Math.round(w*.0165)}px Arial`;
  wrapCanvasText(x,state&&state.haul.length?howardVerdict(state):'Start a draft, make picks, then download your recap.',w*.055,h*.265,w*.89,h*.038,4);
  let haul=state?.haul||[],show=haul.slice(0,10),extra=Math.max(0,haul.length-10);
