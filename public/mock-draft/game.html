@@ -80,26 +80,138 @@ a{color:#8fc1ff}.offer{border:1px solid #c8a84b;border-radius:10px;padding:10px;
  .bestscroll,.boardscroll{max-height:62dvh}
  .bottomstrip{grid-template-columns:1fr}
 }
+
+/* War Room dashboard skin Dec 19 2026, per DraftCaster-Skin-Handoff.md */
+body{background:#e7ebeb;color:#10283e;font-family:Inter,system-ui,sans-serif}
+.topnav{background:#061525;color:#fff;display:flex;gap:22px;align-items:center;padding:9px 18px;font-weight:700;font-size:14px;flex-wrap:wrap}
+.topnav .brand{font-family:Oswald,Impact,sans-serif;letter-spacing:1px;font-size:18px}
+.topnav a{color:#dbe7f5;text-decoration:none}.topnav a.active{color:#d3b56b;border-bottom:3px solid #d3b56b;padding-bottom:3px}
+.topnav .spacer{flex:1}
+.masthead{background:#071c31;border-bottom:3px solid #d3b56b;line-height:0}
+.masthead img{width:100%;height:112px;object-fit:cover;object-position:center 42%}
+.wrap{max-width:1600px;padding:10px 14px}
+.toolbar{background:#f7f5ef;border:1px solid #dbe1e3;border-radius:10px;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 8px #10283e14}
+.toolbar button{background:#fffefa;color:#10283e;border:1px solid #dbe1e3;border-radius:8px;padding:8px 12px;font-weight:700}
+.toolbar button:hover,.toolbar button:focus-visible{outline:2px solid #d3b56b;outline-offset:1px}
+.toolbar button.primary{background:#d3b56b;color:#10283e}
+.toolbar .seg{display:flex;border:1px solid #dbe1e3;border-radius:8px;overflow:hidden}
+.toolbar .seg button{border:0;border-radius:0}.toolbar .seg button.sel{background:#102b46;color:#fff}
+.settingsheet{background:#fffefa;border:1px solid #dbe1e3;border-radius:10px;padding:10px;margin-top:8px}
+.settingsheet label{color:#536578}.settingsheet select,.settingsheet input{background:#fff;color:#10283e;border-color:#dbe1e3}
+.clockstrip{margin-top:8px;background:#071c31;color:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;border-bottom:3px solid #d3b56b}
+.clockstrip .clock{font-size:20px}.clockstrip .small{color:#bcd0ea}
+.clockstrip #intel{flex:1;min-width:260px}
+.workspace{display:grid;grid-template-columns:28% 47% 25%;gap:12px;margin-top:10px;align-items:stretch}
+.workspace>*{min-width:0}
+.draftboard{background:#061525;border:1px solid #102b46;border-radius:10px;color:#eef4ff}
+.draftboard h2{color:#fff}
+.boardtabs{display:flex;gap:4px;margin:6px 0}.boardtabs button{background:#102b46;color:#dbe7f5;padding:6px 9px;border-radius:7px;font-size:12px}
+.boardtabs button.sel{background:#fffefa;color:#10283e}
+.brow{background:#102b46;border-color:#163651;border-radius:8px}
+.bestpanel{background:#fffefa;border:1px solid #dbe1e3;border-radius:10px;color:#10283e}
+.bestpanel h2{color:#10283e}
+.bestpanel select,.bestpanel input{background:#fff;color:#10283e;border-color:#dbe1e3}
+.bestpanel label{color:#536578}
+.bestpanel table{font-size:13px;font-variant-numeric:tabular-nums}
+.bestpanel td,.bestpanel th{border-bottom:1px solid #dbe1e3;padding:7px 6px}
+.bestpanel tr:hover{background:#f7f5ef}
+.bestpanel thead th{background:#fffefa;color:#536578;text-transform:uppercase;font-size:11px;letter-spacing:.4px}
+.bestpanel a{color:#10283e}
+.bestpanel .small{color:#536578}
+.bestpanel button{background:#d3b56b;color:#10283e;border-radius:8px;padding:7px 14px}
+.bestpanel button.queuebtn{background:#fff;border:1px solid #dbe1e3;padding:4px 8px;font-weight:700}
+.bestpanel button.queuebtn.on{background:#fae8b6}
+.poschips{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.poschips button{background:#fff;border:1px solid #dbe1e3;color:#10283e;padding:5px 10px;border-radius:99px;font-size:12px}
+.poschips button.sel{background:#102b46;color:#fff}
+.rightrail{display:flex;flex-direction:column;gap:12px;min-width:0}
+.rightrail .panel{background:#fffefa;border:1px solid #dbe1e3;border-radius:10px;color:#10283e;margin:0}
+.rightrail h2{color:#10283e;margin:2px 0 8px;font-size:18px}
+.rightrail .pick{border-bottom:1px solid #dbe1e3}
+.rightrail .mine{background:#fae8b6}
+.rightrail .small{color:#536578}
+.rightrail .offer{background:#f7f5ef;border-color:#d3b56b}
+.gradecard{display:flex;gap:12px;align-items:center}
+.gradecard .big{font-size:40px;font-weight:900;background:#d3b56b;border-radius:10px;padding:4px 16px;color:#10283e}
+.remaining{display:flex;gap:6px;flex-wrap:wrap}.remaining span{border:1px solid #dbe1e3;border-radius:8px;padding:5px 10px;font-weight:800;background:#f7f5ef}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #d3b56b;outline-offset:1px}
+@media(min-width:1151px){
+ body{overflow:hidden}.wrap{height:calc(100dvh - 150px);display:flex;flex-direction:column}
+ .workspace{flex:1;min-height:0}
+ .draftboard,.bestpanel{display:flex;flex-direction:column;min-height:0}
+ .boardscroll,.bestscroll{flex:1;min-height:0;max-height:none}
+ .rightrail{min-height:0;overflow:auto}
+ .masthead img{height:104px}
+}
+@media(max-width:1150px){.workspace{grid-template-columns:38% 62%}.rightrail{grid-column:1/-1;flex-direction:row}.rightrail .panel{flex:1}}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.rightrail{flex-direction:column}.masthead img{height:78px}.topnav{gap:12px;font-size:12px}.clockstrip .clock{font-size:17px}}
+
+/* Exact War Room skin values */
+.workspace{grid-template-columns:minmax(285px,.86fr) minmax(480px,1.38fr) minmax(235px,.72fr);gap:13px}
+.toolbar{background:transparent;border:0;box-shadow:none;padding:0}
+.toolbar button{background:#fffefa;border-color:#ccd5d9;min-height:36px}
+.toolbar button.primary{background:#071c31;color:#fffefa;border-color:#071c31}
+.clockstrip{background:#071c31;border-left:5px solid #d3b56b;border-bottom:0;border-radius:9px;min-height:84px;box-shadow:0 2px 6px #071c3110}
+.draftboard{background:#071c31;border-color:#183b56;border-radius:9px;padding:0;overflow:hidden}
+.draftboard h2{font-size:18px;padding:14px 15px 0}
+.boardtabs{background:#0e2941;padding:0 14px;height:42px;align-items:center;border-bottom:1px solid #345168;margin:8px 0 0}
+.boardtabs button{background:transparent;color:#b7c8d4;border-bottom:3px solid transparent;border-radius:0;padding:10px 2px}
+.boardtabs button.sel{background:transparent;color:#fff;border-bottom-color:#d3b56b}
+#boardHint{padding:8px 14px}
+.brow{grid-template-columns:40px 47px 1fr 38px;gap:7px;padding:9px 12px;min-height:53px;border:0;border-top:1px solid #2b455e;border-radius:0;margin:0;background:transparent}
+.brow:nth-child(even){background:#0d273f}
+.brow .num{font-size:15px;color:#c7d6e1}
+.brow .tm{color:#f3e7c4;font-size:12px;background:#284660;border-radius:4px;text-align:center;padding:5px 0}
+.brow.onclock{background:linear-gradient(90deg,#393b36,#17334a);border-top:1px solid #d3b56b;border-bottom:1px solid #d3b56b;box-shadow:inset 4px 0 #d3b56b}
+.bestpanel{border-color:#cad4d8;border-radius:9px;padding:0;overflow:hidden}
+.bestpanel h2{background:#071c31;color:#f7f5ef;padding:14px 15px;margin:0;font-size:18px}
+.bestpanel .controls{padding:12px 12px 0;background:#f1f3f1}
+.poschips{padding:0 12px 10px;background:#f1f3f1;border-bottom:1px solid #dbe1e3;margin:0}
+.poschips button{min-height:27px;padding:5px 8px;border-color:#ced8da;font-size:11px;color:#344e65;border-radius:6px}
+.poschips button.sel{background:#193a55;color:#fff;border-color:#193a55}
+.bestpanel thead th{background:#edf1f1;color:#5b6c79;font-size:10px}
+.bestpanel tbody tr:nth-child(even){background:#f8f8f4}
+.bestpanel tbody tr:hover{background:#f8edcf}
+.rightrail .panel{border-color:#cad4d8;border-radius:9px;padding:0;overflow:hidden}
+.rightrail h2{background:#071c31;color:#f7f5ef;padding:13px;margin:0;font-size:16px}
+.rightrail .gradecard,.rightrail #remaining,.rightrail #haul,.rightrail #offers,.rightrail #log{margin-left:12px;margin-right:12px}
+.gradecard .big{background:#173952;color:#fae8b6;border:2px solid #d3b56b;border-radius:6px;height:54px;width:54px;display:grid;place-items:center;font-size:27px;padding:0}
+@media(max-width:1150px){.workspace{grid-template-columns:minmax(250px,.85fr) minmax(430px,1.4fr)}.rightrail{grid-column:1/-1}}
+@media(max-width:760px){.workspace{display:flex;flex-direction:column}.bestpanel{order:-1}}
 </style></head><body>
-<header><div><h1>DRAFTCASTER</h1><div class="sub"><strong>The Ultimate NFL Draft Simulator.</strong> 2027 consensus board: 300 prospects, 23 boards, 19 mocks. GM tendencies, real trade charts, historical comps. Updated Dec 19, 2026.</div></div>
-<div><button class="ghost" onclick="document.body.classList.toggle('creator')">Creator Mode</button> <a href="/arcade/"><button class="ghost">Arcade</button></a></div></header>
+<nav class="topnav"><span class="brand">HOWBOUTWOW.COM</span><a class="active" href="/draftcaster/">DraftCaster</a><a href="/arcade/">Tools</a><a href="#bestPanel">Rankings</a><a href="#bestPanel">Prospects</a><a href="#takenPanel">Teams</a><a href="#" onclick="document.getElementById('tradeRoomBtn').click();return false">Trades</a><a href="/arcade/">Resources</a><span class="spacer"></span><a href="/arcade/">Arcade</a><span>My Account</span></nav>
+<div class="masthead"><img src="https://howboutwow.com/img/draftcaster-masthead.jpg" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
 <div class="wrap">
-<section class="panel controlbar"><div class="controls">
+<section class="toolbar" aria-label="Draft toolbar">
+<button type="button" id="settingsBtn">Draft settings</button>
+<button type="button" id="proposeBtn">Propose trade</button>
+<button type="button" id="offersBtn">Trade offers <span id="offerCount"></span></button>
+<button type="button" id="restartBtn">Restart</button>
+<span class="small" style="color:#536578">Speed</span><span class="seg" id="speedSeg"><button type="button" data-speed="900">Slow</button><button type="button" data-speed="350" class="sel">Normal</button><button type="button" data-speed="60">Fast</button></span>
+<button class="primary" id="start">Start Draft</button>
+<button type="button" id="pause" disabled>Pause</button>
+<button type="button" id="jump" disabled>Jump to my pick</button>
+<button type="button" id="share" disabled>Copy Results</button>
+<button type="button" id="tradeRoomBtn">Trade Room</button>
+<button type="button" id="creatorRoomBtn">Creator Room</button>
+<button type="button" id="soundBtn">Sound: On</button>
+<label style="display:flex;gap:6px;align-items:center;color:#10283e;font-size:13px;font-weight:700">Creator mode <input type="checkbox" id="creatorToggle" style="width:auto"></label>
+</section>
+<section class="settingsheet roomhidden" id="settingsSheet"><div class="controls">
 <label>Your team<select id="team"></select></label>
 <label>Rounds<select id="rounds"><option>1</option><option>2</option><option>3</option><option selected>7</option></select></label>
 <label>Speed<select id="speed"><option value="900">Slow</option><option value="350" selected>Medium</option><option value="60">Fast</option></select></label>
 <label>Need vs BPA <span id="needVal">60</span><input id="needW" type="range" min="0" max="100" value="60"></label>
 <label>Chaos <span id="chaosVal">35</span><input id="chaos" type="range" min="0" max="100" value="35"></label>
 <label>Trade chart<select id="chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
-</div><p><button id="start">Start Draft</button> <button class="ghost" id="pause" disabled>Pause</button> <button class="ghost" id="jump" disabled>Jump to my pick</button> <button class="ghost" id="tradeUp" disabled>Trade Up</button> <button class="ghost" id="share" disabled>Copy Results</button> <button class="ghost" id="tradeRoomBtn" type="button">Trade Room</button> <button class="ghost" id="creatorRoomBtn" type="button">Creator Room</button> <button class="ghost" id="soundBtn" type="button">Sound: On</button></p>
-<div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><div id="offers"></div></section>
+</div><p class="small" style="color:#536578">2027 consensus board: 300 prospects, 23 boards, 19 mocks. GM tendencies, real trade charts, historical comps. Updated Dec 19, 2026.</p></section>
+<section class="clockstrip" aria-label="Active pick"><div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><button type="button" id="tradeDownBtn" style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
 <nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
-<div class="mainpair"><section class="panel bestpanel" id="bestPanel"><h2>Best Available</h2>
-<div class="controls"><label>Search<input id="q" placeholder="Name or school"></label><label>Position<select id="pos"><option value="">All</option></select></label></div>
-<div class="scroll bestscroll"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Range</th><th></th></tr></thead><tbody id="board"></tbody></table></div></section>
-<aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>WHO'S BEEN TAKEN</h2><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside></div>
-<div class="bottomstrip"><section class="panel"><h2>Your Haul <span id="grade" class="gold"></span></h2><div id="haul" class="stripscroll">No picks yet.</div></section>
-<section class="panel"><h2>Draft Log</h2><div id="log" class="scroll stripscroll"></div></section></div>
+<div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside><section class="panel bestpanel" id="bestPanel"><h2>BEST AVAILABLE</h2>
+<div class="controls"><label>Search<input id="q" placeholder="Search prospects"></label><label>Position<select id="pos"><option value="">All</option></select></label></div><div class="poschips" id="posChips"></div>
+<div class="scroll bestscroll"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Draft Range</th><th>Need</th><th></th></tr></thead><tbody id="board"></tbody></table></div></section><div class="rightrail"><section class="panel"><h2>YOUR HAUL</h2><div class="gradecard"><div><div class="small">DRAFT GRADE</div><div class="big" id="gradeBig">-</div></div><div id="grade" class="gold"></div></div><div class="small" style="margin:8px 0 4px">REMAINING PICKS</div><div class="remaining" id="remaining"></div><div id="haul" class="stripscroll" style="max-height:220px;overflow:auto;margin-top:8px">No picks yet.</div></section>
+<section class="panel"><h2>TRADE DESK</h2><div id="offers"><p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p></div></section>
+<section class="panel"><h2>Draft Log</h2><div id="log" class="scroll stripscroll" style="max-height:180px;overflow:auto"></div></section></div></div>
 <p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: How Bout Wow consensus board, team needs, GM tendencies, trade pricing in ADABoyGD/howboutwow-sim-machine.</p>
 </div>
 <dialog id="card"></dialog>
@@ -112,7 +224,7 @@ function init(){
  [...new Set(D.prospects.map(p=>p.position))].sort().forEach(p=>$('pos').innerHTML+=`<option>${p}</option>`);
  ['q','pos'].forEach(id=>$(id).oninput=renderBoard);
  $('needW').oninput=e=>$('needVal').textContent=e.target.value;$('chaos').oninput=e=>$('chaosVal').textContent=e.target.value;
- $('start').onclick=start;$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);$('tradeUp').onclick=proposeTradeUp;$('share').onclick=share;
+ $('start').onclick=start;$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);$('proposeBtn').onclick=proposeTradeUp;$('share').onclick=share;
  renderBoard();intel();renderDraftBoard();updateSoundBtn();$('tradeRoomBtn').onclick=()=>showRoom('trade');$('creatorRoomBtn').onclick=()=>showRoom('creator');$('soundBtn').onclick=toggleSound;
 }
 function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<b>${t.gm}</b> · ${t.params.archetype_label}<br>Needs: ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}<br>${(t.tend||[]).join(' ')}`}
@@ -120,7 +232,7 @@ $('team').onchange=()=>{intel();renderBoard();renderDraftBoard()};
 function start(){initAudio();lastLitPick=null;lastClockChimePick=null;
  let rounds=+$('rounds').value;
  state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[]};
- $('pause').disabled=$('jump').disabled=$('tradeUp').disabled=false;$('share').disabled=true;$('offers').innerHTML='';
+ $('pause').disabled=$('jump').disabled=false;$('share').disabled=true;$('offers').innerHTML='';
  renderAll();run(false);
 }
 function cur(){return state?.picks[state.idx]}
@@ -220,7 +332,7 @@ function mockLabel(p){return p.avg_mock?`R1 mock avg ${p.avg_mock} (${p.mocks_co
 function renderBoard(){
  let list=(state?avail():D.prospects).filter(p=>(!$('pos').value||p.position==$('pos').value)&&(! $('q').value||(p.name+' '+p.school).toLowerCase().includes($('q').value.toLowerCase()))).slice(0,80);
  let myTeam=$('team').value;
- $('board').innerHTML=list.map(p=>`<tr><td>${p.consensus_rank}</td><td><a href="#" onclick="card(${p.consensus_rank});return false"><b>${p.name}</b></a><br><span class="small">${p.position_rank} · ${p.height||''} ${p.weight||''} · ${mockLabel(p)}</span></td><td><span class="badge ${needWeight(myTeam,p.position)>60?'need':''}">${p.position}</span></td><td>${p.school}</td><td>${p.projected_range||''}</td><td>${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</td></tr>`).join('');
+ $('board').innerHTML=list.map(p=>`<tr><td>${p.consensus_rank}</td><td><a href="#" onclick="card(${p.consensus_rank});return false"><b>${p.name}</b></a><br><span class="small">${p.position_rank} · ${p.height||''} ${p.weight||''} · ${mockLabel(p)}</span></td><td><span class="badge ${needWeight(myTeam,p.position)>60?'need':''}">${p.position}</span></td><td>${p.school}</td><td>${p.projected_range||''}</td><td><span class="badge ${needWeight(myTeam,p.position)>75?'crit':''}">${needWeight(myTeam,p.position)||'-'}</span></td><td><button class="queuebtn ${window.__queue?.has(p.consensus_rank)?'on':''}" title="Queue" onclick="toggleQueue(${p.consensus_rank})">+</button> ${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</td></tr>`).join('');
 }
 window.draft=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);$('offers').innerHTML='';makePick(p,cur(),true);run(false)}
 window.card=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank),sr=p.sr||{};
@@ -261,7 +373,7 @@ panel.innerHTML=`<h2>Trade Room + Creator Room</h2><div class="enh">
 <div data-room="creator"><h3>Creator Voting + Timer</h3><div class="timer" id="pickTimer">--</div><button id="timerBtn">Start 60s Timer</button> <button class="ghost" id="safeBtn">Webcam Safe Zone</button><div id="votes" class="small">Voting opens when you are on the clock.</div></div>
 <div data-room="creator"><h3>Custom Board</h3><label>Import CSV name,rank<input type="file" id="boardCsv" accept=".csv,text/csv"></label><button class="ghost" id="exportCsv">Export Board CSV</button><div class="small">Custom ranks reorder Best Available and CPU value.</div></div>
 </div><div data-room="always"><h3>Grading Ledger + Availability Odds</h3><div id="ledger" class="ledger">Make a pick to see explainable grade math.</div></div>`;
-document.querySelector('.wrap').insertBefore(panel,document.querySelector('.grid'));
+document.querySelector('.wrap').appendChild(panel);
 let votes={},timerInt=null,futureUsed=new Set();
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replaceAll('-','+').replaceAll('_','/')))));
@@ -300,5 +412,41 @@ setInterval(()=>{if(!state||state.paused||state.done)return;let pick=cur();if(!p
 let oldCard=window.card;
 window.card=function(rank){oldCard(rank);let p=D.prospects.find(x=>x.consensus_rank==rank);let initials=p.name.split(' ').map(x=>x[0]).slice(0,2).join('');let hue=[...p.school].reduce((a,c)=>a+c.charCodeAt(0),0)%360;let q=encodeURIComponent(p.name+' '+p.school+' football');let media=`<div class="avatar" style="background:hsl(${hue} 55% 32%)">${initials}</div><p><b>Media layer</b><br><a target="_blank" href="https://www.youtube.com/results?search_query=${q}+highlights">Film / highlights search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+stats">Stats search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+news&tbm=nws">News search</a></p>${p.sr?'':'<p class="small">Full scouting profile pending in data. Grokbot media/profile fill still needed for this rank.</p>'}`;document.getElementById('card').insertAdjacentHTML('afterbegin',media)};
 })();
+</script>
+
+<script>
+// War Room dashboard wiring Dec 19 2026
+window.__queue=new Set();window.__tab='order';
+window.toggleQueue=function(r){window.__queue.has(r)?window.__queue.delete(r):window.__queue.add(r);renderBoard();if(window.__tab=='queue')renderTab()};
+function renderTab(){
+ let el=document.getElementById('draftBoard');if(!el||!window.D&&typeof D=='undefined')return;
+ if(window.__tab=='order'){renderDraftBoard();return}
+ if(window.__tab=='mine'){el.innerHTML=(state?.haul?.length?state.haul.map(x=>`<div class="brow mine"><div class="num">${x.pick}</div><div class="tm">${x.team}<div class="meta">Round ${x.round}</div></div><div><span class="pl">${x.player.name}</span><div class="meta">${x.player.position} · ${x.player.school}</div></div><div><span class="badge">${x.grade}</span></div></div>`).join(''):'<p class="small">No picks yet. Your picks will land here.</p>');return}
+ if(window.__tab=='queue'){let qs=[...window.__queue].map(r=>D.prospects.find(p=>p.consensus_rank==r)).filter(Boolean);el.innerHTML=qs.length?qs.map(p=>`<div class="brow"><div class="num">${p.consensus_rank}</div><div class="tm">${p.position}</div><div><span class="pl">${p.name}</span><div class="meta">${p.school} · ${p.projected_range||''}</div></div><div>${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</div></div>`).join(''):'<p class="small">Queue is empty. Tap + next to a prospect in Best Available.</p>';return}
+ if(window.__tab=='depth'){let t=D.teams[document.getElementById('team').value];el.innerHTML='<p class="small"><b>'+t.name+' needs</b></p>'+t.needs.map(n=>`<div class="brow"><div class="num">${n.weight??n.w}</div><div class="tm">${n.pos}</div><div><span class="pl">Need weight</span><div class="meta">${(n.weight??n.w)>75?'Critical need':(n.weight??n.w)>50?'Real need':'Depth'}</div></div><div></div></div>`).join('')+'<p class="small">'+(t.tend||[]).join(' ')+'</p>';return}
+}
+document.addEventListener('click',e=>{
+ let tab=e.target.closest('[data-tab]');if(tab){window.__tab=tab.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b==tab));renderTab()}
+ let seg=e.target.closest('#speedSeg button');if(seg){document.getElementById('speed').value=seg.dataset.speed;document.querySelectorAll('#speedSeg button').forEach(b=>b.classList.toggle('sel',b==seg))}
+});
+document.getElementById('settingsBtn').onclick=()=>document.getElementById('settingsSheet').classList.toggle('roomhidden');
+document.getElementById('restartBtn').onclick=()=>document.getElementById('start').click();
+document.getElementById('offersBtn').onclick=()=>document.getElementById('offers').scrollIntoView({behavior:'smooth',block:'center'});
+document.getElementById('tradeDownBtn').onclick=()=>document.getElementById('offers').scrollIntoView({behavior:'smooth',block:'center'});
+document.getElementById('creatorToggle').onchange=e=>document.body.classList.toggle('creator',e.target.checked);
+// position chips + right rail sync, once data loads
+let chipTimer=setInterval(()=>{
+ if(typeof D=='undefined'||!D)return;clearInterval(chipTimer);
+ let positions=['',...new Set(D.prospects.map(p=>p.position))].sort((a,b)=>a==''?-1:b==''?1:a.localeCompare(b));
+ document.getElementById('posChips').innerHTML=positions.map(p=>`<button type="button" data-pos="${p}" class="${p==''?'sel':''}">${p||'All'}</button>`).join('');
+ document.querySelectorAll('#posChips button').forEach(b=>b.onclick=()=>{document.getElementById('pos').value=b.dataset.pos;document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',x==b));renderBoard()});
+ setInterval(()=>{
+   let oc=document.getElementById('offerCount');let n=state?.offers?.length||0;oc.textContent=n?'('+n+')':'';
+   let gb=document.getElementById('gradeBig');if(gb)gb.textContent=(typeof classGrade=='function'&&classGrade())||'-';
+   let rem=document.getElementById('remaining');
+   if(rem){let picks=state?state.picks.slice(state.idx).filter(p=>p.team==state.team).slice(0,8):D.picks.filter(p=>p.team==document.getElementById('team').value).slice(0,8);rem.innerHTML=picks.map(p=>`<span>#${p.o}</span>`).join('')||'<span>None</span>'}
+   if(window.__tab!='order'&&state&&cur()?.team==state.team&&window.__tab=='queue')renderTab();
+ },900);
+},300);
 </script>
 </body></html>
