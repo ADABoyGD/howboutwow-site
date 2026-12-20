@@ -4,8 +4,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#061527;color:#eef4ff}
 header{padding:14px 16px;background:linear-gradient(90deg,#04101f,#0a2a52);border-bottom:3px solid #c8a84b;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 h1{font-family:Oswald,Impact,sans-serif;margin:0;letter-spacing:.5px} .sub{color:#bcd0ea;font-size:13px}
-.wrap{max-width:1280px;margin:auto;padding:12px}body.creator .wrap{max-width:1600px}
-.panel{background:#0b213d;border:1px solid #23456e;border-radius:14px;padding:12px;margin-bottom:12px}
+.wrap{max-width:1280px;margin:auto;padding:12px}.panel{background:#0b213d;border:1px solid #23456e;border-radius:14px;padding:12px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:1fr 360px;gap:12px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
 label{font-size:12px;color:#bcd0ea;display:block}select,input{width:100%;padding:9px;border-radius:8px;border:1px solid #335b87;background:#071a30;color:#fff}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
@@ -316,6 +315,17 @@ html,body{overflow-x:hidden;max-width:100%}
 #restartBtn:hover,#restartBtn:focus-visible{outline:3px solid #ffd766;outline-offset:2px;background:#e8c766}
 @media(max-width:760px){#restartBtn{width:100%;min-height:56px;font-size:20px;margin-top:8px}}
 @media(min-width:901px){#restartBtn{min-height:48px;font-size:18px;padding:8px 18px}}
+
+/* Compact needs + controls line Dec 20 2026: no on-clock strip text, no GM profile, Creator hidden */
+.clockstrip{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-height:0;padding:7px 10px}
+.clockstrip #status{display:none}
+.clockstrip #intel{flex:1 1 auto;min-width:0;margin:0;max-height:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+.clockstrip .needslabel{font-weight:900;color:#fff;margin-right:2px}
+.clockstrip #intel .badge{display:inline-block;margin:1px 0}
+.clockstrip #pause,.clockstrip #restartBtn{flex:0 0 auto;width:auto;min-width:172px;min-height:46px;margin:0;padding:8px 14px;font-size:17px}
+.clockstrip #tradeDownBtn{flex:0 0 auto;width:auto;min-height:46px;margin:0;padding:8px 14px;font-weight:900;border-radius:10px;white-space:nowrap}
+@media(max-width:900px){.clockstrip #pause,.clockstrip #restartBtn{min-width:150px;font-size:15px;padding:8px 10px}.clockstrip #tradeDownBtn{padding:8px 10px}}
+@media(max-width:760px){.clockstrip{flex-wrap:wrap}.clockstrip #intel{order:-1;flex:1 1 100%;white-space:normal}.clockstrip #pause,.clockstrip #restartBtn{flex:1 1 0;min-width:0;width:auto;min-height:50px;font-size:15px}.clockstrip #tradeDownBtn{flex:1 1 100%;width:auto;min-height:42px}}
 </style></head><body>
 <div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
 <div class="wrap">
@@ -328,9 +338,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <button type="button" id="jump" disabled>Jump to my pick</button>
 <button type="button" id="share" disabled>Copy Results</button>
 <button type="button" id="tradeRoomBtn">Trade Room</button>
-<button type="button" id="creatorRoomBtn">Creator Room</button>
 <button type="button" id="soundBtn">Sound: On</button>
-<label style="display:flex;gap:6px;align-items:center;color:#10283e;font-size:13px;font-weight:700">Creator mode <input type="checkbox" id="creatorToggle" style="width:auto"></label>
 </section>
 <section class="settingsheet" id="settingsSheet" aria-label="Draft settings, open on load"><div class="controls">
 <label>Your team<select id="team" aria-label="Your team"><option value="ARI">Arizona Cardinals</option><option value="ATL">Atlanta Falcons</option><option value="BAL">Baltimore Ravens</option><option value="BUF">Buffalo Bills</option><option value="CAR">Carolina Panthers</option><option value="CHI">Chicago Bears</option><option value="CIN">Cincinnati Bengals</option><option value="CLE">Cleveland Browns</option><option value="DAL" selected>Dallas Cowboys</option><option value="DEN">Denver Broncos</option><option value="DET">Detroit Lions</option><option value="GB">Green Bay Packers</option><option value="HOU">Houston Texans</option><option value="IND">Indianapolis Colts</option><option value="JAX">Jacksonville Jaguars</option><option value="KC">Kansas City Chiefs</option><option value="LV">Las Vegas Raiders</option><option value="LAC">Los Angeles Chargers</option><option value="LAR">Los Angeles Rams</option><option value="MIA">Miami Dolphins</option><option value="MIN">Minnesota Vikings</option><option value="NE">New England Patriots</option><option value="NO">New Orleans Saints</option><option value="NYG">New York Giants</option><option value="NYJ">New York Jets</option><option value="PHI">Philadelphia Eagles</option><option value="PIT">Pittsburgh Steelers</option><option value="SF">San Francisco 49ers</option><option value="SEA">Seattle Seahawks</option><option value="TB">Tampa Bay Buccaneers</option><option value="TEN">Tennessee Titans</option><option value="WAS">Washington Commanders</option></select></label>
@@ -340,7 +348,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <label>Chaos <span id="chaosVal">35</span><input id="chaos" type="range" min="0" max="100" value="35"></label>
 <label>Trade chart<select id="chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
 </div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="primary" id="startSettings" disabled style="font-size:18px;padding:12px 22px">Start Draft</button><span class="small" style="color:#536578">Pick your team, rounds and speed, then hit Start Draft.</span></div><p class="small" style="color:#536578">2027 consensus board: 300 prospects. GM tendencies, real trade charts, historical comps. Updated Dec 19, 2026.</p></section>
-<section class="clockstrip" aria-label="Active pick"><div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><button type="button" id="pause" disabled aria-pressed="false" aria-label="Pause draft">❚❚ PAUSE DRAFT</button><button type="button" id="restartBtn" aria-label="Restart draft">↻ RESTART DRAFT</button><button type="button" id="tradeDownBtn" style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
+<section class="clockstrip" aria-label="Team needs and draft controls"><div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><button type="button" id="pause" disabled aria-pressed="false" aria-label="Pause draft">❚❚ PAUSE DRAFT</button><button type="button" id="restartBtn" aria-label="Restart draft">↻ RESTART DRAFT</button><button type="button" id="tradeDownBtn" style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
 <section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div><h2>DRAFT COMPLETE</h2><p>Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><button type="button" id="restartDraftBtn">Restart Draft</button></section>
 <nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
 <div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="roundtabs" id="roundTabs" aria-label="Draft results by round"><button type="button" data-round="live" class="sel">Live</button><button type="button" data-round="1">R1</button><button type="button" data-round="2">R2</button><button type="button" data-round="3">R3</button><button type="button" data-round="4">R4</button><button type="button" data-round="5">R5</button><button type="button" data-round="6">R6</button><button type="button" data-round="7">R7</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside><section class="panel bestpanel" id="bestPanel"><h2>BEST AVAILABLE</h2>
@@ -360,10 +368,10 @@ function init(){
  ['q','pos'].forEach(id=>$(id).oninput=renderBoard);
  $('needW').oninput=e=>$('needVal').textContent=e.target.value;$('chaos').oninput=e=>$('chaosVal').textContent=e.target.value;
  let sb=$('start');sb.disabled=false;sb.textContent='Start Draft';sb.onclick=start;let ss=$('startSettings');if(ss){ss.disabled=false;ss.onclick=start}$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);$('proposeBtn').onclick=proposeTradeUp;$('share').onclick=share;
- renderBoard();intel();renderDraftBoard();updateSoundBtn();$('tradeRoomBtn').onclick=()=>showRoom('trade');$('creatorRoomBtn').onclick=()=>showRoom('creator');$('soundBtn').onclick=toggleSound;
+ renderBoard();intel();renderDraftBoard();updateSoundBtn();$('tradeRoomBtn').onclick=()=>showRoom('trade');$('soundBtn').onclick=toggleSound;
 }
-function showRoom(name){let panel=$('v2');if(!panel)return;let opening=panel.classList.contains('roomhidden')||panel.dataset.room!=name;panel.classList.toggle('roomhidden',!opening);panel.dataset.room=opening?name:'';$('tradeRoomBtn').classList.toggle('roomactive',opening&&name=='trade');$('creatorRoomBtn').classList.toggle('roomactive',opening&&name=='creator');panel.querySelectorAll('[data-room]').forEach(el=>el.classList.toggle('roomhidden',opening&&el.dataset.room!=name&&el.dataset.room!='always'));if(opening)panel.scrollIntoView({behavior:'smooth',block:'start'})}
-function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<b>${t.gm}</b> · ${t.params.archetype_label}<br>Needs: ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}<br>${(t.tend||[]).join(' ')}`}
+function showRoom(name){let panel=$('v2');if(!panel)return;let opening=panel.classList.contains('roomhidden')||panel.dataset.room!=name;panel.classList.toggle('roomhidden',!opening);panel.dataset.room=opening?name:'';$('tradeRoomBtn').classList.toggle('roomactive',opening&&name=='trade');panel.querySelectorAll('[data-room]').forEach(el=>el.classList.toggle('roomhidden',opening&&el.dataset.room!=name&&el.dataset.room!='always'));if(opening)panel.scrollIntoView({behavior:'smooth',block:'start'})}
+function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<span class="needslabel">Needs:</span> ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}`}
 $('team').onchange=()=>{if(!D)return;intel();renderBoard();renderDraftBoard()};
 function start(){if(!D){$('status').textContent='DraftCaster is still loading. One second, then hit Start Draft.';return}let sh=$('settingsSheet');if(sh)sh.classList.add('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;boardRound='live';boardFollow=true;syncRoundTabs();let db=$('draftBoard');if(db)db.scrollTop=0;
  let rounds=+$('rounds').value;
@@ -562,11 +570,11 @@ function share(){
 // Muse v2 enhancements Dec 19 2026: share links/cards, grading ledger, trade room, media layer, creator room
 (function(){
 const panel=document.createElement('section');panel.className='panel roomhidden';panel.id='v2';
-panel.innerHTML=`<h2>Trade Room + Creator Room</h2><div class="enh">
+panel.innerHTML=`<h2>Trade Room</h2><div class="enh">
 <div data-room="always"><h3>Share + Recap</h3><button id="shareLink">Copy Share Link</button> <button class="ghost" id="card169">Download 16:9 Card</button> <button class="ghost" id="card916">Download 9:16 Card</button><div id="sharedRecap" class="small"></div></div>
 <div data-room="trade"><h3>Trade Room</h3><button id="askPrice">Ask Price to Trade Up</button> <button class="ghost" id="counter">Counter With Future Pick</button><div id="tradeRoom" class="small">Future picks: 2028 R1-R7 available, discounted 25%. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.</div></div>
-<div data-room="creator"><h3>Creator Voting + Timer</h3><div class="timer" id="pickTimer">--</div><button id="timerBtn">Start 60s Timer</button> <button class="ghost" id="safeBtn">Webcam Safe Zone</button><div id="votes" class="small">Voting opens when you are on the clock.</div></div>
-<div data-room="creator"><h3>Custom Board</h3><label>Import CSV name,rank<input type="file" id="boardCsv" accept=".csv,text/csv"></label><button class="ghost" id="exportCsv">Export Board CSV</button><div class="small">Custom ranks reorder Best Available and CPU value.</div></div>
+<div data-room="creator" class="roomhidden" hidden><h3>Creator Voting + Timer</h3><div class="timer" id="pickTimer">--</div><button id="timerBtn">Start 60s Timer</button> <button class="ghost" id="safeBtn">Webcam Safe Zone</button><div id="votes" class="small">Voting opens when you are on the clock.</div></div>
+<div data-room="creator" class="roomhidden" hidden><h3>Custom Board</h3><label>Import CSV name,rank<input type="file" id="boardCsv" accept=".csv,text/csv"></label><button class="ghost" id="exportCsv">Export Board CSV</button><div class="small">Custom ranks reorder Best Available and CPU value.</div></div>
 </div><div data-room="always"><h3>Grading Ledger + Availability Odds</h3><div id="ledger" class="ledger">Make a pick to see explainable grade math.</div></div>`;
 document.querySelector('.wrap').appendChild(panel);
 let votes={},timerInt=null,futureUsed=new Set();
@@ -633,7 +641,6 @@ document.getElementById('restartBtn').onclick=restartDraft;
 document.getElementById('restartDraftBtn').onclick=restartDraft;
 document.getElementById('offersBtn').onclick=()=>{let o=document.getElementById('offers');o.scrollTop=0;document.getElementById('tradeDesk').scrollIntoView({behavior:'smooth',block:'nearest'});o.querySelector('button')?.focus()};
 document.getElementById('tradeDownBtn').onclick=()=>document.getElementById('offersBtn').click();
-document.getElementById('creatorToggle').onchange=e=>document.body.classList.toggle('creator',e.target.checked);
 // position chips + right rail sync, once data loads
 let chipTimer=setInterval(()=>{
  if(typeof D=='undefined'||!D)return;clearInterval(chipTimer);
