@@ -211,11 +211,11 @@ const ep = posts.filter(p => p.category === 'episode'), news = posts.filter(p =>
 
 // Homepage order Dec 17, 2026 per Gavin: Cowboys Twitter Top 10 above Newbear's Den, keep it there until Newbear starts writing regularly.
 write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', og: latest ? `https://i.ytimg.com/vi/${latest.id}/maxresdefault.jpg` : brandOg, body: `
-<section class="band" style="padding-top:14px"><a href="/mock-draft/" aria-label="Play the How Bout Wow Mock Draft Simulator" style="display:block;text-decoration:none;background:linear-gradient(90deg,#04101f,#0a2a52 55%,#7a5b12);border:2px solid #c8a84b;border-radius:16px;padding:18px 20px;color:#fff">
-<span style="display:block;font-size:12px;letter-spacing:2px;color:#e8c766;font-weight:800">NEW IN THE ARCADE</span>
-<strong style="display:block;font-family:Oswald,Impact,sans-serif;font-size:clamp(24px,4vw,42px);line-height:1.05;margin:4px 0">HOW BOUT WOW MOCK DRAFT SIMULATOR</strong>
+<section class="band" style="padding-top:14px"><a href="/draftcaster/" aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator" style="display:block;text-decoration:none;background:linear-gradient(90deg,#04101f,#0a2a52 55%,#7a5b12);border:2px solid #c8a84b;border-radius:16px;padding:18px 20px;color:#fff">
+<span style="display:block;font-size:12px;letter-spacing:2px;color:#e8c766;font-weight:800">NEW IN THE ARCADE: DRAFTCASTER</span>
+<strong style="display:block;font-family:Oswald,Impact,sans-serif;font-size:clamp(24px,4vw,42px);line-height:1.05;margin:4px 0">DRAFTCASTER: THE ULTIMATE NFL DRAFT SIMULATOR</strong>
 <span style="display:block;color:#dbe7f7">300 prospects. Real GM tendencies. Real trade charts. Draft for Dallas or any team, trade up, trade down, get graded.</span>
-<span class="btn" style="margin-top:10px">Start your mock draft</span></a></section>
+<span class="btn" style="margin-top:10px">Start DraftCaster</span></a></section>
 <section class="stadium">
   <div class="jumbotron"><div class="bezel"><p class="live"><span></span> Newest episode</p>
     ${latest ? player(latest, { big: true }) : ''}
@@ -240,8 +240,8 @@ ${section('cards-band', 'Blog', `<ul class="cards">${ep.slice(0,6).map(postCard)
   <img src="/img/mike-irvin-punchout.webp" alt="Coach Jimmy cartoon art" width="240" height="305" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Mike Irvin's Punchout. Fight thru historic Cowboys villains all the way to the final boss.</strong><span>Play as 88 against 13 Cowboys rivals with Coach Jimmy in your corner, then face Jerry Jones for the title.</span><span class="btn">Play Punchout</span></span>
 </a></section>
-<section class="band game-band"><a class="game-promo" href="/mock-draft/" aria-label="Play the Mock Draft Simulator">
-  <span class="game-promo-copy"><span class="kicker">Mock draft</span><strong>Mock Draft Simulator. Be the GM.</strong><span>300 prospects, team needs, GM tendencies, trade offers with real chart math and historical comps, grades and shareable results.</span><span class="btn">Start your mock</span></span>
+<section class="band game-band"><a class="game-promo" href="/draftcaster/" aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator">
+  <span class="game-promo-copy"><span class="kicker">DraftCaster</span><strong>DraftCaster: The Ultimate NFL Draft Simulator. Be the GM.</strong><span>300 prospects, team needs, GM tendencies, trade offers with real chart math and historical comps, grades and shareable results.</span><span class="btn">Start DraftCaster</span></span>
 </a></section>
 <section class="band game-band"><a class="game-promo" href="/howbout-runner/" aria-label="Play HOWBOUT RUNNER">
   <img src="/img/howbout-runner.svg" alt="HOWBOUT RUNNER art" width="240" height="240" loading="lazy">
@@ -313,11 +313,11 @@ write('82-0-leaderboard/index.html', page({ title: '82-0 Leaderboard', path: '/8
 write('arcade/index.html', page({
   title: 'Arcade',
   path: '/arcade/',
-  desc: 'The How Bout Wow Arcade. HOWBOUT RUNNER, HOWBOUT WORD, Mike Irvin Punchout, HOWBOUT 20-0, and Jerry Genie, all in one place.',
+  desc: 'The How Bout Wow Arcade. DraftCaster: The Ultimate NFL Draft Simulator, HOWBOUT RUNNER, HOWBOUT WORD, Mike Irvin Punchout, HOWBOUT 20-0, and Jerry Genie, all in one place.',
   body: `
-<header class="page-head"><p class="kicker">How Bout Wow Arcade</p><h1>Pick your game.</h1><p>Six Cowboys games, one tab. Run thru the NFC East, draft a perfect season, stump Jerry Genie, fight thru the villains, or keep your daily word streak alive.</p></header>
-<section class="band game-band"><a class="game-promo" href="/mock-draft/" aria-label="Play the Mock Draft Simulator">
-  <span class="game-promo-copy"><span class="kicker">Mock draft</span><strong>Mock Draft Simulator. Be the GM.</strong><span>300 prospects, team needs, GM tendencies, trade offers with real chart math and historical comps, grades and shareable results.</span><span class="btn">Start your mock</span></span>
+<header class="page-head"><p class="kicker">How Bout Wow Arcade</p><h1>Pick your game.</h1><p>Six games, one tab. Run DraftCaster, run thru the NFC East, draft a perfect season, stump Jerry Genie, fight thru the villains, or keep your daily word streak alive.</p></header>
+<section class="band game-band"><a class="game-promo" href="/draftcaster/" aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator">
+  <span class="game-promo-copy"><span class="kicker">DraftCaster</span><strong>DraftCaster: The Ultimate NFL Draft Simulator. Be the GM.</strong><span>300 prospects, team needs, GM tendencies, trade offers with real chart math and historical comps, grades and shareable results.</span><span class="btn">Start DraftCaster</span></span>
 </a></section>
 <section class="band game-band"><a class="game-promo" href="/howbout-runner/" aria-label="Play HOWBOUT RUNNER">
   <img src="/img/howbout-runner.svg" alt="HOWBOUT RUNNER art" width="240" height="240" loading="lazy">
@@ -436,15 +436,17 @@ body.howbout-runner main{max-width:none;margin:0;padding:0}
 }));
 
 
-write('mock-draft/index.html', page({
-  title: 'Mock Draft Simulator',
-  path: '/mock-draft/',
-  desc: 'How Bout Wow Mock Draft Simulator. 300 prospects, team needs, GM tendencies, real trade charts, historical comps, grades and shareable results.',
+const draftCasterPage = path => page({
+  title: 'DraftCaster: The Ultimate NFL Draft Simulator',
+  path,
+  desc: 'DraftCaster: The Ultimate NFL Draft Simulator from How Bout Wow. 300 prospects, team needs, GM tendencies, real trade charts, historical comps, grades and shareable results.',
   bodyClass: 'mock-draft',
   extraHead: `<style>body.mock-draft main{max-width:none;margin:0;padding:0}.mock-frame{display:block;width:100%;height:calc(100dvh - 170px);min-height:720px;border:0;background:#061527}.mock-below{padding:14px 18px;text-align:center}</style>`,
-  fine: `© ${new Date().getFullYear()} How Bout Wow. Mock Draft Simulator is an unofficial fan tool, not affiliated with or endorsed by the Dallas Cowboys or the NFL.`,
-  body: `<iframe class="mock-frame" title="How Bout Wow Mock Draft Simulator" src="/mock-draft/game.html" loading="eager"></iframe><div class="mock-below"><a href="/arcade/">Back to Arcade</a><p>Projected 2027 order and compensatory picks are projections. Unofficial fan tool.</p></div>`,
-}));
+  fine: `© ${new Date().getFullYear()} How Bout Wow. DraftCaster is an unofficial fan tool, not affiliated with or endorsed by the Dallas Cowboys or the NFL.`,
+  body: `<iframe class="mock-frame" title="DraftCaster: The Ultimate NFL Draft Simulator" src="/mock-draft/game.html" loading="eager"></iframe><div class="mock-below"><a href="/arcade/">Back to Arcade</a><p>DraftCaster projected 2027 order and compensatory picks are projections. Unofficial fan tool.</p></div>`,
+});
+write('draftcaster/index.html', draftCasterPage('/draftcaster/'));
+write('mock-draft/index.html', draftCasterPage('/mock-draft/'));
 
 write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet Gavin Dawson and Newbear Lesniewski.', body: `
 <header class="page-head"><p class="kicker">The Crew</p><h1>Talent</h1></header>
@@ -508,7 +510,7 @@ writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>How Bout Wow</title><link>${site.url}</link><description>${esc(site.tagline)}</description>
 ${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/${p.slug}/</link><guid>${site.url}/blog/${p.slug}/</guid><pubDate>${rfc(String(p.published || p.date))}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}
 </channel></rss>`);
-const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/arcade/', '/howbout20-0/', '/jerry-genie/', '/player-genie/', '/mike-irvin-punchout/', '/howbout-word/', '/howbout-runner/', '/mock-draft/', '/talent/', '/about/', '/store/', '/howbouthoward/', ...posts.map(p => `/blog/${p.slug}/`)];
+const urls = ['/', '/watch/', '/news/', '/features/', '/blog/', '/headlines/', '/reels/', '/shorts/', '/arcade/', '/howbout20-0/', '/jerry-genie/', '/player-genie/', '/mike-irvin-punchout/', '/howbout-word/', '/howbout-runner/', '/draftcaster/', '/mock-draft/', '/talent/', '/about/', '/store/', '/howbouthoward/', ...posts.map(p => `/blog/${p.slug}/`)];
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${site.url}${u}</loc></url>`).join('')}</urlset>`);
 
