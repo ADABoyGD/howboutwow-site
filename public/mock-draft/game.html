@@ -441,7 +441,7 @@ $('team').onchange=()=>{if(!D)return;intel();renderBoard();renderDraftBoard()};
 function resetBoardLiveView(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs();let db=$('draftBoard');if(db){boardAutoScrollUntil=Date.now()+120;db.scrollTop=0}}
 function start(){if(!D){$('status').textContent='DraftCaster is still loading. One second, then hit Start Draft.';return}let sh=$('settingsSheet');if(sh)sh.classList.add('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
  let rounds=+$('rounds').value;
- state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[],seed:(Math.random()*4294967296)>>>0,cpuTrades:[]};
+ state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[],seed:(Math.random()*4294967296)>>>0,cpuTrades:[],offOwner:{}};
  let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}
  $('pause').disabled=$('jump').disabled=false;syncPauseBtn();$('share').disabled=true;$('offers').innerHTML='';
  renderAll();run(false);
@@ -449,31 +449,99 @@ function start(){if(!D){$('status').textContent='DraftCaster is still loading. O
 function cur(){return state?.picks[state.idx]}
 function avail(){return D.prospects.filter(p=>!state?.taken.has(p.consensus_rank))}
 const NEED_MAP=new WeakMap();function needWeight(team,pos){let t=D.teams[team],m=NEED_MAP.get(t);if(!m){m={};for(const x of t.needs)if(!(x.pos in m))m[x.pos]=x.weight??x.w??0;NEED_MAP.set(t,m)}return m[pos]??0}
-// CPU variety tuning Dec 20 2026: blended board value, blue-chip pull, per-draft team scouting variance, subtle team position factors
-const TUNE={blendEds:0.55,scoutSwing:44,noiseSwing:30,blueChip:12,blueFall:6,affinityRounds:3};
+// Anti-repetition engine v2 (Dec 20 2026). Per-draft team war rooms, soft selection, QB sanity, blue-chip floor, organic trades.
+const TUNE={blendEds:0.55,affinityRounds:3,valueK:24,needPts:15,trenchPts:3,affCap:4,qbNeedPremium:5,repeatPos:16};
 const TEAM_HASH={};function teamHash(t){if(TEAM_HASH[t]!==undefined)return TEAM_HASH[t];let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return TEAM_HASH[t]=h>>>0}
 function scoutVar(team,rank){let h=(state.seed^Math.imul(teamHash(team),0x9E3779B1)^Math.imul(rank+1,0x85EBCA6B))>>>0;h^=h>>>16;h=Math.imul(h,0x7FEB352D)>>>0;h^=h>>>15;h=Math.imul(h,0x846CA68B)>>>0;h^=h>>>16;return (h>>>0)/4294967296-.5}
+// approx standard normal, fixed per draft for a team and key (a team's war-room opinion does not flip pick to pick)
+function warGauss(team,key){return 2*(scoutVar(team,key*3+1)+scoutVar(team,key*3+2)+scoutVar(team,key*3+3))}
+function chaosVal(){return Math.max(0,Math.min(1,(+$('chaos').value||0)/100))}
 function boardSlot(p){let eds=p.expected_draft_slot||p.consensus_rank;return TUNE.blendEds*eds+(1-TUNE.blendEds)*p.consensus_rank}
-function affinityBonus(team,pos,round){let a=D.teams[team].pos_affinity;if(!a||!a[pos]||round>TUNE.affinityRounds)return 0;return Math.min(5,a[pos].bonus||0)}
+let BOARD_ORDER=null;function boardOrder(){if(!BOARD_ORDER||BOARD_ORDER.src!==D.prospects){let o=D.prospects.slice().sort((a,b)=>boardSlot(a)-boardSlot(b));BOARD_ORDER={src:D.prospects,list:o,rankOf:new Map(o.map((p,i)=>[p.consensus_rank,i+1]))}}return BOARD_ORDER}
+function blendRank(p){return boardOrder().rankOf.get(p.consensus_rank)||999}
+function affinityBonus(team,pos,round){let a=D.teams[team].pos_affinity;if(!a||!a[pos]||round>TUNE.affinityRounds)return 0;return Math.min(TUNE.affCap,a[pos].bonus||0)}
+const POS_KEYS={QB:11,RB:12,WR:13,TE:14,OT:15,IOL:16,EDGE:17,DT:18,LB:19,CB:20,S:21};
+function gmNeedMix(team){let t=D.teams[team],gm=(t.params.bpa_vs_need_bias??50)/100,slider=(+$('needW').value)/100;return .5*slider+.5*gm}
+function teamHasPos(team,pos,round){return state.log.some(x=>x.team==team&&x.player.position==pos&&(round==null||x.round<=round))}
+function qbsTakenR1(){return state.log.filter(x=>x.round==1&&x.player.position=='QB').length}
+function scorePick(pick,p,c,ctx){
+  let team=pick.team,t=D.teams[team],slot=boardSlot(p),br=blendRank(p);
+  // 1) war-room board: each team sees each prospect a little differently this draft (multiplicative, so elite tiers stay tight and the middle breathes)
+  let sig=.06+.36*c, tslot=slot*Math.exp(sig*warGauss(team,p.consensus_rank));
+  let value=-TUNE.valueK*Math.log(tslot+2);
+  // 2) need, weighted 50/50 by the user slider and the GM's verified Need vs BPA profile, with per-draft jitter on secondary needs
+  let nw=needWeight(team,p.position),need=0;
+  if(nw>0){let jit=nw>=90?1:Math.max(.5,Math.min(1.6,1+(.12+.33*c)*warGauss(team,900+(POS_KEYS[p.position]||9))));need=nw/100*TUNE.needPts*(.4+1.2*ctx.needMix)*jit}
+  let trench=['OT','IOL','EDGE','DT'].includes(p.position)?t.params.trench_priority/100*TUNE.trenchPts:0;
+  let aff=affinityBonus(team,p.position,pick.r);
+  let ath=(p.ras!=null&&isFinite(+p.ras))?(+p.ras-7)*(t.params.athletic_threshold_weight||50)/100*1.5:0; // activates once 2027 RAS exists (post-Combine)
+  // 3) QB sanity: no urgency bonus stacked on need, a small premium only for true QB-need teams, a hard one-QB-per-team R1 cap, a reach cap and a soft league ceiling
+  let qb=0;
+  if(p.position=='QB'){
+    if(nw>=80)qb+=TUNE.qbNeedPremium;
+    if(teamHasPos(team,'QB'))qb-=(pick.r==1?999:40);
+    let eds=p.expected_draft_slot||p.consensus_rank,cap=2+13*c,ahead=eds-pick.o;if(ahead>cap)qb-=(ahead-cap)*12;
+    if(pick.r==1){let n=qbsTakenR1();if(n>=3)qb-=(n-2)*9*(1.25-c)}
+  }
+  // 4) reach guard: reaches beyond a pick-scaled limit get expensive (wild reaches live behind high Chaos)
+  let ahead=slot-pick.o,lim=(2.5+.3*pick.o)*(.55+1.5*c),reach=ahead>lim?-(ahead-lim)*3:0;
+  // 5) fall pressure: a player sliding past his market slot gets louder every pick, blue chips loudest
+  let fall=Math.max(0,pick.o-slot),press=0;
+  if(br<=5)press=Math.min(30,3*fall)*(1-.6*c);else if(br<=12)press=Math.min(14,1.6*fall)*(1-.5*c);else if(slot<=34)press=Math.min(10,.8*Math.max(0,fall-3))*(1-.5*c);
+  let rep=p.position!='QB'?-(ctx.posCount[p.position]||0)*TUNE.repeatPos:0;
+  let tgt=pick.tradeTarget&&pick.tradeTarget==p.consensus_rank?10:0;
+  return value+need+trench+aff+ath+qb+reach+press+rep+tgt;
+}
 function cpuPick(pick){
- let pool=avail().slice(0,45),t=D.teams[pick.team],chaos=+$('chaos').value/100,needBias=(+$('needW').value/100)*.7+(t.params.bpa_vs_need_bias/100)*.3;
- let posCount={};for(let k=0;k<state.log.length;k++){let x=state.log[k];if(x.team==pick.team)posCount[x.player.position]=(posCount[x.player.position]||0)+1}
- let scored=pool.map(p=>{
-   let slot=boardSlot(p);
-   let rankScore=Math.max(0,60-(slot-pick.o));
-   let need=needWeight(pick.team,p.position)/100*22*needBias; // capped Dec 20: need is a bump (~11 slots max at default), not a reach engine
-   let trench=['OT','IOL','EDGE','DT'].includes(p.position)?t.params.trench_priority/100*5:0;
-   let qb=p.position=='QB'?t.params.qb_urgency_2027/100*15:0;
-   // blue-chip pull: falling top-10 talent gets extra love, more from BPA-leaning teams
-   let blue=0;if(p.consensus_rank<=10){let fall=Math.max(0,pick.o-slot);blue=(11-p.consensus_rank)/10*TUNE.blueChip*(1-.5*Math.min(1,needBias))*(1+Math.min(1,fall/TUNE.blueFall))}
-   let aff=affinityBonus(pick.team,p.position,pick.r);
-   let scout=scoutVar(pick.team,p.consensus_rank)*TUNE.scoutSwing*chaos;
-   let noise=(Math.random()-.5)*TUNE.noiseSwing*chaos;
-   // avoid drafting same position repeatedly early
-   let already=posCount[p.position]||0;
-   return {p,s:rankScore+need+trench+qb+blue+aff+scout+noise-already*18};
- }).sort((a,b)=>b.s-a.s);
- return scored[0].p;
+  let c=chaosVal(),order=boardOrder().list,pool=order.filter(p=>!state.taken.has(p.consensus_rank)).slice(0,50);
+  let posCount={};for(const x of state.log)if(x.team==pick.team)posCount[x.player.position]=(posCount[x.player.position]||0)+1;
+  let ctx={needMix:gmNeedMix(pick.team),posCount};
+  // blue-chip floor (standing rule): at default Chaos and below, a consensus top-5 player does not get past pick ~8; loosens as Chaos rises
+  if(pick.r==1&&c<=.6){let floor=Math.round(4+9*c);if(pick.o>=floor-1){let bc=pool.filter(p=>blendRank(p)<=5&&!(p.position=='QB'&&teamHasPos(pick.team,'QB')));if(bc.length)return bc[0]}}
+  let scored=pool.map(p=>({p,s:scorePick(pick,p,c,ctx)})).sort((a,b)=>b.s-a.s);
+  // soft selection: temperature-controlled draw among close candidates instead of a strict argmax
+  let T=.8+7.5*c,top=scored[0].s,cand=scored.filter(x=>x.s>=top-3.5*T).slice(0,6);
+  let w=cand.map(x=>Math.exp((x.s-top)/T)),sum=w.reduce((a,b)=>a+b,0),r=Math.random()*sum;
+  for(let i=0;i<cand.length;i++){r-=w[i];if(r<=0)return cand[i].p}
+  return cand[0].p;
+}
+// Copy variety pools (league-neutral). Chosen with a per-draft seed so a draft reads the same every time it is shown, while back-to-back drafts read fresh.
+function copySeedPick(pool,key){if(!pool||!pool.length)return '';let s=(state&&state.seed)||0,h=2166136261^s;let k=String(key);for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;return pool[(h>>>0)%pool.length]}
+function teamNick(t){let n=(D.teams[t]&&D.teams[t].name)||t;let parts=n.split(' ');return parts[parts.length-1]}
+function fillCopy(tpl,v){return tpl.replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m)}
+const COPY={
+ tradeWhy:{
+  qb:['The {B} get in front of the quarterback run','The {B} move up for their quarterback of the future','The {B} refuse to let {P} reach the next QB-needy team','The {B} pay the quarterback tax to land {P}','The {B} jump the line before the QB board thins out','The {B} push their chips in for {P}'],
+  blue:['{P} slid too far for the {B} to sit still','The {B} pounce on a blue-chip faller in {P}','The {B} see {P} still on the board and make the call','The {B} turn a falling top-tier talent into a trade-up','The {B} decide {P} is worth the jump','The {B} move up before anyone else can grab {P}'],
+  need:['The {B} climb to fill their biggest hole with {P}','The {B} do not trust {P} to last and move up','The {B} target {P} at a premium need spot','The {B} jump a few spots to make sure {P} lands in their building','The {B} trade up to beat a rival to {P}'],
+  late:['The {B} jump back into Round 1 for the fifth-year option','The {B} buy a late first to lock in {P} on a longer rookie deal','The {B} grab the last slice of Round 1 with {P} in mind','The {B} climb into the first round before the night ends','The {B} pay to get the fifth-year option on {P}']},
+ sellerTag:['The {S} move back and add capital','The {S} happily collect extra picks','The {S} trade down and stay patient','The {S} slide back and bank the extra pick','The {S} cash out of the slot'],
+ pickTick:{
+  steal:['The {T} get {P} {d} spots after his market slot. Value pick.','{P} falls into the lap of the {T}. That is a gift.','The {T} sit tight and {P} arrives anyway. Strong value.','Board value play: the {T} land {P} well past where he was expected.','The {T} stay disciplined and {P} slides right to them.'],
+  reach:['The {T} go off script with {P}, about {d} spots early.','{P} to the {T} is earlier than the market had him.','The {T} trust their own board on {P}. A reach on paper.','The {T} pounce early on {P}. Bold call.','The {T} war room loves {P} more than the consensus does.'],
+  need:['The {T} check a top need box with {P}.','{P} fills a real hole for the {T}.','The {T} get need and value at once with {P}.','Clean fit: the {T} land {P} at a position they had to address.','The {T} answer a pressing need with {P}.'],
+  run:['That is {n} {pos}s in the last five picks. The run is on.','Another {pos} comes off the board. Teams are reacting to the run.','The {pos} run keeps rolling with {P}.'],
+  traded:['The {T} moved up for this one and get {P}.','The trade pays off: the {T} land {P}.','The {T} came up for {P} and did not waste the pick.'],
+  plain:['The {T} take {P}.','{P} is the pick for the {T}.','The {T} turn in the card: {P}.','The {T} go with {P}.','{P} heads to the {T}.']},
+ offerIntro:['{G} is calling about your pick.','{G} wants to move up and has a package ready.','The phone is ringing: {G} is interested.','{G} likes someone on the board and wants your slot.','{G} is offering to swap spots.'],
+ accept:['Deal. {N} ({G}) takes {give} for {tgt}. Chart ratio {r}.','{G} signs off. You get {tgt}; {N} gets {give}. Chart ratio {r}.','Accepted. {G} sends {tgt} your way for {give}. Chart ratio {r}.'],
+ reject:['{G} passes. Your offer is {pct}% of chart value for pick {tgt}.','No deal from {G}. You are at {pct}% of the value for pick {tgt}; add more.','{G} wants more than {pct}% of chart value for pick {tgt}.'],
+ vOpen:{A:['This is an {g} class for the {N}, and it is not close.','The {N} came out of this draft with an {g}, and they earned it.','Grade it an {g}: the {N} had a plan and executed it.','Front office of the year candidate: the {N} pull an {g}.','The {N} won the weekend. {g} grade.','Stamp it: {g} for the {N}, with value and fit all over the card.'],B:['Solid {g} for the {N}.','The {N} leave with a {g} class that should hold up.','A {g} haul for the {N}, with real starters in it.','The {N} did good, not great, work: {g}.','Call it a {g} for the {N}; the core picks make sense.','The {N} walk away with a respectable {g}.','{g} for the {N}. The top of the class carries it.'],C:['A middle of the road {g} for the {N}.','The {N} land a {g} class: some wins, some questions.','Call it a {g} for the {N}; the board did not break their way.','The {N} get a {g}, and the summer will decide which way it tilts.','A {g} for the {N}: fine on paper, needs proof on the field.','Average day, average grade: {g} for the {N}.'],D:['A {g} for the {N}, and the value is the problem.','The {N} take a {g} here; too many picks went early.','Tough {g} for the {N}.','The {N} get a {g}; the board was there and they went elsewhere.','{g} for the {N}. Hard to defend the order of operations.'],F:['An {g} for the {N}. The board and this class did not line up.','The {N} get an {g}; the reaches outweigh the hits.','Hard {g} for the {N}.','The {N} take an {g}. This one will be debated all offseason.']},
+ vSteal:['The steal is {P} at No. {k}, {d} spots past his expected slot of {e}.','Best value: {P} at No. {k}, a {pos} the market had going around {e}.','{P} at No. {k} is the pick that ages best, sliding {d} spots past expected slot {e}.','Do not sleep on {P} at No. {k}; that is {d} spots of free value.'],
+ vLead:['The headliner is {P} at No. {k}, the best value on a board that never handed them a clear steal.','{P} at No. {k} leads the class even without a true slide.','It starts with {P} at No. {k}, taken right around where he belonged.'],
+ vReach:['The reach is {P} at No. {k}, {d} spots ahead of expected slot {e}.','{P} at No. {k} came {d} spots early, so he has to play up to it.','The pick that will get debated is {P} at No. {k}, {d} spots ahead of the market.'],
+ vNoReach:['No pick jumped far enough ahead of its slot to count as a reach.','They stayed on the board all draft; no real reaches.','Disciplined board management: nothing taken meaningfully early.'],
+ vHit:['They handled {x} among the top three needs.','They got to {x}, which was the assignment.','Top-three needs covered: {x}.'],
+ vMiss:['Still open: {x}.','Left unaddressed: {x}.','Free agency leftovers will have to cover {x}.','The summer to-do list still includes {x}.'],
+ vHeavy:['The class leans heavy at {pos} with {n} picks.','Spending {n} picks at {pos} tells you exactly what they wanted.'],
+ vSpread:['The class is spread across {n} positions.','They spread the picks over {n} positions.'],
+ vTrade:['They traded, adding {gain} and sending {lost}.','Trade activity: in came {gain}, out went {lost}.','They worked the phones, adding {gain} for {lost}.']
+};
+function tickerLine(rec,pick){
+  if(!state)return '';let T=teamNick(rec.team),P=rec.player.name,pos=rec.player.position,eds=rec.player.expected_draft_slot||rec.player.consensus_rank,d=Math.round(Math.abs(rec.pick-eds));
+  let recent=state.log.slice(-5),runN=recent.filter(x=>x.player.position==pos).length,key='t'+rec.pick,pools=COPY.pickTick,tpl;
+  if(rec.trade)tpl=copySeedPick(pools.traded,key);else if(runN>=3)tpl=copySeedPick(pools.run,key);else if(rec.pick-eds>=6)tpl=copySeedPick(pools.steal,key);else if(eds-rec.pick>=8)tpl=copySeedPick(pools.reach,key);else if(rec.need>=70)tpl=copySeedPick(pools.need,key);else tpl=copySeedPick(pools.plain,key);
+  return fillCopy(tpl,{T,P,pos,d,n:runN});
 }
 function makePick(player,pick,byUser=false,quiet=false){
  state.taken.add(player.consensus_rank);
@@ -483,7 +551,7 @@ function makePick(player,pick,byUser=false,quiet=false){
  state.log.push(rec); if(pick.team==state.team){state.haul.push(rec);state.grades.push(score)}
  state.idx++; lastLitPick=pick.o; window.__lastPickAt=Date.now();
  if(quiet)return;
- renderAll(); playPickSound(pick.team==state.team); if(boardFollow&&boardRound=='live'&&window.__tab=='order')scrollBoardToPick(pick.o); clearTimeout(litTimer); litTimer=setTimeout(()=>{if(lastLitPick==pick.o){lastLitPick=null;let row=$('draftBoard')?.querySelector(`[data-pick="${pick.o}"]`);if(row)row.classList.remove('lit')}},1250);
+ renderAll(); if(pick.team!=state.team&&typeof tickerLine=='function'){let tl=tickerLine(rec,pick);if(tl){let se=$('status');if(se)se.textContent='Pick '+pick.o+': '+tl}} playPickSound(pick.team==state.team); if(boardFollow&&boardRound=='live'&&window.__tab=='order')scrollBoardToPick(pick.o); clearTimeout(litTimer); litTimer=setTimeout(()=>{if(lastLitPick==pick.o){lastLitPick=null;let row=$('draftBoard')?.querySelector(`[data-pick="${pick.o}"]`);if(row)row.classList.remove('lit')}},1250);
 }
 function isFastSpeed(){return +$('speed').value<=0}
 function cpuPaceMs(){let v=+$('speed').value;return v>0?v:0}
@@ -565,7 +633,7 @@ function tradeOffers(){
    let sweet=state.picks.slice(state.idx+back+1).find(p=>p.team==target.team&&chartVal(p.o)>=diff*.55&&chartVal(p.o)<=diff*1.5);
    if(sweet)offers.push({from:target.team,give:pick.o,get:[target.o,sweet.o],diff:Math.round(chartVal(target.o)+chartVal(sweet.o)-chartVal(pick.o))});
  }
- $('offers').innerHTML=offers.length?`<h3>Trade-down offers (${$('chart').selectedOptions[0].text} chart)</h3>`+offers.map((o,i)=>`<div class="offer"><b>${D.teams[o.from].name}</b> offer picks ${o.get.join(' + ')} for pick ${o.give}. Chart: ${o.diff>=0?'+':''}${o.diff} for you.<br><span class="small">${compFor(o.give)?.on_screen_line||''}</span><br><button onclick="acceptOffer(${i})">Accept</button></div>`).join(''):'';
+ $('offers').innerHTML=offers.length?`<h3>Trade-down offers (${$('chart').selectedOptions[0].text} chart)</h3>`+offers.map((o,i)=>`<div class="offer">${fillCopy(copySeedPick(COPY.offerIntro,'oi'+o.from+o.give),{G:D.teams[o.from].gm})} <b>${D.teams[o.from].name}</b> offer picks ${o.get.join(' + ')} for pick ${o.give}. Chart: ${o.diff>=0?'+':''}${o.diff} for you.<br><span class="small">${compFor(o.give)?.on_screen_line||''}</span><br><button onclick="acceptOffer(${i})">Accept</button></div>`).join(''):'';
  state.offers=offers;$('offers').scrollTop=0;
 }
 window.acceptOffer=function(i){let o=state.offers[i],pick=cur();
@@ -581,8 +649,8 @@ function proposeTradeUp(){
  let pay=chartVal(nextUser.o)+(sweet?chartVal(sweet.o):0), ratio=pay/chartVal(target.o);
  let gm=D.teams[target.team];
  if(ratio>=1.05){state.picks.forEach(p=>{if(p.o==target.o)p.team=state.team; if(p.o==nextUser.o||(sweet&&p.o==sweet.o))p.team=target.team});
-   alert(`Accepted. ${gm.name} (${gm.gm}) takes ${nextUser.o}${sweet?' + '+sweet.o:''} for ${target.o}. Chart ratio ${ratio.toFixed(2)}.`);renderAll();run(false);
- }else alert(`Rejected. ${gm.gm} wants more. Your package is ${(ratio*100).toFixed(0)}% of chart value for pick ${target.o}. Historical comp: ${compFor(target.o)?.on_screen_line||''}`);
+   alert(fillCopy(copySeedPick(COPY.accept,'ac'+target.o),{N:gm.name,G:gm.gm,give:nextUser.o+(sweet?' + '+sweet.o:''),tgt:target.o,r:ratio.toFixed(2)}));renderAll();run(false);
+ }else alert(fillCopy(copySeedPick(COPY.reject,'rj'+target.o+'_'+Math.round(ratio*100)),{G:gm.gm,pct:(ratio*100).toFixed(0),tgt:target.o})+' Historical comp: '+(compFor(target.o)?.on_screen_line||''));
 }
 function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;window.__movers=false;document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',!x.dataset.movers&&x.dataset.pos==($('pos').value||'')));paintDraftComplete();let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}renderAll()}
 function restartDraft(){clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();let recap=$('recapModal');if(recap&&recap.open)recap.close();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings (open)';$('status').textContent='Pick your team. Cowboys default. Jerry is waiting.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';$('offers').innerHTML='<p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p>';$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st)st.focus({preventScroll:true})}
@@ -595,31 +663,32 @@ function userTradeMoves(st){if(!st)return {gained:[],lost:[],moved:false};let ro
 function howardVerdict(st){
  st=st||state;
  if(!st||!st.haul||!st.haul.length)return 'We need a finished class on the board before we file our verdict. Make the picks, then come back for the call.';
- let team=D.teams[st.team],name=team.name,grade=classGrade()||'-';
+ let team=D.teams[st.team],N=team.name,g=classGrade()||'-';
  let ranked=[...st.haul].sort((a,b)=>b.value-a.value),steal=ranked[0],reach=ranked[ranked.length-1];
- let stealSlot=steal.player.expected_draft_slot||steal.player.consensus_rank,reachSlot=reach.player.expected_draft_slot||reach.player.consensus_rank;
+ let slotOf=x=>x.player.expected_draft_slot||x.player.consensus_rank;
  let needs=topNeeds(st.team),got=new Set(st.haul.map(x=>x.player.position));
  let hit=needs.filter(n=>got.has(n.pos)).map(n=>n.pos),miss=needs.filter(n=>!got.has(n.pos)).map(n=>n.pos);
  let counts={};st.haul.forEach(x=>counts[x.player.position]=(counts[x.player.position]||0)+1);
  let topPos=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0],trades=userTradeMoves(st);
- let s1=steal.value>0?`Our verdict on the ${name}: this is a ${grade} class, and the steal is ${steal.player.name} at No. ${steal.pick}, a ${steal.player.position} with expected slot ${stealSlot} on the consensus board.`:`Our verdict on the ${name}: this is a ${grade} class, led by ${steal.player.name} at No. ${steal.pick}, the best value on a board that did not hand them a clear steal.`;
- let bits=[];
- if(hit.length)bits.push(`they addressed ${hit.join(', ')} among the top three needs`);
- if(miss.length)bits.push(`${miss.join(' and ')} remain open`);
- if(reach.value<=-8&&reach!==steal)bits.push(`the reach is ${reach.player.name} at No. ${reach.pick}, ${Math.abs(reach.value)} spots ahead of expected slot ${reachSlot}`);
- else if(st.haul.length>1)bits.push('no pick jumped far enough ahead of its expected slot to count as a reach');
- if(topPos&&topPos[1]>=3)bits.push(`the class is heavy at ${topPos[0]} with ${topPos[1]} picks`);
- else if(st.haul.length>=3)bits.push(`the class is spread across ${Object.keys(counts).length} positions`);
- if(trades.moved)bits.push(`they traded, adding ${trades.gained.length?'pick'+(trades.gained.length===1?' ':'s ')+trades.gained.join(', '):'no new picks'} and sending ${trades.lost.join(', ')||'none'}`);
- let s2=bits.length?(bits[0].charAt(0).toUpperCase()+bits[0].slice(1)+(bits.length>1?', and '+bits.slice(1).join(', and '):'')+'.'):`${name} left the board with ${st.haul.length} pick${st.haul.length===1?'':'s'} and a ${grade} grade.`;
- return (s1+' '+s2).replace(/\u2014/g,', ');
+ let band=(g||'C').charAt(0);if(!COPY.vOpen[band])band='C';
+ let out=[fillCopy(copySeedPick(COPY.vOpen[band],'vo'+st.team),{g,N})];
+ if(steal.value>0)out.push(fillCopy(copySeedPick(COPY.vSteal,'vs'+st.team),{P:steal.player.name,k:steal.pick,d:Math.round(steal.value),e:Math.round(slotOf(steal)),pos:steal.player.position}));
+ else out.push(fillCopy(copySeedPick(COPY.vLead,'vl'+st.team),{P:steal.player.name,k:steal.pick}));
+ if(reach.value<=-8&&reach!==steal)out.push(fillCopy(copySeedPick(COPY.vReach,'vr'+st.team),{P:reach.player.name,k:reach.pick,d:Math.abs(Math.round(reach.value)),e:Math.round(slotOf(reach))}));
+ else if(st.haul.length>1)out.push(copySeedPick(COPY.vNoReach,'vn'+st.team));
+ if(hit.length)out.push(fillCopy(copySeedPick(COPY.vHit,'vh'+st.team),{x:hit.length>1?hit.slice(0,-1).join(', ')+' and '+hit[hit.length-1]:hit[0]}));
+ if(miss.length)out.push(fillCopy(copySeedPick(COPY.vMiss,'vm'+st.team),{x:miss.length>1?miss.slice(0,-1).join(', ')+' and '+miss[miss.length-1]:miss[0]}));
+ if(topPos&&topPos[1]>=3)out.push(fillCopy(copySeedPick(COPY.vHeavy,'vy'+st.team),{pos:topPos[0],n:topPos[1]}));
+ else if(st.haul.length>=3)out.push(fillCopy(copySeedPick(COPY.vSpread,'vp'+st.team),{n:Object.keys(counts).length}));
+ if(trades.moved)out.push(fillCopy(copySeedPick(COPY.vTrade,'vt'+st.team),{gain:trades.gained.length?'pick'+(trades.gained.length===1?' ':'s ')+trades.gained.join(', '):'no new picks',lost:trades.lost.join(', ')||'nothing'}));
+ return out.join(' ').replace(/\u2014/g,', ');
 }
 function recapText(){
  if(!state||!state.haul.length)return '';
  let team=D.teams[state.team].name,lines=[`${team} 2027 DraftCaster Recap`,`Class Grade: ${classGrade()}`,`Our Verdict: ${howardVerdict(state)}`,''];
  let rounds=[...new Set(state.haul.map(x=>x.round))];
  rounds.forEach(r=>{lines.push('Round '+r);state.haul.filter(x=>x.round===r).forEach(x=>lines.push(`#${x.pick} ${x.player.name} (${x.player.position}, ${x.player.school}) ${x.grade}`))});
- if(state.cpuTrades?.length){lines.push('','CPU trades');state.cpuTrades.forEach(t=>lines.push(t.line))}
+ if(state.cpuTrades?.length){lines.push('','CPU trades');state.cpuTrades.forEach(t=>lines.push(t.line+(t.blurb?' ('+t.blurb.replace(/[.]$/,'')+')':'')))}
  lines.push('','howboutwow.com/draftcaster');
  return lines.join('\n');
 }
@@ -925,68 +994,72 @@ function qbPremium(target){let best=avail()[0];return target.o<=10&&best?.positi
 function askPrice(){if(!state){alert('Start draft first.');return}let target=cur();if(!target||target.team==state.team){alert('You are on clock or draft done. Trade-down offers are above.');return}let next=state.picks.slice(state.idx).find(p=>p.team==state.team);let price=Math.round(chartVal(target.o)*1.08*qbPremium(target));let have=next?chartVal(next.o):0;let gap=Math.max(0,price-have);let fut=[1,2,3,4,5,6,7].find(r=>futureVal(r)>=gap&&!futureUsed.has(r));document.getElementById('tradeRoom').innerHTML=`<b>Ask Price:</b> ${D.teams[target.team].gm} wants about ${price} chart points for #${target.o}${qbPremium(target)>1?' including 25% QB premium':''}. Your next pick #${next?.o} is ${have}. Gap ${gap}. ${fut?'Add 2028 R'+fut+' future pick ('+futureVal(fut)+' discounted) to get close.':'Future pick alone may not close it.'} GM aggressiveness ${D.teams[target.team].params.trade_aggressiveness}, bias ${D.teams[target.team].params.trade_up_vs_down_bias}.`;return {target,next,price,gap,fut}}
 document.getElementById('askPrice').onclick=askPrice;
 document.getElementById('counter').onclick=()=>{let q=askPrice();if(!q||!q.fut)return;futureUsed.add(q.fut);state.picks.forEach(p=>{if(p.o==q.target.o)p.team=state.team;if(q.next&&p.o==q.next.o)p.team=q.target.team});document.getElementById('tradeRoom').innerHTML+=`<br><b>Counter accepted:</b> you get #${q.target.o}, send #${q.next.o} + 2028 R${q.fut}.`;renderAll();run(false)};
-// CPU-to-CPU trade-ups, tuned Dec 20 2026. Replaces the old random one-for-one swap.
+// CPU-to-CPU trades v2 (Dec 20 2026): probability rolled at every Round 1 pick, live board motives, weighted buyer draw, no hard cap.
 // Runs inside run() right before a CPU pick, so it never touches a pick owned by the user.
-function cpuTradePackage(idx,buyerPick){
- // buyer sends its own pick plus the cheapest later pick it owns that makes the deal fair on the selected chart
- let target=state.picks[idx],gap=chartVal(target.o)-chartVal(buyerPick.o);
- let later=state.picks.slice(state.picks.indexOf(buyerPick)+1).filter(p=>p.team==buyerPick.team&&p.team!=state.team);
- // If the draft is set to fewer rounds, later-round picks are not in state.picks. Use the full pick order for the sweetener
- // so CPU trade-ups still happen in short drafts (for example a 1-round draft). Those picks are never simulated.
- if(!state.picks.some(p=>p.r>buyerPick.r)){later=D.picks.filter(p=>p.o>buyerPick.o&&p.team==buyerPick.team&&p.team!=state.team).map(p=>({o:p.o,team:p.team,offBoard:true}))}
- let best=null;
- for(let s2 of later){let ratio=(chartVal(buyerPick.o)+chartVal(s2.o))/chartVal(target.o);if(ratio>=1.0&&ratio<=1.35){if(!best||chartVal(s2.o)<chartVal(best.o))best=s2}}
- return best;
+function offOwner(o){let m=state.offOwner||(state.offOwner={});if(m[o])return m[o];let p=D.picks.find(q=>q.o==o);return p?p.team:null}
+function setOwner(pk,team){if(pk.offBoard){(state.offOwner||(state.offOwner={}))[pk.o]=team}else pk.team=team}
+function laterPicksOf(team,afterO,exclude){
+  let inState=state.picks.filter(p=>p.o>afterO&&p.team==team&&p.team!=state.team&&!exclude.includes(p.o));
+  let maxO=state.picks.length?state.picks[state.picks.length-1].o:0;
+  let off=D.picks.filter(p=>p.o>Math.max(afterO,maxO)&&offOwner(p.o)==team&&team!=state.team&&!exclude.includes(p.o)).map(p=>({o:p.o,team,offBoard:true}));
+  return inState.concat(off);
+}
+function cpuTradePackage(target,buyerPick){
+  // buyer sends its pick plus the cheapest later pick (or two) that makes the deal fair on the selected chart
+  let need=chartVal(target.o),base=chartVal(buyerPick.o),later=laterPicksOf(buyerPick.team,buyerPick.o,[target.o,buyerPick.o]);
+  let best=null;
+  for(const s of later){let ratio=(base+chartVal(s.o))/need;if(ratio>=1.0&&ratio<=1.35&&(!best||chartVal(s.o)<best.v))best={picks:[s],v:chartVal(s.o)}}
+  if(best)return best.picks;
+  for(let i=0;i<later.length;i++)for(let j=i+1;j<later.length;j++){let v=chartVal(later[i].o)+chartVal(later[j].o),ratio=(base+v)/need;if(ratio>=1.0&&ratio<=1.4&&(!best||v<best.v))best={picks:[later[i],later[j]],v}}
+  return best?best.picks:null;
 }
 window.maybeCpuTrade=maybeCpuTrade;
 function maybeCpuTrade(pick){
- if(!state||pick._cpuTradeChecked)return;pick._cpuTradeChecked=true;
- if(pick.team==state.team)return;
- if(pick.r>2)return;
- let idx=state.idx,r1=state.cpuTrades.filter(x=>x.round==1).length,r2=state.cpuTrades.filter(x=>x.round==2).length;
- if(pick.r==1&&r1>=4)return; if(pick.r==2&&r2>=1)return;
- let seller=pick.team,sp=D.teams[seller].params;
- // seller must be open to moving back: trade-down lean, or an active trader without a strong trade-up lean
- let sellerOk=sp.trade_up_vs_down_bias<=0||(sp.trade_aggressiveness>=45&&sp.trade_up_vs_down_bias<=15);
- if(!sellerOk)return;
- let A=avail(),best=A[0];
- let qbs=D.prospects.filter(p=>p.position=='QB').sort((a,b)=>a.consensus_rank-b.consensus_rank).slice(0,3).map(p=>p.consensus_rank);
- let cands=[];
- for(let j=idx+2;j<=Math.min(idx+10,state.picks.length-1);j++){
-   let bp=state.picks[j]; if(bp.r!=pick.r)break;
-   let buyer=bp.team; if(buyer==state.team||buyer==seller)continue;
-   let bprm=D.teams[buyer].params;
-   let target=null,why='',base=0;
-   // 1) QB-urgent team sees a top-3 QB on the board
-   let topQb=A.find(p=>p.position=='QB'&&qbs.includes(p.consensus_rank));
-   let buyerHasQb=state.log.some(x=>x.team==buyer&&x.player.position=='QB');
-   if(topQb&&bprm.qb_urgency_2027>=70&&!buyerHasQb){target=topQb;why='a top QB';base=.55}
-   // 2) falling top-10 blue chip that fits a need or a team position factor
-   if(!target&&best.consensus_rank<=10&&needWeight(buyer,best.position)>=45){target=best;why='a falling top-10 player at a need';base=.35}
-   if(!target&&best.consensus_rank<=10&&affinityBonus(buyer,best.position,pick.r)>=6){target=best;why='a falling top-10 player at a position they value';base=.3}
-   // 3) best player at a top need who also matches a strong team position factor
-   if(!target){let t3=A.slice(0,3).find(p=>needWeight(buyer,p.position)>=70&&affinityBonus(buyer,p.position,pick.r)>=5);if(t3){target=t3;why='a top player at a need they value';base=.22}}
-   if(!target)continue;
-   let aggressive=bprm.trade_aggressiveness>=35||bprm.trade_up_vs_down_bias>0||bprm.qb_urgency_2027>=70;
-   if(!aggressive)continue;
-   // buyer must not already expect the target to reach its own pick: only jump if target is valued around or before the seller pick
-   let sweet=cpuTradePackage(idx,bp); if(!sweet)continue;
-   let prob=base*(pick.r==2?.25:1)*(.6+.8*bprm.trade_aggressiveness/100)*(target.position=='QB'?1.25:1);
-   cands.push({bp,buyer,sweet,target,why,prob,j});
- }
- if(!cands.length)return;
- cands.sort((a,b)=>b.prob-a.prob);
- let c=cands[0];
- if(Math.random()>=Math.min(.8,c.prob))return;
- let sellerPickNo=pick.o,buyerPickNo=c.bp.o,sweetNo=c.sweet.o;
- pick.team=c.buyer; c.bp.team=seller; if(!c.sweet.offBoard)c.sweet.team=seller;
- let line=`TRADE: ${c.buyer} trades #${buyerPickNo} + #${sweetNo} to ${seller} for #${sellerPickNo}`;
- pick.tradeNote=line+` (${c.why} on the board)`;
- state.cpuTrades.push({round:pick.r,line,buyer:c.buyer,seller,target:c.target.name,pick:sellerPickNo,fromPick:buyerPickNo});
- let tr=document.getElementById('tradeRoom');if(tr)tr.innerHTML=`<b>CPU-to-CPU trade:</b> ${line}. ${D.teams[c.buyer].name} moved up with ${c.target.name} (${c.target.position}) on the board.`;
- let statusEl=document.getElementById('status');if(statusEl)statusEl.textContent=`CPU trade: ${line}. ${D.teams[c.buyer].name} is now on the clock at #${sellerPickNo}.`;
- let note=document.getElementById('cpuTradeNote');if(note){note.hidden=false;note.textContent=`CPU trade: ${line}`;}
- renderAll();
+  if(!state||pick._cpuTradeChecked)return;pick._cpuTradeChecked=true;
+  if(pick.team==state.team||pick.r>2)return;
+  let c=chaosVal(),idx=state.idx,done=state.cpuTrades.filter(x=>x.round==pick.r).length;
+  let seller=pick.team,sp=D.teams[seller].params;
+  let sellerW=Math.max(.2,Math.min(1.5,.55+sp.trade_aggressiveness/100*.7-sp.trade_up_vs_down_bias/70));
+  let A=boardOrder().list.filter(p=>!state.taken.has(p.consensus_rank)).slice(0,40);
+  // a seller staring at a blue-chip at its own top need is less eager to move back
+  let sellerLoves=A.slice(0,2).some(p=>blendRank(p)<=8&&needWeight(seller,p.position)>=80&&!(p.position=='QB'&&teamHasPos(seller,'QB')));if(sellerLoves)sellerW*=.45;
+  // buyers: every team picking in the next 2 to 14 slots (late Round 1 can be bought from early Round 2)
+  let span=pick.r==1?14:9,seen=new Set([seller,state.team]),pool=[];
+  for(let j=idx+1;j<state.picks.length&&state.picks[j].o<=pick.o+span;j++){let bp=state.picks[j];if(bp.r!=pick.r&&!(pick.r==1&&pick.o>=21))continue;if(!seen.has(bp.team)){seen.add(bp.team);pool.push(bp)}}
+  if(pick.r==1&&pick.o>=21){let maxO=state.picks[state.picks.length-1].o;D.picks.filter(p=>p.o>maxO&&p.o<=pick.o+span).forEach(p=>{let tm=offOwner(p.o);if(tm&&!seen.has(tm)){seen.add(tm);pool.push({o:p.o,r:p.r,team:tm,offBoard:true})}})}
+  let qbBoard=A.filter(p=>p.position=='QB'),cands=[];
+  for(const bp of pool){
+    let buyer=bp.team,bprm=D.teams[buyer].params;if(state.cpuTrades.some(x=>x.buyer==buyer&&x.round==pick.r))continue;
+    let target=null,motive=0,why='';
+    let qb=qbBoard.find(p=>(p.expected_draft_slot||p.consensus_rank)<=pick.o+6&&boardSlot(p)<=pick.o+9);
+    if(qb&&needWeight(buyer,'QB')>=70&&!teamHasPos(buyer,'QB')){target=qb;motive=1;why='qb';
+      // urgency rises when another QB-needy team picks between the seller and the buyer
+      if(state.picks.some(q=>q.o>pick.o&&q.o<bp.o&&q.team!=buyer&&needWeight(q.team,'QB')>=70&&!teamHasPos(q.team,'QB')))motive=1.3}
+    if(!target){let b=A[0];if(b&&blendRank(b)<=12&&boardSlot(b)<pick.o&&needWeight(buyer,b.position)>=45&&b.position!='QB'){target=b;motive=.8;why='blue'}}
+    if(!target){let n=A.slice(0,5).find(p=>p.position!='QB'&&needWeight(buyer,p.position)>=70&&boardSlot(p)<=bp.o-2);if(n){target=n;motive=(pick.r==1&&pick.o>=21)?.55:.45;why=(pick.r==1&&pick.o>=21)?'late':'need'}}
+    if(!target)continue;
+    let pk=cpuTradePackage(pick,bp);if(!pk)continue;
+    let jump=bp.o-pick.o;if(jump<2)continue;
+    let w=motive*(.45+bprm.trade_aggressiveness/100)*(1+Math.max(0,bprm.trade_up_vs_down_bias)/60)*Math.exp(-jump/(motive>=1?14:7))*(.7+.6*Math.random());
+    cands.push({bp,buyer,pk,target,why,motive,w,jump});
+  }
+  if(!cands.length)return;
+  let bucket=pick.r==2?.035:pick.o<=5?.075:pick.o<=10?.115:pick.o<=20?.125:.13;
+  let motive=Math.max(...cands.map(x=>x.motive));
+  let prob=bucket*sellerW*(.5+.9*motive)*Math.pow(.8,done)*(.75+.6*c);
+  if(Math.random()>=Math.min(.6,prob))return;
+  let sum=cands.reduce((a,x)=>a+x.w,0),r=Math.random()*sum,ch=cands[0];for(const x of cands){r-=x.w;if(r<=0){ch=x;break}}
+  let sellerPickNo=pick.o,buyerPickNo=ch.bp.o,sweet=ch.pk.map(x=>x.o);
+  pick.team=ch.buyer;setOwner(ch.bp,seller);ch.pk.forEach(x=>setOwner(x,seller));pick.tradeTarget=ch.target.consensus_rank;
+  let line='TRADE: '+ch.buyer+' trades #'+buyerPickNo+' + #'+sweet.join(' + #')+' to '+seller+' for #'+sellerPickNo;
+  let vars={B:teamNick(ch.buyer),S:teamNick(seller),P:ch.target.name};
+  let blurb=fillCopy(copySeedPick(COPY.tradeWhy[ch.why],'w'+sellerPickNo),vars)+'. '+fillCopy(copySeedPick(COPY.sellerTag,'s'+sellerPickNo),vars)+'.';
+  pick.tradeNote=line;
+  state.cpuTrades.push({round:pick.r,line,blurb,buyer:ch.buyer,seller,target:ch.target.name,why:ch.why,pick:sellerPickNo,fromPick:buyerPickNo,sweeteners:sweet});
+  let tr=document.getElementById('tradeRoom');if(tr)tr.innerHTML='<b>CPU-to-CPU trade:</b> '+line+'. '+blurb;
+  let statusEl=document.getElementById('status');if(statusEl)statusEl.textContent='CPU trade: '+blurb+' '+D.teams[ch.buyer].name+' is now on the clock at #'+sellerPickNo+'.';
+  let note=document.getElementById('cpuTradeNote');if(note){note.hidden=false;note.textContent='CPU trade: '+line+'. '+blurb}
+  renderAll();
 }
 // Media layer override player card
 let oldCard=window.card;
