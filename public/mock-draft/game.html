@@ -297,6 +297,11 @@ html,body{overflow-x:hidden;max-width:100%}
  .rightrail{gap:8px;min-height:0;overflow:hidden}.rightrail h2{padding:10px 12px;font-size:16px}
  .rightrail #haul{max-height:118px}.rightrail .pick{font-size:14px;padding:8px 0}
 }
+.roundtabs{display:flex;gap:4px;padding:6px 12px;background:#0a2138;border-bottom:1px solid #345168;overflow-x:auto;scrollbar-width:none}
+.roundtabs button{background:#102b46;color:#c7d6e1;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;border:1px solid #345168}
+.roundtabs button.sel{background:#d3b56b;color:#10283e;border-color:#d3b56b}
+.brow.clocklit{background:linear-gradient(90deg,#6b5a1e,#17334a);box-shadow:inset 4px 0 #ffd766,0 0 22px #ffd76688}
+.brow.clocklit .pl{color:#ffe9a8}
 </style></head><body>
 <div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
 <div class="wrap">
@@ -326,7 +331,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <section class="clockstrip" aria-label="Active pick"><div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><button type="button" id="tradeDownBtn" style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
 <section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div><h2>DRAFT COMPLETE</h2><p>Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><button type="button" id="restartDraftBtn">Restart Draft</button></section>
 <nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
-<div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside><section class="panel bestpanel" id="bestPanel"><h2>BEST AVAILABLE</h2>
+<div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="roundtabs" id="roundTabs" aria-label="Draft results by round"><button type="button" data-round="live" class="sel">Live</button><button type="button" data-round="1">R1</button><button type="button" data-round="2">R2</button><button type="button" data-round="3">R3</button><button type="button" data-round="4">R4</button><button type="button" data-round="5">R5</button><button type="button" data-round="6">R6</button><button type="button" data-round="7">R7</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside><section class="panel bestpanel" id="bestPanel"><h2>BEST AVAILABLE</h2>
 <div class="controls"><label>Search<input id="q" placeholder="Search prospects"></label><label>Position<select id="pos"><option value="">All</option></select></label></div><div class="poschips" id="posChips"></div>
 <div class="scroll bestscroll"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Draft Range</th><th>Need</th><th></th></tr></thead><tbody id="board"></tbody></table><div class="bestcards" id="boardCards"></div></div></section><div class="rightrail"><section class="panel haulpanel"><h2>YOUR HAUL</h2><div class="gradecard"><div><div class="small">DRAFT GRADE</div><div class="big" id="gradeBig">-</div></div><div id="grade" class="gold"></div></div><div class="haulmeta"><div class="small" style="margin:4px 0">REMAINING PICKS</div><div class="remaining" id="remaining"></div><div id="haul" class="stripscroll">No picks yet.</div></div></section>
 <section class="panel tradepanel" id="tradeDesk"><h2>TRADE DESK</h2><div id="offers" aria-live="polite"><p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p></div></section></div></div>
@@ -334,7 +339,7 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <dialog id="card"></dialog>
 <script>
-let D,state=null,timer=null,audioCtx=null,soundOn=localStorage.getItem('draftcasterSound')!='off',lastLitPick=null,lastClockChimePick=null;
+let D,state=null,timer=null,audioCtx=null,soundOn=localStorage.getItem('draftcasterSound')!='off',lastLitPick=null,lastClockChimePick=null,boardRound='live',boardFollow=true,clockArrivedPick=null,clockTimer=null;
 const $=id=>document.getElementById(id);
 fetch('data.json?v=20261220c',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}).then(d=>{D=d;init()}).catch(e=>{console.error(e);let s=$('status');if(s)s.textContent='DraftCaster data failed to load. Hard refresh the page and try again.';let b=$('start');if(b)b.textContent='Data failed to load';});
 function init(){
@@ -348,7 +353,7 @@ function init(){
 function showRoom(name){let panel=$('v2');if(!panel)return;let opening=panel.classList.contains('roomhidden')||panel.dataset.room!=name;panel.classList.toggle('roomhidden',!opening);panel.dataset.room=opening?name:'';$('tradeRoomBtn').classList.toggle('roomactive',opening&&name=='trade');$('creatorRoomBtn').classList.toggle('roomactive',opening&&name=='creator');panel.querySelectorAll('[data-room]').forEach(el=>el.classList.toggle('roomhidden',opening&&el.dataset.room!=name&&el.dataset.room!='always'));if(opening)panel.scrollIntoView({behavior:'smooth',block:'start'})}
 function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<b>${t.gm}</b> · ${t.params.archetype_label}<br>Needs: ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}<br>${(t.tend||[]).join(' ')}`}
 $('team').onchange=()=>{if(!D)return;intel();renderBoard();renderDraftBoard()};
-function start(){if(!D){$('status').textContent='DraftCaster is still loading. One second, then hit Start Draft.';return}let sh=$('settingsSheet');if(sh)sh.classList.add('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;
+function start(){if(!D){$('status').textContent='DraftCaster is still loading. One second, then hit Start Draft.';return}let sh=$('settingsSheet');if(sh)sh.classList.add('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;boardRound='live';boardFollow=true;syncRoundTabs();let db=$('draftBoard');if(db)db.scrollTop=0;
  let rounds=+$('rounds').value;
  state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[]};
  $('pause').disabled=$('jump').disabled=false;$('share').disabled=true;$('offers').innerHTML='';
@@ -377,16 +382,28 @@ function makePick(player,pick,byUser=false){
  let score=50+value*1.2+need*.25; let grade=score>=85?'A':score>=70?'B':score>=55?'C':score>=40?'D':'F';
  let rec={pick:pick.o,round:pick.r,team:pick.team,player,grade,value,need};
  state.log.push(rec); if(pick.team==state.team){state.haul.push(rec);state.grades.push(score)}
- state.idx++; lastLitPick=pick.o; renderAll(); playPickSound(pick.team==state.team); setTimeout(()=>{if(lastLitPick==pick.o){lastLitPick=null;renderDraftBoard()}},1250);
+ state.idx++; lastLitPick=pick.o; renderAll(); playPickSound(pick.team==state.team); if(boardFollow&&boardRound=='live')scrollBoardToPick(pick.o); setTimeout(()=>{if(lastLitPick==pick.o){lastLitPick=null;renderDraftBoard()}},1250);
 }
 function run(jump){
  clearTimeout(timer); if(!state||state.paused)return;
  let pick=cur();
  if(!pick){finish();return}
- if(pick.team==state.team){renderDraftBoard();playClockSound(pick.o);$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();return}
+ if(pick.team==state.team){renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();arriveOnClock(pick);return}
  $('offers').innerHTML='';$('status').textContent=`Pick ${pick.o}: ${D.teams[pick.team].name} (${D.teams[pick.team].gm}) is picking...`;
- let delay=jump?150:+$('speed').value;
- timer=setTimeout(()=>{makePick(cpuPick(pick),pick);run(jump)},delay);
+ if(boardFollow&&boardRound=='live')scrollBoardToPick(pick.o);
+ let delay=jump?180:+$('speed').value;
+ let pre=Math.max(50,delay-320),post=delay<=100?90:340;
+ timer=setTimeout(()=>{makePick(cpuPick(pick),pick);timer=setTimeout(()=>run(jump),post)},pre);
+}
+function arriveOnClock(pick){
+ clearTimeout(clockTimer);
+ if(clockArrivedPick==pick.o)return;
+ let wait=0;
+ if(boardFollow&&boardRound=='live')wait=scrollBoardToPick(pick.o);
+ clockTimer=setTimeout(()=>{
+   if(!state||cur()?.o!=pick.o||cur()?.team!=state.team)return;
+   clockArrivedPick=pick.o;renderDraftBoard();playClockSound(pick.o);
+ },wait);
 }
 function togglePause(){state.paused=!state.paused;$('pause').textContent=state.paused?'Resume':'Pause';if(!state.paused)run(false)}
 function chartVal(o){let c=D.charts.find(x=>x.pick==o)||D.charts[D.charts.length-1];return c[$('chart').value]}
@@ -420,21 +437,38 @@ function proposeTradeUp(){
  }else alert(`Rejected. ${gm.gm} wants more. Your package is ${(ratio*100).toFixed(0)}% of chart value for pick ${target.o}. Historical comp: ${compFor(target.o)?.on_screen_line||''}`);
 }
 function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;$('jump').disabled=true;let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}renderAll()}
-function restartDraft(){clearTimeout(timer);state=null;lastLitPick=null;lastClockChimePick=null;let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings (open)';$('status').textContent='Pick your team. Cowboys default. Jerry is waiting.';$('offers').innerHTML='<p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p>';$('share').disabled=true;$('pause').disabled=true;$('pause').textContent='Pause';$('jump').disabled=true;if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st)st.focus({preventScroll:true})}
+function restartDraft(){clearTimeout(timer);clearTimeout(clockTimer);state=null;lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;boardRound='live';boardFollow=true;syncRoundTabs();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings (open)';$('status').textContent='Pick your team. Cowboys default. Jerry is waiting.';$('offers').innerHTML='<p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p>';$('share').disabled=true;$('pause').disabled=true;$('pause').textContent='Pause';$('jump').disabled=true;if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st)st.focus({preventScroll:true})}
 function classGrade(){if(!state?.grades.length)return'';let a=state.grades.reduce((x,y)=>x+y,0)/state.grades.length;return a>=85?'A':a>=70?'B':a>=55?'C':a>=40?'D':'F'}
 
+function syncRoundTabs(){document.querySelectorAll('[data-round]').forEach(b=>b.classList.toggle('sel',String(boardRound)==b.dataset.round))}
+function scrollBoardToPick(pickNo){
+ let el=$('draftBoard');if(!el)return 0;
+ let row=el.querySelector(`[data-pick="${pickNo}"]`);if(!row)return 0;
+ let target=Math.max(0,row.offsetTop-el.clientHeight/2+row.offsetHeight/2);
+ let dist=Math.abs(target-el.scrollTop);
+ if(dist<4)return 0;
+ el.scrollTo({top:target,behavior:'smooth'});
+ return Math.min(520,Math.max(180,dist*.55));
+}
 function renderDraftBoard(){
  let el=$('draftBoard');if(!el||!D)return;
  let picks=state?state.picks:D.picks,idx=state?state.idx:0,team=state?state.team:$('team').value;
- let mobile=innerWidth<=760,before=mobile?18:28,after=mobile?28:64;
- let start=Math.max(0,idx-before),end=Math.min(picks.length,Math.max(idx+after,after));
+ let keepScroll=el.scrollTop;
+ let shown=boardRound=='live'?picks:picks.filter(p=>p.r==+boardRound);
  let log={};(state?.log||[]).forEach(x=>log[x.pick]=x);
- el.innerHTML=picks.slice(start,end).map((p,i)=>{let n=start+i,rec=log[p.o],curPick=state&&n==idx;
+ el.innerHTML=shown.map(p=>{let n=picks.indexOf(p),rec=log[p.o],curPick=state&&n==idx;
   let title=rec?rec.player.name:(curPick&&p.team==team?'YOU ARE ON THE CLOCK':D.teams[p.team].name);
   let meta=rec?`${rec.player.position} · ${rec.player.school} · Consensus #${rec.player.consensus_rank}`:(curPick?D.teams[p.team].name:'Round '+p.r);
-  return `<div class="brow ${rec?'done':''} ${p.team==team?'mine':''} ${curPick?'onclock':''} ${lastLitPick==p.o?'lit':''}"><div class="num">${p.o}</div><div class="tm">${p.team}<div class="meta">Round ${p.r}</div></div><div><span class="pl">${title}</span><div class="meta">${meta}</div></div><div class="grade">${rec?`<span class="badge">${rec.grade}</span>`:''}</div></div>`}).join('');
- let hint=$('boardHint');if(hint)hint.textContent=state?`Showing picks ${start+1} to ${end} of ${picks.length}. Your next pick is #${(picks.slice(idx).find(p=>p.team==team)||{}).o||'done'}.`:'Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.';
- let curEl=el.querySelector('.onclock')||el.querySelector('.lit');if(curEl&&state)el.scrollTop=Math.max(0,curEl.offsetTop-el.clientHeight/2);
+  return `<div data-pick="${p.o}" class="brow ${rec?'done':''} ${p.team==team?'mine':''} ${curPick?'onclock':''} ${curPick&&clockArrivedPick==p.o?'clocklit':''} ${lastLitPick==p.o?'lit':''}"><div class="num">${p.o}</div><div class="tm">${p.team}<div class="meta">Round ${p.r}</div></div><div><span class="pl">${title}</span><div class="meta">${meta}</div></div><div class="grade">${rec?`<span class="badge">${rec.grade}</span>`:''}</div></div>`}).join('')||'<p class="small">No picks in this round in the current draft setup.</p>';
+ el.scrollTop=keepScroll;
+ let hint=$('boardHint');
+ if(hint){
+  if(!state)hint.textContent='Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.';
+  else if(boardRound!='live')hint.textContent=`Round ${boardRound} results: all ${shown.length} picks. Hit Live to follow the board again.`;
+  else if(!boardFollow)hint.textContent=`All ${picks.length} picks. Board paused where you left it. Hit Live to follow again.`;
+  else hint.textContent=`All ${picks.length} picks. Following live. Your next pick is #${(picks.slice(idx).find(p=>p.team==team)||{}).o||'done'}.`;
+ }
+ syncRoundTabs();
 }
 function renderAll(){renderBoard();renderHaul();intel();renderDraftBoard()}
 
@@ -575,8 +609,11 @@ function renderTab(){
 }
 document.addEventListener('click',e=>{
  let tab=e.target.closest('[data-tab]');if(tab){window.__tab=tab.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b==tab));renderTab()}
+ let rt=e.target.closest('[data-round]');if(rt){boardRound=rt.dataset.round;boardFollow=boardRound=='live';window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));renderDraftBoard();let el=document.getElementById('draftBoard');if(boardRound=='live'){let p=state?cur():null;if(p)scrollBoardToPick(p.o)}else if(el)el.scrollTop=0}
  let seg=e.target.closest('#speedSeg button');if(seg){document.getElementById('speed').value=seg.dataset.speed;document.querySelectorAll('#speedSeg button').forEach(b=>b.classList.toggle('sel',b==seg))}
 });
+document.getElementById('draftBoard').addEventListener('wheel',()=>{if(boardRound=='live'&&boardFollow){boardFollow=false;renderDraftBoard()}},{passive:true});
+document.getElementById('draftBoard').addEventListener('touchmove',()=>{if(boardRound=='live'&&boardFollow){boardFollow=false}},{passive:true});
 document.getElementById('settingsBtn').onclick=()=>document.getElementById('settingsSheet').classList.toggle('roomhidden');
 if(window.matchMedia('(max-width:900px)').matches){document.getElementById('settingsSheet').classList.add('roomhidden');document.getElementById('settingsBtn').textContent='Draft settings'}
 document.getElementById('restartBtn').onclick=restartDraft;
