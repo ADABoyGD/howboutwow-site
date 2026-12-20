@@ -303,6 +303,14 @@ html,body{overflow-x:hidden;max-width:100%}
 .roundtabs button.sel{background:#d3b56b;color:#10283e;border-color:#d3b56b}
 .brow.clocklit{background:linear-gradient(90deg,#6b5a1e,#17334a);box-shadow:inset 4px 0 #ffd766,0 0 22px #ffd76688}
 .brow.clocklit .pl{color:#ffe9a8}
+/* Prominent Pause/Unpause Dec 20 2026 */
+#pause{flex:none;min-width:190px;min-height:52px;padding:10px 20px;border:3px solid #ffd766;border-radius:12px;background:#b91c1c;color:#fff;font-size:19px;font-weight:950;letter-spacing:.03em;box-shadow:0 0 0 2px #071c31,0 6px 18px #0008;cursor:pointer}
+#pause:hover:not(:disabled),#pause:focus-visible{outline:3px solid #fff;outline-offset:2px;filter:brightness(1.12)}
+#pause.paused{background:#15803d;border-color:#bbf7d0}
+#pause:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.clockstrip.paused{border-left-color:#22c55e;box-shadow:inset 0 0 0 2px #22c55e}
+@media(max-width:760px){#pause{width:100%;min-height:56px;font-size:20px;margin-top:8px}}
+@media(min-width:901px){#pause{min-height:48px;font-size:18px;padding:8px 18px}}
 </style></head><body>
 <div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
 <div class="wrap">
@@ -313,7 +321,6 @@ html,body{overflow-x:hidden;max-width:100%}
 <button type="button" id="restartBtn">Restart</button>
 <span class="small" style="color:#536578">Speed</span><span class="seg" id="speedSeg"><button type="button" data-speed="900">Slow</button><button type="button" data-speed="350" class="sel">Normal</button><button type="button" data-speed="60">Fast</button></span>
 <button class="primary" id="start" disabled>Loading DraftCaster...</button>
-<button type="button" id="pause" disabled>Pause</button>
 <button type="button" id="jump" disabled>Jump to my pick</button>
 <button type="button" id="share" disabled>Copy Results</button>
 <button type="button" id="tradeRoomBtn">Trade Room</button>
@@ -329,7 +336,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <label>Chaos <span id="chaosVal">35</span><input id="chaos" type="range" min="0" max="100" value="35"></label>
 <label>Trade chart<select id="chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
 </div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="primary" id="startSettings" disabled style="font-size:18px;padding:12px 22px">Start Draft</button><span class="small" style="color:#536578">Pick your team, rounds and speed, then hit Start Draft.</span></div><p class="small" style="color:#536578">2027 consensus board: 300 prospects. GM tendencies, real trade charts, historical comps. Updated Dec 19, 2026.</p></section>
-<section class="clockstrip" aria-label="Active pick"><div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><button type="button" id="tradeDownBtn" style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
+<section class="clockstrip" aria-label="Active pick"><div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><button type="button" id="pause" disabled aria-pressed="false" aria-label="Pause draft">❚❚ PAUSE DRAFT</button><button type="button" id="tradeDownBtn" style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
 <section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div><h2>DRAFT COMPLETE</h2><p>Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><button type="button" id="restartDraftBtn">Restart Draft</button></section>
 <nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
 <div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="roundtabs" id="roundTabs" aria-label="Draft results by round"><button type="button" data-round="live" class="sel">Live</button><button type="button" data-round="1">R1</button><button type="button" data-round="2">R2</button><button type="button" data-round="3">R3</button><button type="button" data-round="4">R4</button><button type="button" data-round="5">R5</button><button type="button" data-round="6">R6</button><button type="button" data-round="7">R7</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside><section class="panel bestpanel" id="bestPanel"><h2>BEST AVAILABLE</h2>
@@ -357,7 +364,7 @@ $('team').onchange=()=>{if(!D)return;intel();renderBoard();renderDraftBoard()};
 function start(){if(!D){$('status').textContent='DraftCaster is still loading. One second, then hit Start Draft.';return}let sh=$('settingsSheet');if(sh)sh.classList.add('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;boardRound='live';boardFollow=true;syncRoundTabs();let db=$('draftBoard');if(db)db.scrollTop=0;
  let rounds=+$('rounds').value;
  state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[]};
- $('pause').disabled=$('jump').disabled=false;$('share').disabled=true;$('offers').innerHTML='';
+ $('pause').disabled=$('jump').disabled=false;syncPauseBtn();$('share').disabled=true;$('offers').innerHTML='';
  renderAll();run(false);
 }
 function cur(){return state?.picks[state.idx]}
@@ -394,7 +401,7 @@ function run(jump){
  if(boardFollow&&boardRound=='live')scrollBoardToPick(pick.o);
  let delay=jump?180:+$('speed').value;
  let pre=Math.max(50,delay-320),post=delay<=100?90:340;
- timer=setTimeout(()=>{makePick(cpuPick(pick),pick);timer=setTimeout(()=>run(jump),post)},pre);
+ timer=setTimeout(()=>{if(!state||state.paused||state.done)return;makePick(cpuPick(pick),pick);timer=setTimeout(()=>run(jump),post)},pre);
 }
 function arriveOnClock(pick){
  clearTimeout(clockTimer);
@@ -402,11 +409,12 @@ function arriveOnClock(pick){
  let wait=0;
  if(boardFollow&&boardRound=='live')wait=scrollBoardToPick(pick.o);
  clockTimer=setTimeout(()=>{
-   if(!state||cur()?.o!=pick.o||cur()?.team!=state.team)return;
+   if(!state||state.paused||cur()?.o!=pick.o||cur()?.team!=state.team)return;
    clockArrivedPick=pick.o;renderDraftBoard();playClockSound(pick.o);
  },wait);
 }
-function togglePause(){state.paused=!state.paused;$('pause').textContent=state.paused?'Resume':'Pause';if(!state.paused)run(false)}
+function syncPauseBtn(){let b=$('pause');if(!b)return;let paused=!!state?.paused;b.textContent=paused?'▶ RESUME DRAFT':'❚❚ PAUSE DRAFT';b.classList.toggle('paused',paused);b.setAttribute('aria-pressed',paused?'true':'false');b.setAttribute('aria-label',paused?'Resume draft':'Pause draft');document.querySelector('.clockstrip')?.classList.toggle('paused',paused)}
+function togglePause(){if(!state||state.done)return;state.paused=!state.paused;clearTimeout(timer);clearTimeout(clockTimer);syncPauseBtn();if(state.paused){let pick=cur();$('status').innerHTML=`<span class="gold">PAUSED:</span> Draft stopped${pick?` before Pick ${pick.o} (${D.teams[pick.team].name})`:''}. Hit RESUME DRAFT to keep going.`}else{run(false)}}
 function chartVal(o){let c=D.charts.find(x=>x.pick==o)||D.charts[D.charts.length-1];return c[$('chart').value]}
 function compFor(target){return D.comps.slice().sort((a,b)=>Math.abs(a.target_pick-target)-Math.abs(b.target_pick-target))[0]}
 function tradeOffers(){
@@ -437,8 +445,8 @@ function proposeTradeUp(){
    alert(`Accepted. ${gm.name} (${gm.gm}) takes ${nextUser.o}${sweet?' + '+sweet.o:''} for ${target.o}. Chart ratio ${ratio.toFixed(2)}.`);renderAll();run(false);
  }else alert(`Rejected. ${gm.gm} wants more. Your package is ${(ratio*100).toFixed(0)}% of chart value for pick ${target.o}. Historical comp: ${compFor(target.o)?.on_screen_line||''}`);
 }
-function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;$('jump').disabled=true;let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}renderAll()}
-function restartDraft(){clearTimeout(timer);clearTimeout(clockTimer);state=null;lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;boardRound='live';boardFollow=true;syncRoundTabs();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings (open)';$('status').textContent='Pick your team. Cowboys default. Jerry is waiting.';$('offers').innerHTML='<p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p>';$('share').disabled=true;$('pause').disabled=true;$('pause').textContent='Pause';$('jump').disabled=true;if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st)st.focus({preventScroll:true})}
+function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}renderAll()}
+function restartDraft(){clearTimeout(timer);clearTimeout(clockTimer);state=null;lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;boardRound='live';boardFollow=true;syncRoundTabs();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings (open)';$('status').textContent='Pick your team. Cowboys default. Jerry is waiting.';$('offers').innerHTML='<p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p>';$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st)st.focus({preventScroll:true})}
 function classGrade(){if(!state?.grades.length)return'';let a=state.grades.reduce((x,y)=>x+y,0)/state.grades.length;return a>=85?'A':a>=70?'B':a>=55?'C':a>=40?'D':'F'}
 
 function syncRoundTabs(){document.querySelectorAll('[data-round]').forEach(b=>b.classList.toggle('sel',String(boardRound)==b.dataset.round))}
