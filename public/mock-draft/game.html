@@ -188,7 +188,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 <button type="button" id="offersBtn">Trade offers <span id="offerCount"></span></button>
 <button type="button" id="restartBtn">Restart</button>
 <span class="small" style="color:#536578">Speed</span><span class="seg" id="speedSeg"><button type="button" data-speed="900">Slow</button><button type="button" data-speed="350" class="sel">Normal</button><button type="button" data-speed="60">Fast</button></span>
-<button class="primary" id="start">Start Draft</button>
+<button class="primary" id="start" disabled>Loading DraftCaster...</button>
 <button type="button" id="pause" disabled>Pause</button>
 <button type="button" id="jump" disabled>Jump to my pick</button>
 <button type="button" id="share" disabled>Copy Results</button>
@@ -216,20 +216,20 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 </div>
 <dialog id="card"></dialog>
 <script>
-let D,state=null,timer=null,audioCtx=null,soundOn=localStorage.getItem('draftcasterSound')!='off',lastLitPick=null;lastClockChimePick=null;
+let D,state=null,timer=null,audioCtx=null,soundOn=localStorage.getItem('draftcasterSound')!='off',lastLitPick=null,lastClockChimePick=null;
 const $=id=>document.getElementById(id);
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;init()});
+fetch('data.json').then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}).then(d=>{D=d;init()}).catch(e=>{console.error(e);let s=$('status');if(s)s.textContent='DraftCaster data failed to load. Hard refresh the page and try again.';let b=$('start');if(b)b.textContent='Data failed to load';});
 function init(){
  let curTeam=$('team').value||'DAL';$('team').innerHTML=Object.entries(D.teams).sort((x,y)=>x[1].name.localeCompare(y[1].name)).map(([a,t])=>`<option value="${a}" ${a==curTeam?'selected':''}>${t.name}</option>`).join('');
  [...new Set(D.prospects.map(p=>p.position))].sort().forEach(p=>$('pos').innerHTML+=`<option>${p}</option>`);
  ['q','pos'].forEach(id=>$(id).oninput=renderBoard);
  $('needW').oninput=e=>$('needVal').textContent=e.target.value;$('chaos').oninput=e=>$('chaosVal').textContent=e.target.value;
- $('start').onclick=start;let ss=$('startSettings');if(ss){ss.disabled=false;ss.onclick=start}$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);$('proposeBtn').onclick=proposeTradeUp;$('share').onclick=share;
+ let sb=$('start');sb.disabled=false;sb.textContent='Start Draft';sb.onclick=start;let ss=$('startSettings');if(ss){ss.disabled=false;ss.onclick=start}$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);$('proposeBtn').onclick=proposeTradeUp;$('share').onclick=share;
  renderBoard();intel();renderDraftBoard();updateSoundBtn();$('tradeRoomBtn').onclick=()=>showRoom('trade');$('creatorRoomBtn').onclick=()=>showRoom('creator');$('soundBtn').onclick=toggleSound;
 }
 function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<b>${t.gm}</b> · ${t.params.archetype_label}<br>Needs: ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}<br>${(t.tend||[]).join(' ')}`}
-$('team').onchange=()=>{intel();renderBoard();renderDraftBoard()};
-function start(){let sh=$('settingsSheet');if(sh)sh.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;
+$('team').onchange=()=>{if(!D)return;intel();renderBoard();renderDraftBoard()};
+function start(){if(!D){$('status').textContent='DraftCaster is still loading. One second, then hit Start Draft.';return}let sh=$('settingsSheet');if(sh)sh.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;
  let rounds=+$('rounds').value;
  state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[]};
  $('pause').disabled=$('jump').disabled=false;$('share').disabled=true;$('offers').innerHTML='';
@@ -309,7 +309,6 @@ function toggleSound(){soundOn=!soundOn;localStorage.setItem('draftcasterSound',
 function initAudio(){if(!soundOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state=='suspended')audioCtx.resume()}catch(e){}}
 function playTone(freq,dur=.12,vol=.16,type='sine',when=0){if(!soundOn)return;initAudio();if(!audioCtx)return;let t=audioCtx.currentTime+when,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+dur+.02)}
 function playPickSound(mine){if(mine){[523,659,784,1046].forEach((f,i)=>playTone(f,.16,.18,'triangle',i*.07))}else{playTone(180,.10,.20,'square');playTone(880,.12,.13,'triangle',.03);playTone(1320,.10,.08,'sine',.08)}}
-let lastClockChimePick=null;
 function playClockSound(pickNo){if(!soundOn)return;if(pickNo!=null&&lastClockChimePick===pickNo)return;lastClockChimePick=pickNo;
  // Original DraftCaster on-the-clock sting, inspired by the classic televised draft chime.
  // Synthesized bell tones only, no sampled or ripped audio.
