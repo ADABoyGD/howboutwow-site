@@ -196,9 +196,38 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 @media(min-width:1151px){.rightrail{overflow:hidden}.workspace{min-height:0}}
 @media(max-width:1150px){.rightrail{display:grid;grid-template-columns:1fr 1.35fr;grid-template-rows:minmax(300px,auto)}.rightrail .tradepanel #offers{max-height:420px}}
 @media(max-width:760px){.rightrail{display:flex;flex-direction:column}.rightrail .tradepanel #offers{max-height:60dvh}}
+
+/* Mobile load/layout fix Dec 20 2026 */
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img{max-width:100%}
+@media(max-width:760px){
+ .topnav{flex-wrap:nowrap;overflow-x:auto;gap:14px;padding:8px 10px;scrollbar-width:none}.topnav::-webkit-scrollbar{display:none}.topnav a,.topnav span{white-space:nowrap}.topnav .spacer{display:none}
+ .masthead img{height:64px}.betabadge{font-size:13px;top:6px;right:8px}
+ .wrap{padding:8px;width:100%}
+ .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:6px}.toolbar button{min-height:42px;padding:8px 6px;font-size:13px}.toolbar .seg{grid-column:span 2}.toolbar .seg button{flex:1}.toolbar label{grid-column:span 2}
+ #start{grid-column:span 2;font-size:16px}
+ .settingsheet .controls{grid-template-columns:1fr 1fr}.settingsheet label:first-child{grid-column:span 2}
+ .clockstrip{display:block;padding:10px}.clockstrip #intel{min-width:0;margin:6px 0}.clockstrip button{width:100%;min-height:42px}
+ .mobiletabs{top:0}
+ .workspace{display:flex;flex-direction:column;gap:10px;width:100%}
+ .bestpanel{order:-1;width:100%}.draftboard,.rightrail{width:100%}
+ .bestpanel .controls{grid-template-columns:1fr 110px;padding:10px 10px 0;gap:8px}
+ .poschips{flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;scrollbar-width:none}.poschips::-webkit-scrollbar{display:none}.poschips button{flex:none;min-height:34px}
+ .bestscroll,.boardscroll{max-height:58dvh;overflow:auto;-webkit-overflow-scrolling:touch}
+ .bestpanel table{table-layout:fixed;width:100%;font-size:12px}
+ .bestpanel th:nth-child(4),.bestpanel td:nth-child(4),.bestpanel th:nth-child(5),.bestpanel td:nth-child(5){display:none}
+ .bestpanel th,.bestpanel td{padding:7px 4px;overflow-wrap:anywhere}
+ .bestpanel th:nth-child(1),.bestpanel td:nth-child(1){width:30px}.bestpanel th:nth-child(3),.bestpanel td:nth-child(3){width:48px}.bestpanel th:nth-child(6),.bestpanel td:nth-child(6){width:42px}.bestpanel th:nth-child(7),.bestpanel td:nth-child(7){width:76px}
+ .bestpanel td button{min-height:38px;padding:7px 9px}
+ .brow{grid-template-columns:34px 44px minmax(0,1fr) 34px;padding:8px;gap:6px}.brow .pl,.brow .meta{overflow-wrap:anywhere}
+ .boardtabs{overflow-x:auto;scrollbar-width:none}.boardtabs button{white-space:nowrap;min-height:40px}
+ .rightrail{display:flex;flex-direction:column}.rightrail .tradepanel #offers{max-height:55dvh}
+ dialog{width:calc(100vw - 24px);max-height:86dvh;overflow:auto}
+ #v2{width:100%;max-height:none}.enh{grid-template-columns:1fr}
+ select,input{font-size:16px}
+}
 </style></head><body>
 <nav class="topnav"><span class="brand">HOWBOUTWOW.COM</span><a class="active" href="/draftcaster/">DraftCaster</a><a href="/arcade/">Tools</a><a href="#bestPanel">Rankings</a><a href="#bestPanel">Prospects</a><a href="#takenPanel">Teams</a><a href="#" onclick="document.getElementById('tradeRoomBtn').click();return false">Trades</a><a href="/arcade/">Resources</a><span class="spacer"></span><a href="/arcade/">Arcade</a><span>My Account</span></nav>
-<div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="https://howboutwow.com/img/draftcaster-masthead.jpg" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
+<div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-masthead.jpg" width="1200" height="112" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
 <div class="wrap">
 <section class="toolbar" aria-label="Draft toolbar">
 <button type="button" id="settingsBtn">Draft settings (open)</button>
@@ -235,7 +264,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 <script>
 let D,state=null,timer=null,audioCtx=null,soundOn=localStorage.getItem('draftcasterSound')!='off',lastLitPick=null,lastClockChimePick=null;
 const $=id=>document.getElementById(id);
-fetch('data.json').then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}).then(d=>{D=d;init()}).catch(e=>{console.error(e);let s=$('status');if(s)s.textContent='DraftCaster data failed to load. Hard refresh the page and try again.';let b=$('start');if(b)b.textContent='Data failed to load';});
+fetch('data.json?v=20261220b',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}).then(d=>{D=d;init()}).catch(e=>{console.error(e);let s=$('status');if(s)s.textContent='DraftCaster data failed to load. Hard refresh the page and try again.';let b=$('start');if(b)b.textContent='Data failed to load';});
 function init(){
  let curTeam=$('team').value||'DAL';$('team').innerHTML=Object.entries(D.teams).sort((x,y)=>x[1].name.localeCompare(y[1].name)).map(([a,t])=>`<option value="${a}" ${a==curTeam?'selected':''}>${t.name}</option>`).join('');
  [...new Set(D.prospects.map(p=>p.position))].sort().forEach(p=>$('pos').innerHTML+=`<option>${p}</option>`);
@@ -319,6 +348,20 @@ function proposeTradeUp(){
 }
 function finish(){state.done=true;$('status').textContent='Draft complete.';$('share').disabled=false;renderAll()}
 function classGrade(){if(!state?.grades.length)return'';let a=state.grades.reduce((x,y)=>x+y,0)/state.grades.length;return a>=85?'A':a>=70?'B':a>=55?'C':a>=40?'D':'F'}
+
+function renderDraftBoard(){
+ let el=$('draftBoard');if(!el||!D)return;
+ let picks=state?state.picks:D.picks,idx=state?state.idx:0,team=state?state.team:$('team').value;
+ let mobile=innerWidth<=760,before=mobile?18:28,after=mobile?28:64;
+ let start=Math.max(0,idx-before),end=Math.min(picks.length,Math.max(idx+after,after));
+ let log={};(state?.log||[]).forEach(x=>log[x.pick]=x);
+ el.innerHTML=picks.slice(start,end).map((p,i)=>{let n=start+i,rec=log[p.o],curPick=state&&n==idx;
+  let title=rec?rec.player.name:(curPick&&p.team==team?'YOU ARE ON THE CLOCK':D.teams[p.team].name);
+  let meta=rec?`${rec.player.position} · ${rec.player.school} · Consensus #${rec.player.consensus_rank}`:(curPick?D.teams[p.team].name:'Round '+p.r);
+  return `<div class="brow ${rec?'done':''} ${p.team==team?'mine':''} ${curPick?'onclock':''} ${lastLitPick==p.o?'lit':''}"><div class="num">${p.o}</div><div class="tm">${p.team}<div class="meta">Round ${p.r}</div></div><div><span class="pl">${title}</span><div class="meta">${meta}</div></div><div class="grade">${rec?`<span class="badge">${rec.grade}</span>`:''}</div></div>`}).join('');
+ let hint=$('boardHint');if(hint)hint.textContent=state?`Showing picks ${start+1} to ${end} of ${picks.length}. Your next pick is #${(picks.slice(idx).find(p=>p.team==team)||{}).o||'done'}.`:'Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.';
+ let curEl=el.querySelector('.onclock')||el.querySelector('.lit');if(curEl&&state)el.scrollTop=Math.max(0,curEl.offsetTop-el.clientHeight/2);
+}
 function renderAll(){renderBoard();renderHaul();intel();renderDraftBoard()}
 
 let audioMaster=null;
@@ -360,12 +403,13 @@ function playClockSound(pickNo){if(!soundOn)return;if(pickNo!=null&&lastClockChi
 function mockLabel(p){let n=p.mocks_counted||0;if(!p.avg_mock||n<=1)return 'R1 mock avg suppressed (thin sample)';return `R1 mock avg ${p.avg_mock}${n<=2?' (thin sample)':''}`}
 function bigBoardLabel(p){return `big board avg ${p.avg_big_board||'-'}${(p.big_boards_counted||0)<=3?' (thin sample)':''}`}
 function renderBoard(){
- let list=(state?avail():D.prospects).filter(p=>(!$('pos').value||p.position==$('pos').value)&&(! $('q').value||(p.name+' '+p.school).toLowerCase().includes($('q').value.toLowerCase()))).slice(0,80);
+ let list=(state?avail():D.prospects).filter(p=>(!$('pos').value||p.position==$('pos').value)&&(! $('q').value||(p.name+' '+p.school).toLowerCase().includes($('q').value.toLowerCase()))).slice(0,innerWidth<=760?35:80);
  let myTeam=$('team').value;
  $('board').innerHTML=list.map(p=>`<tr><td>${p.consensus_rank}</td><td><a href="#" onclick="card(${p.consensus_rank});return false"><b>${p.name}</b></a><br><span class="small">${p.position_rank} · ${p.height||''} ${p.weight||''} · ${mockLabel(p)}</span></td><td><span class="badge ${needWeight(myTeam,p.position)>60?'need':''}">${p.position}</span></td><td>${p.school}</td><td>${p.projected_range||''}</td><td><span class="badge ${needWeight(myTeam,p.position)>75?'crit':''}">${needWeight(myTeam,p.position)||'-'}</span></td><td><button class="queuebtn ${window.__queue?.has(p.consensus_rank)?'on':''}" title="Queue" onclick="toggleQueue(${p.consensus_rank})">+</button> ${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</td></tr>`).join('');
 }
 window.draft=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);$('offers').innerHTML='';makePick(p,cur(),true);run(false)}
-window.card=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank),sr=p.sr||{};
+let __scoutP=null;function loadScouting(){return __scoutP||(__scoutP=fetch('scouting.json?v=20261220b',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})))}
+window.card=async function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);if(p.has_scouting&&!p.sr){let s=await loadScouting();p.sr=s[rank]||{}}let sr=p.sr||{};
  let links=(sr.media_links||sr.links||[]).map(l=>typeof l=='string'?`<a href="${l}" target="_blank">${l}</a>`:`<a href="${l.url}" target="_blank">${l.label||l.title||l.url}</a>`).join('<br>');
  $('card').innerHTML=`<h2>#${p.consensus_rank} ${p.name} · ${p.position_rank}</h2><p>${p.school} · ${p.class_year||''} · ${p.height||''} ${p.weight||''}<br>${p.draft_status||''} · Projected ${p.projected_range||''}${p.realistic_range?' ('+p.realistic_range+')':''}<br><span class="small">Consensus #${p.consensus_rank} · ${bigBoardLabel(p)} · ${mockLabel(p)} · expected slot ${p.expected_draft_slot||p.consensus_rank}. R1 mock avg only counts mocks where he was picked in Round 1, so a thin sample can look much higher than his range.</span></p>
  ${sr.broadcast_hook?`<p><b>${sr.broadcast_hook}</b></p>`:''}${sr.production?`<p>${sr.production}</p>`:''}
@@ -439,7 +483,7 @@ document.getElementById('counter').onclick=()=>{let q=askPrice();if(!q||!q.fut)r
 setInterval(()=>{if(!state||state.paused||state.done)return;let pick=cur();if(!pick||pick.team==state.team||pick._cpuTradeChecked)return;pick._cpuTradeChecked=true;if(Math.random()<.12){let later=state.picks.slice(state.idx+2,state.idx+12).find(p=>p.team!=state.team&&p.team!=pick.team);if(later){let a=pick.team;pick.team=later.team;later.team=a;document.getElementById('tradeRoom').innerHTML=`<b>CPU-to-CPU trade:</b> ${a} and ${later.team} swap picks #${pick.o} and #${later.o}.`;renderAll()}}},900);
 // Media layer override player card
 let oldCard=window.card;
-window.card=function(rank){oldCard(rank);let p=D.prospects.find(x=>x.consensus_rank==rank);let initials=p.name.split(' ').map(x=>x[0]).slice(0,2).join('');let hue=[...p.school].reduce((a,c)=>a+c.charCodeAt(0),0)%360;let q=encodeURIComponent(p.name+' '+p.school+' football');let media=`<div class="avatar" style="background:hsl(${hue} 55% 32%)">${initials}</div><p><b>Media layer</b><br><a target="_blank" href="https://www.youtube.com/results?search_query=${q}+highlights">Film / highlights search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+stats">Stats search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+news&tbm=nws">News search</a></p>${p.sr?'':'<p class="small">Full scouting profile pending in data. Grokbot media/profile fill still needed for this rank.</p>'}`;document.getElementById('card').insertAdjacentHTML('afterbegin',media)};
+window.card=async function(rank){await oldCard(rank);let p=D.prospects.find(x=>x.consensus_rank==rank);let initials=p.name.split(' ').map(x=>x[0]).slice(0,2).join('');let hue=[...p.school].reduce((a,c)=>a+c.charCodeAt(0),0)%360;let q=encodeURIComponent(p.name+' '+p.school+' football');let media=`<div class="avatar" style="background:hsl(${hue} 55% 32%)">${initials}</div><p><b>Media layer</b><br><a target="_blank" href="https://www.youtube.com/results?search_query=${q}+highlights">Film / highlights search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+stats">Stats search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+news&tbm=nws">News search</a></p>${p.has_scouting?'':'<p class="small">Full scouting profile pending in data. Grokbot media/profile fill still needed for this rank.</p>'}`;document.getElementById('card').insertAdjacentHTML('afterbegin',media)};
 })();
 </script>
 
