@@ -327,23 +327,34 @@ function initAudio(){if(!soundOn)return;try{if(!audioCtx){audioCtx=new (window.A
 function playTone(freq,dur=.12,vol=.16,type='sine',when=0){if(!soundOn)return;initAudio();if(!audioCtx)return;let t=audioCtx.currentTime+when,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(Math.max(vol,.002),t+.012);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(audioMaster||audioCtx.destination);o.start(t);o.stop(t+dur+.02)}
 function playPickSound(mine){if(mine){[523,659,784,1046].forEach((f,i)=>playTone(f,.16,.18,'triangle',i*.07))}else{playTone(180,.10,.20,'square');playTone(880,.12,.13,'triangle',.03);playTone(1320,.10,.08,'sine',.08)}}
 function playClockSound(pickNo){if(!soundOn)return;if(pickNo!=null&&lastClockChimePick===pickNo)return;lastClockChimePick=pickNo;
- // Original DraftCaster on-the-clock sting, inspired by the classic televised draft chime.
- // Synthesized bell tones only, no sampled or ripped audio.
- const notes=[[392,0],[523.25,.16],[659.25,.32],[783.99,.48],[659.25,.72],[880,.88],[1046.5,1.12],[783.99,1.36],[1046.5,1.52],[1318.5,1.76]];
- notes.forEach(([f,t])=>{playTone(f,.42,.34,'sine',t+.30);playTone(f*2,.24,.10,'sine',t+.30);playTone(f/2,.34,.12,'triangle',t+.30)});}
-function showRoom(name){let panel=$('v2');if(!panel)return;let opening=panel.classList.contains('roomhidden')||panel.dataset.room!=name;panel.classList.toggle('roomhidden',!opening);panel.dataset.room=opening?name:'';$('tradeRoomBtn').classList.toggle('roomactive',opening&&name=='trade');$('creatorRoomBtn').classList.toggle('roomactive',opening&&name=='creator');panel.querySelectorAll('[data-room]').forEach(el=>el.classList.toggle('roomhidden',opening&&el.dataset.room!=name&&el.dataset.room!='always'));if(opening)panel.scrollIntoView({behavior:'smooth',block:'start'})}
-function renderDraftBoard(){
- let el=$('draftBoard');if(!el||!D)return;
- let selected=$('team').value;
- let picks=state?state.picks:D.picks.filter(p=>p.r==1);
- let byPick={};(state?.log||[]).forEach(x=>byPick[x.pick]=x);
- let current=state?cur():null;
- let nextMine=state?state.picks.slice(state.idx).find(p=>p.team==state.team):picks.find(p=>p.team==selected);
- $('boardHint').textContent=state?(nextMine?`Your next pick is #${nextMine.o}. Watch the board fill in front of you.`:'Draft complete. Final board below.'):'Hit Start Draft and watch every pick hit the board before your team is on the clock.';
- el.innerHTML=picks.map(p=>{let x=byPick[p.o];let mine=p.team==(state?state.team:selected);let on=current&&p.o==current.o;return `<div class="brow ${x?'done':'upcoming'} ${mine?'mine':''} ${on?'onclock':''} ${lastLitPick==p.o?'lit':''}" id="brow-${p.o}"><div class="num">${p.o}</div><div class="tm">${p.team}<div class="meta">Round ${p.r}</div></div><div>${x?`<span class="pl">${x.player.name}</span><div class="meta">${x.player.position} · ${x.player.school} · Consensus #${x.player.consensus_rank}</div>`:`<span class="pl">${on?(mine?'YOU ARE ON THE CLOCK':'ON THE CLOCK'):(mine?'Your pick coming':'Waiting')}</span><div class="meta">${D.teams[p.team]?.name||p.team}</div>`}</div><div class="grade">${x?`<span class="badge">${x.grade}</span>`:''}</div></div>`}).join('');
- let focus=lastLitPick||current?.o||nextMine?.o;
- if(focus){let row=$('brow-'+focus);if(row)row.scrollIntoView({block:'nearest',behavior:'smooth'})}
-}
+ // Original DraftCaster on-the-clock sting: descending electric-piano style cue.
+ // FM tine-bell synthesis only, no sampled or ripped audio.
+ initAudio();if(!audioCtx)return;
+ const ctx=audioCtx,t0=ctx.currentTime+.18;
+ const master=ctx.createGain();master.gain.value=.9;
+ const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=6;
+ const verb=ctx.createDelay();verb.delayTime.value=.09;const fb=ctx.createGain();fb.gain.value=.18;const wet=ctx.createGain();wet.gain.value=.12;
+ master.connect(comp).connect(ctx.destination);master.connect(verb);verb.connect(fb).connect(verb);verb.connect(wet).connect(comp);
+ // Ten notes, two descending phrases, done in about 1.6 seconds.
+ const notes=[[1318.5,0],[1174.7,.14],[1046.5,.28],[880,.42],[783.99,.62],[1046.5,.82],[880,.96],[783.99,1.10],[659.25,1.24],[783.99,1.42]];
+ notes.forEach(([f,dt],i)=>{
+  const t=t0+dt,last=i==notes.length-1;
+  const out=ctx.createGain();out.connect(master);
+  const peak=last?.30:.24,dec=last?1.15:.72;
+  out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(peak,t+.004);
+  out.gain.exponentialRampToValueAtTime(peak*.38,t+.09);
+  out.gain.exponentialRampToValueAtTime(.0008,t+dec);
+  // Tine attack: FM partial that dies fast, leaving a clean bell body.
+  const car=ctx.createOscillator();car.type='sine';car.frequency.value=f;
+  const mod=ctx.createOscillator();mod.type='sine';mod.frequency.value=f*3.01;
+  const mg=ctx.createGain();mg.gain.setValueAtTime(f*1.6,t);mg.gain.exponentialRampToValueAtTime(1,t+.16);
+  mod.connect(mg).connect(car.frequency);car.connect(out);
+  [[2,.16,.30],[3,.055,.16],[4.2,.025,.09],[.5,.10,.45]].forEach(([m,a,d])=>{
+   const o=ctx.createOscillator();o.type='sine';o.frequency.value=f*m;
+   const g=ctx.createGain();g.gain.setValueAtTime(a,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);
+   o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)});
+  car.start(t);mod.start(t);car.stop(t+dec+.05);mod.stop(t+dec+.05);
+ });}
 function mockLabel(p){return p.avg_mock?`R1 mock avg ${p.avg_mock}${(p.mocks_counted||0)<=2?' (thin sample)':''}`:'no R1 mocks'}
 function renderBoard(){
  let list=(state?avail():D.prospects).filter(p=>(!$('pos').value||p.position==$('pos').value)&&(! $('q').value||(p.name+' '+p.school).toLowerCase().includes($('q').value.toLowerCase()))).slice(0,80);
