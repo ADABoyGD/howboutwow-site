@@ -439,7 +439,7 @@ const draftCasterPage = path => page({
   path,
   desc: 'DraftCaster: The Ultimate NFL Draft Simulator from How Bout Wow. 300 prospects, team needs, GM tendencies, real trade charts, historical comps, grades and shareable results.',
   bodyClass: 'mock-draft',
-  extraHead: `<style>body.mock-draft main{max-width:none;margin:0;padding:0}.mock-frame{display:block;width:100%;height:calc(100dvh - 170px);min-height:720px;border:0;background:#061527}.mock-below{padding:14px 18px;text-align:center}</style>`,
+  extraHead: `<style>body.mock-draft main{max-width:none;margin:0;padding:0}.mock-frame{display:block;width:100%;height:calc(100dvh - 170px);min-height:720px;border:0;background:#061527}.mock-below{padding:14px 18px;text-align:center}@media(max-width:760px){.mock-frame{height:calc(100dvh - 108px);min-height:560px}.mock-below{padding:10px}}</style>`,
   fine: `© ${new Date().getFullYear()} How Bout Wow. DraftCaster is an unofficial fan tool, not affiliated with or endorsed by the Dallas Cowboys or the NFL.`,
   body: `<iframe class="mock-frame" title="DraftCaster: The Ultimate NFL Draft Simulator" src="/mock-draft/game.html" loading="eager"></iframe><div class="mock-below"><a href="/arcade/">Back to Arcade</a><p>DraftCaster projected 2027 order and compensatory picks are projections. Unofficial fan tool.</p></div>`,
 });
