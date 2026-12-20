@@ -178,15 +178,16 @@ function renderDraftBoard(){
  let focus=lastLitPick||current?.o||nextMine?.o;
  if(focus){let row=$('brow-'+focus);if(row)row.scrollIntoView({block:'nearest',behavior:'smooth'})}
 }
+function mockLabel(p){return p.avg_mock?`R1 mock avg ${p.avg_mock} (${p.mocks_counted||0}/19 mocks${(p.mocks_counted||0)<=2?', thin sample':''})`:'no R1 mocks'}
 function renderBoard(){
  let list=(state?avail():D.prospects).filter(p=>(!$('pos').value||p.position==$('pos').value)&&(! $('q').value||(p.name+' '+p.school).toLowerCase().includes($('q').value.toLowerCase()))).slice(0,80);
  let myTeam=$('team').value;
- $('board').innerHTML=list.map(p=>`<tr><td>${p.consensus_rank}</td><td><a href="#" onclick="card(${p.consensus_rank});return false"><b>${p.name}</b></a><br><span class="small">${p.position_rank} · ${p.height||''} ${p.weight||''} · mock avg ${p.avg_mock||'-'}</span></td><td><span class="badge ${needWeight(myTeam,p.position)>60?'need':''}">${p.position}</span></td><td>${p.school}</td><td>${p.projected_range||''}</td><td>${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</td></tr>`).join('');
+ $('board').innerHTML=list.map(p=>`<tr><td>${p.consensus_rank}</td><td><a href="#" onclick="card(${p.consensus_rank});return false"><b>${p.name}</b></a><br><span class="small">${p.position_rank} · ${p.height||''} ${p.weight||''} · ${mockLabel(p)}</span></td><td><span class="badge ${needWeight(myTeam,p.position)>60?'need':''}">${p.position}</span></td><td>${p.school}</td><td>${p.projected_range||''}</td><td>${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</td></tr>`).join('');
 }
 window.draft=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);$('offers').innerHTML='';makePick(p,cur(),true);run(false)}
 window.card=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank),sr=p.sr||{};
  let links=(sr.media_links||sr.links||[]).map(l=>typeof l=='string'?`<a href="${l}" target="_blank">${l}</a>`:`<a href="${l.url}" target="_blank">${l.label||l.title||l.url}</a>`).join('<br>');
- $('card').innerHTML=`<h2>#${p.consensus_rank} ${p.name} · ${p.position_rank}</h2><p>${p.school} · ${p.class_year||''} · ${p.height||''} ${p.weight||''}<br>${p.draft_status||''} · Projected ${p.projected_range||''}</p>
+ $('card').innerHTML=`<h2>#${p.consensus_rank} ${p.name} · ${p.position_rank}</h2><p>${p.school} · ${p.class_year||''} · ${p.height||''} ${p.weight||''}<br>${p.draft_status||''} · Projected ${p.projected_range||''}${p.realistic_range?' ('+p.realistic_range+')':''}<br><span class="small">Consensus #${p.consensus_rank} · big board avg ${p.avg_big_board||'-'} (${p.big_boards_counted||0} boards) · ${mockLabel(p)} · expected slot ${p.expected_draft_slot||p.consensus_rank}. R1 mock avg only counts mocks where he was picked in Round 1, so a thin sample can look much higher than his range.</span></p>
  ${sr.broadcast_hook?`<p><b>${sr.broadcast_hook}</b></p>`:''}${sr.production?`<p>${sr.production}</p>`:''}
  ${sr.strengths?`<h3>Strengths</h3><ul>${sr.strengths.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  ${sr.weaknesses?`<h3>Weaknesses</h3><ul>${sr.weaknesses.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
@@ -238,7 +239,7 @@ setInterval(()=>{
  if(!state)return;
  let next=state.picks.slice(state.idx).find(p=>p.team==state.team);
  let odds=next?avail().slice(0,8).map(p=>{let gap=next.o-p.consensus_rank;let scarcity=D.prospects.filter(q=>q.position==p.position&&!state.taken.has(q.consensus_rank)).length;let pct=Math.max(2,Math.min(98,Math.round(88-gap*5-(p.position=='QB'?12:0))));return `${p.name}: ${pct}% to reach #${next.o} (${scarcity} ${p.position} left)`}).join('<br>'):'Draft complete.';
- document.getElementById('ledger').innerHTML=(state.haul.length?state.haul.map(x=>{let exp=x.player.avg_mock||x.player.avg_big_board||x.player.consensus_rank;let surplus=Math.round(exp-x.pick);return `<b>#${x.pick} ${x.player.name} ${x.grade}</b> consensus #${x.player.consensus_rank}, expected slot ${exp}, ${surplus>=0?'steal +'+surplus:'reach '+surplus}, need weight ${x.need}, value ${x.value>=0?'+':''}${x.value}. Grade = value + need + expected-slot surplus, capped for extreme reaches.`}).join('<br>'):'No user picks yet.')+'<hr><b>Availability odds</b><br>'+odds;
+ document.getElementById('ledger').innerHTML=(state.haul.length?state.haul.map(x=>{let exp=x.player.expected_draft_slot||x.player.consensus_rank;let surplus=Math.round(exp-x.pick);return `<b>#${x.pick} ${x.player.name} ${x.grade}</b> consensus #${x.player.consensus_rank}, expected slot ${exp}, ${surplus>=0?'steal +'+surplus:'reach '+surplus}, need weight ${x.need}, value ${x.value>=0?'+':''}${x.value}. Grade = value + need + expected-slot surplus, capped for extreme reaches.`}).join('<br>'):'No user picks yet.')+'<hr><b>Availability odds</b><br>'+odds;
  let pick=cur();
  if(pick&&pick.team==state.team){let top=avail().slice(0,5);document.getElementById('votes').innerHTML='<b>Audience vote: who should we draft?</b>'+top.map(p=>`<div class="vote"><span>#${p.consensus_rank} ${p.name} (${p.position})</span><span><button class="ghost" onclick="window.__vote(${p.consensus_rank})">Vote</button> ${votes[p.consensus_rank]||0}</span></div>`).join('')}
 },1200);
