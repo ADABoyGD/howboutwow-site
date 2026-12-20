@@ -49,7 +49,7 @@ function init(){
  $('start').onclick=start;$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);$('tradeUp').onclick=proposeTradeUp;$('share').onclick=share;
  renderBoard();intel();
 }
-function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<b>${t.gm}</b> · ${t.params.archetype_label}<br>Needs: ${t.needs.map(n=>`<span class="badge ${n.weight>75?'crit':''}">${n.pos} ${n.weight}</span>`).join(' ')}<br>${(t.tend||[]).join(' ')}`}
+function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<b>${t.gm}</b> · ${t.params.archetype_label}<br>Needs: ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}<br>${(t.tend||[]).join(' ')}`}
 $('team').onchange=()=>{intel();renderBoard()};
 function start(){
  let rounds=+$('rounds').value;
@@ -59,7 +59,7 @@ function start(){
 }
 function cur(){return state?.picks[state.idx]}
 function avail(){return D.prospects.filter(p=>!state?.taken.has(p.consensus_rank))}
-function needWeight(team,pos){let n=D.teams[team].needs.find(x=>x.pos==pos);return n?n.weight:0}
+function needWeight(team,pos){let n=D.teams[team].needs.find(x=>x.pos==pos);return n?(n.weight??n.w??0):0}
 function cpuPick(pick){
  let pool=avail().slice(0,45),t=D.teams[pick.team],chaos=+$('chaos').value/100,needBias=(+$('needW').value/100)*.7+(t.params.bpa_vs_need_bias/100)*.3;
  let scored=pool.map(p=>{
@@ -153,4 +153,60 @@ function share(){
  let txt=`How Bout Wow Mock Draft: ${D.teams[state.team].name} class grade ${classGrade()}\n`+state.haul.map(x=>`R${x.round} #${x.pick} ${x.player.name} (${x.player.position}, ${x.player.school}) ${x.grade}`).join('\n')+`\nhttps://howboutwow.com/mock-draft/`;
  navigator.clipboard.writeText(txt);alert('Results copied. Paste it anywhere.');
 }
-</script></body></html>
+</script>
+<style>
+.enh{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.vote{display:flex;justify-content:space-between;gap:8px;margin:6px 0}.timer{font-size:34px;font-weight:900;color:#e8c766}body.safe .wrap{padding-left:24%;padding-right:4%}@media(max-width:900px){body.safe .wrap{padding:12px}}
+.avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:900;color:#fff;margin-bottom:8px}
+.ledger{font-size:12px;line-height:1.45}.ledger b{color:#e8c766}
+</style>
+<script>
+// Muse v2 enhancements Dec 19 2026: share links/cards, grading ledger, trade room, media layer, creator room
+(function(){
+const panel=document.createElement('section');panel.className='panel';panel.id='v2';
+panel.innerHTML=`<h2>Trade Room + Creator Room</h2><div class="enh">
+<div><h3>Share + Recap</h3><button id="shareLink">Copy Share Link</button> <button class="ghost" id="card169">Download 16:9 Card</button> <button class="ghost" id="card916">Download 9:16 Card</button><div id="sharedRecap" class="small"></div></div>
+<div><h3>Trade Room</h3><button id="askPrice">Ask Price to Trade Up</button> <button class="ghost" id="counter">Counter With Future Pick</button><div id="tradeRoom" class="small">Future picks: 2028 R1-R7 available, discounted 25%. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.</div></div>
+<div><h3>Creator Voting + Timer</h3><div class="timer" id="pickTimer">--</div><button id="timerBtn">Start 60s Timer</button> <button class="ghost" id="safeBtn">Webcam Safe Zone</button><div id="votes" class="small">Voting opens when you are on the clock.</div></div>
+<div><h3>Custom Board</h3><label>Import CSV name,rank<input type="file" id="boardCsv" accept=".csv,text/csv"></label><button class="ghost" id="exportCsv">Export Board CSV</button><div class="small">Custom ranks reorder Best Available and CPU value.</div></div>
+</div><h3>Grading Ledger + Availability Odds</h3><div id="ledger" class="ledger">Make a pick to see explainable grade math.</div>`;
+document.querySelector('.wrap').insertBefore(panel,document.querySelector('.grid'));
+let votes={},timerInt=null,futureUsed=new Set();
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replaceAll('-','+').replaceAll('_','/')))));
+function payload(){return {t:state?.team||document.getElementById('team').value,g:typeof classGrade=='function'?classGrade():'',h:(state?.haul||[]).map(x=>[x.pick,x.player.consensus_rank,x.grade]),d:new Date().toISOString().slice(0,10)}}
+function shareURL(){return location.origin+location.pathname+'#r='+enc(payload())}
+document.getElementById('shareLink').onclick=async()=>{await navigator.clipboard.writeText(shareURL());alert('Share link copied. It encodes team, picks and grades in the URL.')};
+if(location.hash.startsWith('#r=')){try{let r=dec(location.hash.slice(3));let names=r.h.map(x=>{let p=D?.prospects.find(y=>y.consensus_rank==x[1]);return `#${x[0]} ${p?p.name+' ('+p.position+', '+p.school+')':'Rank '+x[1]} ${x[2]}`});document.getElementById('sharedRecap').innerHTML='<b>Shared recap:</b> '+r.t+' grade '+(r.g||'-')+'<br>'+names.join('<br>')}catch(e){}}
+function drawCard(w,h,name){let c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');x.fillStyle='#061527';x.fillRect(0,0,w,h);x.fillStyle='#c8a84b';x.fillRect(0,0,w,h*.08);x.fillStyle='#fff';x.font=`900 ${w*.045}px Arial`;x.fillText('HOW BOUT WOW MOCK DRAFT',w*.05,h*.16);x.font=`700 ${w*.035}px Arial`;let t=state?D.teams[state.team].name:document.getElementById('team').value;x.fillText(t+'  Class Grade '+(classGrade()||'-'),w*.05,h*.23);x.font=`${w*.028}px Arial`;let lines=(state?.haul||[]).map(p=>`R${p.round} #${p.pick}  ${p.player.name}  ${p.player.position}  ${p.grade}`);if(!lines.length)lines=['Start a draft, make picks, then download your recap.'];lines.slice(0,14).forEach((l,i)=>x.fillText(l,w*.05,h*.32+i*h*.045));x.fillStyle='#e8c766';x.fillText('howboutwow.com/mock-draft',w*.05,h*.94);let a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');a.click()}
+document.getElementById('card169').onclick=()=>drawCard(1920,1080,'howboutwow-mock-16x9.png');
+document.getElementById('card916').onclick=()=>drawCard(1080,1920,'howboutwow-mock-9x16.png');
+// Ledger + voting refresh
+setInterval(()=>{
+ if(!state)return;
+ let next=state.picks.slice(state.idx).find(p=>p.team==state.team);
+ let odds=next?avail().slice(0,8).map(p=>{let gap=next.o-p.consensus_rank;let scarcity=D.prospects.filter(q=>q.position==p.position&&!state.taken.has(q.consensus_rank)).length;let pct=Math.max(2,Math.min(98,Math.round(88-gap*5-(p.position=='QB'?12:0))));return `${p.name}: ${pct}% to reach #${next.o} (${scarcity} ${p.position} left)`}).join('<br>'):'Draft complete.';
+ document.getElementById('ledger').innerHTML=(state.haul.length?state.haul.map(x=>{let exp=x.player.avg_mock||x.player.avg_big_board||x.player.consensus_rank;let surplus=Math.round(exp-x.pick);return `<b>#${x.pick} ${x.player.name} ${x.grade}</b> consensus #${x.player.consensus_rank}, expected slot ${exp}, ${surplus>=0?'steal +'+surplus:'reach '+surplus}, need weight ${x.need}, value ${x.value>=0?'+':''}${x.value}. Grade = value + need + expected-slot surplus, capped for extreme reaches.`}).join('<br>'):'No user picks yet.')+'<hr><b>Availability odds</b><br>'+odds;
+ let pick=cur();
+ if(pick&&pick.team==state.team){let top=avail().slice(0,5);document.getElementById('votes').innerHTML='<b>Audience vote: who should we draft?</b>'+top.map(p=>`<div class="vote"><span>#${p.consensus_rank} ${p.name} (${p.position})</span><span><button class="ghost" onclick="window.__vote(${p.consensus_rank})">Vote</button> ${votes[p.consensus_rank]||0}</span></div>`).join('')}
+},1200);
+window.__vote=r=>{votes[r]=(votes[r]||0)+1};
+// Timer/safe zone
+document.getElementById('timerBtn').onclick=()=>{let s=60;clearInterval(timerInt);timerInt=setInterval(()=>{document.getElementById('pickTimer').textContent=s+'s';if(--s<0){clearInterval(timerInt);document.getElementById('pickTimer').textContent='TIME'}},1000)};
+document.getElementById('safeBtn').onclick=()=>document.body.classList.toggle('safe');
+// Custom board
+document.getElementById('boardCsv').onchange=async e=>{let txt=await e.target.files[0].text();let map={};txt.split(/\n/).forEach(l=>{let [name,rank]=l.split(',');if(name&&rank)map[name.trim().toLowerCase()]=+rank});D.prospects.forEach(p=>{if(map[p.name.toLowerCase()])p.custom_rank=map[p.name.toLowerCase()]});D.prospects.sort((a,b)=>(a.custom_rank||a.consensus_rank)-(b.custom_rank||b.consensus_rank));renderBoard();alert('Custom board imported. Best Available reordered.')};
+document.getElementById('exportCsv').onclick=()=>{let csv='name,rank,position,school\n'+D.prospects.map(p=>`"${p.name}",${p.custom_rank||p.consensus_rank},${p.position},"${p.school}"`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='howboutwow-board.csv';a.click()};
+// Trade room
+function futureVal(round){let base={1:420,2:180,3:90,4:45,5:25,6:12,7:6}[round];return Math.round(base*.75)}
+function qbPremium(target){let best=avail()[0];return target.o<=10&&best?.position=='QB'?1.25:1}
+function askPrice(){if(!state){alert('Start draft first.');return}let target=cur();if(!target||target.team==state.team){alert('You are on clock or draft done. Trade-down offers are above.');return}let next=state.picks.slice(state.idx).find(p=>p.team==state.team);let price=Math.round(chartVal(target.o)*1.08*qbPremium(target));let have=next?chartVal(next.o):0;let gap=Math.max(0,price-have);let fut=[1,2,3,4,5,6,7].find(r=>futureVal(r)>=gap&&!futureUsed.has(r));document.getElementById('tradeRoom').innerHTML=`<b>Ask Price:</b> ${D.teams[target.team].gm} wants about ${price} chart points for #${target.o}${qbPremium(target)>1?' including 25% QB premium':''}. Your next pick #${next?.o} is ${have}. Gap ${gap}. ${fut?'Add 2028 R'+fut+' future pick ('+futureVal(fut)+' discounted) to get close.':'Future pick alone may not close it.'} GM aggressiveness ${D.teams[target.team].params.trade_aggressiveness}, bias ${D.teams[target.team].params.trade_up_vs_down_bias}.`;return {target,next,price,gap,fut}}
+document.getElementById('askPrice').onclick=askPrice;
+document.getElementById('counter').onclick=()=>{let q=askPrice();if(!q||!q.fut)return;futureUsed.add(q.fut);state.picks.forEach(p=>{if(p.o==q.target.o)p.team=state.team;if(q.next&&p.o==q.next.o)p.team=q.target.team});document.getElementById('tradeRoom').innerHTML+=`<br><b>Counter accepted:</b> you get #${q.target.o}, send #${q.next.o} + 2028 R${q.fut}.`;renderAll();run(false)};
+// CPU-to-CPU occasional trade: wrap run delay by checking before CPU pick via interval flag
+setInterval(()=>{if(!state||state.paused||state.done)return;let pick=cur();if(!pick||pick.team==state.team||pick._cpuTradeChecked)return;pick._cpuTradeChecked=true;if(Math.random()<.12){let later=state.picks.slice(state.idx+2,state.idx+12).find(p=>p.team!=state.team&&p.team!=pick.team);if(later){let a=pick.team;pick.team=later.team;later.team=a;document.getElementById('tradeRoom').innerHTML=`<b>CPU-to-CPU trade:</b> ${a} and ${later.team} swap picks #${pick.o} and #${later.o}.`;renderAll()}}},900);
+// Media layer override player card
+let oldCard=window.card;
+window.card=function(rank){oldCard(rank);let p=D.prospects.find(x=>x.consensus_rank==rank);let initials=p.name.split(' ').map(x=>x[0]).slice(0,2).join('');let hue=[...p.school].reduce((a,c)=>a+c.charCodeAt(0),0)%360;let q=encodeURIComponent(p.name+' '+p.school+' football');let media=`<div class="avatar" style="background:hsl(${hue} 55% 32%)">${initials}</div><p><b>Media layer</b><br><a target="_blank" href="https://www.youtube.com/results?search_query=${q}+highlights">Film / highlights search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+stats">Stats search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+news&tbm=nws">News search</a></p>${p.sr?'':'<p class="small">Full scouting profile pending in data. Grokbot media/profile fill still needed for this rank.</p>'}`;document.getElementById('card').insertAdjacentHTML('afterbegin',media)};
+})();
+</script>
+</body></html>
