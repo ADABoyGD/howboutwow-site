@@ -104,7 +104,7 @@ a{color:#8fc1ff}.offer{border:1px solid #c8a84b;border-radius:10px;padding:10px;
 </div>
 <dialog id="card"></dialog>
 <script>
-let D,state=null,timer=null,audioCtx=null,soundOn=localStorage.getItem('draftcasterSound')!='off',lastLitPick=null;
+let D,state=null,timer=null,audioCtx=null,soundOn=localStorage.getItem('draftcasterSound')!='off',lastLitPick=null;lastClockChimePick=null;
 const $=id=>document.getElementById(id);
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;init()});
 function init(){
@@ -117,7 +117,7 @@ function init(){
 }
 function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<b>${t.gm}</b> · ${t.params.archetype_label}<br>Needs: ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}<br>${(t.tend||[]).join(' ')}`}
 $('team').onchange=()=>{intel();renderBoard();renderDraftBoard()};
-function start(){initAudio();lastLitPick=null;
+function start(){initAudio();lastLitPick=null;lastClockChimePick=null;
  let rounds=+$('rounds').value;
  state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[]};
  $('pause').disabled=$('jump').disabled=$('tradeUp').disabled=false;$('share').disabled=true;$('offers').innerHTML='';
@@ -152,7 +152,7 @@ function run(jump){
  clearTimeout(timer); if(!state||state.paused)return;
  let pick=cur();
  if(!pick){finish();return}
- if(pick.team==state.team){renderDraftBoard();playClockSound();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();return}
+ if(pick.team==state.team){renderDraftBoard();playClockSound(pick.o);$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();return}
  $('offers').innerHTML='';$('status').textContent=`Pick ${pick.o}: ${D.teams[pick.team].name} (${D.teams[pick.team].gm}) is picking...`;
  let delay=jump?150:+$('speed').value;
  timer=setTimeout(()=>{makePick(cpuPick(pick),pick);run(jump)},delay);
@@ -197,7 +197,12 @@ function toggleSound(){soundOn=!soundOn;localStorage.setItem('draftcasterSound',
 function initAudio(){if(!soundOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state=='suspended')audioCtx.resume()}catch(e){}}
 function playTone(freq,dur=.12,vol=.16,type='sine',when=0){if(!soundOn)return;initAudio();if(!audioCtx)return;let t=audioCtx.currentTime+when,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+dur+.02)}
 function playPickSound(mine){if(mine){[523,659,784,1046].forEach((f,i)=>playTone(f,.16,.18,'triangle',i*.07))}else{playTone(180,.10,.20,'square');playTone(880,.12,.13,'triangle',.03);playTone(1320,.10,.08,'sine',.08)}}
-function playClockSound(){playTone(740,.14,.16,'triangle');playTone(740,.14,.16,'triangle',.18)}
+let lastClockChimePick=null;
+function playClockSound(pickNo){if(!soundOn)return;if(pickNo!=null&&lastClockChimePick===pickNo)return;lastClockChimePick=pickNo;
+ // Original DraftCaster on-the-clock sting, inspired by the classic televised draft chime.
+ // Synthesized bell tones only, no sampled or ripped audio.
+ const notes=[[392,0],[523.25,.16],[659.25,.32],[783.99,.48],[659.25,.72],[880,.88],[1046.5,1.12],[783.99,1.36],[1046.5,1.52],[1318.5,1.76]];
+ notes.forEach(([f,t])=>{playTone(f,.34,.15,'sine',t+.35);playTone(f*2,.20,.045,'sine',t+.35);playTone(f/2,.28,.05,'triangle',t+.35)});}
 function showRoom(name){let panel=$('v2');if(!panel)return;let opening=panel.classList.contains('roomhidden')||panel.dataset.room!=name;panel.classList.toggle('roomhidden',!opening);panel.dataset.room=opening?name:'';$('tradeRoomBtn').classList.toggle('roomactive',opening&&name=='trade');$('creatorRoomBtn').classList.toggle('roomactive',opening&&name=='creator');panel.querySelectorAll('[data-room]').forEach(el=>el.classList.toggle('roomhidden',opening&&el.dataset.room!=name&&el.dataset.room!='always'));if(opening)panel.scrollIntoView({behavior:'smooth',block:'start'})}
 function renderDraftBoard(){
  let el=$('draftBoard');if(!el||!D)return;
