@@ -16,11 +16,41 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px;borde
 .scroll{max-height:520px;overflow:auto}.pick{padding:7px;border-bottom:1px solid #1d3d63;font-size:13px}.mine{background:#12325a}
 dialog{max-width:640px;width:92%;background:#0b213d;color:#fff;border:1px solid #c8a84b;border-radius:14px}dialog::backdrop{background:#000a}
 a{color:#8fc1ff}.offer{border:1px solid #c8a84b;border-radius:10px;padding:10px;margin:8px 0;background:#102a4a}
+.topgrid{display:grid;grid-template-columns:minmax(320px,1fr) minmax(360px,1.15fr);gap:14px;align-items:start}@media(max-width:900px){.topgrid{grid-template-columns:1fr}}
+.draftboard{background:linear-gradient(180deg,#081f3d,#050f1f);border:2px solid #c8a84b;border-radius:14px;padding:10px;box-shadow:0 0 24px #c8a84b33}
+.draftboard h2{margin:2px 0 8px;font-family:Oswald,Impact,sans-serif;letter-spacing:.6px}
+.boardscroll{max-height:560px;overflow:auto;scroll-behavior:smooth;padding-right:2px}
+.brow{display:grid;grid-template-columns:44px 58px 1fr auto;gap:8px;align-items:center;padding:8px;border:1px solid #23456e;border-radius:10px;margin:6px 0;background:#0b213d;opacity:.82}
+.brow .num{font-size:20px;font-weight:900;color:#e8c766}.brow .tm{font-weight:900}.brow .pl{font-weight:800}.brow .meta{font-size:11px;color:#bcd0ea}
+.brow.upcoming{opacity:.65}.brow.mine{border-color:#8fc1ff;background:#12325a;opacity:1}.brow.onclock{border-color:#e8c766;box-shadow:0 0 0 2px #e8c76666,0 0 18px #e8c76655;opacity:1;animation:clockPulse 1s infinite alternate}
+.brow.done{opacity:1}.brow.lit{animation:pickLight 1.15s ease-out;border-color:#fff}
+.brow.lit .pl{animation:nameGlow 1.15s ease-out}
+@keyframes pickLight{0%{background:#fff3b0;transform:scale(1.035);box-shadow:0 0 34px #e8c766}45%{background:#8a6d1f}100%{background:#0b213d;transform:scale(1)}}
+@keyframes nameGlow{0%{color:#111;text-shadow:0 0 18px #fff}55%{color:#ffe98a;text-shadow:0 0 16px #e8c766}100%{color:#fff;text-shadow:none}}
+@keyframes clockPulse{from{box-shadow:0 0 0 1px #e8c76655}to{box-shadow:0 0 0 3px #e8c766aa,0 0 24px #e8c76688}}
+.roomhidden{display:none!important}.roomactive{outline:2px solid #e8c766}
+@media(max-width:600px){.brow{grid-template-columns:36px 48px 1fr}.brow .grade{display:none}.boardscroll{max-height:430px}.clock{font-size:19px}}
+
+@media(min-width:901px){
+ html,body{height:100%}body{overflow:hidden}
+ header{padding:7px 14px;align-items:center;height:58px;overflow:hidden}.sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:72vw}header button{white-space:nowrap}h1{font-size:26px;line-height:1}.sub{font-size:11px}
+ .wrap{height:calc(100dvh - 58px);overflow:hidden;max-width:1500px;padding:8px;display:flex;flex-direction:column;gap:8px}
+ .panel{padding:9px;margin:0}.controls{gap:7px}select,input{padding:6px}button{padding:7px 11px}
+ .topgrid{grid-template-columns:minmax(340px,.9fr) minmax(420px,1.1fr);gap:10px}
+ .clock{font-size:18px}.boardscroll{max-height:calc(100dvh - 430px);min-height:150px}
+ .brow{padding:5px 7px;margin:4px 0}.brow .num{font-size:17px}
+ #offers{max-height:120px;overflow:auto}.grid{flex:1;min-height:0;grid-template-columns:1fr 360px;gap:8px}
+ .grid>section,.grid aside{min-height:0}.grid aside{display:grid;grid-template-rows:1fr 1fr;gap:8px}
+ .grid h2{margin:2px 0 6px;font-size:19px}.scroll{max-height:none;height:calc(100% - 78px);overflow:auto}
+ aside .scroll{height:calc(100% - 38px)}
+ .wrap>p.small{display:none}
+ #v2{position:fixed;left:50%;top:70px;transform:translateX(-50%);width:min(1100px,94vw);max-height:82dvh;overflow:auto;z-index:50;box-shadow:0 18px 60px #000c}
+}
 </style></head><body>
 <header><div><h1>DRAFTCASTER</h1><div class="sub"><strong>The Ultimate NFL Draft Simulator.</strong> 2027 consensus board: 300 prospects, 23 boards, 19 mocks. GM tendencies, real trade charts, historical comps. Updated Dec 19, 2026.</div></div>
 <div><button class="ghost" onclick="document.body.classList.toggle('creator')">Creator Mode</button> <a href="/arcade/"><button class="ghost">Arcade</button></a></div></header>
 <div class="wrap">
-<section class="panel"><div class="controls">
+<section class="panel"><div class="topgrid"><div><div class="controls">
 <label>Your team<select id="team"></select></label>
 <label>Rounds<select id="rounds"><option>1</option><option>2</option><option>3</option><option selected>7</option></select></label>
 <label>Speed<select id="speed"><option value="900">Slow</option><option value="350" selected>Medium</option><option value="60">Fast</option></select></label>
@@ -28,7 +58,10 @@ a{color:#8fc1ff}.offer{border:1px solid #c8a84b;border-radius:10px;padding:10px;
 <label>Chaos <span id="chaosVal">35</span><input id="chaos" type="range" min="0" max="100" value="35"></label>
 <label>Trade chart<select id="chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
 </div><p><button id="start">Start Draft</button> <button class="ghost" id="pause" disabled>Pause</button> <button class="ghost" id="jump" disabled>Jump to my pick</button> <button class="ghost" id="tradeUp" disabled>Trade Up</button> <button class="ghost" id="share" disabled>Copy Results</button></p>
-<div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><div id="offers"></div></section>
+<p><button class="ghost" id="tradeRoomBtn" type="button">Trade Room</button> <button class="ghost" id="creatorRoomBtn" type="button">Creator Room</button> <button class="ghost" id="soundBtn" type="button">Sound: On</button></p>
+<div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><div id="offers"></div></div>
+<aside class="draftboard" aria-label="Live draft board"><h2>LIVE DRAFT BOARD</h2><div class="small" id="boardHint">Hit Start Draft and watch every pick hit the board before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside>
+</div></section>
 <div class="grid"><section class="panel"><h2>Best Available</h2>
 <div class="controls"><label>Search<input id="q" placeholder="Name or school"></label><label>Position<select id="pos"><option value="">All</option></select></label></div>
 <div class="scroll"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Range</th><th></th></tr></thead><tbody id="board"></tbody></table></div></section>
@@ -38,7 +71,7 @@ a{color:#8fc1ff}.offer{border:1px solid #c8a84b;border-radius:10px;padding:10px;
 </div>
 <dialog id="card"></dialog>
 <script>
-let D,state=null,timer=null;
+let D,state=null,timer=null,audioCtx=null,soundOn=localStorage.getItem('draftcasterSound')!='off',lastLitPick=null;
 const $=id=>document.getElementById(id);
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;init()});
 function init(){
@@ -47,11 +80,11 @@ function init(){
  ['q','pos'].forEach(id=>$(id).oninput=renderBoard);
  $('needW').oninput=e=>$('needVal').textContent=e.target.value;$('chaos').oninput=e=>$('chaosVal').textContent=e.target.value;
  $('start').onclick=start;$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);$('tradeUp').onclick=proposeTradeUp;$('share').onclick=share;
- renderBoard();intel();
+ renderBoard();intel();renderDraftBoard();updateSoundBtn();$('tradeRoomBtn').onclick=()=>showRoom('trade');$('creatorRoomBtn').onclick=()=>showRoom('creator');$('soundBtn').onclick=toggleSound;
 }
 function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<b>${t.gm}</b> · ${t.params.archetype_label}<br>Needs: ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}<br>${(t.tend||[]).join(' ')}`}
-$('team').onchange=()=>{intel();renderBoard()};
-function start(){
+$('team').onchange=()=>{intel();renderBoard();renderDraftBoard()};
+function start(){initAudio();lastLitPick=null;
  let rounds=+$('rounds').value;
  state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[]};
  $('pause').disabled=$('jump').disabled=$('tradeUp').disabled=false;$('share').disabled=true;$('offers').innerHTML='';
@@ -80,15 +113,15 @@ function makePick(player,pick,byUser=false){
  let score=50+value*1.2+need*.25; let grade=score>=85?'A':score>=70?'B':score>=55?'C':score>=40?'D':'F';
  let rec={pick:pick.o,round:pick.r,team:pick.team,player,grade,value,need};
  state.log.push(rec); if(pick.team==state.team){state.haul.push(rec);state.grades.push(score)}
- state.idx++; renderAll();
+ state.idx++; lastLitPick=pick.o; renderAll(); playPickSound(pick.team==state.team); setTimeout(()=>{if(lastLitPick==pick.o){lastLitPick=null;renderDraftBoard()}},1250);
 }
 function run(jump){
  clearTimeout(timer); if(!state||state.paused)return;
  let pick=cur();
  if(!pick){finish();return}
- if(pick.team==state.team){$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();return}
+ if(pick.team==state.team){renderDraftBoard();playClockSound();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();return}
  $('offers').innerHTML='';$('status').textContent=`Pick ${pick.o}: ${D.teams[pick.team].name} (${D.teams[pick.team].gm}) is picking...`;
- let delay=jump?10:+$('speed').value;
+ let delay=jump?150:+$('speed').value;
  timer=setTimeout(()=>{makePick(cpuPick(pick),pick);run(jump)},delay);
 }
 function togglePause(){state.paused=!state.paused;$('pause').textContent=state.paused?'Resume':'Pause';if(!state.paused)run(false)}
@@ -124,7 +157,27 @@ function proposeTradeUp(){
 }
 function finish(){state.done=true;$('status').textContent='Draft complete.';$('share').disabled=false;renderAll()}
 function classGrade(){if(!state?.grades.length)return'';let a=state.grades.reduce((x,y)=>x+y,0)/state.grades.length;return a>=85?'A':a>=70?'B':a>=55?'C':a>=40?'D':'F'}
-function renderAll(){renderBoard();renderLog();renderHaul();intel()}
+function renderAll(){renderBoard();renderLog();renderHaul();intel();renderDraftBoard()}
+
+function updateSoundBtn(){let b=$('soundBtn');if(b)b.textContent='Sound: '+(soundOn?'On':'Off')}
+function toggleSound(){soundOn=!soundOn;localStorage.setItem('draftcasterSound',soundOn?'on':'off');updateSoundBtn();if(soundOn){initAudio();playTone(660,.08,.12)}}
+function initAudio(){if(!soundOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state=='suspended')audioCtx.resume()}catch(e){}}
+function playTone(freq,dur=.12,vol=.16,type='sine',when=0){if(!soundOn)return;initAudio();if(!audioCtx)return;let t=audioCtx.currentTime+when,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+dur+.02)}
+function playPickSound(mine){if(mine){[523,659,784,1046].forEach((f,i)=>playTone(f,.16,.18,'triangle',i*.07))}else{playTone(180,.10,.20,'square');playTone(880,.12,.13,'triangle',.03);playTone(1320,.10,.08,'sine',.08)}}
+function playClockSound(){playTone(740,.14,.16,'triangle');playTone(740,.14,.16,'triangle',.18)}
+function showRoom(name){let panel=$('v2');if(!panel)return;let opening=panel.classList.contains('roomhidden')||panel.dataset.room!=name;panel.classList.toggle('roomhidden',!opening);panel.dataset.room=opening?name:'';$('tradeRoomBtn').classList.toggle('roomactive',opening&&name=='trade');$('creatorRoomBtn').classList.toggle('roomactive',opening&&name=='creator');panel.querySelectorAll('[data-room]').forEach(el=>el.classList.toggle('roomhidden',opening&&el.dataset.room!=name&&el.dataset.room!='always'));if(opening)panel.scrollIntoView({behavior:'smooth',block:'start'})}
+function renderDraftBoard(){
+ let el=$('draftBoard');if(!el||!D)return;
+ let selected=$('team').value;
+ let picks=state?state.picks:D.picks.filter(p=>p.r==1);
+ let byPick={};(state?.log||[]).forEach(x=>byPick[x.pick]=x);
+ let current=state?cur():null;
+ let nextMine=state?state.picks.slice(state.idx).find(p=>p.team==state.team):picks.find(p=>p.team==selected);
+ $('boardHint').textContent=state?(nextMine?`Your next pick is #${nextMine.o}. Watch the board fill in front of you.`:'Draft complete. Final board below.'):'Hit Start Draft and watch every pick hit the board before your team is on the clock.';
+ el.innerHTML=picks.map(p=>{let x=byPick[p.o];let mine=p.team==(state?state.team:selected);let on=current&&p.o==current.o;return `<div class="brow ${x?'done':'upcoming'} ${mine?'mine':''} ${on?'onclock':''} ${lastLitPick==p.o?'lit':''}" id="brow-${p.o}"><div class="num">${p.o}</div><div class="tm">${p.team}<div class="meta">Round ${p.r}</div></div><div>${x?`<span class="pl">${x.player.name}</span><div class="meta">${x.player.position} · ${x.player.school} · Consensus #${x.player.consensus_rank}</div>`:`<span class="pl">${on?(mine?'YOU ARE ON THE CLOCK':'ON THE CLOCK'):(mine?'Your pick coming':'Waiting')}</span><div class="meta">${D.teams[p.team]?.name||p.team}</div>`}</div><div class="grade">${x?`<span class="badge">${x.grade}</span>`:''}</div></div>`}).join('');
+ let focus=lastLitPick||current?.o||nextMine?.o;
+ if(focus){let row=$('brow-'+focus);if(row)row.scrollIntoView({block:'nearest',behavior:'smooth'})}
+}
 function renderBoard(){
  let list=(state?avail():D.prospects).filter(p=>(!$('pos').value||p.position==$('pos').value)&&(! $('q').value||(p.name+' '+p.school).toLowerCase().includes($('q').value.toLowerCase()))).slice(0,80);
  let myTeam=$('team').value;
@@ -162,13 +215,13 @@ function share(){
 <script>
 // Muse v2 enhancements Dec 19 2026: share links/cards, grading ledger, trade room, media layer, creator room
 (function(){
-const panel=document.createElement('section');panel.className='panel';panel.id='v2';
+const panel=document.createElement('section');panel.className='panel roomhidden';panel.id='v2';
 panel.innerHTML=`<h2>Trade Room + Creator Room</h2><div class="enh">
-<div><h3>Share + Recap</h3><button id="shareLink">Copy Share Link</button> <button class="ghost" id="card169">Download 16:9 Card</button> <button class="ghost" id="card916">Download 9:16 Card</button><div id="sharedRecap" class="small"></div></div>
-<div><h3>Trade Room</h3><button id="askPrice">Ask Price to Trade Up</button> <button class="ghost" id="counter">Counter With Future Pick</button><div id="tradeRoom" class="small">Future picks: 2028 R1-R7 available, discounted 25%. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.</div></div>
-<div><h3>Creator Voting + Timer</h3><div class="timer" id="pickTimer">--</div><button id="timerBtn">Start 60s Timer</button> <button class="ghost" id="safeBtn">Webcam Safe Zone</button><div id="votes" class="small">Voting opens when you are on the clock.</div></div>
-<div><h3>Custom Board</h3><label>Import CSV name,rank<input type="file" id="boardCsv" accept=".csv,text/csv"></label><button class="ghost" id="exportCsv">Export Board CSV</button><div class="small">Custom ranks reorder Best Available and CPU value.</div></div>
-</div><h3>Grading Ledger + Availability Odds</h3><div id="ledger" class="ledger">Make a pick to see explainable grade math.</div>`;
+<div data-room="always"><h3>Share + Recap</h3><button id="shareLink">Copy Share Link</button> <button class="ghost" id="card169">Download 16:9 Card</button> <button class="ghost" id="card916">Download 9:16 Card</button><div id="sharedRecap" class="small"></div></div>
+<div data-room="trade"><h3>Trade Room</h3><button id="askPrice">Ask Price to Trade Up</button> <button class="ghost" id="counter">Counter With Future Pick</button><div id="tradeRoom" class="small">Future picks: 2028 R1-R7 available, discounted 25%. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.</div></div>
+<div data-room="creator"><h3>Creator Voting + Timer</h3><div class="timer" id="pickTimer">--</div><button id="timerBtn">Start 60s Timer</button> <button class="ghost" id="safeBtn">Webcam Safe Zone</button><div id="votes" class="small">Voting opens when you are on the clock.</div></div>
+<div data-room="creator"><h3>Custom Board</h3><label>Import CSV name,rank<input type="file" id="boardCsv" accept=".csv,text/csv"></label><button class="ghost" id="exportCsv">Export Board CSV</button><div class="small">Custom ranks reorder Best Available and CPU value.</div></div>
+</div><div data-room="always"><h3>Grading Ledger + Availability Odds</h3><div id="ledger" class="ledger">Make a pick to see explainable grade math.</div></div>`;
 document.querySelector('.wrap').insertBefore(panel,document.querySelector('.grid'));
 let votes={},timerInt=null,futureUsed=new Set();
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
