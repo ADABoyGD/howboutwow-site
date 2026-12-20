@@ -225,6 +225,23 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img{max-width:100%}
  #v2{width:100%;max-height:none}.enh{grid-template-columns:1fr}
  select,input{font-size:16px}
 }
+
+/* Mobile Best Available card rows Dec 20 2026: no squeezed table */
+.bestcards{display:none}
+@media(max-width:760px){
+ .bestpanel table{display:none}
+ .bestcards{display:block}
+ .bestcard{display:grid;grid-template-columns:38px minmax(0,1fr) 82px;gap:10px;align-items:center;padding:12px 10px;border-bottom:1px solid #dbe1e3;background:#fffefa;color:#10283e}
+ .bestcard:nth-child(even){background:#f8f8f4}
+ .bestcard .rank{font-size:18px;font-weight:900;color:#536578;text-align:center}
+ .bestcard .main{min-width:0}
+ .bestcard .name{display:block;font-size:17px;line-height:1.2;font-weight:900;color:#10283e;text-decoration:none;overflow-wrap:normal;word-break:normal;hyphens:none}
+ .bestcard .meta{display:block;margin-top:4px;font-size:12px;line-height:1.35;color:#536578;overflow-wrap:normal;word-break:normal}
+ .bestcard .actions{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+ .bestcard .actions button{min-height:40px;padding:8px 6px;font-size:14px}
+ .bestcard .queuebtn{min-height:34px!important;background:#fff;border:1px solid #dbe1e3}
+ .bestcard .needline{margin-top:5px}
+}
 </style></head><body>
 <nav class="topnav"><span class="brand">HOWBOUTWOW.COM</span><a class="active" href="/draftcaster/">DraftCaster</a><a href="/arcade/">Tools</a><a href="#bestPanel">Rankings</a><a href="#bestPanel">Prospects</a><a href="#takenPanel">Teams</a><a href="#" onclick="document.getElementById('tradeRoomBtn').click();return false">Trades</a><a href="/arcade/">Resources</a><span class="spacer"></span><a href="/arcade/">Arcade</a><span>My Account</span></nav>
 <div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-masthead.jpg" width="1200" height="112" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
@@ -256,7 +273,7 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img{max-width:100%}
 <nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
 <div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside><section class="panel bestpanel" id="bestPanel"><h2>BEST AVAILABLE</h2>
 <div class="controls"><label>Search<input id="q" placeholder="Search prospects"></label><label>Position<select id="pos"><option value="">All</option></select></label></div><div class="poschips" id="posChips"></div>
-<div class="scroll bestscroll"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Draft Range</th><th>Need</th><th></th></tr></thead><tbody id="board"></tbody></table></div></section><div class="rightrail"><section class="panel haulpanel"><h2>YOUR HAUL</h2><div class="gradecard"><div><div class="small">DRAFT GRADE</div><div class="big" id="gradeBig">-</div></div><div id="grade" class="gold"></div></div><div class="haulmeta"><div class="small" style="margin:4px 0">REMAINING PICKS</div><div class="remaining" id="remaining"></div><div id="haul" class="stripscroll">No picks yet.</div></div></section>
+<div class="scroll bestscroll"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Draft Range</th><th>Need</th><th></th></tr></thead><tbody id="board"></tbody></table><div class="bestcards" id="boardCards"></div></div></section><div class="rightrail"><section class="panel haulpanel"><h2>YOUR HAUL</h2><div class="gradecard"><div><div class="small">DRAFT GRADE</div><div class="big" id="gradeBig">-</div></div><div id="grade" class="gold"></div></div><div class="haulmeta"><div class="small" style="margin:4px 0">REMAINING PICKS</div><div class="remaining" id="remaining"></div><div id="haul" class="stripscroll">No picks yet.</div></div></section>
 <section class="panel tradepanel" id="tradeDesk"><h2>TRADE DESK</h2><div id="offers" aria-live="polite"><p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p></div></section></div></div>
 <p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: How Bout Wow consensus board, team needs, GM tendencies, trade pricing in ADABoyGD/howboutwow-sim-machine.</p>
 </div>
@@ -406,7 +423,9 @@ function renderBoard(){
  let list=(state?avail():D.prospects).filter(p=>(!$('pos').value||p.position==$('pos').value)&&(! $('q').value||(p.name+' '+p.school).toLowerCase().includes($('q').value.toLowerCase()))).slice(0,innerWidth<=760?35:80);
  let myTeam=$('team').value;
  $('board').innerHTML=list.map(p=>`<tr><td>${p.consensus_rank}</td><td><a href="#" onclick="card(${p.consensus_rank});return false"><b>${p.name}</b></a><br><span class="small">${p.position_rank} · ${p.height||''} ${p.weight||''} · ${mockLabel(p)}</span></td><td><span class="badge ${needWeight(myTeam,p.position)>60?'need':''}">${p.position}</span></td><td>${p.school}</td><td>${p.projected_range||''}</td><td><span class="badge ${needWeight(myTeam,p.position)>75?'crit':''}">${needWeight(myTeam,p.position)||'-'}</span></td><td><button class="queuebtn ${window.__queue?.has(p.consensus_rank)?'on':''}" title="Queue" onclick="toggleQueue(${p.consensus_rank})">+</button> ${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</td></tr>`).join('');
+ let cards=document.getElementById('boardCards');if(cards)cards.innerHTML=list.map(p=>{let nw=needWeight(myTeam,p.position);return `<article class="bestcard"><div class="rank">${p.consensus_rank}</div><div class="main"><a class="name" href="#" onclick="card(${p.consensus_rank});return false">${p.name}</a><span class="meta">${p.position} \u00b7 ${p.school} \u00b7 ${p.projected_range||''}</span><span class="meta">${p.position_rank} \u00b7 ${p.height||''} ${p.weight||''} \u00b7 ${mockLabel(p)}</span><span class="meta needline">Need <span class="badge ${nw>75?'crit':nw>60?'need':''}">${nw||'-'}</span></span></div><div class="actions"><button class="queuebtn ${window.__queue?.has(p.consensus_rank)?'on':''}" title="Queue" onclick="toggleQueue(${p.consensus_rank})">+ Queue</button>${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</div></article>`}).join('');
 }
+let __lastMobile=innerWidth<=760;addEventListener('resize',()=>{let m=innerWidth<=760;if(m!==__lastMobile){__lastMobile=m;if(window.D)renderBoard()}});
 window.draft=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);$('offers').innerHTML='';makePick(p,cur(),true);run(false)}
 let __scoutP=null;function loadScouting(){return __scoutP||(__scoutP=fetch('scouting.json?v=20261220b',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})))}
 window.card=async function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);if(p.has_scouting&&!p.sr){let s=await loadScouting();p.sr=s[rank]||{}}let sr=p.sr||{};
