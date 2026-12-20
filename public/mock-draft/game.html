@@ -204,7 +204,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 <label>Need vs BPA <span id="needVal">60</span><input id="needW" type="range" min="0" max="100" value="60"></label>
 <label>Chaos <span id="chaosVal">35</span><input id="chaos" type="range" min="0" max="100" value="35"></label>
 <label>Trade chart<select id="chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
-</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="primary" id="startSettings" disabled style="font-size:18px;padding:12px 22px">Start Draft</button><span class="small" style="color:#536578">Pick your team, rounds and speed, then hit Start Draft.</span></div><p class="small" style="color:#536578">2027 consensus board: 300 prospects, 23 boards, 19 mocks. GM tendencies, real trade charts, historical comps. Updated Dec 19, 2026.</p></section>
+</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="primary" id="startSettings" disabled style="font-size:18px;padding:12px 22px">Start Draft</button><span class="small" style="color:#536578">Pick your team, rounds and speed, then hit Start Draft.</span></div><p class="small" style="color:#536578">2027 consensus board: 300 prospects. GM tendencies, real trade charts, historical comps. Updated Dec 19, 2026.</p></section>
 <section class="clockstrip" aria-label="Active pick"><div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><button type="button" id="tradeDownBtn" style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
 <nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
 <div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside><section class="panel bestpanel" id="bestPanel"><h2>BEST AVAILABLE</h2>
@@ -327,7 +327,7 @@ function renderDraftBoard(){
  let focus=lastLitPick||current?.o||nextMine?.o;
  if(focus){let row=$('brow-'+focus);if(row)row.scrollIntoView({block:'nearest',behavior:'smooth'})}
 }
-function mockLabel(p){return p.avg_mock?`R1 mock avg ${p.avg_mock} (${p.mocks_counted||0}/19 mocks${(p.mocks_counted||0)<=2?', thin sample':''})`:'no R1 mocks'}
+function mockLabel(p){return p.avg_mock?`R1 mock avg ${p.avg_mock}${(p.mocks_counted||0)<=2?' (thin sample)':''}`:'no R1 mocks'}
 function renderBoard(){
  let list=(state?avail():D.prospects).filter(p=>(!$('pos').value||p.position==$('pos').value)&&(! $('q').value||(p.name+' '+p.school).toLowerCase().includes($('q').value.toLowerCase()))).slice(0,80);
  let myTeam=$('team').value;
@@ -336,7 +336,7 @@ function renderBoard(){
 window.draft=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);$('offers').innerHTML='';makePick(p,cur(),true);run(false)}
 window.card=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank),sr=p.sr||{};
  let links=(sr.media_links||sr.links||[]).map(l=>typeof l=='string'?`<a href="${l}" target="_blank">${l}</a>`:`<a href="${l.url}" target="_blank">${l.label||l.title||l.url}</a>`).join('<br>');
- $('card').innerHTML=`<h2>#${p.consensus_rank} ${p.name} · ${p.position_rank}</h2><p>${p.school} · ${p.class_year||''} · ${p.height||''} ${p.weight||''}<br>${p.draft_status||''} · Projected ${p.projected_range||''}${p.realistic_range?' ('+p.realistic_range+')':''}<br><span class="small">Consensus #${p.consensus_rank} · big board avg ${p.avg_big_board||'-'} (${p.big_boards_counted||0} boards) · ${mockLabel(p)} · expected slot ${p.expected_draft_slot||p.consensus_rank}. R1 mock avg only counts mocks where he was picked in Round 1, so a thin sample can look much higher than his range.</span></p>
+ $('card').innerHTML=`<h2>#${p.consensus_rank} ${p.name} · ${p.position_rank}</h2><p>${p.school} · ${p.class_year||''} · ${p.height||''} ${p.weight||''}<br>${p.draft_status||''} · Projected ${p.projected_range||''}${p.realistic_range?' ('+p.realistic_range+')':''}<br><span class="small">Consensus #${p.consensus_rank} · big board avg ${p.avg_big_board||'-'} · ${mockLabel(p)} · expected slot ${p.expected_draft_slot||p.consensus_rank}. R1 mock avg only counts mocks where he was picked in Round 1, so a thin sample can look much higher than his range.</span></p>
  ${sr.broadcast_hook?`<p><b>${sr.broadcast_hook}</b></p>`:''}${sr.production?`<p>${sr.production}</p>`:''}
  ${sr.strengths?`<h3>Strengths</h3><ul>${sr.strengths.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  ${sr.weaknesses?`<h3>Weaknesses</h3><ul>${sr.weaknesses.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
