@@ -221,7 +221,7 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img{max-width:100%}
  .brow{grid-template-columns:34px 44px minmax(0,1fr) 34px;padding:8px;gap:6px}.brow .pl,.brow .meta{overflow-wrap:anywhere}
  .boardtabs{overflow-x:auto;scrollbar-width:none}.boardtabs button{white-space:nowrap;min-height:40px}
  .rightrail{display:flex;flex-direction:column}.rightrail .tradepanel #offers{max-height:55dvh}
- dialog{width:calc(100vw - 24px);max-height:86dvh;overflow:auto}
+ dialog{position:fixed;top:12px;left:50%;transform:translateX(-50%);margin:0;width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
  #v2{width:100%;max-height:none}.enh{grid-template-columns:1fr}
  select,input{font-size:16px}
 }
@@ -434,7 +434,7 @@ window.card=async function(rank){let p=D.prospects.find(x=>x.consensus_rank==ran
  ${sr.strengths?`<h3>Strengths</h3><ul>${sr.strengths.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  ${sr.weaknesses?`<h3>Weaknesses</h3><ul>${sr.weaknesses.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  ${sr.scheme_fit?`<p><b>Scheme fit:</b> ${sr.scheme_fit}</p>`:''}${links?`<p>${links}</p>`:''}
- <button onclick="document.getElementById('card').close()">Close</button>`;$('card').showModal();
+ <button onclick="document.getElementById('card').close()">Close</button>`;let dlg=$('card');if(dlg.open)dlg.close();dlg.showModal();dlg.scrollTop=0;requestAnimationFrame(()=>{dlg.scrollTop=0;let h=dlg.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});dlg.scrollTop=0}});
 }
 function renderHaul(){
  if(!state||!state.haul.length){$('haul').textContent='No picks yet.';$('grade').textContent='';return}
