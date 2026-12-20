@@ -275,6 +275,28 @@ html,body{overflow-x:hidden;max-width:100%}
  .bestcard{grid-template-columns:34px minmax(0,1fr) 76px;gap:8px;padding:10px 8px}
  .bestcard .name{font-size:16px}
 }
+
+/* Laptop full-viewport fill Dec 20 2026: less header/footer waste, taller panels, larger rows */
+@media(min-width:901px){
+ html,body{height:100dvh;overflow:hidden}
+ .masthead{padding:4px 12px 5px}.masthead img{max-height:54px}.betabadge{top:6px;right:10px;font-size:13px}
+ .wrap{max-width:none;height:calc(100dvh - 64px);padding:6px 8px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+ .wrap>p.small{display:none}
+ .toolbar{gap:6px;flex:none}.toolbar button{min-height:32px;padding:5px 9px;font-size:13px}
+ .settingsheet{margin-top:0;padding:8px;flex:none}.settingsheet .controls{gap:8px}
+ .clockstrip{margin-top:0;min-height:58px;padding:7px 12px;flex:none}.clockstrip .clock{font-size:19px}
+ .draftcomplete{margin-top:0;padding:10px 14px;flex:none}.draftcomplete h2{font-size:24px}.draftcomplete button{font-size:20px;padding:12px 28px}
+ .workspace{flex:1;min-height:0;margin-top:0;gap:8px;grid-template-columns:minmax(285px,.9fr) minmax(500px,1.45fr) minmax(240px,.75fr)}
+ .draftboard,.bestpanel{display:flex;flex-direction:column;min-height:0}
+ .boardscroll,.bestscroll{flex:1;min-height:0;max-height:none;height:auto}
+ .draftboard h2{padding:10px 12px 0;font-size:17px}.boardtabs{height:36px;margin-top:6px;padding:0 12px}.boardtabs button{padding:7px 2px}
+ #boardHint{padding:5px 12px;font-size:12px}
+ .brow{min-height:58px;padding:10px 12px}.brow .num{font-size:17px}.brow .pl{font-size:16px;line-height:1.25}.brow .meta{font-size:12px;margin-top:2px}.brow .tm{font-size:13px;padding:6px 0}
+ .bestpanel h2{padding:10px 12px;font-size:17px}.bestpanel .controls{padding:8px 10px 0}.poschips{padding:0 10px 8px}.poschips button{min-height:29px;font-size:12px}
+ .bestpanel table{font-size:14.5px}.bestpanel td,.bestpanel th{padding:10px 7px}.bestpanel td a b{font-size:16px}.bestpanel .small{font-size:12.5px}.bestpanel button{min-height:34px;padding:7px 12px}
+ .rightrail{gap:8px;min-height:0;overflow:hidden}.rightrail h2{padding:10px 12px;font-size:16px}
+ .rightrail #haul{max-height:118px}.rightrail .pick{font-size:14px;padding:8px 0}
+}
 </style></head><body>
 <div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
 <div class="wrap">
