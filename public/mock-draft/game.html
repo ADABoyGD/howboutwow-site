@@ -46,27 +46,60 @@ a{color:#8fc1ff}.offer{border:1px solid #c8a84b;border-radius:10px;padding:10px;
  .wrap>p.small{display:none}
  #v2{position:fixed;left:50%;top:70px;transform:translateX(-50%);width:min(1100px,94vw);max-height:82dvh;overflow:auto;z-index:50;box-shadow:0 18px 60px #000c}
 }
+
+/* Side-by-side redesign Dec 19 2026: Best Available next to Who's Been Taken */
+.mobiletabs{display:none}
+.mainpair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.bestpanel h2,.draftboard h2{margin:2px 0 8px;font-family:Oswald,Impact,sans-serif;letter-spacing:.6px}
+.bestscroll{max-height:640px}
+.bottomstrip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.bottomstrip h2{margin:2px 0 6px;font-size:17px}
+.stripscroll{max-height:130px;overflow:auto}
+.controlbar .controls{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.controlbar p{margin:8px 0 0}
+@media(min-width:901px){
+ .wrap{max-width:1600px}
+ .controlbar{flex:none}
+ .controlbar .controls{grid-template-columns:repeat(6,1fr)}
+ #intel{max-height:34px;overflow:auto}
+ #offers{max-height:86px}
+ .mainpair{flex:1;min-height:0;gap:10px}
+ .bestpanel,.draftboard{display:flex;flex-direction:column;min-height:0;margin:0}
+ .bestpanel .controls{grid-template-columns:1fr 180px;flex:none}
+ .bestscroll{flex:1;min-height:0;max-height:none;height:auto}
+ .boardscroll{flex:1;min-height:0;max-height:none}
+ .bottomstrip{flex:none;height:118px;gap:10px;margin:0}
+ .bottomstrip .panel{min-height:0;display:flex;flex-direction:column}
+ .stripscroll{flex:1;min-height:0;max-height:none;height:auto}
+ thead th{position:sticky;top:0;background:#0b213d;z-index:2}
+}
+@media(max-width:900px){
+ .mainpair{grid-template-columns:1fr}
+ .mobiletabs{display:flex;gap:8px;position:sticky;top:0;z-index:20;background:#061527;padding:8px 0}
+ .mobiletabs a{flex:1;text-align:center;background:#17365c;color:#fff;font-weight:800;padding:10px;border-radius:9px;text-decoration:none}
+ .bestscroll,.boardscroll{max-height:62dvh}
+ .bottomstrip{grid-template-columns:1fr}
+}
 </style></head><body>
 <header><div><h1>DRAFTCASTER</h1><div class="sub"><strong>The Ultimate NFL Draft Simulator.</strong> 2027 consensus board: 300 prospects, 23 boards, 19 mocks. GM tendencies, real trade charts, historical comps. Updated Dec 19, 2026.</div></div>
 <div><button class="ghost" onclick="document.body.classList.toggle('creator')">Creator Mode</button> <a href="/arcade/"><button class="ghost">Arcade</button></a></div></header>
 <div class="wrap">
-<section class="panel"><div class="topgrid"><div><div class="controls">
+<section class="panel controlbar"><div class="controls">
 <label>Your team<select id="team"></select></label>
 <label>Rounds<select id="rounds"><option>1</option><option>2</option><option>3</option><option selected>7</option></select></label>
 <label>Speed<select id="speed"><option value="900">Slow</option><option value="350" selected>Medium</option><option value="60">Fast</option></select></label>
 <label>Need vs BPA <span id="needVal">60</span><input id="needW" type="range" min="0" max="100" value="60"></label>
 <label>Chaos <span id="chaosVal">35</span><input id="chaos" type="range" min="0" max="100" value="35"></label>
 <label>Trade chart<select id="chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
-</div><p><button id="start">Start Draft</button> <button class="ghost" id="pause" disabled>Pause</button> <button class="ghost" id="jump" disabled>Jump to my pick</button> <button class="ghost" id="tradeUp" disabled>Trade Up</button> <button class="ghost" id="share" disabled>Copy Results</button></p>
-<p><button class="ghost" id="tradeRoomBtn" type="button">Trade Room</button> <button class="ghost" id="creatorRoomBtn" type="button">Creator Room</button> <button class="ghost" id="soundBtn" type="button">Sound: On</button></p>
-<div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><div id="offers"></div></div>
-<aside class="draftboard" aria-label="Live draft board"><h2>LIVE DRAFT BOARD</h2><div class="small" id="boardHint">Hit Start Draft and watch every pick hit the board before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside>
-</div></section>
-<div class="grid"><section class="panel"><h2>Best Available</h2>
+</div><p><button id="start">Start Draft</button> <button class="ghost" id="pause" disabled>Pause</button> <button class="ghost" id="jump" disabled>Jump to my pick</button> <button class="ghost" id="tradeUp" disabled>Trade Up</button> <button class="ghost" id="share" disabled>Copy Results</button> <button class="ghost" id="tradeRoomBtn" type="button">Trade Room</button> <button class="ghost" id="creatorRoomBtn" type="button">Creator Room</button> <button class="ghost" id="soundBtn" type="button">Sound: On</button></p>
+<div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><div id="offers"></div></section>
+<nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
+<div class="mainpair"><section class="panel bestpanel" id="bestPanel"><h2>Best Available</h2>
 <div class="controls"><label>Search<input id="q" placeholder="Name or school"></label><label>Position<select id="pos"><option value="">All</option></select></label></div>
-<div class="scroll"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Range</th><th></th></tr></thead><tbody id="board"></tbody></table></div></section>
-<aside><section class="panel"><h2>Your Haul <span id="grade" class="gold"></span></h2><div id="haul">No picks yet.</div></section>
-<section class="panel"><h2>Draft Log</h2><div id="log" class="scroll"></div></section></aside></div>
+<div class="scroll bestscroll"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Range</th><th></th></tr></thead><tbody id="board"></tbody></table></div></section>
+<aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>WHO'S BEEN TAKEN</h2><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside></div>
+<div class="bottomstrip"><section class="panel"><h2>Your Haul <span id="grade" class="gold"></span></h2><div id="haul" class="stripscroll">No picks yet.</div></section>
+<section class="panel"><h2>Draft Log</h2><div id="log" class="scroll stripscroll"></div></section></div>
 <p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: How Bout Wow consensus board, team needs, GM tendencies, trade pricing in ADABoyGD/howboutwow-sim-machine.</p>
 </div>
 <dialog id="card"></dialog>
