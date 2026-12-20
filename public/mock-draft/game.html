@@ -318,9 +318,11 @@ html,body{overflow-x:hidden;max-width:100%}
 @media(min-width:901px){#restartBtn{min-height:48px;font-size:18px;padding:8px 18px}}
 
 /* Compact needs + controls line Dec 20 2026: no on-clock strip text, no GM profile, Creator hidden */
-.clockstrip{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-height:0;padding:7px 10px}
+.clockstrip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:0;padding:7px 10px}
 .clockstrip #status{display:none}
 .clockstrip #intel{flex:1 1 auto;min-width:0;margin:0;max-height:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+.clockstrip #cpuTradeNote{flex:1 1 100%;min-width:0;margin:0;color:#ffe9a8;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clockstrip #cpuTradeNote[hidden]{display:none}
 .clockstrip .needslabel{font-weight:900;color:#fff;margin-right:2px}
 .clockstrip #intel .badge{display:inline-block;margin:1px 0}
 .clockstrip #pause,.clockstrip #restartBtn{flex:0 0 auto;width:auto;min-width:172px;min-height:46px;margin:0;padding:8px 14px;font-size:17px}
@@ -345,11 +347,11 @@ html,body{overflow-x:hidden;max-width:100%}
 <label>Your team<select id="team" aria-label="Your team"><option value="ARI">Arizona Cardinals</option><option value="ATL">Atlanta Falcons</option><option value="BAL">Baltimore Ravens</option><option value="BUF">Buffalo Bills</option><option value="CAR">Carolina Panthers</option><option value="CHI">Chicago Bears</option><option value="CIN">Cincinnati Bengals</option><option value="CLE">Cleveland Browns</option><option value="DAL" selected>Dallas Cowboys</option><option value="DEN">Denver Broncos</option><option value="DET">Detroit Lions</option><option value="GB">Green Bay Packers</option><option value="HOU">Houston Texans</option><option value="IND">Indianapolis Colts</option><option value="JAX">Jacksonville Jaguars</option><option value="KC">Kansas City Chiefs</option><option value="LV">Las Vegas Raiders</option><option value="LAC">Los Angeles Chargers</option><option value="LAR">Los Angeles Rams</option><option value="MIA">Miami Dolphins</option><option value="MIN">Minnesota Vikings</option><option value="NE">New England Patriots</option><option value="NO">New Orleans Saints</option><option value="NYG">New York Giants</option><option value="NYJ">New York Jets</option><option value="PHI">Philadelphia Eagles</option><option value="PIT">Pittsburgh Steelers</option><option value="SF">San Francisco 49ers</option><option value="SEA">Seattle Seahawks</option><option value="TB">Tampa Bay Buccaneers</option><option value="TEN">Tennessee Titans</option><option value="WAS">Washington Commanders</option></select></label>
 <label>Rounds<select id="rounds"><option>1</option><option>2</option><option>3</option><option selected>7</option></select></label>
 <label>Speed<select id="speed"><option value="900">Slow</option><option value="350" selected>Medium</option><option value="60">Fast</option></select></label>
-<label>Need vs BPA <span id="needVal">60</span><input id="needW" type="range" min="0" max="100" value="60"></label>
-<label>Chaos <span id="chaosVal">35</span><input id="chaos" type="range" min="0" max="100" value="35"></label>
+<label>Need vs BPA <span id="needVal">50</span><input id="needW" type="range" min="0" max="100" value="50"></label>
+<label>Chaos <span id="chaosVal">45</span><input id="chaos" type="range" min="0" max="100" value="45"></label>
 <label>Trade chart<select id="chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
 </div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="primary" id="startSettings" disabled style="font-size:18px;padding:12px 22px">Start Draft</button><span class="small" style="color:#536578">Pick your team, rounds and speed, then hit Start Draft.</span></div><p class="small" style="color:#536578">2027 consensus board: 300 prospects. GM tendencies, real trade charts, historical comps. Updated Dec 19, 2026.</p></section>
-<section class="clockstrip" aria-label="Team needs and draft controls"><div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><button type="button" id="pause" disabled aria-pressed="false" aria-label="Pause draft">❚❚ PAUSE DRAFT</button><button type="button" id="restartBtn" aria-label="Restart draft">↻ RESTART DRAFT</button><button type="button" id="tradeDownBtn" style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
+<section class="clockstrip" aria-label="Team needs and draft controls"><div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><div id="cpuTradeNote" class="small" hidden></div><button type="button" id="pause" disabled aria-pressed="false" aria-label="Pause draft">❚❚ PAUSE DRAFT</button><button type="button" id="restartBtn" aria-label="Restart draft">↻ RESTART DRAFT</button><button type="button" id="tradeDownBtn" style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
 <section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div><h2>DRAFT COMPLETE</h2><p>Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><button type="button" id="restartDraftBtn">Restart Draft</button></section>
 <nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
 <div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="roundtabs" id="roundTabs" aria-label="Draft results by round"><button type="button" data-round="live" class="sel">Live</button><button type="button" data-round="1">R1</button><button type="button" data-round="2">R2</button><button type="button" data-round="3">R3</button><button type="button" data-round="4">R4</button><button type="button" data-round="5">R5</button><button type="button" data-round="6">R6</button><button type="button" data-round="7">R7</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside><section class="panel bestpanel" id="bestPanel"><h2>BEST AVAILABLE</h2>
@@ -362,7 +364,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <script>
 let D,state=null,timer=null,audioCtx=null,soundOn=localStorage.getItem('draftcasterSound')!='off',lastLitPick=null,lastClockChimePick=null,boardRound='live',boardFollow=true,clockArrivedPick=null,clockTimer=null,litTimer=null,boardAutoScrollUntil=0,boardPaintKey='';
 const $=id=>document.getElementById(id);
-fetch('data.json?v=20261220c',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}).then(d=>{D=d;init()}).catch(e=>{console.error(e);let s=$('status');if(s)s.textContent='DraftCaster data failed to load. Hard refresh the page and try again.';let b=$('start');if(b)b.textContent='Data failed to load';});
+fetch('data.json?v=20261220d',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}).then(d=>{D=d;init()}).catch(e=>{console.error(e);let s=$('status');if(s)s.textContent='DraftCaster data failed to load. Hard refresh the page and try again.';let b=$('start');if(b)b.textContent='Data failed to load';});
 function init(){
  let curTeam=$('team').value||'DAL';$('team').innerHTML=Object.entries(D.teams).sort((x,y)=>x[1].name.localeCompare(y[1].name)).map(([a,t])=>`<option value="${a}" ${a==curTeam?'selected':''}>${t.name}</option>`).join('');
  [...new Set(D.prospects.map(p=>p.position))].sort().forEach(p=>$('pos').innerHTML+=`<option>${p}</option>`);
@@ -377,24 +379,37 @@ $('team').onchange=()=>{if(!D)return;intel();renderBoard();renderDraftBoard()};
 function resetBoardLiveView(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs();let db=$('draftBoard');if(db){boardAutoScrollUntil=Date.now()+120;db.scrollTop=0}}
 function start(){if(!D){$('status').textContent='DraftCaster is still loading. One second, then hit Start Draft.';return}let sh=$('settingsSheet');if(sh)sh.classList.add('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
  let rounds=+$('rounds').value;
- state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[]};
+ state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[],seed:(Math.random()*4294967296)>>>0,cpuTrades:[]};
+ let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}
  $('pause').disabled=$('jump').disabled=false;syncPauseBtn();$('share').disabled=true;$('offers').innerHTML='';
  renderAll();run(false);
 }
 function cur(){return state?.picks[state.idx]}
 function avail(){return D.prospects.filter(p=>!state?.taken.has(p.consensus_rank))}
-function needWeight(team,pos){let n=D.teams[team].needs.find(x=>x.pos==pos);return n?(n.weight??n.w??0):0}
+const NEED_MAP=new WeakMap();function needWeight(team,pos){let t=D.teams[team],m=NEED_MAP.get(t);if(!m){m={};for(const x of t.needs)if(!(x.pos in m))m[x.pos]=x.weight??x.w??0;NEED_MAP.set(t,m)}return m[pos]??0}
+// CPU variety tuning Dec 20 2026: blended board value, blue-chip pull, per-draft team scouting variance, subtle team position factors
+const TUNE={blendEds:0.55,scoutSwing:44,noiseSwing:30,blueChip:12,blueFall:6,affinityRounds:3};
+const TEAM_HASH={};function teamHash(t){if(TEAM_HASH[t]!==undefined)return TEAM_HASH[t];let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return TEAM_HASH[t]=h>>>0}
+function scoutVar(team,rank){let h=(state.seed^Math.imul(teamHash(team),0x9E3779B1)^Math.imul(rank+1,0x85EBCA6B))>>>0;h^=h>>>16;h=Math.imul(h,0x7FEB352D)>>>0;h^=h>>>15;h=Math.imul(h,0x846CA68B)>>>0;h^=h>>>16;return (h>>>0)/4294967296-.5}
+function boardSlot(p){let eds=p.expected_draft_slot||p.consensus_rank;return TUNE.blendEds*eds+(1-TUNE.blendEds)*p.consensus_rank}
+function affinityBonus(team,pos,round){let a=D.teams[team].pos_affinity;if(!a||!a[pos]||round>TUNE.affinityRounds)return 0;return Math.min(9,a[pos].bonus||0)}
 function cpuPick(pick){
  let pool=avail().slice(0,45),t=D.teams[pick.team],chaos=+$('chaos').value/100,needBias=(+$('needW').value/100)*.7+(t.params.bpa_vs_need_bias/100)*.3;
+ let posCount={};for(let k=0;k<state.log.length;k++){let x=state.log[k];if(x.team==pick.team)posCount[x.player.position]=(posCount[x.player.position]||0)+1}
  let scored=pool.map(p=>{
-   let rankScore=Math.max(0,60-((p.expected_draft_slot||p.consensus_rank)-pick.o));
+   let slot=boardSlot(p);
+   let rankScore=Math.max(0,60-(slot-pick.o));
    let need=needWeight(pick.team,p.position)/100*55*needBias;
    let trench=['OT','IOL','EDGE','DT'].includes(p.position)?t.params.trench_priority/100*10:0;
    let qb=p.position=='QB'?t.params.qb_urgency_2027/100*25:0;
-   let noise=(Math.random()-.5)*70*chaos;
+   // blue-chip pull: falling top-10 talent gets extra love, more from BPA-leaning teams
+   let blue=0;if(p.consensus_rank<=10){let fall=Math.max(0,pick.o-slot);blue=(11-p.consensus_rank)/10*TUNE.blueChip*(1-.5*Math.min(1,needBias))*(1+Math.min(1,fall/TUNE.blueFall))}
+   let aff=affinityBonus(pick.team,p.position,pick.r);
+   let scout=scoutVar(pick.team,p.consensus_rank)*TUNE.scoutSwing*chaos;
+   let noise=(Math.random()-.5)*TUNE.noiseSwing*chaos;
    // avoid drafting same position repeatedly early
-   let already=state.log.filter(x=>x.team==pick.team&&x.player.position==p.position).length;
-   return {p,s:rankScore+need+trench+qb+noise-already*18};
+   let already=posCount[p.position]||0;
+   return {p,s:rankScore+need+trench+qb+blue+aff+scout+noise-already*18};
  }).sort((a,b)=>b.s-a.s);
  return scored[0].p;
 }
@@ -402,13 +417,16 @@ function makePick(player,pick,byUser=false){
  state.taken.add(player.consensus_rank);
  let value=Math.round(pick.o-(player.expected_draft_slot||player.consensus_rank)), need=needWeight(pick.team,player.position);
  let score=50+value*1.2+need*.25; let grade=score>=85?'A':score>=70?'B':score>=55?'C':score>=40?'D':'F';
- let rec={pick:pick.o,round:pick.r,team:pick.team,player,grade,value,need};
+ let rec={pick:pick.o,round:pick.r,team:pick.team,player,grade,value,need};if(pick.tradeNote)rec.trade=pick.tradeNote;
  state.log.push(rec); if(pick.team==state.team){state.haul.push(rec);state.grades.push(score)}
  state.idx++; lastLitPick=pick.o; renderAll(); playPickSound(pick.team==state.team); if(boardFollow&&boardRound=='live'&&window.__tab=='order')scrollBoardToPick(pick.o); clearTimeout(litTimer); litTimer=setTimeout(()=>{if(lastLitPick==pick.o){lastLitPick=null;let row=$('draftBoard')?.querySelector(`[data-pick="${pick.o}"]`);if(row)row.classList.remove('lit')}},1250);
 }
 function run(jump){
  clearTimeout(timer); if(!state||state.paused)return;
  let pick=cur();
+ if(!pick){finish();return}
+ if(pick.team==state.team){if(window.__tab=='order')renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();arriveOnClock(pick);return}
+ if(window.maybeCpuTrade)window.maybeCpuTrade(pick);pick=cur();
  if(!pick){finish();return}
  if(pick.team==state.team){if(window.__tab=='order')renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();arriveOnClock(pick);return}
  $('offers').innerHTML='';$('status').textContent=`Pick ${pick.o}: ${D.teams[pick.team].name} (${D.teams[pick.team].gm}) is picking...`;
@@ -460,7 +478,7 @@ function proposeTradeUp(){
  }else alert(`Rejected. ${gm.gm} wants more. Your package is ${(ratio*100).toFixed(0)}% of chart value for pick ${target.o}. Historical comp: ${compFor(target.o)?.on_screen_line||''}`);
 }
 function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}renderAll()}
-function restartDraft(){clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings (open)';$('status').textContent='Pick your team. Cowboys default. Jerry is waiting.';$('offers').innerHTML='<p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p>';$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st)st.focus({preventScroll:true})}
+function restartDraft(){clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings (open)';$('status').textContent='Pick your team. Cowboys default. Jerry is waiting.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';$('offers').innerHTML='<p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p>';$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st)st.focus({preventScroll:true})}
 function classGrade(){if(!state?.grades.length)return'';let a=state.grades.reduce((x,y)=>x+y,0)/state.grades.length;return a>=85?'A':a>=70?'B':a>=55?'C':a>=40?'D':'F'}
 
 function syncRoundTabs(){document.querySelectorAll('[data-round]').forEach(b=>b.classList.toggle('sel',String(boardRound)==b.dataset.round))}
@@ -496,13 +514,14 @@ function scrollBoardToPick(pickNo){
 }
 function boardHintText(picks,shown,idx,team){
  if(!state)return 'Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.';
- if(boardRound!='live')return `Round ${boardRound} results: all ${shown.length} picks. Hit Live to follow the board again.`;
- if(!boardFollow)return `All ${picks.length} picks. Board paused where you left it. Hit Live to follow again.`;
- return `All ${picks.length} picks. Following live. Your next pick is #${(picks.slice(idx).find(p=>p.team==team)||{}).o||'done'}.`;
+ let tradeBit=state.cpuTrades?.length?` Latest CPU trade: ${state.cpuTrades[state.cpuTrades.length-1].line}.`:'';
+ if(boardRound!='live')return `Round ${boardRound} results: all ${shown.length} picks. Hit Live to follow the board again.${tradeBit}`;
+ if(!boardFollow)return `All ${picks.length} picks. Board paused where you left it. Hit Live to follow again.${tradeBit}`;
+ return `All ${picks.length} picks. Following live. Your next pick is #${(picks.slice(idx).find(p=>p.team==team)||{}).o||'done'}.${tradeBit}`;
 }
 function paintBoardRow(row,p,rec,curPick,team){
  let title=rec?rec.player.name:(curPick&&p.team==team?'YOU ARE ON THE CLOCK':D.teams[p.team].name);
- let meta=rec?`${rec.player.position} · ${rec.player.school} · Consensus #${rec.player.consensus_rank}`:(curPick?D.teams[p.team].name:'Round '+p.r);
+ let meta=rec?`${rec.player.position} · ${rec.player.school} · Consensus #${rec.player.consensus_rank}`:(curPick?D.teams[p.team].name:'Round '+p.r);if(rec&&rec.trade)meta+=' · '+rec.trade;else if(!rec&&p.tradeNote)meta+=' · '+p.tradeNote;
  let wantLit=lastLitPick==p.o,wasLit=row.classList.contains('lit');
  row.classList.toggle('done',!!rec);
  row.classList.toggle('mine',p.team==team);
@@ -671,8 +690,69 @@ function qbPremium(target){let best=avail()[0];return target.o<=10&&best?.positi
 function askPrice(){if(!state){alert('Start draft first.');return}let target=cur();if(!target||target.team==state.team){alert('You are on clock or draft done. Trade-down offers are above.');return}let next=state.picks.slice(state.idx).find(p=>p.team==state.team);let price=Math.round(chartVal(target.o)*1.08*qbPremium(target));let have=next?chartVal(next.o):0;let gap=Math.max(0,price-have);let fut=[1,2,3,4,5,6,7].find(r=>futureVal(r)>=gap&&!futureUsed.has(r));document.getElementById('tradeRoom').innerHTML=`<b>Ask Price:</b> ${D.teams[target.team].gm} wants about ${price} chart points for #${target.o}${qbPremium(target)>1?' including 25% QB premium':''}. Your next pick #${next?.o} is ${have}. Gap ${gap}. ${fut?'Add 2028 R'+fut+' future pick ('+futureVal(fut)+' discounted) to get close.':'Future pick alone may not close it.'} GM aggressiveness ${D.teams[target.team].params.trade_aggressiveness}, bias ${D.teams[target.team].params.trade_up_vs_down_bias}.`;return {target,next,price,gap,fut}}
 document.getElementById('askPrice').onclick=askPrice;
 document.getElementById('counter').onclick=()=>{let q=askPrice();if(!q||!q.fut)return;futureUsed.add(q.fut);state.picks.forEach(p=>{if(p.o==q.target.o)p.team=state.team;if(q.next&&p.o==q.next.o)p.team=q.target.team});document.getElementById('tradeRoom').innerHTML+=`<br><b>Counter accepted:</b> you get #${q.target.o}, send #${q.next.o} + 2028 R${q.fut}.`;renderAll();run(false)};
-// CPU-to-CPU occasional trade: wrap run delay by checking before CPU pick via interval flag
-setInterval(()=>{if(!state||state.paused||state.done)return;let pick=cur();if(!pick||pick.team==state.team||pick._cpuTradeChecked)return;pick._cpuTradeChecked=true;if(Math.random()<.12){let later=state.picks.slice(state.idx+2,state.idx+12).find(p=>p.team!=state.team&&p.team!=pick.team);if(later){let a=pick.team;pick.team=later.team;later.team=a;document.getElementById('tradeRoom').innerHTML=`<b>CPU-to-CPU trade:</b> ${a} and ${later.team} swap picks #${pick.o} and #${later.o}.`;renderAll()}}},900);
+// CPU-to-CPU trade-ups, tuned Dec 20 2026. Replaces the old random one-for-one swap.
+// Runs inside run() right before a CPU pick, so it never touches a pick owned by the user.
+function cpuTradePackage(idx,buyerPick){
+ // buyer sends its own pick plus the cheapest later pick it owns that makes the deal fair on the selected chart
+ let target=state.picks[idx],gap=chartVal(target.o)-chartVal(buyerPick.o);
+ let later=state.picks.slice(state.picks.indexOf(buyerPick)+1).filter(p=>p.team==buyerPick.team&&p.team!=state.team);
+ // If the draft is set to fewer rounds, later-round picks are not in state.picks. Use the full pick order for the sweetener
+ // so CPU trade-ups still happen in short drafts (for example a 1-round draft). Those picks are never simulated.
+ if(!state.picks.some(p=>p.r>buyerPick.r)){later=D.picks.filter(p=>p.o>buyerPick.o&&p.team==buyerPick.team&&p.team!=state.team).map(p=>({o:p.o,team:p.team,offBoard:true}))}
+ let best=null;
+ for(let s2 of later){let ratio=(chartVal(buyerPick.o)+chartVal(s2.o))/chartVal(target.o);if(ratio>=1.0&&ratio<=1.35){if(!best||chartVal(s2.o)<chartVal(best.o))best=s2}}
+ return best;
+}
+window.maybeCpuTrade=maybeCpuTrade;
+function maybeCpuTrade(pick){
+ if(!state||pick._cpuTradeChecked)return;pick._cpuTradeChecked=true;
+ if(pick.team==state.team)return;
+ if(pick.r>2)return;
+ let idx=state.idx,r1=state.cpuTrades.filter(x=>x.round==1).length,r2=state.cpuTrades.filter(x=>x.round==2).length;
+ if(pick.r==1&&r1>=4)return; if(pick.r==2&&r2>=1)return;
+ let seller=pick.team,sp=D.teams[seller].params;
+ // seller must be open to moving back: trade-down lean, or an active trader without a strong trade-up lean
+ let sellerOk=sp.trade_up_vs_down_bias<=0||(sp.trade_aggressiveness>=45&&sp.trade_up_vs_down_bias<=15);
+ if(!sellerOk)return;
+ let A=avail(),best=A[0];
+ let qbs=D.prospects.filter(p=>p.position=='QB').sort((a,b)=>a.consensus_rank-b.consensus_rank).slice(0,3).map(p=>p.consensus_rank);
+ let cands=[];
+ for(let j=idx+2;j<=Math.min(idx+10,state.picks.length-1);j++){
+   let bp=state.picks[j]; if(bp.r!=pick.r)break;
+   let buyer=bp.team; if(buyer==state.team||buyer==seller)continue;
+   let bprm=D.teams[buyer].params;
+   let target=null,why='',base=0;
+   // 1) QB-urgent team sees a top-3 QB on the board
+   let topQb=A.find(p=>p.position=='QB'&&qbs.includes(p.consensus_rank));
+   let buyerHasQb=state.log.some(x=>x.team==buyer&&x.player.position=='QB');
+   if(topQb&&bprm.qb_urgency_2027>=70&&!buyerHasQb){target=topQb;why='a top QB';base=.55}
+   // 2) falling top-10 blue chip that fits a need or a team position factor
+   if(!target&&best.consensus_rank<=10&&needWeight(buyer,best.position)>=45){target=best;why='a falling top-10 player at a need';base=.35}
+   if(!target&&best.consensus_rank<=10&&affinityBonus(buyer,best.position,pick.r)>=6){target=best;why='a falling top-10 player at a position they value';base=.3}
+   // 3) best player at a top need who also matches a strong team position factor
+   if(!target){let t3=A.slice(0,3).find(p=>needWeight(buyer,p.position)>=70&&affinityBonus(buyer,p.position,pick.r)>=5);if(t3){target=t3;why='a top player at a need they value';base=.22}}
+   if(!target)continue;
+   let aggressive=bprm.trade_aggressiveness>=35||bprm.trade_up_vs_down_bias>0||bprm.qb_urgency_2027>=70;
+   if(!aggressive)continue;
+   // buyer must not already expect the target to reach its own pick: only jump if target is valued around or before the seller pick
+   let sweet=cpuTradePackage(idx,bp); if(!sweet)continue;
+   let prob=base*(pick.r==2?.25:1)*(.6+.8*bprm.trade_aggressiveness/100)*(target.position=='QB'?1.25:1);
+   cands.push({bp,buyer,sweet,target,why,prob,j});
+ }
+ if(!cands.length)return;
+ cands.sort((a,b)=>b.prob-a.prob);
+ let c=cands[0];
+ if(Math.random()>=Math.min(.8,c.prob))return;
+ let sellerPickNo=pick.o,buyerPickNo=c.bp.o,sweetNo=c.sweet.o;
+ pick.team=c.buyer; c.bp.team=seller; if(!c.sweet.offBoard)c.sweet.team=seller;
+ let line=`TRADE: ${c.buyer} trades #${buyerPickNo} + #${sweetNo} to ${seller} for #${sellerPickNo}`;
+ pick.tradeNote=line+` (${c.why} on the board)`;
+ state.cpuTrades.push({round:pick.r,line,buyer:c.buyer,seller,target:c.target.name,pick:sellerPickNo,fromPick:buyerPickNo});
+ let tr=document.getElementById('tradeRoom');if(tr)tr.innerHTML=`<b>CPU-to-CPU trade:</b> ${line}. ${D.teams[c.buyer].name} moved up with ${c.target.name} (${c.target.position}) on the board.`;
+ let statusEl=document.getElementById('status');if(statusEl)statusEl.textContent=`CPU trade: ${line}. ${D.teams[c.buyer].name} is now on the clock at #${sellerPickNo}.`;
+ let note=document.getElementById('cpuTradeNote');if(note){note.hidden=false;note.textContent=`CPU trade: ${line}`;}
+ renderAll();
+}
 // Media layer override player card
 let oldCard=window.card;
 window.card=async function(rank){await oldCard(rank);let p=D.prospects.find(x=>x.consensus_rank==rank);let initials=p.name.split(' ').map(x=>x[0]).slice(0,2).join('');let hue=[...p.school].reduce((a,c)=>a+c.charCodeAt(0),0)%360;let q=encodeURIComponent(p.name+' '+p.school+' football');let media=`<div class="avatar" style="background:hsl(${hue} 55% 32%)">${initials}</div><p><b>Media layer</b><br><a target="_blank" href="https://www.youtube.com/results?search_query=${q}+highlights">Film / highlights search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+stats">Stats search</a> · <a target="_blank" href="https://www.google.com/search?q=${q}+news&tbm=nws">News search</a></p>${p.has_scouting?'':'<p class="small">Full scouting profile pending in data. Grokbot media/profile fill still needed for this rank.</p>'}`;document.getElementById('card').insertAdjacentHTML('afterbegin',media)};
