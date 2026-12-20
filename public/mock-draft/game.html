@@ -382,7 +382,13 @@ html,body{overflow-x:hidden;max-width:100%}
  .wrap{height:auto;overflow:visible}
  .workspace{flex:none;height:calc(100dvh - var(--dc-workspace-offset,315px));min-height:520px}
 }
-</style><style>/* Gavin Dec 20: hide inner panel scrollbars, panels still scroll by wheel/touch */.boardscroll,.bestscroll,#draftBoard,#offers,#haul,.rightrail,.scroll{scrollbar-width:none!important}.boardscroll::-webkit-scrollbar,.bestscroll::-webkit-scrollbar,#draftBoard::-webkit-scrollbar,#offers::-webkit-scrollbar,#haul::-webkit-scrollbar,.rightrail::-webkit-scrollbar,.scroll::-webkit-scrollbar{display:none!important;width:0;height:0}#offers{scrollbar-gutter:auto!important}#draftBoard[data-round="live"]:has(>.brow[data-pick])::after{content:'';display:block;height:45%}</style></head><body>
+</style><style>/* Gavin Dec 20: hide inner panel scrollbars, panels still scroll by wheel/touch */.boardscroll,.bestscroll,#draftBoard,#offers,#haul,.rightrail,.scroll{scrollbar-width:none!important}.boardscroll::-webkit-scrollbar,.bestscroll::-webkit-scrollbar,#draftBoard::-webkit-scrollbar,#offers::-webkit-scrollbar,#haul::-webkit-scrollbar,.rightrail::-webkit-scrollbar,.scroll::-webkit-scrollbar{display:none!important;width:0;height:0}#offers{scrollbar-gutter:auto!important}#draftBoard[data-round="live"]:has(>.brow[data-pick])::after{content:'';display:block;height:45%}</style><style>/* Gavin Dec 20: drafted players in live board open profile */
+.brow[data-player-rank]{cursor:pointer}
+.brow[data-player-rank]:hover{box-shadow:inset 3px 0 #e8c766}
+.brow .pl .boardplayer{all:unset;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:#e8c76688;text-underline-offset:3px}
+.brow .pl .boardplayer:hover{color:#ffe9a8;text-decoration-color:#e8c766}
+.brow .pl .boardplayer:focus-visible{outline:2px solid #e8c766;outline-offset:2px;border-radius:3px}
+</style></head><body>
 <div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
 <div class="wrap">
 <section class="toolbar" aria-label="Draft toolbar">
@@ -733,7 +739,7 @@ function paintBoardRow(row,p,rec,curPick,team){
  let tm=row.querySelector('.tm');if(tm&&tm.firstChild)tm.firstChild.textContent=p.team;
  let metas=row.querySelectorAll('.meta');
  if(metas[0])metas[0].textContent='Round '+p.r;
- let pl=row.querySelector('.pl');if(pl)pl.textContent=title;
+ let pl=row.querySelector('.pl');if(pl){if(rec){row.dataset.playerRank=rec.player.consensus_rank;row.title='View '+rec.player.name+' profile';let b=pl.querySelector('button.boardplayer');if(!b||b.dataset.rank!=String(rec.player.consensus_rank)){pl.innerHTML='';b=document.createElement('button');b.type='button';b.className='boardplayer';b.dataset.rank=rec.player.consensus_rank;pl.appendChild(b)}b.textContent=title;b.setAttribute('aria-label','View profile for '+rec.player.name)}else{delete row.dataset.playerRank;row.removeAttribute('title');pl.textContent=title}}
  if(metas[1])metas[1].textContent=meta;
  let grade=row.querySelector('.grade');if(grade)grade.innerHTML=rec?`<span class="badge">${rec.grade}</span>`:'';
 }
@@ -995,7 +1001,7 @@ window.toggleQueue=function(r){window.__queue.has(r)?window.__queue.delete(r):wi
 function renderTab(){
  let el=document.getElementById('draftBoard');if(!el||!window.D&&typeof D=='undefined')return;
  if(window.__tab=='order'){renderDraftBoard();return}
- if(window.__tab=='mine'){el.innerHTML=(state?.haul?.length?state.haul.map(x=>`<div class="brow mine"><div class="num">${x.pick}</div><div class="tm">${x.team}<div class="meta">Round ${x.round}</div></div><div><span class="pl">${x.player.name}</span><div class="meta">${x.player.position} · ${x.player.school}</div></div><div><span class="badge">${x.grade}</span></div></div>`).join(''):'<p class="small">No picks yet. Your picks will land here.</p>');return}
+ if(window.__tab=='mine'){el.innerHTML=(state?.haul?.length?state.haul.map(x=>`<div class="brow mine" data-player-rank="${x.player.consensus_rank}" title="View ${x.player.name} profile"><div class="num">${x.pick}</div><div class="tm">${x.team}<div class="meta">Round ${x.round}</div></div><div><span class="pl"><button type="button" class="boardplayer" aria-label="View profile for ${x.player.name}">${x.player.name}</button></span><div class="meta">${x.player.position} · ${x.player.school}</div></div><div><span class="badge">${x.grade}</span></div></div>`).join(''):'<p class="small">No picks yet. Your picks will land here.</p>');return}
  if(window.__tab=='queue'){let qs=[...window.__queue].map(r=>D.prospects.find(p=>p.consensus_rank==r)).filter(Boolean);el.innerHTML=qs.length?qs.map(p=>`<div class="brow"><div class="num">${p.consensus_rank}</div><div class="tm">${p.position}</div><div><span class="pl">${p.name}</span><div class="meta">${p.school} · ${p.projected_range||''}</div></div><div>${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</div></div>`).join(''):'<p class="small">Queue is empty. Tap + next to a prospect in Best Available.</p>';return}
  if(window.__tab=='depth'){let t=D.teams[document.getElementById('team').value];el.innerHTML='<p class="small"><b>'+t.name+' needs</b></p>'+t.needs.map(n=>`<div class="brow"><div class="num">${n.weight??n.w}</div><div class="tm">${n.pos}</div><div><span class="pl">Need weight</span><div class="meta">${(n.weight??n.w)>75?'Critical need':(n.weight??n.w)>50?'Real need':'Depth'}</div></div><div></div></div>`).join('')+'<p class="small">'+(t.tend||[]).join(' ')+'</p>';return}
 }
@@ -1010,6 +1016,9 @@ document.getElementById('draftBoard').addEventListener('wheel',pauseBoardFollow,
 document.getElementById('draftBoard').addEventListener('touchmove',pauseBoardFollow,{passive:true});
 document.getElementById('draftBoard').addEventListener('scroll',()=>{if(Date.now()<boardAutoScrollUntil)return;pauseBoardFollow()},{passive:true});
 document.getElementById('draftBoard').addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'&&e.offsetX>e.currentTarget.clientWidth-16)pauseBoardFollow()},{passive:true});
+// Gavin Dec 20: click a drafted player in the live board to open the existing profile (top-anchored dialog).
+// Name is a real button for keyboard; row click is mouse/touch convenience. Does not touch pause or board follow.
+document.getElementById('draftBoard').addEventListener('click',e=>{let row=e.target.closest('.brow[data-player-rank]');if(!row)return;let rank=+row.dataset.playerRank;if(rank&&typeof window.card=='function')window.card(rank)});
 document.getElementById('settingsBtn').onclick=()=>document.getElementById('settingsSheet').classList.toggle('roomhidden');
 if(window.matchMedia('(max-width:900px)').matches){document.getElementById('settingsSheet').classList.add('roomhidden');document.getElementById('settingsBtn').textContent='Draft settings'}
 document.getElementById('restartBtn').onclick=restartDraft;
