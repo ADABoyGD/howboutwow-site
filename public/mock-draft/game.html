@@ -242,9 +242,50 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img{max-width:100%}
  .bestcard .queuebtn{min-height:34px!important;background:#fff;border:1px solid #dbe1e3}
  .bestcard .needline{margin-top:5px}
 }
+
+/* Mobile DraftCaster refine Dec 20 2026: full masthead art, compact War Room controls */
+html,body{overflow-x:hidden;max-width:100%}
+@media(max-width:900px){
+ html,body{overflow-x:hidden}
+ .topnav{max-width:100%}
+ .masthead{background:#071324;line-height:0}
+ .masthead img{width:100%;height:auto;max-width:100%;object-fit:contain;object-position:center;background:#071324}
+ .betabadge{position:static;display:block;padding:6px 10px 8px;text-align:right;font-size:12px;letter-spacing:1px;line-height:1;background:#071324}
+ .wrap{padding:8px 10px;width:100%;max-width:100%}
+ .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#071c31;border:1px solid #183b56;border-radius:10px;padding:8px}
+ .toolbar button{min-height:40px;padding:7px 8px;font-size:12px;border-radius:999px;background:#102b46;color:#eef4ff;border:1px solid #2b4d6d;font-weight:800}
+ .toolbar button.primary{grid-column:span 2;min-height:44px;font-size:15px;border-radius:10px;background:#d3b56b;color:#10283e;border-color:#d3b56b}
+ .toolbar .seg{grid-column:span 2;display:flex;border:1px solid #2b4d6d;border-radius:999px;overflow:hidden;background:#061525}
+ .toolbar .seg button{flex:1;min-height:36px;border:0;border-radius:0;background:transparent;color:#dbe7f5}
+ .toolbar .seg button.sel{background:#d3b56b;color:#10283e}
+ .toolbar .small{grid-column:span 2;color:#bcd0ea!important;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+ .toolbar label{grid-column:span 2;color:#dbe7f5!important;font-size:12px}
+ .toolbar label input{width:auto}
+ .settingsheet{margin-top:8px;padding:8px}
+ .settingsheet .controls{grid-template-columns:1fr 1fr;gap:8px}
+ .clockstrip{margin-top:8px;min-height:0;padding:10px 12px;display:block}
+ .clockstrip .clock{font-size:16px;line-height:1.3}
+ .clockstrip #intel{min-width:0;margin:6px 0}
+ .clockstrip button{width:100%;min-height:40px;margin-top:6px}
+ .mobiletabs{display:flex;gap:6px;position:sticky;top:0;z-index:20;background:#e7ebeb;padding:8px 0}
+ .mobiletabs a{flex:1;text-align:center;background:#071c31;color:#f7f5ef;font-weight:800;padding:10px 8px;border-radius:8px;text-decoration:none;font-size:13px}
+ .workspace{display:flex;flex-direction:column;gap:10px;width:100%}
+ .bestpanel,.draftboard,.rightrail{width:100%;max-width:100%}
+ dialog{position:fixed;top:10px;left:50%;transform:translateX(-50%);margin:0;width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;padding:12px}
+}
+@media(max-width:600px){
+ .toolbar{gap:5px;padding:7px}
+ .toolbar button{min-height:38px;font-size:11px;padding:6px}
+ .toolbar button.primary{min-height:42px;font-size:14px}
+ .toolbar .seg button{min-height:34px;font-size:12px}
+ .clockstrip .clock{font-size:15px}
+ .mobiletabs a{padding:9px 6px;font-size:12px}
+ .bestcard{grid-template-columns:34px minmax(0,1fr) 76px;gap:8px;padding:10px 8px}
+ .bestcard .name{font-size:16px}
+}
 </style></head><body>
 <nav class="topnav"><span class="brand">HOWBOUTWOW.COM</span><a class="active" href="/draftcaster/">DraftCaster</a><a href="/arcade/">Tools</a><a href="#bestPanel">Rankings</a><a href="#bestPanel">Prospects</a><a href="#takenPanel">Teams</a><a href="#" onclick="document.getElementById('tradeRoomBtn').click();return false">Trades</a><a href="/arcade/">Resources</a><span class="spacer"></span><a href="/arcade/">Arcade</a><span>My Account</span></nav>
-<div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-masthead.jpg" width="1200" height="112" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
+<div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-masthead.jpg" width="1586" height="193" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
 <div class="wrap">
 <section class="toolbar" aria-label="Draft toolbar">
 <button type="button" id="settingsBtn">Draft settings (open)</button>
@@ -290,6 +331,7 @@ function init(){
  let sb=$('start');sb.disabled=false;sb.textContent='Start Draft';sb.onclick=start;let ss=$('startSettings');if(ss){ss.disabled=false;ss.onclick=start}$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);$('proposeBtn').onclick=proposeTradeUp;$('share').onclick=share;
  renderBoard();intel();renderDraftBoard();updateSoundBtn();$('tradeRoomBtn').onclick=()=>showRoom('trade');$('creatorRoomBtn').onclick=()=>showRoom('creator');$('soundBtn').onclick=toggleSound;
 }
+function showRoom(name){let panel=$('v2');if(!panel)return;let opening=panel.classList.contains('roomhidden')||panel.dataset.room!=name;panel.classList.toggle('roomhidden',!opening);panel.dataset.room=opening?name:'';$('tradeRoomBtn').classList.toggle('roomactive',opening&&name=='trade');$('creatorRoomBtn').classList.toggle('roomactive',opening&&name=='creator');panel.querySelectorAll('[data-room]').forEach(el=>el.classList.toggle('roomhidden',opening&&el.dataset.room!=name&&el.dataset.room!='always'));if(opening)panel.scrollIntoView({behavior:'smooth',block:'start'})}
 function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<b>${t.gm}</b> · ${t.params.archetype_label}<br>Needs: ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}<br>${(t.tend||[]).join(' ')}`}
 $('team').onchange=()=>{if(!D)return;intel();renderBoard();renderDraftBoard()};
 function start(){if(!D){$('status').textContent='DraftCaster is still loading. One second, then hit Start Draft.';return}let sh=$('settingsSheet');if(sh)sh.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;
@@ -521,6 +563,7 @@ document.addEventListener('click',e=>{
  let seg=e.target.closest('#speedSeg button');if(seg){document.getElementById('speed').value=seg.dataset.speed;document.querySelectorAll('#speedSeg button').forEach(b=>b.classList.toggle('sel',b==seg))}
 });
 document.getElementById('settingsBtn').onclick=()=>document.getElementById('settingsSheet').classList.toggle('roomhidden');
+if(window.matchMedia('(max-width:900px)').matches){document.getElementById('settingsSheet').classList.add('roomhidden');document.getElementById('settingsBtn').textContent='Draft settings'}
 document.getElementById('restartBtn').onclick=()=>document.getElementById('start').click();
 document.getElementById('offersBtn').onclick=()=>{let o=document.getElementById('offers');o.scrollTop=0;document.getElementById('tradeDesk').scrollIntoView({behavior:'smooth',block:'nearest'});o.querySelector('button')?.focus()};
 document.getElementById('tradeDownBtn').onclick=()=>document.getElementById('offersBtn').click();

@@ -237,7 +237,7 @@ ${section('cards-band', 'Blog', `<ul class="cards">${ep.slice(0,6).map(postCard)
   <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Mike Irvin's Punchout. Fight thru historic Cowboys villains all the way to the final boss.</strong><span>Play as 88 against 13 Cowboys rivals with Coach Jimmy in your corner, then face Jerry Jones for the title.</span><span class="btn">Play Punchout</span></span>
 </a></section>
 <section class="band game-band"><a class="game-promo" href="/draftcaster/" aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator">
-  <img class="wide-art" src="/img/draftcaster-card.jpg" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1200" height="543" loading="lazy">
+  <img class="wide-art" src="/img/draftcaster-card.jpg" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1200" height="500" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">DraftCaster</span><strong>DraftCaster: The Ultimate NFL Draft Simulator. Be the GM.</strong><span>300 prospects, team needs, GM tendencies, trade offers with real chart math and historical comps, grades and shareable results.</span><span class="btn">Start DraftCaster</span></span>
 </a></section>
 <section class="band game-band"><a class="game-promo" href="/howbout-runner/" aria-label="Play HOWBOUT RUNNER">
@@ -314,7 +314,7 @@ write('arcade/index.html', page({
   body: `
 <header class="page-head"><p class="kicker">How Bout Wow Arcade</p><h1>Pick your game.</h1><p>Six games, one tab. Run DraftCaster, run thru the NFC East, draft a perfect season, stump Jerry Genie, fight thru the villains, or keep your daily word streak alive.</p></header>
 <section class="band game-band"><a class="game-promo" href="/draftcaster/" aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator">
-  <img class="wide-art" src="/img/draftcaster-card.jpg" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1200" height="543" loading="lazy">
+  <img class="wide-art" src="/img/draftcaster-card.jpg" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1200" height="500" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">DraftCaster</span><strong>DraftCaster: The Ultimate NFL Draft Simulator. Be the GM.</strong><span>300 prospects, team needs, GM tendencies, trade offers with real chart math and historical comps, grades and shareable results.</span><span class="btn">Start DraftCaster</span></span>
 </a></section>
 <section class="band game-band"><a class="game-promo" href="/howbout-runner/" aria-label="Play HOWBOUT RUNNER">
@@ -439,7 +439,7 @@ const draftCasterPage = path => page({
   path,
   desc: 'DraftCaster: The Ultimate NFL Draft Simulator from How Bout Wow. 300 prospects, team needs, GM tendencies, real trade charts, historical comps, grades and shareable results.',
   bodyClass: 'mock-draft',
-  extraHead: `<style>body.mock-draft main{max-width:none;margin:0;padding:0}.mock-frame{display:block;width:100%;height:calc(100dvh - 170px);min-height:720px;border:0;background:#061527}.mock-below{padding:14px 18px;text-align:center}@media(max-width:760px){.mock-frame{height:calc(100dvh - 108px);min-height:560px}.mock-below{padding:10px}}</style>`,
+  extraHead: `<style>html,body.mock-draft{overflow-x:hidden}body.mock-draft main{max-width:none;margin:0;padding:0}.mock-frame{display:block;width:100%;max-width:100%;height:calc(100dvh - 170px);min-height:720px;border:0;background:#071324}.mock-below{padding:14px 18px;text-align:center}@media(max-width:900px){.mock-frame{height:calc(100dvh - 108px);min-height:560px}.mock-below{padding:10px}}</style>`,
   fine: `© ${new Date().getFullYear()} How Bout Wow. DraftCaster is an unofficial fan tool, not affiliated with or endorsed by the Dallas Cowboys or the NFL.`,
   body: `<iframe class="mock-frame" title="DraftCaster: The Ultimate NFL Draft Simulator" src="/mock-draft/game.html" loading="eager"></iframe><div class="mock-below"><a href="/arcade/">Back to Arcade</a><p>DraftCaster projected 2027 order and compensatory picks are projections. Unofficial fan tool.</p></div>`,
 });
