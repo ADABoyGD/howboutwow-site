@@ -372,6 +372,14 @@ html,body{overflow-x:hidden;max-width:100%}
  .draftcomplete h2{font-size:22px}
  .dcactions button.restartkeep{font-size:18px;padding:10px 22px}
 }
+
+/* Page-scroll laptop layout Dec 20 2026: scroll site header/masthead/toolbar/needs out of the way,
+   then Live Draft Board + Best Available workspace fills the whole screen. Panels keep internal scroll. */
+@media(min-width:901px){
+ html,body{height:auto;overflow:visible}
+ .wrap{height:auto;overflow:visible}
+ .workspace{flex:none;height:calc(100dvh - var(--dc-workspace-offset,315px));min-height:520px}
+}
 </style></head><body>
 <div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
 <div class="wrap">
@@ -962,5 +970,13 @@ let chipTimer=setInterval(()=>{
    if(window.__tab!='order'&&state&&cur()?.team==state.team&&window.__tab=='queue')renderTab();
  },900);
 },300);
+</script>
+<script>
+/* Report workspace offset so the site wrapper can size the frame to offset + one full screen. */
+(function(){var last=0;function report(){if(window.innerWidth<=900)return;var w=document.querySelector('.workspace');if(!w)return;var off=Math.round(w.getBoundingClientRect().top+window.scrollY);if(off>0&&off!==last){last=off;document.documentElement.style.setProperty('--dc-workspace-offset',off+'px');if(window.parent!==window)window.parent.postMessage({type:'draftcaster-workspace-offset',offset:off},window.location.origin);}}
+window.addEventListener('resize',report);window.addEventListener('load',report);
+if(window.ResizeObserver){var ro=new ResizeObserver(report);['.masthead','.toolbar','.settingsheet','.clockstrip','.draftcomplete'].forEach(function(sel){var e=document.querySelector(sel);if(e)ro.observe(e);});}
+if(window.MutationObserver){new MutationObserver(report).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class','hidden']});}
+report();setTimeout(report,300);setTimeout(report,1200);})();
 </script>
 </body></html>
