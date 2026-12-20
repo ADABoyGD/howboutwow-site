@@ -211,11 +211,7 @@ const ep = posts.filter(p => p.category === 'episode'), news = posts.filter(p =>
 
 // Homepage order Dec 17, 2026 per Gavin: Cowboys Twitter Top 10 above Newbear's Den, keep it there until Newbear starts writing regularly.
 write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', og: latest ? `https://i.ytimg.com/vi/${latest.id}/maxresdefault.jpg` : brandOg, body: `
-<section class="band" style="padding-top:14px"><a href="/draftcaster/" aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator" style="display:block;text-decoration:none;background:linear-gradient(90deg,#04101f,#0a2a52 55%,#7a5b12);border:2px solid #c8a84b;border-radius:16px;padding:18px 20px;color:#fff">
-<span style="display:block;font-size:12px;letter-spacing:2px;color:#e8c766;font-weight:800">NEW IN THE ARCADE: DRAFTCASTER</span>
-<strong style="display:block;font-family:Oswald,Impact,sans-serif;font-size:clamp(24px,4vw,42px);line-height:1.05;margin:4px 0">DRAFTCASTER: THE ULTIMATE NFL DRAFT SIMULATOR</strong>
-<span style="display:block;color:#dbe7f7">300 prospects. Real GM tendencies. Real trade charts. Draft for Dallas or any team, trade up, trade down, get graded.</span>
-<span class="btn" style="margin-top:10px">Start DraftCaster</span></a></section>
+<section class="band draftcaster-band"><a class="draftcaster-banner" href="/draftcaster/" aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator"><img src="/img/draftcaster-banner.jpg" srcset="/img/draftcaster-banner-800.jpg 800w, /img/draftcaster-banner-1200.jpg 1200w, /img/draftcaster-banner.jpg 1920w" sizes="(max-width:700px) 100vw, 1200px" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1920" height="640" fetchpriority="high"></a></section>
 <section class="stadium">
   <div class="jumbotron"><div class="bezel"><p class="live"><span></span> Newest episode</p>
     ${latest ? player(latest, { big: true }) : ''}
@@ -241,6 +237,7 @@ ${section('cards-band', 'Blog', `<ul class="cards">${ep.slice(0,6).map(postCard)
   <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Mike Irvin's Punchout. Fight thru historic Cowboys villains all the way to the final boss.</strong><span>Play as 88 against 13 Cowboys rivals with Coach Jimmy in your corner, then face Jerry Jones for the title.</span><span class="btn">Play Punchout</span></span>
 </a></section>
 <section class="band game-band"><a class="game-promo" href="/draftcaster/" aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator">
+  <img class="wide-art" src="/img/draftcaster-card.jpg" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1200" height="543" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">DraftCaster</span><strong>DraftCaster: The Ultimate NFL Draft Simulator. Be the GM.</strong><span>300 prospects, team needs, GM tendencies, trade offers with real chart math and historical comps, grades and shareable results.</span><span class="btn">Start DraftCaster</span></span>
 </a></section>
 <section class="band game-band"><a class="game-promo" href="/howbout-runner/" aria-label="Play HOWBOUT RUNNER">
@@ -317,6 +314,7 @@ write('arcade/index.html', page({
   body: `
 <header class="page-head"><p class="kicker">How Bout Wow Arcade</p><h1>Pick your game.</h1><p>Six games, one tab. Run DraftCaster, run thru the NFC East, draft a perfect season, stump Jerry Genie, fight thru the villains, or keep your daily word streak alive.</p></header>
 <section class="band game-band"><a class="game-promo" href="/draftcaster/" aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator">
+  <img class="wide-art" src="/img/draftcaster-card.jpg" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1200" height="543" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">DraftCaster</span><strong>DraftCaster: The Ultimate NFL Draft Simulator. Be the GM.</strong><span>300 prospects, team needs, GM tendencies, trade offers with real chart math and historical comps, grades and shareable results.</span><span class="btn">Start DraftCaster</span></span>
 </a></section>
 <section class="band game-band"><a class="game-promo" href="/howbout-runner/" aria-label="Play HOWBOUT RUNNER">
