@@ -383,11 +383,13 @@ html,body{overflow-x:hidden;max-width:100%}
  .workspace{flex:none;height:calc(100dvh - var(--dc-workspace-offset,315px));min-height:520px}
 }
 </style><style>/* Gavin Dec 20: hide inner panel scrollbars, panels still scroll by wheel/touch */.boardscroll,.bestscroll,#draftBoard,#offers,#haul,.rightrail,.scroll{scrollbar-width:none!important}.boardscroll::-webkit-scrollbar,.bestscroll::-webkit-scrollbar,#draftBoard::-webkit-scrollbar,#offers::-webkit-scrollbar,#haul::-webkit-scrollbar,.rightrail::-webkit-scrollbar,.scroll::-webkit-scrollbar{display:none!important;width:0;height:0}#offers{scrollbar-gutter:auto!important}#draftBoard[data-round="live"]:has(>.brow[data-pick])::after{content:'';display:block;height:45%}</style><style>/* Gavin Dec 20: drafted players in live board open profile */
+#haul .pick[data-player-rank]{cursor:pointer}
+#haul .pick[data-player-rank]:hover{box-shadow:inset 3px 0 #e8c766}
 .brow[data-player-rank]{cursor:pointer}
 .brow[data-player-rank]:hover{box-shadow:inset 3px 0 #e8c766}
-.brow .pl .boardplayer{all:unset;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:#e8c76688;text-underline-offset:3px}
-.brow .pl .boardplayer:hover{color:#ffe9a8;text-decoration-color:#e8c766}
-.brow .pl .boardplayer:focus-visible{outline:2px solid #e8c766;outline-offset:2px;border-radius:3px}
+#haul .haulplayer,.brow .pl .boardplayer{all:unset;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:#e8c76688;text-underline-offset:3px}
+#haul .haulplayer:hover,.brow .pl .boardplayer:hover{color:#ffe9a8;text-decoration-color:#e8c766}
+#haul .haulplayer:focus-visible,.brow .pl .boardplayer:focus-visible{outline:2px solid #e8c766;outline-offset:2px;border-radius:3px}
 </style></head><body>
 <div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
 <div class="wrap">
@@ -938,7 +940,7 @@ function renderHaul(){
  let next=state.picks.slice(state.idx).find(p=>p.team==state.team);
  let odds='';
  if(next){let top=avail().slice(0,5);odds=`<p class="small">Next pick ${next.o}. Availability watch: ${top.map(p=>`${p.name} ${Math.max(5,Math.min(95,Math.round(100-(next.o-(p.expected_draft_slot||p.consensus_rank))*4)))}%`).join(' · ')}</p>`}
- $('haul').innerHTML=state.haul.map(x=>`<div class="pick"><b>R${x.round} #${x.pick}</b> ${x.player.name} (${x.player.position}) <span class="badge">${x.grade}</span><br><span class="small">Consensus #${x.player.consensus_rank}, value ${x.value>=0?'+':''}${x.value}, need weight ${x.need}</span></div>`).join('')+odds;
+ $('haul').innerHTML=state.haul.map(x=>`<div class="pick" data-player-rank="${x.player.consensus_rank}" title="View ${escHtml(x.player.name)} profile"><b>R${x.round} #${x.pick}</b> <button type="button" class="haulplayer" aria-label="View profile for ${escHtml(x.player.name)}">${escHtml(x.player.name)}</button> (${x.player.position}) <span class="badge">${x.grade}</span><br><span class="small">Consensus #${x.player.consensus_rank}, value ${x.value>=0?'+':''}${x.value}, need weight ${x.need}</span></div>`).join('')+odds;
 }
 function share(){
  if(!state||!state.done)return;
@@ -1092,6 +1094,8 @@ document.getElementById('draftBoard').addEventListener('pointerdown',e=>{if(e.po
 // Gavin Dec 20: click a drafted player in the live board to open the existing profile (top-anchored dialog).
 // Name is a real button for keyboard; row click is mouse/touch convenience. Does not touch pause or board follow.
 document.getElementById('draftBoard').addEventListener('click',e=>{let row=e.target.closest('.brow[data-player-rank]');if(!row)return;let rank=+row.dataset.playerRank;if(rank&&typeof window.card=='function')window.card(rank)});
+// Gavin Dec 20: same for Your Haul players.
+document.getElementById('haul').addEventListener('click',e=>{let row=e.target.closest('.pick[data-player-rank]');if(!row)return;let rank=+row.dataset.playerRank;if(rank&&typeof window.card=='function')window.card(rank)});
 document.getElementById('settingsBtn').onclick=()=>document.getElementById('settingsSheet').classList.toggle('roomhidden');
 if(window.matchMedia('(max-width:900px)').matches){document.getElementById('settingsSheet').classList.add('roomhidden');document.getElementById('settingsBtn').textContent='Draft settings'}
 document.getElementById('restartBtn').onclick=restartDraft;
