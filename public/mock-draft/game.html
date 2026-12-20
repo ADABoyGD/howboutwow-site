@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How Bout Wow Mock Draft Simulator</title>
+<title>DraftCaster: The Ultimate NFL Draft Simulator</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#061527;color:#eef4ff}
 header{padding:14px 16px;background:linear-gradient(90deg,#04101f,#0a2a52);border-bottom:3px solid #c8a84b;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -17,7 +17,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px;borde
 dialog{max-width:640px;width:92%;background:#0b213d;color:#fff;border:1px solid #c8a84b;border-radius:14px}dialog::backdrop{background:#000a}
 a{color:#8fc1ff}.offer{border:1px solid #c8a84b;border-radius:10px;padding:10px;margin:8px 0;background:#102a4a}
 </style></head><body>
-<header><div><h1>HOW BOUT WOW MOCK DRAFT SIMULATOR</h1><div class="sub">2027 consensus board: 300 prospects, 23 boards, 19 mocks. GM tendencies, real trade charts, historical comps. Updated Dec 19, 2026.</div></div>
+<header><div><h1>DRAFTCASTER</h1><div class="sub"><strong>The Ultimate NFL Draft Simulator.</strong> 2027 consensus board: 300 prospects, 23 boards, 19 mocks. GM tendencies, real trade charts, historical comps. Updated Dec 19, 2026.</div></div>
 <div><button class="ghost" onclick="document.body.classList.toggle('creator')">Creator Mode</button> <a href="/arcade/"><button class="ghost">Arcade</button></a></div></header>
 <div class="wrap">
 <section class="panel"><div class="controls">
@@ -34,7 +34,7 @@ a{color:#8fc1ff}.offer{border:1px solid #c8a84b;border-radius:10px;padding:10px;
 <div class="scroll"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Range</th><th></th></tr></thead><tbody id="board"></tbody></table></div></section>
 <aside><section class="panel"><h2>Your Haul <span id="grade" class="gold"></span></h2><div id="haul">No picks yet.</div></section>
 <section class="panel"><h2>Draft Log</h2><div id="log" class="scroll"></div></section></aside></div>
-<p class="small">Unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: How Bout Wow consensus board, team needs, GM tendencies, trade pricing in ADABoyGD/howboutwow-sim-machine.</p>
+<p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: How Bout Wow consensus board, team needs, GM tendencies, trade pricing in ADABoyGD/howboutwow-sim-machine.</p>
 </div>
 <dialog id="card"></dialog>
 <script>
@@ -150,7 +150,7 @@ function renderHaul(){
  $('haul').innerHTML=state.haul.map(x=>`<div class="pick"><b>R${x.round} #${x.pick}</b> ${x.player.name} (${x.player.position}) <span class="badge">${x.grade}</span><br><span class="small">Consensus #${x.player.consensus_rank}, value ${x.value>=0?'+':''}${x.value}, need weight ${x.need}</span></div>`).join('')+odds;
 }
 function share(){
- let txt=`How Bout Wow Mock Draft: ${D.teams[state.team].name} class grade ${classGrade()}\n`+state.haul.map(x=>`R${x.round} #${x.pick} ${x.player.name} (${x.player.position}, ${x.player.school}) ${x.grade}`).join('\n')+`\nhttps://howboutwow.com/mock-draft/`;
+ let txt=`DraftCaster: The Ultimate NFL Draft Simulator: ${D.teams[state.team].name} class grade ${classGrade()}\n`+state.haul.map(x=>`R${x.round} #${x.pick} ${x.player.name} (${x.player.position}, ${x.player.school}) ${x.grade}`).join('\n')+`\nhttps://howboutwow.com/draftcaster/`;
  navigator.clipboard.writeText(txt);alert('Results copied. Paste it anywhere.');
 }
 </script>
@@ -174,12 +174,12 @@ let votes={},timerInt=null,futureUsed=new Set();
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replaceAll('-','+').replaceAll('_','/')))));
 function payload(){return {t:state?.team||document.getElementById('team').value,g:typeof classGrade=='function'?classGrade():'',h:(state?.haul||[]).map(x=>[x.pick,x.player.consensus_rank,x.grade]),d:new Date().toISOString().slice(0,10)}}
-function shareURL(){return location.origin+location.pathname+'#r='+enc(payload())}
+function shareURL(){return 'https://howboutwow.com/draftcaster/#r='+enc(payload())}
 document.getElementById('shareLink').onclick=async()=>{await navigator.clipboard.writeText(shareURL());alert('Share link copied. It encodes team, picks and grades in the URL.')};
 if(location.hash.startsWith('#r=')){try{let r=dec(location.hash.slice(3));let names=r.h.map(x=>{let p=D?.prospects.find(y=>y.consensus_rank==x[1]);return `#${x[0]} ${p?p.name+' ('+p.position+', '+p.school+')':'Rank '+x[1]} ${x[2]}`});document.getElementById('sharedRecap').innerHTML='<b>Shared recap:</b> '+r.t+' grade '+(r.g||'-')+'<br>'+names.join('<br>')}catch(e){}}
-function drawCard(w,h,name){let c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');x.fillStyle='#061527';x.fillRect(0,0,w,h);x.fillStyle='#c8a84b';x.fillRect(0,0,w,h*.08);x.fillStyle='#fff';x.font=`900 ${w*.045}px Arial`;x.fillText('HOW BOUT WOW MOCK DRAFT',w*.05,h*.16);x.font=`700 ${w*.035}px Arial`;let t=state?D.teams[state.team].name:document.getElementById('team').value;x.fillText(t+'  Class Grade '+(classGrade()||'-'),w*.05,h*.23);x.font=`${w*.028}px Arial`;let lines=(state?.haul||[]).map(p=>`R${p.round} #${p.pick}  ${p.player.name}  ${p.player.position}  ${p.grade}`);if(!lines.length)lines=['Start a draft, make picks, then download your recap.'];lines.slice(0,14).forEach((l,i)=>x.fillText(l,w*.05,h*.32+i*h*.045));x.fillStyle='#e8c766';x.fillText('howboutwow.com/mock-draft',w*.05,h*.94);let a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');a.click()}
-document.getElementById('card169').onclick=()=>drawCard(1920,1080,'howboutwow-mock-16x9.png');
-document.getElementById('card916').onclick=()=>drawCard(1080,1920,'howboutwow-mock-9x16.png');
+function drawCard(w,h,name){let c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');x.fillStyle='#061527';x.fillRect(0,0,w,h);x.fillStyle='#c8a84b';x.fillRect(0,0,w,h*.08);x.fillStyle='#fff';x.font=`900 ${w*.045}px Arial`;x.fillText('DRAFTCASTER',w*.05,h*.16);x.font=`700 ${w*.035}px Arial`;let t=state?D.teams[state.team].name:document.getElementById('team').value;x.fillText(t+'  Class Grade '+(classGrade()||'-'),w*.05,h*.23);x.font=`${w*.028}px Arial`;let lines=(state?.haul||[]).map(p=>`R${p.round} #${p.pick}  ${p.player.name}  ${p.player.position}  ${p.grade}`);if(!lines.length)lines=['Start a draft, make picks, then download your recap.'];lines.slice(0,14).forEach((l,i)=>x.fillText(l,w*.05,h*.32+i*h*.045));x.fillStyle='#e8c766';x.fillText('howboutwow.com/draftcaster',w*.05,h*.94);let a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');a.click()}
+document.getElementById('card169').onclick=()=>drawCard(1920,1080,'draftcaster-16x9.png');
+document.getElementById('card916').onclick=()=>drawCard(1080,1920,'draftcaster-9x16.png');
 // Ledger + voting refresh
 setInterval(()=>{
  if(!state)return;
@@ -195,7 +195,7 @@ document.getElementById('timerBtn').onclick=()=>{let s=60;clearInterval(timerInt
 document.getElementById('safeBtn').onclick=()=>document.body.classList.toggle('safe');
 // Custom board
 document.getElementById('boardCsv').onchange=async e=>{let txt=await e.target.files[0].text();let map={};txt.split(/\n/).forEach(l=>{let [name,rank]=l.split(',');if(name&&rank)map[name.trim().toLowerCase()]=+rank});D.prospects.forEach(p=>{if(map[p.name.toLowerCase()])p.custom_rank=map[p.name.toLowerCase()]});D.prospects.sort((a,b)=>(a.custom_rank||a.consensus_rank)-(b.custom_rank||b.consensus_rank));renderBoard();alert('Custom board imported. Best Available reordered.')};
-document.getElementById('exportCsv').onclick=()=>{let csv='name,rank,position,school\n'+D.prospects.map(p=>`"${p.name}",${p.custom_rank||p.consensus_rank},${p.position},"${p.school}"`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='howboutwow-board.csv';a.click()};
+document.getElementById('exportCsv').onclick=()=>{let csv='name,rank,position,school\n'+D.prospects.map(p=>`"${p.name}",${p.custom_rank||p.consensus_rank},${p.position},"${p.school}"`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='draftcaster-board.csv';a.click()};
 // Trade room
 function futureVal(round){let base={1:420,2:180,3:90,4:45,5:25,6:12,7:6}[round];return Math.round(base*.75)}
 function qbPremium(target){let best=avail()[0];return target.o<=10&&best?.position=='QB'?1.25:1}
