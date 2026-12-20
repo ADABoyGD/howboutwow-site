@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T11:01:42-06:00",
+  "updated": "2026-12-20T11:59:57-06:00",
   "tweets": [
     {
       "rank": 1,
@@ -7,7 +7,7 @@
       "name": "Jon Machota",
       "text": "Joey Porter Jr. https://t.co/b8UNLIUHKO",
       "url": "https://x.com/jonmachota/status/2133980000391184499",
-      "engagement": 580,
+      "engagement": 587,
       "created_at": "2026-12-18T17:37:34.000Z"
     },
     {
@@ -61,11 +61,20 @@
       "name": "Ed Werder",
       "text": "This summarizes the second season of the Brian Schottenheimer Era:\n\nThe #Cowboys have the NFL’s third-highest scoring offense, behind the 49ers and Bills. \n\nBut they’re -2 in point differential while the 49ers are an NFL-leading +148 and the Bills are third at +115. \n\nThe Niners https://t.co/Ec0NQBwGUY",
       "url": "https://x.com/WerderEdNFL/status/2134694265187963239",
-      "engagement": 3,
+      "engagement": 48,
       "created_at": "2026-12-20T16:55:48.000Z"
     },
     {
       "rank": 8,
+      "handle": "toddarcher",
+      "name": "Todd Archer",
+      "text": "Dak Prescott has arrived to SoFi Stadium https://t.co/4QBEd86dtg",
+      "url": "https://x.com/toddarcher/status/2134708520008499320",
+      "engagement": 41,
+      "created_at": "2026-12-20T17:52:26.000Z"
+    },
+    {
+      "rank": 9,
       "handle": "jonmachota",
       "name": "Jon Machota",
       "text": "Cowboys EVP Stephen Jones on @1053thefan when asked about Dak Prescott’s future: “We have no interest in (trading Dak). I can’t speak for Dak. We’ve been Dak’s No. 1 fan. We don’t want him to play anywhere but the Cowboys. We want him to finish with the Cowboys. We think he’s one",
@@ -74,22 +83,13 @@
       "created_at": "2026-12-18T21:36:43.000Z"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "handle": "WerderEdNFL",
       "name": "Ed Werder",
       "text": "#Cowboys OC Klayton Adams said inconsistency in the running game has been the most frustrating issue, especially early in the season.\n\n“I’ve been places where we've been the number one rushing team in the league or the number 10 rushing team in the league. You’re going to have https://t.co/ZmIrkOUYVb",
       "url": "https://x.com/WerderEdNFL/status/2133933593810419979",
       "engagement": 95,
       "created_at": "2026-12-18T14:33:09.000Z"
-    },
-    {
-      "rank": 10,
-      "handle": "NickHarrisFWST",
-      "name": "Nick Harris",
-      "text": "A couple of Cowboys defenders all alone in the upper right portions of these graphs. Translation: Quinnen Williams and Joey Porter Jr. have both been really good this season.\n\nJust so baffling to see on a defense that has struggled so badly everywhere else.\n\n(Graphs per @PFF) https://t.co/zej6sVvuYF",
-      "url": "https://x.com/NickHarrisFWST/status/2133706791112315021",
-      "engagement": 147,
-      "created_at": "2026-12-17T23:31:56.000Z"
     }
   ]
 }
