@@ -303,6 +303,8 @@ html,body{overflow-x:hidden;max-width:100%}
 .roundtabs button.sel{background:#d3b56b;color:#10283e;border-color:#d3b56b}
 .brow.clocklit{background:linear-gradient(90deg,#6b5a1e,#17334a);box-shadow:inset 4px 0 #ffd766,0 0 22px #ffd76688}
 .brow.clocklit .pl{color:#ffe9a8}
+.draftboard.fastjump{box-shadow:inset 0 0 0 2px #d3b56b,0 0 22px #d3b56b66}
+.brow.fastland{animation:pickLight .7s ease-out}
 /* Prominent Pause/Unpause Dec 20 2026 */
 #pause{flex:none;min-width:190px;min-height:52px;padding:10px 20px;border:3px solid #ffd766;border-radius:12px;background:#b91c1c;color:#fff;font-size:19px;font-weight:950;letter-spacing:.03em;box-shadow:0 0 0 2px #071c31,0 6px 18px #0008;cursor:pointer}
 #pause:hover:not(:disabled),#pause:focus-visible{outline:3px solid #fff;outline-offset:2px;filter:brightness(1.12)}
@@ -387,7 +389,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <button type="button" id="settingsBtn">Draft settings (open)</button>
 <button type="button" id="proposeBtn">Propose trade</button>
 <button type="button" id="offersBtn">Trade offers <span id="offerCount"></span></button>
-<span class="small" style="color:#536578">Speed</span><span class="seg" id="speedSeg"><button type="button" data-speed="900">Slow</button><button type="button" data-speed="350" class="sel">Normal</button><button type="button" data-speed="60">Fast</button></span>
+<span class="small" style="color:#536578">Speed</span><span class="seg" id="speedSeg"><button type="button" data-speed="3100">Slow</button><button type="button" data-speed="1650" class="sel">Medium</button><button type="button" data-speed="0">Fast</button></span>
 <button class="primary" id="start" disabled>Loading DraftCaster...</button>
 <button type="button" id="jump" disabled>Jump to my pick</button>
 <button type="button" id="share" disabled>Share / Recap</button>
@@ -397,7 +399,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <section class="settingsheet" id="settingsSheet" aria-label="Draft settings, open on load"><div class="controls">
 <label>Your team<select id="team" aria-label="Your team"><option value="ARI">Arizona Cardinals</option><option value="ATL">Atlanta Falcons</option><option value="BAL">Baltimore Ravens</option><option value="BUF">Buffalo Bills</option><option value="CAR">Carolina Panthers</option><option value="CHI">Chicago Bears</option><option value="CIN">Cincinnati Bengals</option><option value="CLE">Cleveland Browns</option><option value="DAL" selected>Dallas Cowboys</option><option value="DEN">Denver Broncos</option><option value="DET">Detroit Lions</option><option value="GB">Green Bay Packers</option><option value="HOU">Houston Texans</option><option value="IND">Indianapolis Colts</option><option value="JAX">Jacksonville Jaguars</option><option value="KC">Kansas City Chiefs</option><option value="LV">Las Vegas Raiders</option><option value="LAC">Los Angeles Chargers</option><option value="LAR">Los Angeles Rams</option><option value="MIA">Miami Dolphins</option><option value="MIN">Minnesota Vikings</option><option value="NE">New England Patriots</option><option value="NO">New Orleans Saints</option><option value="NYG">New York Giants</option><option value="NYJ">New York Jets</option><option value="PHI">Philadelphia Eagles</option><option value="PIT">Pittsburgh Steelers</option><option value="SF">San Francisco 49ers</option><option value="SEA">Seattle Seahawks</option><option value="TB">Tampa Bay Buccaneers</option><option value="TEN">Tennessee Titans</option><option value="WAS">Washington Commanders</option></select></label>
 <label>Rounds<select id="rounds"><option>1</option><option>2</option><option>3</option><option selected>7</option></select></label>
-<label>Speed<select id="speed"><option value="900">Slow</option><option value="350" selected>Medium</option><option value="60">Fast</option></select></label>
+<label>Speed<select id="speed"><option value="3100">Slow</option><option value="1650" selected>Medium</option><option value="0">Fast</option></select></label>
 <label>Need vs BPA <span id="needVal">50</span><input id="needW" type="range" min="0" max="100" value="50"></label>
 <label>Chaos <span id="chaosVal">45</span><input id="chaos" type="range" min="0" max="100" value="45"></label>
 <label>Trade chart<select id="chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
@@ -467,16 +469,61 @@ function cpuPick(pick){
  }).sort((a,b)=>b.s-a.s);
  return scored[0].p;
 }
-function makePick(player,pick,byUser=false){
+function makePick(player,pick,byUser=false,quiet=false){
  state.taken.add(player.consensus_rank);
  let value=Math.round(pick.o-(player.expected_draft_slot||player.consensus_rank)), need=needWeight(pick.team,player.position);
  let score=50+value*1.2+need*.25; let grade=score>=85?'A':score>=70?'B':score>=55?'C':score>=40?'D':'F';
  let rec={pick:pick.o,round:pick.r,team:pick.team,player,grade,value,need};if(pick.tradeNote)rec.trade=pick.tradeNote;
  state.log.push(rec); if(pick.team==state.team){state.haul.push(rec);state.grades.push(score)}
- state.idx++; lastLitPick=pick.o; renderAll(); playPickSound(pick.team==state.team); if(boardFollow&&boardRound=='live'&&window.__tab=='order')scrollBoardToPick(pick.o); clearTimeout(litTimer); litTimer=setTimeout(()=>{if(lastLitPick==pick.o){lastLitPick=null;let row=$('draftBoard')?.querySelector(`[data-pick="${pick.o}"]`);if(row)row.classList.remove('lit')}},1250);
+ state.idx++; lastLitPick=pick.o; window.__lastPickAt=Date.now();
+ if(quiet)return;
+ renderAll(); playPickSound(pick.team==state.team); if(boardFollow&&boardRound=='live'&&window.__tab=='order')scrollBoardToPick(pick.o); clearTimeout(litTimer); litTimer=setTimeout(()=>{if(lastLitPick==pick.o){lastLitPick=null;let row=$('draftBoard')?.querySelector(`[data-pick="${pick.o}"]`);if(row)row.classList.remove('lit')}},1250);
+}
+function isFastSpeed(){return +$('speed').value<=0}
+function cpuPaceMs(){let v=+$('speed').value;return v>0?v:0}
+function setDraftSpeed(v){
+ let val=String(v);$('speed').value=val;
+ document.querySelectorAll('#speedSeg button').forEach(b=>b.classList.toggle('sel',b.dataset.speed==val));
+ initAudio();
+ if(state&&!state.done&&!state.paused){let pick=cur();if(pick&&pick.team!=state.team)run(false)}
+}
+window.__draftSpeeds={slow:3100,medium:1650,fast:0};
+window.setDraftSpeed=setDraftSpeed;
+function flashFastJump(){
+ let board=$('takenPanel')||document.querySelector('.draftboard');
+ if(board){board.classList.add('fastjump');clearTimeout(flashFastJump._t);flashFastJump._t=setTimeout(()=>board.classList.remove('fastjump'),700)}
+ if(lastLitPick){let row=$('draftBoard')?.querySelector(`[data-pick="${lastLitPick}"]`);if(row){row.classList.add('fastland');setTimeout(()=>row.classList.remove('fastland'),700)}}
+}
+function landAfterCpu(){
+ let pick=cur();
+ if(!pick){finish();return}
+ if(pick.team==state.team){if(window.__tab=='order')renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();arriveOnClock(pick);return}
+}
+function runFastJump(){
+ clearTimeout(timer); if(!state||state.paused||state.done)return;
+ let jumped=0;
+ while(jumped<500){
+  let pick=cur();
+  if(!pick)break;
+  if(window.maybeCpuTrade)window.maybeCpuTrade(pick);
+  pick=cur();
+  if(!pick||pick.team==state.team)break;
+  makePick(cpuPick(pick),pick,false,true);
+  jumped++;
+ }
+ if(jumped){
+  window.__fastJumpCount=(window.__fastJumpCount||0)+1;
+  renderAll();
+  playTurboSound();
+  flashFastJump();
+  clearTimeout(litTimer); litTimer=setTimeout(()=>{if(lastLitPick){let row=$('draftBoard')?.querySelector(`[data-pick="${lastLitPick}"]`);if(row)row.classList.remove('lit');lastLitPick=null}},1250);
+  if(boardFollow&&boardRound=='live'&&window.__tab=='order'){let p=cur();if(p)scrollBoardToPick(p.o);else if(lastLitPick)scrollBoardToPick(lastLitPick)}
+ }
+ landAfterCpu();
 }
 function run(jump){
  clearTimeout(timer); if(!state||state.paused)return;
+ if(isFastSpeed()){runFastJump();return}
  let pick=cur();
  if(!pick){finish();return}
  if(pick.team==state.team){if(window.__tab=='order')renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();arriveOnClock(pick);return}
@@ -485,8 +532,8 @@ function run(jump){
  if(pick.team==state.team){if(window.__tab=='order')renderDraftBoard();$('status').innerHTML=`<span class="gold">ON THE CLOCK:</span> ${D.teams[pick.team].name} · Pick ${pick.o} (Round ${pick.r})`;tradeOffers();renderBoard();arriveOnClock(pick);return}
  $('offers').innerHTML='';$('status').textContent=`Pick ${pick.o}: ${D.teams[pick.team].name} (${D.teams[pick.team].gm}) is picking...`;
  if(boardFollow&&boardRound=='live'&&window.__tab=='order')scrollBoardToPick(pick.o);
- let delay=jump?180:+$('speed').value;
- let pre=Math.max(50,delay-320),post=delay<=100?90:340;
+ let delay=jump?180:cpuPaceMs();
+ let pre=jump?50:Math.max(80,Math.round(delay*0.58)),post=jump?90:Math.max(160,delay-pre);
  timer=setTimeout(()=>{if(!state||state.paused||state.done)return;makePick(cpuPick(pick),pick);timer=setTimeout(()=>run(jump),post)},pre);
 }
 function arriveOnClock(pick){
@@ -566,6 +613,7 @@ function recapText(){
  let team=D.teams[state.team].name,lines=[`${team} 2027 DraftCaster Recap`,`Class Grade: ${classGrade()}`,`Howard's Verdict: ${howardVerdict(state)}`,''];
  let rounds=[...new Set(state.haul.map(x=>x.round))];
  rounds.forEach(r=>{lines.push('Round '+r);state.haul.filter(x=>x.round===r).forEach(x=>lines.push(`#${x.pick} ${x.player.name} (${x.player.position}, ${x.player.school}) ${x.grade}`))});
+ if(state.cpuTrades?.length){lines.push('','CPU trades');state.cpuTrades.forEach(t=>lines.push(t.line))}
  lines.push('','howboutwow.com/draftcaster');
  return lines.join('\n');
 }
@@ -739,7 +787,32 @@ let audioMaster=null;
 function updateSoundBtn(){let b=$('soundBtn');if(b)b.textContent='Sound: '+(soundOn?'On':'Off')}
 updateSoundBtn();
 function toggleSound(){soundOn=!soundOn;localStorage.setItem('draftcasterSound',soundOn?'on':'off');updateSoundBtn();if(soundOn){initAudio();playTone(660,.08,.18)}}
-function initAudio(){if(!soundOn)return;try{if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();audioMaster=audioCtx.createGain();audioMaster.gain.value=.95;let comp=audioCtx.createDynamicsCompressor();audioMaster.connect(comp).connect(audioCtx.destination)}if(audioCtx.state=='suspended')audioCtx.resume()}catch(e){}}
+function initAudio(){if(!soundOn)return;try{if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();audioMaster=audioCtx.createGain();audioMaster.gain.value=.95;let comp=audioCtx.createDynamicsCompressor();audioMaster.connect(comp).connect(audioCtx.destination)}if(audioCtx.state=='suspended'){let p=audioCtx.resume();if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
+function playTurboSound(){
+ window.__turboSoundCount=(window.__turboSoundCount||0)+1;
+ if(!soundOn)return;
+ initAudio();if(!audioCtx)return;
+ try{
+  const ctx=audioCtx,t=ctx.currentTime,dest=audioMaster||ctx.destination,dur=.44;
+  const buffer=ctx.createBuffer(1,Math.max(1,Math.floor(ctx.sampleRate*dur)),ctx.sampleRate),data=buffer.getChannelData(0);
+  for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+  const noise=ctx.createBufferSource();noise.buffer=buffer;
+  const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.35;
+  bp.frequency.setValueAtTime(380,t);bp.frequency.exponentialRampToValueAtTime(2600,t+dur*.52);bp.frequency.exponentialRampToValueAtTime(820,t+dur);
+  const ng=ctx.createGain();ng.gain.setValueAtTime(.001,t);ng.gain.exponentialRampToValueAtTime(.26,t+.035);ng.gain.exponentialRampToValueAtTime(.001,t+dur);
+  noise.connect(bp).connect(ng).connect(dest);noise.start(t);noise.stop(t+dur+.02);
+  const turbo=ctx.createOscillator();turbo.type='sawtooth';
+  turbo.frequency.setValueAtTime(130,t);turbo.frequency.exponentialRampToValueAtTime(980,t+.26);turbo.frequency.exponentialRampToValueAtTime(420,t+dur);
+  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(700,t);lp.frequency.exponentialRampToValueAtTime(2800,t+.26);
+  const tg=ctx.createGain();tg.gain.setValueAtTime(.001,t);tg.gain.exponentialRampToValueAtTime(.15,t+.04);tg.gain.exponentialRampToValueAtTime(.001,t+dur);
+  turbo.connect(lp).connect(tg).connect(dest);turbo.start(t);turbo.stop(t+dur+.03);
+  const sweep=ctx.createOscillator();sweep.type='triangle';
+  sweep.frequency.setValueAtTime(280,t);sweep.frequency.exponentialRampToValueAtTime(1680,t+.22);
+  const sg=ctx.createGain();sg.gain.setValueAtTime(.001,t);sg.gain.exponentialRampToValueAtTime(.11,t+.025);sg.gain.exponentialRampToValueAtTime(.001,t+.3);
+  sweep.connect(sg).connect(dest);sweep.start(t);sweep.stop(t+.32);
+ }catch(e){}
+}
+window.playTurboSound=playTurboSound;
 function playTone(freq,dur=.12,vol=.16,type='sine',when=0){if(!soundOn)return;initAudio();if(!audioCtx)return;let t=audioCtx.currentTime+when,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(Math.max(vol,.002),t+.012);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(audioMaster||audioCtx.destination);o.start(t);o.stop(t+dur+.02)}
 function playPickSound(mine){if(mine){[523,659,784,1046].forEach((f,i)=>playTone(f,.16,.18,'triangle',i*.07))}else{playTone(180,.10,.20,'square');playTone(880,.12,.13,'triangle',.03);playTone(1320,.10,.08,'sine',.08)}}
 function playClockSound(pickNo){if(!soundOn)return;if(pickNo!=null&&lastClockChimePick===pickNo)return;lastClockChimePick=pickNo;
@@ -938,8 +1011,9 @@ function renderTab(){
 document.addEventListener('click',e=>{
  let tab=e.target.closest('[data-tab]');if(tab){window.__tab=tab.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b==tab));renderTab()}
  let rt=e.target.closest('[data-round]');if(rt){boardRound=rt.dataset.round;boardFollow=boardRound=='live';window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));renderDraftBoard();let el=document.getElementById('draftBoard');if(boardRound=='live'){let p=state?(lastLitPick?{o:lastLitPick}:cur()):null;if(p)scrollBoardToPick(p.o)}else if(el)el.scrollTop=0}
- let seg=e.target.closest('#speedSeg button');if(seg){document.getElementById('speed').value=seg.dataset.speed;document.querySelectorAll('#speedSeg button').forEach(b=>b.classList.toggle('sel',b==seg))}
+ let seg=e.target.closest('#speedSeg button');if(seg){if(typeof setDraftSpeed=='function')setDraftSpeed(seg.dataset.speed);else{document.getElementById('speed').value=seg.dataset.speed;document.querySelectorAll('#speedSeg button').forEach(b=>b.classList.toggle('sel',b==seg))}}
 });
+document.getElementById('speed').onchange=e=>{if(typeof setDraftSpeed=='function')setDraftSpeed(e.target.value)};
 function pauseBoardFollow(){if(boardRound=='live'&&boardFollow){boardFollow=false;let hint=document.getElementById('boardHint');if(hint&&state)hint.textContent=`All ${state.picks.length} picks. Board paused where you left it. Hit Live to follow again.`}}
 document.getElementById('draftBoard').addEventListener('wheel',pauseBoardFollow,{passive:true});
 document.getElementById('draftBoard').addEventListener('touchmove',pauseBoardFollow,{passive:true});
