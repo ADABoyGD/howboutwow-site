@@ -153,7 +153,7 @@ function page({ title, desc, path, body, og, icon, bodyClass = '', extraHead = '
 <link rel="alternate" type="application/rss+xml" title="How Bout Wow" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css">${extraHead}
+<link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/embeds.css">${extraHead}
 </head>
 <body class="${bodyClass}">
 <a class="skip" href="#main">Skip to content</a>
@@ -178,7 +178,7 @@ ${ticker([{tag:'RSS',title:'Podcast RSS',link:site.podcast?.rss||'/feed.xml'},{t
   </div>
   <p class="fine">${esc(fine || `© ${new Date().getFullYear()} How Bout Wow. Independent fan show, not affiliated with the Dallas Cowboys or the NFL.`)}</p>
 </footer>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script src="/js/site.js" defer></script>${voice === 'dock' ? howardDock : ''}${voice ? howardScript : ''}
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script src="/js/embeds.js" defer></script><script src="/js/site.js" defer></script>${voice === 'dock' ? howardDock : ''}${voice ? howardScript : ''}
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body></html>`;
@@ -191,7 +191,7 @@ const player = (v, { big = false, start, end } = {}) => {
   <img src="${thumb(v.id)}" alt="" loading="${big ? 'eager' : 'lazy'}" width="480" height="360"><span class="play" aria-hidden="true"></span></button></div>`;
 };
 const wallTile = v => `<li class="tile">${player(v)}<p class="tile-title">${esc(v.title)}</p><p class="tile-date">${esc(fmtDate(v.published || ''))}</p></li>`;
-const postCard = p => `<li class="card"><a href="/blog/${p.slug}/">
+const postCard = p => `<li class="card" data-news-kind="site" data-date="${esc(p.published || p.date)}"><a href="/blog/${p.slug}/">
   ${(p.og_image || p.image) ? `<img src="${esc(absUrl(p.og_image || p.image))}" alt="" loading="lazy">` : p.category === 'episode' && p.video ? `<img src="${thumb(p.video)}" alt="" loading="lazy" width="480" height="360">` : `<span class="card-mark" aria-hidden="true">WOW</span>`}
   <span class="card-cat">${p.category === 'episode' ? 'Episode' : p.category === 'feature' ? 'Feature' : 'News'}</span>
   <span class="card-title">${esc(p.title)}</span>
@@ -201,6 +201,29 @@ const reelTile = r => `<li class="reel">${player({ id: r.videoId, title: r.title
   <p class="tile-title">${esc(r.title)}</p>${r.selectedBy ? `<p class="reel-cap">Show highlight selected by ${esc(r.selectedBy)}. Clip from the show, not writing by ${esc(r.host || 'the host')}.</p>` : ''}<p class="reel-cap">${esc(r.caption || '')}</p></li>`;
 const newbearHighlights = reels.filter(r => r.host === 'Newbear' && r.kind === 'show-highlight');
 const tweetEmbed = (url, text='') => `<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><p>${esc(text)}</p><a href="${esc(url)}">View on X</a></blockquote>`;
+const ytId = v => {
+  if (!v) return '';
+  if (v.youtube_id && /^[\w-]{11}$/.test(v.youtube_id)) return v.youtube_id;
+  const raw = String(v.url || v.youtube_id || '');
+  const m = raw.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+  return m ? m[1] : (/^[\w-]{11}$/.test(raw) ? raw : '');
+};
+const renderEmbeds = embeds => {
+  const tweets = (embeds && embeds.tweets) || [];
+  const videos = (embeds && embeds.videos) || [];
+  if (!tweets.length && !videos.length) return '';
+  const videoHtml = videos.map(v => {
+    const id = ytId(v);
+    if (!id) return '';
+    return `<figure class="hbw-embed hbw-video"><button type="button" class="hbw-yt" data-yt="${esc(id)}" aria-label="Play ${esc(v.title || 'highlight video')}"><img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="hbw-yt-play" aria-hidden="true"></span></button><figcaption>${esc(v.title || 'Highlight video')}${v.channel ? ' · ' + esc(v.channel) : ''}</figcaption></figure>`;
+  }).join('');
+  const tweetHtml = tweets.map(t => {
+    const url = t.url || '';
+    if (!/^https:\/\/(x|twitter)\.com\/[^/]+\/status\/\d+/.test(url)) return '';
+    return `<div class="hbw-embed hbw-tweet">${t.caption ? `<p class="hbw-embed-cap">${esc(t.caption)}</p>` : ''}<blockquote class="twitter-tweet" data-theme="dark"><a href="${esc(url)}">${esc(t.author || 'View post on X')}</a></blockquote><div class="hbw-tweet-fallback" hidden><a href="${esc(url)}" target="_blank" rel="noopener"><b>${esc(t.author || 'Post on X')}</b><span>Open this post on X</span></a></div></div>`;
+  }).join('');
+  return `<div class="hbw-embeds">${videoHtml}${tweetHtml}</div>`;
+};
 const embedTweetsInHtml = html => html.replace(/<p><a href="(https:\/\/(?:x|twitter)\.com\/[^"]+\/status\/\d+[^"]*)"[^>]*>[^<]*<\/a><\/p>/g, (m,url)=>tweetEmbed(url));
 const section = (cls, title, inner, more) => `<section class="band ${cls}"><div class="band-head"><h2>${title}</h2>${more ? `<a class="more" href="${more[0]}">${more[1]}</a>` : ''}</div>${inner}</section>`;
 const wallJson = `<script type="application/json" id="wall-seed">${JSON.stringify({ episodes: videos.episodes.slice(0, 24), shorts: videos.shorts.slice(0, 12) }).replace(/</g, '\\u003c')}</script>`;
@@ -210,7 +233,7 @@ rmSync(join(OUT, 'blog'), { recursive: true, force: true });
 const ep = posts.filter(p => p.category === 'episode'), news = posts.filter(p => p.category === 'news'), features = posts.filter(p => p.category === 'feature');
 
 // Homepage order Dec 17, 2026 per Gavin: Cowboys Twitter Top 10 above Newbear's Den, keep it there until Newbear starts writing regularly.
-write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', og: latest ? `https://i.ytimg.com/vi/${latest.id}/maxresdefault.jpg` : brandOg, body: `
+write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', extraHead: '<script src="/js/newbair-mix.js" defer></script>', og: latest ? `https://i.ytimg.com/vi/${latest.id}/maxresdefault.jpg` : brandOg, body: `
 <section class="band draftcaster-band"><a class="draftcaster-banner" href="/draftcaster/" aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator"><img src="/img/draftcaster-banner.jpg" srcset="/img/draftcaster-banner-800.jpg 800w, /img/draftcaster-banner-1200.jpg 1200w, /img/draftcaster-banner.jpg 1920w" sizes="(max-width:700px) 100vw, 1200px" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1920" height="640" fetchpriority="high"></a></section>
 <section class="stadium">
   <div class="jumbotron"><div class="bezel"><p class="live"><span></span> Newest episode</p>
@@ -218,7 +241,7 @@ write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', og: late
     <h1 class="now">${esc(latest?.title || 'How Bout Wow')}</h1><p><a class="btn" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe on YouTube</a></p></div>
     <div class="legs" aria-hidden="true"></div></div>
   <div class="hero-copy hero-news"><p class="kicker">Cowboys News Feed</p>
-    <ul class="heads">${news.slice(0,5).map(h=>`<li><span class="tag">News</span><a href="/blog/${h.slug}/"><strong>${esc(h.title)}</strong></a><p>${esc((h.summary||'').slice(0,90))}</p></li>`).join('')}</ul>
+    <ul class="heads" data-news-mix="home">${news.slice(0,5).map(h=>`<li data-news-kind="site" data-date="${esc(h.published || h.date)}"><span class="tag">News</span><a href="/blog/${h.slug}/"><strong>${esc(h.title)}</strong></a><p>${esc((h.summary||'').slice(0,90))}</p></li>`).join('')}</ul>
     <p><a class="btn" href="/news/">All news</a></p></div>
 </section>
 ${top10.length ? `<section class="band"><aside class="top10-box" aria-label="Cowboys Twitter Top 10"><div class="top10-head"><h2>Cowboys Twitter Live Top 10</h2></div><div class="top10-scroll"><ol class="top10-list">${top10.map(t=>`<li><span class="top10-rank">${t.rank}</span>${tweetEmbed(t.url,t.text)}<div class="top10-meta">@${esc(t.handle)} · ${t.engagement} engagement</div></li>`).join('')}</ol></div></aside></section>` : ''}
@@ -263,10 +286,10 @@ write('watch/index.html', page({ title: 'Watch', path: '/watch/', desc: 'Every H
 <ul class="wall shorts" data-wall="shorts" data-limit="12">${videos.shorts.slice(0, 12).map(wallTile).join('')}</ul></section>
 ${wallJson}` }));
 
-const listPage = (path, title, kicker, intro, list) => write(path.slice(1) + 'index.html', page({ title, path, desc: intro, body: `
+const listPage = (path, title, kicker, intro, list, extra = {}) => write(path.slice(1) + 'index.html', page({ title, path, desc: intro, extraHead: extra.extraHead || '', body: `
 <header class="page-head"><p class="kicker">${kicker}</p><h1>${title}</h1><p>${esc(intro)}</p></header>
-<section class="band"><ul class="cards">${list.map(postCard).join('')}</ul></section>` }));
-listPage('/news/', 'News', 'Cowboys News Feed', 'Cowboys news stories only, created through the Twitter workflow. Video is embedded inside each story.', news);
+<section class="band"><ul class="cards"${extra.mix ? ` data-news-mix="${extra.mix}"` : ''}>${list.map(postCard).join('')}</ul></section>` }));
+listPage('/news/', 'News', 'Cowboys News Feed', 'Cowboys news stories and NewbAIr NFL Draft News Central stories, newest first.', news, { mix: 'list', extraHead: '<script src="/js/newbair-mix.js" defer></script>' });
 listPage('/features/', 'Features', 'Long reads', 'The deep dives. Contracts, film, history and the moments in the making.', features);
 const blogBody = `<header class="page-head"><p class="kicker">Show blogs</p><h1>Blog</h1><p>Staff recaps from every How Bout Wow show, newest first. This blog is a recap of the recent episode of How Bout Wow, summarizing Gavin and Newbear viewpoints. Nothing here is credited to Newbear unless he personally wrote it.</p></header>
 <section class="band"><ul class="cards">${ep.map(postCard).join('')}</ul></section>
@@ -281,7 +304,7 @@ for (const p of posts) {
   <header><p class="kicker">${p.category === 'episode' ? 'Episode recap' : p.category === 'feature' ? 'Feature' : 'News'}</p><h1>${esc(p.title)}</h1>
   <p class="byline">${esc(p.author)} · ${esc(fmtDate(p.date))}</p></header>
   ${p.video ? player({ id: p.video, title: p.title }, { big: true }) : ''}
-  <div class="prose">${embedTweetsInHtml(p.html)}${p.tweet ? tweetEmbed(p.tweet) : ''}</div>
+  <div class="prose">${embedTweetsInHtml(p.html)}${p.tweet ? tweetEmbed(p.tweet) : ''}${renderEmbeds(p.embeds)}</div>
   <p class="share"><a href="https://x.com/intent/post?url=${encodeURIComponent(site.url + '/blog/' + p.slug + '/')}&text=${encodeURIComponent(p.title)}" target="_blank" rel="noopener">Share on X</a>
   <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(site.url + '/blog/' + p.slug + '/')}" target="_blank" rel="noopener">Share on Facebook</a></p>
 </article>
@@ -439,7 +462,7 @@ const draftCasterPage = path => page({
   path,
   desc: 'DraftCaster: The Ultimate NFL Draft Simulator from How Bout Wow. 300 prospects, team needs, GM tendencies, real trade charts, historical comps, grades and shareable results.',
   bodyClass: 'mock-draft',
-  extraHead: `<style>body.mock-draft .ribbon,body.mock-draft footer.bottom,body.mock-draft .mock-below{display:none}body.mock-draft .top{padding:2px clamp(10px,2vw,20px)}body.mock-draft .top .brand img{width:44px;height:44px}body.mock-draft .top nav a{padding:4px 8px;font-size:.92rem}body.mock-draft main{max-width:none;margin:0;padding:0}.mock-frame{display:block;width:100%;max-width:100%;height:calc(100dvh + 315px);min-height:0;border:0;background:#071324}@media(max-width:900px){html,body.mock-draft{overflow:hidden;height:100dvh}body.mock-draft .top .brand img{width:52px;height:52px}body.mock-draft main{height:calc(100dvh - 57px)}.mock-frame{height:100%}}</style><script>addEventListener('message',function(e){if(e.origin!==location.origin||!e.data)return;var f=document.querySelector('.mock-frame');if(!f)return;if(e.data.type==='draftcaster-scroll-to'){var y=+e.data.offset;if(y>=0&&y<6000){var top=f.getBoundingClientRect().top+scrollY;scrollTo({top:top+y,behavior:'smooth'});}return;}if(e.data.type!=='draftcaster-workspace-offset')return;var off=+e.data.offset;if(off>0&&off<1200&&innerWidth>900){f.dataset.dcOffset=off;f.style.height=(off+innerHeight)+'px';}});addEventListener('resize',function(){var f=document.querySelector('.mock-frame');if(f&&innerWidth>900&&f.dataset.dcOffset)f.style.height=(+f.dataset.dcOffset+innerHeight)+'px';});</script>`,
+  extraHead: `<style>body.mock-draft .ribbon,body.mock-draft footer.bottom,body.mock-draft .mock-below{display:none}body.mock-draft .top{padding:2px clamp(10px,2vw,20px)}body.mock-draft .top .brand img{width:44px;height:44px}body.mock-draft .top nav a{padding:4px 8px;font-size:.92rem}body.mock-draft main{max-width:none;margin:0;padding:0}.mock-frame{display:block;width:100%;max-width:100%;height:calc(100dvh + 315px);min-height:0;border:0;background:#071324}@media(max-width:900px){html,body.mock-draft{overflow:hidden;height:100dvh}body.mock-draft .top .brand img{width:52px;height:52px}body.mock-draft main{height:calc(100dvh - 57px)}.mock-frame{height:100%}}</style><script>addEventListener('message',function(e){if(e.origin!==location.origin||!e.data)return;var f=document.querySelector('.mock-frame');if(!f)return;if(e.data.type==='draftcaster-scroll-to'){var y=+e.data.offset;if(y>=0&&y<6000){var top=f.getBoundingClientRect().top+scrollY;scrollTo({top:top+y,behavior:'smooth'});}return;}if(e.data.type!=='draftcaster-workspace-offset')return;var off=+e.data.offset;if(off>0&&off<1200&&innerWidth>900){f.dataset.dcOffset=off;f.style.height=(off+innerHeight)+'px';}});addEventListener('resize',function(){var f=document.querySelector('.mock-frame');if(f&&innerWidth>900&&f.dataset.dcOffset)f.style.height=(+f.dataset.dcOffset+innerHeight)+'px';});(function(){function apply(){var f=document.querySelector('.mock-frame');if(!f)return;var h=location.hash||'';var base='/mock-draft/game.html';var next=base+h;if(f.getAttribute('src')!==next)f.src=next;}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();addEventListener('hashchange',apply);})();</script>`,
   fine: `© ${new Date().getFullYear()} How Bout Wow. DraftCaster is an unofficial fan tool, not affiliated with or endorsed by the Dallas Cowboys or the NFL.`,
   body: `<iframe class="mock-frame" title="DraftCaster: The Ultimate NFL Draft Simulator" src="/mock-draft/game.html" loading="eager"></iframe><div class="mock-below"><a href="/arcade/">Back to Arcade</a><p>DraftCaster projected 2027 order and compensatory picks are projections. Unofficial fan tool.</p></div>`,
 });

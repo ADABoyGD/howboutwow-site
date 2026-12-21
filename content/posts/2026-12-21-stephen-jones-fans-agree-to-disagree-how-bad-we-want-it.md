@@ -6,6 +6,7 @@ author: "HBW Staff"
 category: "news"
 summary: "Stephen Jones addressed the disconnect between the Jones family and Cowboys fans over winning, one day after Dallas was eliminated from the playoffs."
 source: "https://x.com/1053thefan/status/2135085392764301504"
+embeds: {"tweets":[{"url":"https://x.com/1053thefan/status/2135085392764301504","author":"@1053thefan","caption":"105.3 The Fan on Stephen Jones addressing the disconnect with Cowboys fans."}],"videos":[]}
 ---
 
 Stephen Jones says he understands the disconnect between his family and Cowboys fans when it comes to winning. He just does not agree with what fans think it means.
@@ -17,7 +18,5 @@ The Cowboys chief operating officer addressed it Monday on 105.3 The Fan, one da
 It was the second headline answer from Jones in the same appearance. He also said George Pickens sitting out the opening drive Sunday will factor into the Cowboys evaluation of signing Pickens long term, and pushed back on the idea that Dallas is in a rebuilding mode.
 
 Source: 105.3 The Fan on X.
-
-<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><a href="https://x.com/1053thefan/status/2135085392764301504">View the original post on X</a></blockquote>
 
 Original report: https://x.com/1053thefan/status/2135085392764301504

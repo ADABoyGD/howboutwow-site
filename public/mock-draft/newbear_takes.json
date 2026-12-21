@@ -1,0 +1,216 @@
+{
+  "source": "newbear_opinions_db.json",
+  "built": "2026-12-20",
+  "note": "Confirmed verbatim Newbear takes only. Candidates are excluded.",
+  "takes": [
+    {
+      "id": "take_qb_draft_every_year",
+      "date": "2026-12-10",
+      "show": "The Noll Road",
+      "episode_title": "Steelers lead the league in this stat since Rodgers exit",
+      "episode_url": "https://youtu.be/xH9PCLoZ-fo",
+      "timestamp": "11:50-12:16",
+      "speaker": "Newbear",
+      "verbatim_quote": "Well, until you hit that dude, there's no argument to be had. You draft the quarterback as high as you need to every year. Drew Aller was a first round talent that fell to the third round. And people are going to kill me in the comments about this. But he fell because they didn't develop him. He didn't have any damn weapons. And he broke his ankle. So he didn't get that chance at the end to go shut everybody up.",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_qb_class_2027_mestemaker_manning",
+      "date": "2026-12-10",
+      "show": "The Noll Road",
+      "episode_title": "Steelers lead the league in this stat since Rodgers exit",
+      "episode_url": "https://youtu.be/xH9PCLoZ-fo",
+      "timestamp": "13:03-13:18",
+      "speaker": "Newbear",
+      "verbatim_quote": "So you go into this this draft with Mesta Maker and company. Mesta Maker might be the only one now that you actually move up to go get these CJ cars. You know, your guys shambles the whole time. Where does Arch Manning slide? He might be the most polarizing quarterback in modern draft history. If he even comes out, he might be playing for Ole Miss next year. So this thing gets so interesting",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_qb_development_not_looks",
+      "date": "2026-12-10",
+      "show": "The Noll Road",
+      "episode_title": "Steelers lead the league in this stat since Rodgers exit",
+      "episode_url": "https://youtu.be/xH9PCLoZ-fo",
+      "timestamp": "1:58-2:40",
+      "speaker": "Newbear",
+      "verbatim_quote": "Just because he looks like ben doesn't mean that he was going to be ben. He was awesome in college He steps in and does A pretty damn good job as the back But he was never even though he was looked at as a first round grade from the colbert era guys He was never developed to be like nobody was really developed to be Everyone just expected kenny pickett to become the big ben replacement What I love about this with mason rudoff right now is we're not talking about ben roffesburger And we're not talking about erin rogers. We're judging this dude in a vacuum based on the data",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_rookie_contract_math",
+      "date": "2026-12-10",
+      "show": "The Noll Road",
+      "episode_title": "Steelers lead the league in this stat since Rodgers exit",
+      "episode_url": "https://youtu.be/xH9PCLoZ-fo",
+      "timestamp": "15:44-16:55",
+      "speaker": "Newbear",
+      "verbatim_quote": "Think about Sonny Styles. Sonny Styles is making less than $7 million this year, getting drafted where he got drafted. And then it's like 8 and 1 half, 10, 11. So then you have the club option as a first round pick for that fifth year into what is typically that age like 24, 25, 26 season, depending on when these guys came out. So Patrick Queen, do you like Patrick Queen at 15, 18, 20, 22? Do you like some of these guys at some of those positions that you're going to have to pay? Because that math changes as well. If you're in love with the Notre Dame kid that nobody can pronounce his name, or Chris Cole, or the UCLA kid, or any of these other off-ball linebackers. Because if you don't pay Patrick Queen, you've got to go find one of those dudes.",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_qb_purgatory_draft_or_trade_up",
+      "date": "2026-12-16",
+      "show": "The Noll Road",
+      "episode_title": "Why Won’t the Steelers Give Will Howard a Shot?",
+      "episode_url": "https://youtu.be/rbA0w62mw7o",
+      "timestamp": "6:25-7:14",
+      "speaker": "Newbear",
+      "verbatim_quote": "I think people have forgotten That this kid was on the track to be a first round pick Until everything went to hell in a hand basket. These guys don't have penn state. They fired the coach They fired the brand they changed the logos like everything changed in in happy valley And oh by the way, he breaks his ankle and everyone just forgets about how gnarly this kid Future was at one time the thing about Will howard and the mathematical elimination Is if you get to a point Where you're going on from mason I would skip over will and go to drew Because if if you're not going to hand the keys to drew aller next year If you're not setting this thing up then you have to go drafts Whoever either falls to you or move up and go target your guy because you You got to get out of this purgatory.",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_mock_volatility_combine_medicals",
+      "date": "2026-12-16",
+      "show": "The Noll Road",
+      "episode_title": "Why Won’t the Steelers Give Will Howard a Shot?",
+      "episode_url": "https://youtu.be/rbA0w62mw7o",
+      "timestamp": "22:36-22:55",
+      "speaker": "Newbear",
+      "verbatim_quote": "when you start mock drafting and I know a ton of stuff is going to change when people go through the underwear Olympics and you know, injuries and medicals and there's people fall in love with different people.",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_positional_runs",
+      "date": "2026-12-16",
+      "show": "The Noll Road",
+      "episode_title": "Why Won’t the Steelers Give Will Howard a Shot?",
+      "episode_url": "https://youtu.be/rbA0w62mw7o",
+      "timestamp": "23:01-23:29",
+      "speaker": "Newbear",
+      "verbatim_quote": "You see a tight end comes off the board in the second round, you're like, where did that come from? And then all of a sudden there's a run on tight ends and everything can change.",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_ol_multi_positional_maulers",
+      "date": "2026-12-16",
+      "show": "The Noll Road",
+      "episode_title": "Why Won’t the Steelers Give Will Howard a Shot?",
+      "episode_url": "https://youtu.be/rbA0w62mw7o",
+      "timestamp": "23:38-24:19",
+      "speaker": "Newbear",
+      "verbatim_quote": "There are good linemen, there are good tackles, there are good guards, there are good centers. And I know we all love Zach Frazier, but there are also multiple multi-positional guys, guys that have played all three interiors or guys who are tackles in college and maybe have short arms and in the phone booth, they kick inside on Sunday. Jennings Dunker, you drafted this dude to be a mauler. You didn't just draft him because he's a ginger mullet. And he looks like a cartoon character, Pittsburgh Steeler. Like you drafted him because he's part of the Joe Moore line, because he's an academic all American on top of being a nasty freaking guy in the trenches. You need one of those right now.",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_trade_down_for_greg_johnson",
+      "date": "2026-12-16",
+      "show": "The Noll Road",
+      "episode_title": "Why Won’t the Steelers Give Will Howard a Shot?",
+      "episode_url": "https://youtu.be/rbA0w62mw7o",
+      "timestamp": "24:47-24:57",
+      "speaker": "Newbear",
+      "verbatim_quote": "I'm moving down and hoping Greg Johnson falls from Minnesota. I'm moving down off of 22 or 24 or wherever they end up and taking whatever you want to give me to stockpile 2028 and taking a lock or any of these other dudes, like these technicians,",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_find_next_blake_miller",
+      "date": "2026-12-16",
+      "show": "The Noll Road",
+      "episode_title": "Why Won’t the Steelers Give Will Howard a Shot?",
+      "episode_url": "https://youtu.be/rbA0w62mw7o",
+      "timestamp": "25:04-25:08",
+      "speaker": "Newbear",
+      "verbatim_quote": "I'm trying to find last year's Blake Miller in this year's tackle prospects,",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_mid_round_value_ravens",
+      "date": "2026-12-16",
+      "show": "The Noll Road",
+      "episode_title": "Why Won’t the Steelers Give Will Howard a Shot?",
+      "episode_url": "https://youtu.be/rbA0w62mw7o",
+      "timestamp": "30:49-31:25",
+      "speaker": "Newbear",
+      "verbatim_quote": "they made really smart draft picks like they typically do on guys like Cuevas, who I think that's round five, right? Zion Young falls into round two and you go scoop him and you plug him in.",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_ol_draft_over_free_agency",
+      "date": "2026-12-17",
+      "show": "The Noll Road",
+      "episode_title": "How Defenses Know What the Steelers Are Running Before the Snap",
+      "episode_url": "https://youtu.be/Ur0LvgmiCEk",
+      "timestamp": "12:18-14:04",
+      "speaker": "Newbear",
+      "verbatim_quote": "This offensive line conversation is one of the biggest ones about the draft free agency. Dude, there's not, unless you're gonna go pay Quentin Nelson after you didn't trade for him, there's not just like a ton of dudes walking around on free agency row one who can come in. Like there's not a whole lot of Joe Toonies for the, like the Bears go protect Caleb Williams by going and getting guys. There's, and the ones who are old as shit, like you wanna go sign some 37, 38 year old dude and hope he's good to go for you versus doing what the Steelers want to do, which is go get a bunch of big ugly nasty dudes and develop them. And then that's where they've spent significant capital. And the problem is, Nacho's hitting a rookie wall, you can understand that, but Fatano looks like he's regressing. So you're sitting here looking at the Iowa kid, if he falls, which he's doing in a lot of the early mock drafts for me at least, or the guard out of the Johnson kid out of Minnesota, I'm just saying this thing turns into so many different conversations going forward.",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_dl_technicians_first_off_bus",
+      "date": "2026-12-17",
+      "show": "The Noll Road",
+      "episode_title": "How Defenses Know What the Steelers Are Running Before the Snap",
+      "episode_url": "https://youtu.be/Ur0LvgmiCEk",
+      "timestamp": "17:53-19:04",
+      "speaker": "Newbear",
+      "verbatim_quote": "And that's one of the things that I've been really looking at with this draft class is some of these maybe not only say unrefined but underdeveloped technician type guys, maybe they don't have a ton of sacks, first. The same thing we're talking about, Spencer Anderson and Jennings Dunker, the other way to get the offense going. A big part of last week against the Jags was you'd see YA black coming off. Yeah. OK, so if you're running right at him, he's good. Maybe he's even defeated the double team. And he's just got like the one arm out and Tuten's going to run through that. He has to be able to move. And you might in the middle of this draft, somebody like a Bear Alexander, a Moten, or any either of the Miami guys. There's a whole bunch of big nasty dudes who the kid from USC, whose name I cannot pronounce that I'm working on the actual translation. There's these first guy off the bus types is what I'm saying.",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_dont_overpay_bridge_qb",
+      "date": "2026-12-15",
+      "show": "The Noll Road",
+      "episode_title": "What the Jaguars Exposed About the Steelers",
+      "episode_url": "https://youtu.be/K1I1rVbM5-A",
+      "timestamp": "19:52-20:46",
+      "speaker": "Newbear",
+      "verbatim_quote": "with great mustache comes great power and responsibility. It doesn't come with elite NFL quarterbacking. So if you're, if you're telling me the decision is going to be somewhere between, I don't know, 20 and $40 million because Mason goes on a run and you win a playoff game and now you're going to make him at age 32, you know, your quarterback of not just the future, but of right bleep.",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_pay_your_own_extension_timing",
+      "date": "2026-12-10",
+      "show": "The Noll Road",
+      "episode_title": "Steelers lead the league in this stat since Rodgers exit",
+      "episode_url": "https://youtu.be/xH9PCLoZ-fo",
+      "timestamp": "10:34-11:08",
+      "speaker": "Newbear",
+      "verbatim_quote": "there's a bunch of dudes you got to pay. If you want to keep some of these guys around, you got to do what you just did when they curve big. And you got to figure out how to get ahead of what turned into the mess with JPJ. Like there's guys whose contracts are up. And if Patrick Queen makes the Pro Bowl and is 28 years old, are you thinking about him differently than you were just a few weeks ago, now that he's playing with his hair on fire, and everybody trusts everybody? Are you moving on from Ramsey, you're going to have to backfill that? Are you, you know, going to pay Mason McCormick coming off the injury? Are you going to turn, you know, Zack Frazier is the best center in the NFL, we said that was going to happen. It is right before you got to pay him.",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_aging_edge_contract_value",
+      "date": "2026-12-19",
+      "show": "The Noll Road",
+      "episode_title": "Steelers Have No Business Losing This Game",
+      "episode_url": "https://youtu.be/HmAp-PwQz7E",
+      "timestamp": "27:23-28:14",
+      "speaker": "Newbear",
+      "verbatim_quote": "probably should have taken ten million dollars off the top of that contract AAV and because of that what do you see he's got to jump the snap that's that's where we've reached with this thing it's we've reached the end of the argument and then you go wait a minute he he's still like one-on-one no he's not he's getting shipped the second most but when he is one-on-one they're basically just making him run the hump",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_trade_down_when_many_needs",
+      "date": "2026-12-08",
+      "show": "How Bout Wow",
+      "episode_title": "Jerry Jones' BIG DECISION: What Happens to the Cowboys Now?",
+      "episode_url": "https://youtu.be/JNWV59Pac7Y",
+      "timestamp": "26:11-26:23",
+      "speaker": "Newbear",
+      "verbatim_quote": "So what are they going to take the swings with the future picks? They're going to borrow from that world that we've talked about 20, 28, 20, 29, 20, 30. you just called for four positions and you only have two top picks to go fill them. Right? Is this a thing where you go, oh, let's talk ourselves into trading down like you should have done with Malak, like high Lawrence to pick up more picks",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_all_in_or_reboot",
+      "date": "2026-12-11",
+      "show": "How Bout Wow",
+      "episode_title": "Breaking: Cowboys Not Interested In Bill Belichick",
+      "episode_url": "https://youtu.be/XoYqPmQSXx0",
+      "timestamp": "16:34-16:47",
+      "speaker": "Newbear",
+      "verbatim_quote": "They have to go all in on 2027 and twenty twenty eight whatever that takes. Which means it's not Chris Shula, it's not Grant, it's not Clay Kubiak. Or they move and start moving more of these guys and bring in a young dude and try to reboot it in short order.",
+      "confidence": "confirmed_show_take"
+    },
+    {
+      "id": "take_draft_linebackers_volume",
+      "date": "2026-12-01",
+      "show": "How Bout Wow",
+      "episode_title": null,
+      "episode_url": null,
+      "timestamp": "12:02-12:15",
+      "speaker": "Newbear",
+      "verbatim_quote": "Dude, these linebackers. I mean, they might just draft line, but you only have four or five picks and next year's draft, just draft linebackers. I'll take them all, all yeah, man.",
+      "confidence": "confirmed_show_take"
+    }
+  ]
+}
