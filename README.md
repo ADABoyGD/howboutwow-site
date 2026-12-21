@@ -70,9 +70,9 @@ Independent fan show, not affiliated with the Dallas Cowboys or the NFL. All art
 
 ## News Feed Production Elements (Embedded Tweets and Highlight Videos)
 
-Gavin Dawson standing rule, Dec 21, 2026. The full agent instructions live in `AGENTS.md`. Muse and every other contributor must follow that section on every regular news story and every NewbAIr draft story.
+Gavin Dawson standing rule, Dec 21, 2026. The full agent instructions live in `AGENTS.md`. Muse and every other contributor must follow that section on every regular news story and every Newbair draft story.
 
-All regular stories on the howboutwow.com news feed and all NewbAIr draft stories should include real, verified embedded X/Twitter posts (`embeds.tweets`) and YouTube highlight videos (`embeds.videos`) as production elements whenever relevant public ones exist. Never fabricate tweet URLs or YouTube video IDs. Verify each URL before adding it. Zero em-dashes (`\u2014`) anywhere in copy. All draft stories mixed into the news feed are attributed to **NewbAIr**, written words only, with no audio or voice.
+All regular stories on the howboutwow.com news feed and all Newbair draft stories should include real, verified embedded X/Twitter posts (`embeds.tweets`) and YouTube highlight videos (`embeds.videos`) as production elements whenever relevant public ones exist. Never fabricate tweet URLs or YouTube video IDs. Verify each URL before adding it. Zero em-dashes (`\u2014`) anywhere in copy. All draft stories mixed into the news feed are attributed to **Newbair**, written words only, with no audio or voice.
 
 Regular news story frontmatter uses one JSON line:
 
@@ -80,7 +80,7 @@ Regular news story frontmatter uses one JSON line:
 embeds: {"tweets":[{"url":"https://x.com/HANDLE/status/POST_ID","author":"@HANDLE","caption":"Short written caption for the verified post."}],"videos":[{"youtube_id":"YOUTUBE_ID","title":"Highlight video title","channel":"Channel name"}]}
 ```
 
-NewbAIr `briefs[]` and `blogs[]` in `public/mock-draft/news_hub_feed.json` use the same `embeds` object. The shared renderer is `public/js/embeds.js`.
+Newbair `briefs[]` and `blogs[]` in `public/mock-draft/news_hub_feed.json` use the same `embeds` object. The shared renderer is `public/js/embeds.js`.
 
 ## Cowboys News Feed: breaking news protocol
 

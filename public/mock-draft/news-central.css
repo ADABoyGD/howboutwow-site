@@ -1,4 +1,4 @@
-/* NFL Draft News Central: NewbAIr hub on DraftCaster */
+/* NFL Draft News Central: Newbair hub on DraftCaster */
 .dc-toptabs{display:flex;gap:8px;flex-wrap:wrap;padding:8px 14px 0;background:#e7ebeb}
 .dc-toptabs button{background:#fffefa;color:#10283e;border:1px solid #ccd5d9;border-radius:8px;padding:8px 14px;font-weight:800;min-height:40px}
 .dc-toptabs button.sel{background:#071c31;color:#fffefa;border-color:#071c31}
@@ -9,7 +9,8 @@ body.news-open .wrap{height:auto;overflow:visible}
 body.news-open #newsCentral{display:block}
 .nc-bio{display:flex;gap:14px;align-items:flex-start;background:#fffefa;border:1px solid #dbe1e3;border-radius:12px;padding:14px;margin-bottom:12px}
 .nc-avatar-wrap{position:relative;flex:none;width:88px;height:88px}
-.nc-avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:center 18%;border:3px solid #d3b56b;background:#071c31}
+.nc-avatar-frame{display:block;width:88px;height:88px;border-radius:50%;overflow:hidden;border:3px solid #d3b56b;background:#071c31;box-sizing:border-box}
+.nc-avatar{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.7);transform-origin:center 18%;border:0;border-radius:0}
 .nc-ai{display:inline-block;background:#071c31;color:#e8c766;font-size:10px;font-weight:900;letter-spacing:.06em;padding:2px 7px;border-radius:99px;vertical-align:middle}
 .nc-avatar-wrap .nc-ai{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap}
 .nc-bio h2{margin:0 0 4px;font-family:Oswald,Impact,sans-serif;letter-spacing:.4px;color:#10283e}
