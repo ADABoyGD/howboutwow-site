@@ -226,6 +226,10 @@
 
   function openBoard(){
     openSim();
+    if (document.body.classList.contains('phone-draft') && typeof window.setPhoneTab === 'function') {
+      window.setPhoneTab('available');
+      return;
+    }
     $('bestPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
