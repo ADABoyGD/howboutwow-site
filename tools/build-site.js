@@ -289,7 +289,7 @@ ${wallJson}` }));
 const listPage = (path, title, kicker, intro, list, extra = {}) => write(path.slice(1) + 'index.html', page({ title, path, desc: intro, extraHead: extra.extraHead || '', body: `
 <header class="page-head"><p class="kicker">${kicker}</p><h1>${title}</h1><p>${esc(intro)}</p></header>
 <section class="band"><ul class="cards"${extra.mix ? ` data-news-mix="${extra.mix}"` : ''}>${list.map(postCard).join('')}</ul></section>` }));
-listPage('/news/', 'News', 'Cowboys News Feed', 'Cowboys news stories and NewbAIr NFL Draft News Central stories, newest first.', news, { mix: 'list', extraHead: '<script src="/js/newbair-mix.js" defer></script>' });
+listPage('/news/', 'News', 'Cowboys News Feed', 'Cowboys news stories and Newbair NFL Draft News Central stories, newest first.', news, { mix: 'list', extraHead: '<script src="/js/newbair-mix.js" defer></script>' });
 listPage('/features/', 'Features', 'Long reads', 'The deep dives. Contracts, film, history and the moments in the making.', features);
 const blogBody = `<header class="page-head"><p class="kicker">Show blogs</p><h1>Blog</h1><p>Staff recaps from every How Bout Wow show, newest first. This blog is a recap of the recent episode of How Bout Wow, summarizing Gavin and Newbear viewpoints. Nothing here is credited to Newbear unless he personally wrote it.</p></header>
 <section class="band"><ul class="cards">${ep.map(postCard).join('')}</ul></section>

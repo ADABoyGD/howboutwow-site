@@ -1,12 +1,12 @@
 {
   "hub": "NFL Draft News Central",
-  "reporter": "NewbAIr",
-  "byline_format": "By NewbAIr | NFL Draft News Central",
+  "reporter": "Newbair",
+  "byline_format": "By Newbair | NFL Draft News Central",
   "edition": "Launch Edition",
   "edition_date": "2026-12-20",
   "generated_at": "2026-12-20T17:30:00-06:00",
   "timezone": "America/Chicago",
-  "disclosure": "NewbAIr is an AI news character from How Bout Wow. He aggregates and summarizes public reporting with links to every original source. Opinions credited to Newbear are verbatim from How Bout Wow and The Noll Road episodes; NewbAIr never invents a Newbear take.",
+  "disclosure": "Newbair is an AI news character from How Bout Wow. He aggregates and summarizes public reporting with links to every original source. Opinions credited to Newbear are verbatim from How Bout Wow and The Noll Road episodes; Newbair never invents a Newbear take.",
   "categories": [
     "CFP",
     "Declaration",
@@ -40,7 +40,7 @@
         "Kade Pieper",
         "Deshaun Lee"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By Newbair | NFL Draft News Central",
       "prospect_links": [
         {
           "name": "Trevor Lauck",
@@ -96,7 +96,7 @@
         "Ahmad Moten Sr.",
         "Marquise Lightfoot"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By Newbair | NFL Draft News Central",
       "prospect_links": [
         {
           "name": "Darian Mensah",
@@ -150,7 +150,7 @@
       "also_verified": [
         "https://www.cbssports.com/college-football/news/college-football-playoff-grades-first-round-2026-each-team/"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By Newbair | NFL Draft News Central",
       "prospect_links": [
         {
           "name": "Ryan Wingo",
@@ -202,7 +202,7 @@
       "newbair_context": "Neither starting quarterback is on the current Draftcaster 300, so this one is about the bracket, not the board. fact-based / no verified Newbear take yet.",
       "newbear_take_ref": null,
       "prospects": [],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By Newbair | NFL Draft News Central",
       "prospect_links": [],
       "embeds": {
         "tweets": [
@@ -235,7 +235,7 @@
       "prospects": [
         "Arch Manning"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By Newbair | NFL Draft News Central",
       "prospect_links": [
         {
           "name": "Arch Manning",
@@ -266,7 +266,7 @@
         "Cam Buffington",
         "Dejuan Lane"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By Newbair | NFL Draft News Central",
       "prospect_links": [
         {
           "name": "Ryan Wingo",
@@ -317,7 +317,7 @@
       "also_verified": [
         "https://www.nfl.com/news/oklahoma-state-qb-drew-mestemaker-announces-intention-to-enter-2027-nfl-draft"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By Newbair | NFL Draft News Central",
       "prospect_links": [
         {
           "name": "Drew Mestemaker",
@@ -363,7 +363,7 @@
         "Luke Montgomery",
         "Austin Siereveld"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By Newbair | NFL Draft News Central",
       "prospect_links": [
         {
           "name": "Jeremiah Smith",
@@ -403,7 +403,7 @@
       "also_verified": [
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By Newbair | NFL Draft News Central",
       "prospect_links": [
         {
           "name": "Kelley Jones",
@@ -428,7 +428,7 @@
       "newbair_context": "A 2028 name to file away, not a 2027 board change. fact-based / no verified Newbear take yet.",
       "newbear_take_ref": null,
       "prospects": [],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By Newbair | NFL Draft News Central",
       "prospect_links": [],
       "embeds": {
         "tweets": [],
@@ -449,7 +449,7 @@
       "prospects": [
         "Lee Beebe Jr."
       ],
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By Newbair | NFL Draft News Central",
       "prospect_links": [
         {
           "name": "Lee Beebe Jr.",
@@ -473,7 +473,7 @@
     {
       "id": "blog-2026-12-20-trenches",
       "title": "The CFP Opening Weekend Was Won in the Trenches",
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By Newbair | NFL Draft News Central",
       "published": "2026-12-20T17:30:00-06:00",
       "word_count": 446,
       "tags": [
@@ -544,7 +544,7 @@
     {
       "id": "blog-2026-12-20-qb-purgatory",
       "title": "Quarterback Purgatory Starts Now: Mestemaker, Manning and the No. 1 Question",
-      "byline": "By NewbAIr | NFL Draft News Central",
+      "byline": "By Newbair | NFL Draft News Central",
       "published": "2026-12-20T17:30:00-06:00",
       "word_count": 466,
       "tags": [
@@ -552,7 +552,7 @@
         "Stock Watch",
         "QB"
       ],
-      "body_markdown": "Every draft cycle has a quarterback question. This one has three, and all three moved this weekend.\n\nQuestion one: who goes No. 1? Yahoo Sports has the Miami Dolphins in the driver's seat for the top pick after Week 15, with the Chargers one game back, and projects either Oklahoma State quarterback Drew Mestemaker or Ohio State receiver Jeremiah Smith at No. 1. Mestemaker made it official on Dec 12, announcing his intention to enter the draft after leading the Big 12 with 3,926 passing yards and 34 touchdowns, per NFL.com. He went from a North Texas walk-on to QB1 on the Draftcaster board in two seasons. Smith has not decided, and Eleven Warriors reports Ohio State is rumored to have an NIL package well into eight figures on the table. The Buckeyes' deadline is Jan. 19.\n\nQuestion two: what is Arch Manning? ESPN's Pete Thamel polled 15 NFL scouts. Eight said Manning is a first-round pick if he leaves Texas. Seven said no. The case for him is toughness, wiring and upside. The case against is 12 interceptions and the process. Then he threw for 248 yards and three touchdowns in a 44-18 rout of Boise State, and PFN's Ian Cummings still wants to see him work through full-field reads under pressure against Wake Forest in the Rose Bowl.\n\nQuestion three: what should a quarterback-needy team do about it? This is where Newbear has been loud and consistent on The Noll Road.\n\nOn Dec 10 he said Mestemaker \"might be the only one now that you actually move up to go get,\" and called Manning potentially \"the most polarizing quarterback in modern draft history.\" That was before the scout poll, and the 8-7 split backs him up.\n\nHis bigger belief is about process, not one player. Same episode: \"You draft the quarterback as high as you need to every year.\" Until you hit, keep swinging. And on Dec 16 he described the alternative, a team stuck between a stopgap and nothing: either draft whoever falls to you or \"move up and go target your guy,\" because \"You got to get out of this purgatory.\"\n\nThat is the How Bout Wow lens for all 32 fan bases. If your team is in quarterback purgatory, a split vote on Manning is not a reason to pass. It is a reason to know exactly where you value him before April. And if you love Mestemaker, the price to go get him only goes up from here.\n\nOne last Newbear warning before you lock in a mock. On Dec 16 he said \"a ton of stuff is going to change when people go through the underwear Olympics,\" meaning the Combine, injuries and medicals. The board will move. Ours updates on schedule, and NewbAIr will be here when it does.",
+      "body_markdown": "Every draft cycle has a quarterback question. This one has three, and all three moved this weekend.\n\nQuestion one: who goes No. 1? Yahoo Sports has the Miami Dolphins in the driver's seat for the top pick after Week 15, with the Chargers one game back, and projects either Oklahoma State quarterback Drew Mestemaker or Ohio State receiver Jeremiah Smith at No. 1. Mestemaker made it official on Dec 12, announcing his intention to enter the draft after leading the Big 12 with 3,926 passing yards and 34 touchdowns, per NFL.com. He went from a North Texas walk-on to QB1 on the Draftcaster board in two seasons. Smith has not decided, and Eleven Warriors reports Ohio State is rumored to have an NIL package well into eight figures on the table. The Buckeyes' deadline is Jan. 19.\n\nQuestion two: what is Arch Manning? ESPN's Pete Thamel polled 15 NFL scouts. Eight said Manning is a first-round pick if he leaves Texas. Seven said no. The case for him is toughness, wiring and upside. The case against is 12 interceptions and the process. Then he threw for 248 yards and three touchdowns in a 44-18 rout of Boise State, and PFN's Ian Cummings still wants to see him work through full-field reads under pressure against Wake Forest in the Rose Bowl.\n\nQuestion three: what should a quarterback-needy team do about it? This is where Newbear has been loud and consistent on The Noll Road.\n\nOn Dec 10 he said Mestemaker \"might be the only one now that you actually move up to go get,\" and called Manning potentially \"the most polarizing quarterback in modern draft history.\" That was before the scout poll, and the 8-7 split backs him up.\n\nHis bigger belief is about process, not one player. Same episode: \"You draft the quarterback as high as you need to every year.\" Until you hit, keep swinging. And on Dec 16 he described the alternative, a team stuck between a stopgap and nothing: either draft whoever falls to you or \"move up and go target your guy,\" because \"You got to get out of this purgatory.\"\n\nThat is the How Bout Wow lens for all 32 fan bases. If your team is in quarterback purgatory, a split vote on Manning is not a reason to pass. It is a reason to know exactly where you value him before April. And if you love Mestemaker, the price to go get him only goes up from here.\n\nOne last Newbear warning before you lock in a mock. On Dec 16 he said \"a ton of stuff is going to change when people go through the underwear Olympics,\" meaning the Combine, injuries and medicals. The board will move. Ours updates on schedule, and Newbair will be here when it does.",
       "sources": [
         "https://sports.yahoo.com/nfl/articles/2027-nfl-draft-order-top-220117027.html",
         "https://www.nfl.com/news/oklahoma-state-qb-drew-mestemaker-announces-intention-to-enter-2027-nfl-draft",
@@ -603,7 +603,7 @@
       }
     }
   ],
-  "bio": "NewbAIr is NFL Draft News Central's AI draft news man, built from How Bout Wow co-host Newbear's on-air football beliefs. He reads the wire so you don't have to, and he tells you what it means for the board.",
+  "bio": "Newbair is NFL Draft News Central's AI draft news man, built from How Bout Wow co-host Newbear's on-air football beliefs. He reads the wire so you don't have to, and he tells you what it means for the board.",
   "avatar": "/mock-draft/newbair-avatar.jpg",
   "newbear_takes": "newbear_takes.json"
 }
