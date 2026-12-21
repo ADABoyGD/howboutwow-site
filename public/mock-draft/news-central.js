@@ -195,6 +195,7 @@
   function setTab(name){
     document.querySelectorAll('.dc-toptabs button').forEach(b => b.classList.toggle('sel', b.dataset.dcTab === name));
     document.body.classList.toggle('news-open', name === 'news');
+    document.body.classList.toggle('board-open', name === 'board');
     if (name === 'news') {
       loadNews().then(() => {
         const h = currentHash();
@@ -211,6 +212,7 @@
     openBlog = null;
     setHash(id ? 'news/' + id : 'news');
     setTab('news');
+    window.scrollTo(0, 0);
     loadNews().then(() => {
       if (id && (feed.blogs || []).some(b => b.id === id)) openBlog = id;
       render();
@@ -222,14 +224,19 @@
     openBlog = null;
     setHash('');
     setTab('sim');
+    if (window.matchMedia('(max-width:768px)').matches) window.scrollTo(0, 0);
   }
 
   function openBoard(){
-    openSim();
-    if (document.body.classList.contains('phone-draft') && typeof window.setPhoneTab === 'function') {
-      window.setPhoneTab('available');
+    const phoneDraft = window.matchMedia('(max-width:768px)').matches && document.body.classList.contains('phone-draft');
+    if (phoneDraft) {
+      openBlog = null;
+      setHash('');
+      setTab('board');
+      window.scrollTo(0, 0);
       return;
     }
+    openSim();
     $('bestPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
