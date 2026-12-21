@@ -1,8 +1,17 @@
 {
-  "updated": "2026-12-21T05:00:17-06:00",
+  "updated": "2026-12-21T06:02:09-06:00",
   "tweets": [
     {
       "rank": 1,
+      "handle": "AdamSchefter",
+      "name": "Adam Schefter",
+      "text": "Teams eliminated from playoff contention this week: Eagles, Cowboys, Buccaneers, Colts, Ravens. Teams that already had been eliminated: Cardinals, Saints, Falcons, Dolphins, Titans and Chargers. Teams that would be eliminated tonight if the Patriots beat the Chiefs: Jets,",
+      "url": "https://x.com/AdamSchefter/status/2134972991976956136",
+      "engagement": 249,
+      "created_at": "2026-12-21T11:23:21.000Z"
+    },
+    {
+      "rank": 2,
       "handle": "jonmachota",
       "name": "Jon Machota",
       "text": "Cowboys coach Brian Schottenheimer when asked about his job security: “I don’t worry about that. Jerry is going to make that decision. Certainly disappointed.” https://t.co/GJPA30Sxob",
@@ -11,7 +20,7 @@
       "created_at": "2026-12-21T00:55:08.000Z"
     },
     {
-      "rank": 2,
+      "rank": 3,
       "handle": "JoeJHoyt",
       "name": "Joseph Hoyt",
       "text": "Cowboys QB Dak Prescott reflecting on the last two seasons: \"It's hard for me to put the two years together, especially when coaches switch, coordinators switch, a lot of the personnel switches. I don't group the two years together. This year is independent from last year, and as",
@@ -20,40 +29,31 @@
       "created_at": "2026-12-21T01:45:11.000Z"
     },
     {
-      "rank": 3,
+      "rank": 4,
       "handle": "jonmachota",
       "name": "Jon Machota",
       "text": "George Pickens is back on the field for the Cowboys’ second series. He did not play the first series after not meeting standards during the week, according to Cowboys sideline reporter @KristiCowboy",
       "url": "https://x.com/jonmachota/status/2134768951511114089",
-      "engagement": 429,
+      "engagement": 430,
       "created_at": "2026-12-20T21:52:34.000Z"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "handle": "BobbyBeltTX",
       "name": "Bobby Belt",
       "text": "Shemar James hasn't helped you much today.",
       "url": "https://x.com/BobbyBeltTX/status/2134799225955430904",
-      "engagement": 237,
+      "engagement": 239,
       "created_at": "2026-12-20T23:52:52.000Z"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "handle": "NickHarrisFWST",
       "name": "Nick Harris",
       "text": "Needing a stop, the Cowboys give up an eight-play, 57-yard touchdown drive to the Rams, and it might just be the dagger on the whole season.\n\nLos Angeles leads 30-20 with 5:13 remaining.",
       "url": "https://x.com/NickHarrisFWST/status/2134800314851352593",
       "engagement": 196,
       "created_at": "2026-12-20T23:57:12.000Z"
-    },
-    {
-      "rank": 6,
-      "handle": "calvinwatkins",
-      "name": "Calvin Watkins",
-      "text": "Brian Schottenheimer said it was his decision to bench George Pickens. He didn’t got into specifics as to why.",
-      "url": "https://x.com/calvinwatkins/status/2134813940358295697",
-      "engagement": 134,
-      "created_at": "2026-12-21T00:51:20.000Z"
     },
     {
       "rank": 7,
@@ -66,30 +66,30 @@
     },
     {
       "rank": 8,
+      "handle": "calvinwatkins",
+      "name": "Calvin Watkins",
+      "text": "Brian Schottenheimer said it was his decision to bench George Pickens. He didn’t got into specifics as to why.",
+      "url": "https://x.com/calvinwatkins/status/2134813940358295697",
+      "engagement": 134,
+      "created_at": "2026-12-21T00:51:20.000Z"
+    },
+    {
+      "rank": 9,
       "handle": "BobbyBeltTX",
       "name": "Bobby Belt",
       "text": "That's a FANTASTIC goal-to-go series for Caleb Downs, and a big play by Quinnen on 4th down.",
       "url": "https://x.com/BobbyBeltTX/status/2134768451239428161",
-      "engagement": 134,
+      "engagement": 135,
       "created_at": "2026-12-20T21:50:35.000Z"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "handle": "NickHarrisFWST",
       "name": "Nick Harris",
       "text": "Make that THREE rushing touchdowns for Dak Prescott in this one. He scampers on third-and-goal and finds the end zone on the ground once again from four yards out.\n\nCowboys staying in this one, but they need their defense to make a stop.\n\nRams 23, Cowboys 20\n10:54 left",
       "url": "https://x.com/NickHarrisFWST/status/2134797718853976239",
       "engagement": 92,
       "created_at": "2026-12-20T23:46:53.000Z"
-    },
-    {
-      "rank": 10,
-      "handle": "tommy_yarrish",
-      "name": "Tommy Yarrish",
-      "text": "Remarkable from George Pickens:  https://t.co/59nZfRQSUE",
-      "url": "https://x.com/tommy_yarrish/status/2134797223515042090",
-      "engagement": 65,
-      "created_at": "2026-12-20T23:44:55.000Z"
     }
   ]
 }
