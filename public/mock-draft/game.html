@@ -452,6 +452,9 @@ html,body{overflow-x:hidden;max-width:100%}
 /* Phone draft mode Dec 21 2026: mobile breakpoints only */
 .phonehead,.phonemenu,.phonestatus,.phonetabs,.phoneaction,.phonesheet,.phoneback,.phonesettings{display:none}
 @media(max-width:768px){
+ .dc-toptabs{position:sticky;top:0;z-index:40;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:#e7ebeb}
+ .dc-toptabs::-webkit-scrollbar{display:none}
+ .dc-toptabs button{flex:none;white-space:nowrap}
  .bestpanel table{display:none}
  .bestcards{display:block}
  .bestcard{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto auto;gap:6px;align-items:center;min-height:56px;height:56px;padding:0 8px;border-bottom:1px solid #dbe1e3;background:#fffefa;color:#10283e;cursor:pointer}
@@ -486,22 +489,23 @@ html,body{overflow-x:hidden;max-width:100%}
  body.phone-draft .mobiletabs,
  body.phone-draft .wrap>p.small,
  body.phone-draft #start{display:none!important}
- body.phone-draft .phonehead{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:8px;flex:none;height:44px;padding:0 8px 0 10px;background:#071324;border-bottom:2px solid #d3b56b;color:#fff;overflow:hidden}
- body.phone-draft .phonehead img{height:28px;width:auto;max-width:118px;object-fit:contain;object-position:left center;background:#071324}
+ body.phone-draft .phonehead{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:8px;flex:none;height:40px;padding:0 8px 0 10px;background:#071324;border-bottom:2px solid #d3b56b;color:#fff;overflow:hidden}
+ body.phone-draft .phonehead img{height:26px;width:auto;max-width:118px;object-fit:contain;object-position:left center;background:#071324}
  body.phone-draft .phonehead .phoneteam{font-weight:900;font-size:13px;letter-spacing:.04em;color:#e8c766}
  body.phone-draft .phonehead .phonegrow{flex:1}
- body.phone-draft .phonehead button{min-height:32px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:900}
+ body.phone-draft .phonehead button{min-height:30px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:900}
  body.phone-draft #phonePause{background:#b91c1c;color:#fff;border:1px solid #ffd766}
  body.phone-draft #phonePause.paused{background:#15803d;border-color:#bbf7d0}
  body.phone-draft #phoneMenuBtn{background:#102b46;color:#fff;border:1px solid #2b4d6d;min-width:36px;font-size:18px;line-height:1}
- body.phone-draft .dc-toptabs{flex:none;padding:4px 8px;gap:6px;background:#071c31}
- body.phone-draft .dc-toptabs button{min-height:30px;padding:4px 10px;font-size:12px;border-radius:7px}
- body.phone-draft .phonestatus{display:block;flex:none;background:#071c31;color:#eef4ff;border-bottom:1px solid #183b56;padding:6px 10px 5px;cursor:pointer}
- body.phone-draft .phonestatus-line{font-size:12px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.phone-draft .dc-toptabs{display:none}
+ body.phone-draft.news-open .dc-toptabs,
+ body.phone-draft.board-open .dc-toptabs{display:flex;position:sticky;top:0;z-index:40;flex:none;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:4px 8px;background:#071c31}
+ body.phone-draft.news-open .dc-toptabs button,
+ body.phone-draft.board-open .dc-toptabs button{flex:none;white-space:nowrap;min-height:30px;padding:4px 10px;font-size:12px;border-radius:7px}
+ body.phone-draft .phonestatus{display:flex;align-items:center;flex:none;height:30px;min-height:30px;max-height:30px;background:#071c31;color:#eef4ff;border-bottom:1px solid #183b56;padding:0 10px;cursor:pointer;overflow:hidden}
+ body.phone-draft .phonestatus-line{font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  body.phone-draft .phonestatus-line .gold{color:#e8c766}
- body.phone-draft .phoneticker{display:flex;gap:8px;overflow-x:auto;margin-top:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
- body.phone-draft .phoneticker::-webkit-scrollbar{display:none}
- body.phone-draft .phoneticker span{flex:none;font-size:11px;color:#dbe7f5;background:#102b46;border-radius:99px;padding:2px 8px;white-space:nowrap}
+ body.phone-draft .phoneticker{display:none}
  body.phone-draft .wrap{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:0;max-width:none;width:100%}
  body.phone-draft .workspace{flex:1;min-height:0;margin:0;gap:0;display:flex;flex-direction:column}
  body.phone-draft .workspace>*{display:none!important;width:100%;max-width:100%;min-height:0}
@@ -516,9 +520,23 @@ html,body{overflow-x:hidden;max-width:100%}
  body.phone-draft .bestpanel h2,
  body.phone-draft .weeklypulse{display:none}
  body.phone-draft .bestpanel .controls,
- body.phone-draft .poschips{flex:none;position:sticky;top:0;z-index:3}
- body.phone-draft .bestscroll{flex:1;min-height:0;max-height:none!important;height:auto;overflow:auto;-webkit-overflow-scrolling:touch}
- body.phone-draft .draftboard{overflow-y:auto;-webkit-overflow-scrolling:touch}
+ body.phone-draft .poschips{flex:none;position:static;top:auto;z-index:auto}
+ body.phone-draft .bestpanel .controls{padding:6px 8px 2px}
+ body.phone-draft .bestpanel .controls input{height:34px;padding:4px 10px;font-size:13px}
+ body.phone-draft .poschips{padding:4px 8px 6px}
+ body.phone-draft .poschips button{min-height:28px;padding:3px 9px;font-size:12px}
+ body.phone-draft[data-phone-tab="available"] .bestpanel{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+ body.phone-draft .bestscroll{flex:none;min-height:0;max-height:none!important;height:auto;overflow:visible}
+ body.phone-draft .rightrail #haul,
+ body.phone-draft .rightrail .tradepanel #offers{flex:1;min-height:0;max-height:none!important;height:auto;overflow:auto;-webkit-overflow-scrolling:touch}
+ body.phone-draft[data-phone-tab="picks"] .haulpanel,
+ body.phone-draft[data-phone-tab="trades"] .tradepanel{overflow:hidden}
+ body.phone-draft[data-phone-tab="picks"] .haulmeta{flex:1;min-height:0;overflow:hidden;align-items:stretch;grid-template-rows:auto minmax(0,1fr)}
+ body.phone-draft[data-phone-tab="picks"] #haul{min-height:0;height:100%;align-self:stretch;overflow:auto}
+ body.phone-draft .rightrail .haulpanel,
+ body.phone-draft .rightrail .tradepanel{background:#fffefa}
+ body.phone-draft .rightrail #haul{max-height:none!important}
+ body.phone-draft[data-phone-tab="board"] .draftboard{overflow-y:auto;-webkit-overflow-scrolling:touch}
  body.phone-draft .draftboard h2{display:none}
  body.phone-draft .boardscroll,
  body.phone-draft #draftBoard{flex:none;overflow:visible;max-height:none!important;height:auto}
@@ -531,22 +549,13 @@ html,body{overflow-x:hidden;max-width:100%}
  body.phone-draft .brow .pl{font-size:14px;line-height:1.2}
  body.phone-draft .brow .meta{font-size:11px;margin-top:1px}
  body.phone-draft #draftBoard[data-round="live"]:has(>.brow[data-pick])::after{height:42dvh}
- body.phone-draft[data-phone-tab="picks"] .haulpanel,
- body.phone-draft[data-phone-tab="trades"] .tradepanel{overflow-y:auto;-webkit-overflow-scrolling:touch}
- body.phone-draft .rightrail h2{padding:8px 10px;font-size:14px}
- body.phone-draft .rightrail .gradecard{padding:6px 10px 0}
- body.phone-draft .gradecard .big{height:36px;width:36px;font-size:18px}
- body.phone-draft .rightrail .haulpanel,
- body.phone-draft .rightrail .tradepanel{background:#fffefa}
- body.phone-draft .rightrail #haul,
- body.phone-draft .rightrail .tradepanel #offers{flex:none;overflow:visible;max-height:none!important;height:auto}
- body.phone-draft .phoneaction{display:none;flex:none;width:100%;min-height:40px;border:0;border-radius:0;background:#d3b56b;color:#10283e;font-weight:900;font-size:13px;padding:8px 12px;text-align:left}
+ body.phone-draft .phoneaction{display:none;flex:none;width:100%;height:34px;min-height:34px;max-height:34px;border:0;border-radius:0;background:#d3b56b;color:#10283e;font-weight:900;font-size:12px;line-height:22px;padding:6px 10px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  body.phone-draft.phone-action .phoneaction{display:block}
- body.phone-draft .phonetabs{display:flex;flex:none;height:54px;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:#071324;border-top:2px solid #d3b56b;gap:2px}
- body.phone-draft .phonetabs button{flex:1;position:relative;background:transparent;color:#dbe7f5;border-radius:8px;font-size:12px;font-weight:800;padding:6px 2px;min-height:44px}
+ body.phone-draft .phonetabs{display:flex;flex:none;height:48px;padding:4px 4px;background:#071324;border-top:2px solid #d3b56b;gap:2px}
+ body.phone-draft .phonetabs button{flex:1;position:relative;background:transparent;color:#dbe7f5;border-radius:8px;font-size:12px;font-weight:800;padding:4px 2px;min-height:40px}
  body.phone-draft .phonetabs button.sel{background:#102b46;color:#fff}
  body.phone-draft .phonetabs .badgecount{position:absolute;top:3px;right:10px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#b91c1c;color:#fff;font-size:10px;line-height:16px;font-weight:900}
- body.phone-draft .phonemenu{display:none;position:fixed;top:44px;right:8px;z-index:70;width:min(280px,calc(100vw - 16px));background:#fffefa;color:#10283e;border:1px solid #ccd5d9;border-radius:12px;padding:8px;box-shadow:0 12px 32px #0006}
+ body.phone-draft .phonemenu{display:none;position:fixed;top:40px;right:8px;z-index:70;width:min(280px,calc(100vw - 16px));max-height:calc(100dvh - 52px);overflow:auto;background:#fffefa;color:#10283e;border:1px solid #ccd5d9;border-radius:12px;padding:8px;box-shadow:0 12px 32px #0006}
  body.phone-draft.phone-menu .phonemenu{display:block}
  body.phone-draft .phonemenu button{display:block;width:100%;text-align:left;background:#f7f5ef;color:#10283e;border:1px solid #dbe1e3;margin:0 0 6px;min-height:40px}
  body.phone-draft .phonemenu .seg{display:flex;margin:0 0 6px;border:1px solid #dbe1e3;border-radius:8px;overflow:hidden}
@@ -555,7 +564,7 @@ html,body{overflow-x:hidden;max-width:100%}
  body.phone-draft .phoneback{display:none;position:fixed;inset:0;background:#0006;z-index:60}
  body.phone-draft.phone-sheet .phoneback,
  body.phone-draft.phone-menu .phoneback{display:block}
- body.phone-draft .phonesheet{display:none;position:fixed;left:0;right:0;bottom:54px;z-index:65;max-height:58dvh;background:#fffefa;color:#10283e;border-radius:16px 16px 0 0;border:1px solid #d3b56b;border-bottom:0;box-shadow:0 -10px 30px #0005;overflow:hidden;flex-direction:column}
+ body.phone-draft .phonesheet{display:none;position:fixed;left:0;right:0;bottom:48px;z-index:65;max-height:58dvh;background:#fffefa;color:#10283e;border-radius:16px 16px 0 0;border:1px solid #d3b56b;border-bottom:0;box-shadow:0 -10px 30px #0005;overflow:hidden;flex-direction:column}
  body.phone-draft.phone-recent .phonesheet.recent,
  body.phone-draft.phone-offers .phonesheet.offers{display:flex}
  body.phone-draft .phonesheet h2{margin:0;padding:12px 14px 8px;font-size:16px;background:#071c31;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -573,15 +582,30 @@ html,body{overflow-x:hidden;max-width:100%}
  body.phone-draft.phone-done[data-phone-tab="available"] .workspace{display:none!important}
  body.phone-draft.phone-done[data-phone-tab="available"] .draftcomplete:not(.roomhidden){display:block;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:8px}
  body.phone-draft.phone-done:not([data-phone-tab="available"]) .draftcomplete{display:none!important}
- body.phone-draft.news-open{height:auto;max-height:none;overflow:auto;display:block}
+ body.phone-draft.news-open,
+ body.phone-draft.board-open{height:auto;max-height:none;overflow:auto;display:block}
  body.phone-draft.news-open .phonehead,
  body.phone-draft.news-open .phonestatus,
  body.phone-draft.news-open .phonetabs,
  body.phone-draft.news-open .phoneaction,
  body.phone-draft.news-open .phonesheet,
  body.phone-draft.news-open .phonemenu,
- body.phone-draft.news-open .phoneback{display:none!important}
- body.phone-draft.news-open .wrap{overflow:visible;display:block;height:auto}
+ body.phone-draft.news-open .phoneback,
+ body.phone-draft.board-open .phonehead,
+ body.phone-draft.board-open .phonestatus,
+ body.phone-draft.board-open .phonetabs,
+ body.phone-draft.board-open .phoneaction,
+ body.phone-draft.board-open .phonesheet,
+ body.phone-draft.board-open .phonemenu,
+ body.phone-draft.board-open .phoneback{display:none!important}
+ body.phone-draft.news-open .wrap,
+ body.phone-draft.board-open .wrap{overflow:visible;display:block;height:auto}
+ body.phone-draft.board-open .workspace{display:flex;height:auto;min-height:0;overflow:visible}
+ body.phone-draft.board-open[data-phone-tab] .workspace>.draftboard,
+ body.phone-draft.board-open[data-phone-tab] .workspace>.rightrail{display:none!important}
+ body.phone-draft.board-open[data-phone-tab] .workspace>.bestpanel{display:flex!important;flex:none;height:auto;max-height:none;overflow:visible}
+ body.phone-draft.board-open .bestpanel h2{display:block}
+ body.phone-draft.board-open .bestscroll{overflow:visible;max-height:none!important;height:auto}
 }
 </style>
 </head><body>
@@ -593,6 +617,8 @@ html,body{overflow-x:hidden;max-width:100%}
 <button type="button" id="phoneMenuBtn" aria-label="Draft menu" aria-expanded="false">...</button>
 </header>
 <div class="phonemenu" id="phoneMenu" role="menu" aria-label="Draft controls">
+<button type="button" id="phoneBigBoardBtn">Big Board</button>
+<button type="button" id="phoneNewsBtn">News Central</button>
 <button type="button" id="phoneSettingsBtn">Draft settings</button>
 <div class="seg" id="phoneSpeedSeg"><button type="button" data-speed="3100">Slow</button><button type="button" data-speed="1650" class="sel">Medium</button><button type="button" data-speed="0">Fast</button></div>
 <button type="button" id="phoneSoundBtn">Sound: On</button>
@@ -619,7 +645,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="sheetbody" id="recentSheetBody"></div>
 </section>
 <section class="phonesheet offers" id="offerSheet" aria-label="On the clock and trade offers" hidden>
-<h2 id="offerSheetTitle">Trade offers <button type="button" class="sheetclose" data-close-sheet>Close</button></h2>
+<h2 id="offerSheetTitle"><span id="offerSheetTitleText">Trade offers</span> <button type="button" class="sheetclose" data-close-sheet>Close</button></h2>
 <div class="sheetbody" id="offerSheetBody"></div>
 </section>
 <div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
@@ -1842,10 +1868,11 @@ function paintAction(){
   bar.textContent=bits.join(' | ');
 }
 function paintOfferSheet(){
-  let body=$('offerSheetBody'),title=$('offerSheetTitle');
+  let body=$('offerSheetBody');
   if(!body)return;
   let n=offerCount(),pick=typeof cur==='function'?cur():null;
-  if(title)title.textContent=onClock()&&pick?("You're on the clock at #"+pick.o):'Trade offers';
+  let titleText=$('offerSheetTitleText');
+  if(titleText)titleText.textContent=onClock()&&pick?("You're on the clock at #"+pick.o):'Trade offers';
   if(!n){
     body.innerHTML='<p class="small">'+(onClock()?'No trade-down offers on this pick. Draft a player from Available, or wait for a call.':'Trade-down offers appear here when you are on the clock.')+'</p>';
     return;
@@ -1893,6 +1920,8 @@ function bind(){
   let status=$('phoneStatus');if(status){status.onclick=()=>openSheet('recent');status.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSheet('recent')}}}
   let action=$('phoneAction');if(action)action.onclick=()=>openSheet('offers');
   let settings=$('phoneSettingsBtn');if(settings)settings.onclick=()=>{closeSheets();document.body.classList.add('phone-settings');let back=$('phoneBack');if(back)back.hidden=false};
+  let bigBoard=$('phoneBigBoardBtn');if(bigBoard)bigBoard.onclick=()=>{closeSheets();document.querySelector('.dc-toptabs button[data-dc-tab="board"]')?.click()};
+  let newsBtn=$('phoneNewsBtn');if(newsBtn)newsBtn.onclick=()=>{closeSheets();document.querySelector('.dc-toptabs button[data-dc-tab="news"]')?.click()};
   document.querySelectorAll('#phoneSpeedSeg button').forEach(b=>b.onclick=()=>{if(typeof setDraftSpeed==='function')setDraftSpeed(b.dataset.speed);syncMenuBits()});
   let sound=$('phoneSoundBtn');if(sound)sound.onclick=()=>{if(typeof toggleSound==='function')toggleSound();syncMenuBits()};
   let jump=$('phoneJumpBtn');if(jump)jump.onclick=()=>{closeSheets();if(typeof run==='function')run(true)};
