@@ -517,16 +517,29 @@ html,body{overflow-x:hidden;max-width:100%}
  body.phone-draft .weeklypulse{display:none}
  body.phone-draft .bestpanel .controls,
  body.phone-draft .poschips{flex:none;position:sticky;top:0;z-index:3}
- body.phone-draft .bestscroll,
+ body.phone-draft .bestscroll{flex:1;min-height:0;max-height:none!important;height:auto;overflow:auto;-webkit-overflow-scrolling:touch}
+ body.phone-draft .draftboard{overflow-y:auto;-webkit-overflow-scrolling:touch}
+ body.phone-draft .draftboard h2{display:none}
  body.phone-draft .boardscroll,
- body.phone-draft #draftBoard,
- body.phone-draft .rightrail #haul,
- body.phone-draft .rightrail .tradepanel #offers{flex:1;min-height:0;max-height:none!important;height:auto;overflow:auto;-webkit-overflow-scrolling:touch}
- body.phone-draft .draftboard h2{padding:8px 12px 0;font-size:15px}
- body.phone-draft .boardtabs{height:36px;margin-top:4px}
+ body.phone-draft #draftBoard{flex:none;overflow:visible;max-height:none!important;height:auto}
+ body.phone-draft .boardtabs{height:32px;margin-top:0}
+ body.phone-draft .boardtabs button{min-height:0;padding:4px 2px;font-size:12px}
+ body.phone-draft .roundtabs{padding:4px 8px}
+ body.phone-draft .roundtabs button{min-height:28px;padding:3px 9px;font-size:12px}
+ body.phone-draft #boardHint{padding:4px 10px;font-size:11px;line-height:1.25;margin:0}
+ body.phone-draft .brow{min-height:44px;padding:6px 8px;gap:6px}
+ body.phone-draft .brow .pl{font-size:14px;line-height:1.2}
+ body.phone-draft .brow .meta{font-size:11px;margin-top:1px}
+ body.phone-draft #draftBoard[data-round="live"]:has(>.brow[data-pick])::after{height:42dvh}
+ body.phone-draft[data-phone-tab="picks"] .haulpanel,
+ body.phone-draft[data-phone-tab="trades"] .tradepanel{overflow-y:auto;-webkit-overflow-scrolling:touch}
+ body.phone-draft .rightrail h2{padding:8px 10px;font-size:14px}
+ body.phone-draft .rightrail .gradecard{padding:6px 10px 0}
+ body.phone-draft .gradecard .big{height:36px;width:36px;font-size:18px}
  body.phone-draft .rightrail .haulpanel,
  body.phone-draft .rightrail .tradepanel{background:#fffefa}
- body.phone-draft .rightrail #haul{max-height:none!important}
+ body.phone-draft .rightrail #haul,
+ body.phone-draft .rightrail .tradepanel #offers{flex:none;overflow:visible;max-height:none!important;height:auto}
  body.phone-draft .phoneaction{display:none;flex:none;width:100%;min-height:40px;border:0;border-radius:0;background:#d3b56b;color:#10283e;font-weight:900;font-size:13px;padding:8px 12px;text-align:left}
  body.phone-draft.phone-action .phoneaction{display:block}
  body.phone-draft .phonetabs{display:flex;flex:none;height:54px;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:#071324;border-top:2px solid #d3b56b;gap:2px}
@@ -557,6 +570,9 @@ html,body{overflow-x:hidden;max-width:100%}
  body.phone-draft .settingsheet{display:none!important}
  body.phone-draft.phone-settings .settingsheet{display:block!important;position:fixed;left:8px;right:8px;top:52px;z-index:72;max-height:calc(100dvh - 120px);overflow:auto;box-shadow:0 12px 32px #0006}
  body.phone-draft .draftcomplete{margin:8px;flex:none}
+ body.phone-draft.phone-done[data-phone-tab="available"] .workspace{display:none!important}
+ body.phone-draft.phone-done[data-phone-tab="available"] .draftcomplete:not(.roomhidden){display:block;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:8px}
+ body.phone-draft.phone-done:not([data-phone-tab="available"]) .draftcomplete{display:none!important}
  body.phone-draft.news-open{height:auto;max-height:none;overflow:auto;display:block}
  body.phone-draft.news-open .phonehead,
  body.phone-draft.news-open .phonestatus,
@@ -627,7 +643,7 @@ html,body{overflow-x:hidden;max-width:100%}
 </section>
 <section class="settingsheet" id="settingsSheet" aria-label="Draft settings, open on load"><div class="controls">
 <label>Your team<select id="team" aria-label="Your team"><option value="ARI">Arizona Cardinals</option><option value="ATL">Atlanta Falcons</option><option value="BAL">Baltimore Ravens</option><option value="BUF">Buffalo Bills</option><option value="CAR">Carolina Panthers</option><option value="CHI">Chicago Bears</option><option value="CIN">Cincinnati Bengals</option><option value="CLE">Cleveland Browns</option><option value="DAL" selected>Dallas Cowboys</option><option value="DEN">Denver Broncos</option><option value="DET">Detroit Lions</option><option value="GB">Green Bay Packers</option><option value="HOU">Houston Texans</option><option value="IND">Indianapolis Colts</option><option value="JAX">Jacksonville Jaguars</option><option value="KC">Kansas City Chiefs</option><option value="LV">Las Vegas Raiders</option><option value="LAC">Los Angeles Chargers</option><option value="LAR">Los Angeles Rams</option><option value="MIA">Miami Dolphins</option><option value="MIN">Minnesota Vikings</option><option value="NE">New England Patriots</option><option value="NO">New Orleans Saints</option><option value="NYG">New York Giants</option><option value="NYJ">New York Jets</option><option value="PHI">Philadelphia Eagles</option><option value="PIT">Pittsburgh Steelers</option><option value="SF">San Francisco 49ers</option><option value="SEA">Seattle Seahawks</option><option value="TB">Tampa Bay Buccaneers</option><option value="TEN">Tennessee Titans</option><option value="WAS">Washington Commanders</option></select></label>
-<label>Rounds<select id="rounds"><option>1</option><option>2</option><option>3</option><option selected>7</option></select></label>
+<label>Rounds<select id="rounds" aria-label="Rounds"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option></select></label>
 <label>Speed<select id="speed"><option value="3100">Slow</option><option value="1650" selected>Medium</option><option value="0">Fast</option></select></label>
 <label>Need vs BPA <span id="needVal">50</span><input id="needW" type="range" min="0" max="100" value="50"></label>
 <label>Chaos <span id="chaosVal">45</span><input id="chaos" type="range" min="0" max="100" value="45"></label>
@@ -662,7 +678,7 @@ function init(){
 function showRoom(name){let panel=$('v2');if(!panel)return;let opening=panel.classList.contains('roomhidden')||panel.dataset.room!=name;panel.classList.toggle('roomhidden',!opening);panel.dataset.room=opening?name:'';$('tradeRoomBtn').classList.toggle('roomactive',opening&&name=='trade');panel.querySelectorAll('[data-room]').forEach(el=>el.classList.toggle('roomhidden',opening&&el.dataset.room!=name&&el.dataset.room!='always'));if(opening)panel.scrollIntoView({behavior:'smooth',block:'start'})}
 function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<span class="needslabel">Needs:</span> ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}`}
 $('team').onchange=()=>{if(!D)return;intel();renderBoard();renderDraftBoard()};
-function resetBoardLiveView(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs();let db=$('draftBoard');if(db){boardAutoScrollUntil=Date.now()+120;db.scrollTop=0}}
+function resetBoardLiveView(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs();let db=boardScroller();if(db){boardAutoScrollUntil=Date.now()+120;db.scrollTop=0}}
 function start(){if(!D){$('status').textContent='DraftCaster is still loading. One second, then hit Start Draft.';return}let sh=$('settingsSheet');if(sh)sh.classList.add('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
  let rounds=+$('rounds').value;
  state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[],seed:(Math.random()*4294967296)>>>0,cpuTrades:[],userTrades:[],offOwner:{},cpuFutureSent:[],userFutureSent:[],counter:null};
@@ -1228,7 +1244,7 @@ function proposeTradeUp(){
    alert(fillCopy(copySeedPick(COPY.accept,'ac'+target.o),{N:gm.name,G:gm.gm,give:nextUser.o+(sweet?' + '+sweet.o:''),tgt:target.o,r:ratio.toFixed(2)}));renderAll();run(false);
  }else alert(fillCopy(copySeedPick(COPY.reject,'rj'+target.o+'_'+Math.round(ratio*100)),{G:gm.gm,pct:(ratio*100).toFixed(0),tgt:target.o})+' Historical comp: '+(compFor(target.o)?.on_screen_line||''));
 }
-function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;window.__movers=false;document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',!x.dataset.movers&&x.dataset.pos==($('pos').value||'')));paintDraftComplete();let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}renderAll();if(window.syncPhoneDraft)syncPhoneDraft()}
+function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;window.__movers=false;document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',!x.dataset.movers&&x.dataset.pos==($('pos').value||'')));paintDraftComplete();let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}renderAll();if(window.syncPhoneDraft)syncPhoneDraft();if(document.body.classList.contains('phone-draft')&&window.setPhoneTab)setPhoneTab('available')}
 function restartDraft(){clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();closeCounterModal();let recap=$('recapModal');if(recap&&recap.open)recap.close();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings (open)';$('status').textContent='Pick your team. Cowboys default. Jerry is waiting.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';clearTradeOffers();$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st)st.focus({preventScroll:true});if(window.syncPhoneDraft)syncPhoneDraft()}
 function classGrade(){if(!state?.grades.length)return'';let a=state.grades.reduce((x,y)=>x+y,0)/state.grades.length;return a>=85?'A':a>=70?'B':a>=55?'C':a>=40?'D':'F'}
 function escHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -1345,8 +1361,12 @@ function bindRecapUi(){
 function syncRoundTabs(){document.querySelectorAll('[data-round]').forEach(b=>b.classList.toggle('sel',String(boardRound)==b.dataset.round))}
 function boardRowOffset(el,row){return row.getBoundingClientRect().top-el.getBoundingClientRect().top+el.scrollTop}
 function nextUserPickNo(){if(!state)return null;let p=state.picks.slice(state.idx).find(x=>x.team==state.team);return p?p.o:null}
+function boardScroller(){
+ if(document.body.classList.contains('phone-draft')){let panel=document.querySelector('.draftboard');if(panel)return panel}
+ return $('draftBoard');
+}
 function scrollBoardToPick(pickNo){
- let el=$('draftBoard');if(!el)return 0;
+ let el=boardScroller();if(!el)return 0;
  if(window.__tab&&window.__tab!='order')return 0;
  let row=el.querySelector(`[data-pick="${pickNo}"]`);if(!row)return 0;
  let focusTop=boardRowOffset(el,row),focusH=row.offsetHeight,view=el.clientHeight;
@@ -1658,7 +1678,7 @@ function renderTab(){
 }
 document.addEventListener('click',e=>{
  let tab=e.target.closest('[data-tab]');if(tab){window.__tab=tab.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b==tab));renderTab()}
- let rt=e.target.closest('[data-round]');if(rt){boardRound=rt.dataset.round;boardFollow=boardRound=='live';window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));renderDraftBoard();let el=document.getElementById('draftBoard');if(boardRound=='live'){let p=state?(lastLitPick?{o:lastLitPick}:cur()):null;if(p)scrollBoardToPick(p.o)}else if(el)el.scrollTop=0}
+ let rt=e.target.closest('[data-round]');if(rt){boardRound=rt.dataset.round;boardFollow=boardRound=='live';window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));renderDraftBoard();let el=boardScroller();if(boardRound=='live'){let p=state?(lastLitPick?{o:lastLitPick}:cur()):null;if(p)scrollBoardToPick(p.o)}else if(el)el.scrollTop=0}
  let seg=e.target.closest('#speedSeg button');if(seg){if(typeof setDraftSpeed=='function')setDraftSpeed(seg.dataset.speed);else{document.getElementById('speed').value=seg.dataset.speed;document.querySelectorAll('#speedSeg button').forEach(b=>b.classList.toggle('sel',b==seg))}}
 });
 document.getElementById('speed').onchange=e=>{if(typeof setDraftSpeed=='function')setDraftSpeed(e.target.value)};
@@ -1666,6 +1686,7 @@ function pauseBoardFollow(){if(boardRound=='live'&&boardFollow){boardFollow=fals
 document.getElementById('draftBoard').addEventListener('wheel',pauseBoardFollow,{passive:true});
 document.getElementById('draftBoard').addEventListener('touchmove',pauseBoardFollow,{passive:true});
 document.getElementById('draftBoard').addEventListener('scroll',()=>{if(Date.now()<boardAutoScrollUntil)return;pauseBoardFollow()},{passive:true});
+document.querySelector('.draftboard').addEventListener('scroll',()=>{if(Date.now()<boardAutoScrollUntil)return;pauseBoardFollow()},{passive:true});
 document.getElementById('draftBoard').addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'&&e.offsetX>e.currentTarget.clientWidth-16)pauseBoardFollow()},{passive:true});
 // Gavin Dec 20: click a drafted player in the live board to open the existing profile (top-anchored dialog).
 // Name is a real button for keyboard; row click is mouse/touch convenience. Does not touch pause or board follow.
@@ -1726,16 +1747,16 @@ function $(id){return document.getElementById(id)}
 function saveScroll(){
   if(!phoneOn())return;
   if(phoneTab==='available'){let el=document.querySelector('.bestscroll');if(el)phoneScroll.available=el.scrollTop}
-  else if(phoneTab==='board'){let el=$('draftBoard');if(el)phoneScroll.board=el.scrollTop}
-  else if(phoneTab==='picks'){let el=$('haul');if(el)phoneScroll.picks=el.scrollTop}
-  else if(phoneTab==='trades'){let el=$('offers');if(el)phoneScroll.trades=el.scrollTop}
+  else if(phoneTab==='board'){let el=document.querySelector('.draftboard');if(el)phoneScroll.board=el.scrollTop}
+  else if(phoneTab==='picks'){let el=document.querySelector('.haulpanel');if(el)phoneScroll.picks=el.scrollTop}
+  else if(phoneTab==='trades'){let el=document.querySelector('.tradepanel');if(el)phoneScroll.trades=el.scrollTop}
 }
 function restoreScroll(){
   requestAnimationFrame(()=>{
     if(phoneTab==='available'){let el=document.querySelector('.bestscroll');if(el)el.scrollTop=phoneScroll.available||0}
-    else if(phoneTab==='board'){let el=$('draftBoard');if(el)el.scrollTop=phoneScroll.board||0}
-    else if(phoneTab==='picks'){let el=$('haul');if(el)el.scrollTop=phoneScroll.picks||0}
-    else if(phoneTab==='trades'){let el=$('offers');if(el)el.scrollTop=phoneScroll.trades||0}
+    else if(phoneTab==='board'){let el=document.querySelector('.draftboard');if(el)el.scrollTop=phoneScroll.board||0}
+    else if(phoneTab==='picks'){let el=document.querySelector('.haulpanel');if(el)el.scrollTop=phoneScroll.picks||0}
+    else if(phoneTab==='trades'){let el=document.querySelector('.tradepanel');if(el)el.scrollTop=phoneScroll.trades||0}
   });
 }
 function closeSheets(){
@@ -1851,7 +1872,8 @@ function enterOrExit(){
   let live=!!(state&&!state.done)||!!(state&&state.done);
   let want=isPhone()&&!!state;
   document.body.classList.toggle('phone-draft',want);
-  if(!want){closeSheets();document.body.classList.remove('phone-action');delete document.body.dataset.phoneTab;return}
+  document.body.classList.toggle('phone-done',!!(want&&state&&state.done));
+  if(!want){closeSheets();document.body.classList.remove('phone-action','phone-done');delete document.body.dataset.phoneTab;return}
   if(!document.body.dataset.phoneTab)setPhoneTab(phoneTab||'available');
   paintStatus();paintAction();syncPause();syncMenuBits();
   if(document.body.classList.contains('phone-offers'))paintOfferSheet();
