@@ -448,7 +448,164 @@ html,body{overflow-x:hidden;max-width:100%}
 </style>
 <link rel="stylesheet" href="/css/embeds.css">
 <link rel="stylesheet" href="news-central.css">
+<style>
+/* Phone draft mode Dec 21 2026: mobile breakpoints only */
+.phonehead,.phonemenu,.phonestatus,.phonetabs,.phoneaction,.phonesheet,.phoneback,.phonesettings{display:none}
+@media(max-width:768px){
+ .bestpanel table{display:none}
+ .bestcards{display:block}
+ .bestcard{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto auto;gap:6px;align-items:center;min-height:56px;height:56px;padding:0 8px;border-bottom:1px solid #dbe1e3;background:#fffefa;color:#10283e;cursor:pointer}
+ .bestcard:nth-child(even){background:#f8f8f4}
+ .bestcard .rank{font-size:13px;font-weight:900;color:#536578;text-align:center}
+ .bestcard .main{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px}
+ .bestcard .name{display:flex;align-items:center;gap:4px;font-size:14px;line-height:1.15;font-weight:900;color:#10283e;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .bestcard .name .stockpill{flex:none;margin-left:0}
+ .bestcard .meta{display:block;margin:0;font-size:11px;line-height:1.2;color:#536578;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .bestcard .needchip{min-width:28px;text-align:center;padding:2px 6px}
+ .bestcard .queuebtn{width:32px;min-width:32px;height:32px;min-height:32px!important;padding:0;border-radius:8px;background:#fff;border:1px solid #dbe1e3;font-size:16px;line-height:1}
+ .bestcard .queuebtn.on{background:#fae8b6}
+ .bestcard .draftbtn{min-height:32px;padding:0 10px;font-size:12px;border-radius:8px}
+ .bestcard .actions,.bestcard .needline{display:none}
+ .bestpanel .controls{grid-template-columns:1fr;padding:8px 10px 0}
+ .bestpanel .controls label:nth-child(2){display:none}
+ .poschips{flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;scrollbar-width:none}
+ .poschips::-webkit-scrollbar{display:none}
+ .poschips button{flex:none}
+
+ body.phone-draft{height:100dvh;max-height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#e7ebeb}
+ body.phone-draft .phonehead{order:1}
+ body.phone-draft .dc-toptabs{order:2}
+ body.phone-draft .phonestatus{order:3}
+ body.phone-draft .wrap{order:4}
+ body.phone-draft .phoneaction{order:5}
+ body.phone-draft .phonetabs{order:6}
+ body.phone-draft .masthead,body.phone-draft .phonemenu,body.phone-draft .phoneback,body.phone-draft .phonesheet,body.phone-draft dialog{order:0}
+ body.phone-draft .masthead,
+ body.phone-draft .toolbar,
+ body.phone-draft .clockstrip,
+ body.phone-draft .mobiletabs,
+ body.phone-draft .wrap>p.small,
+ body.phone-draft #start{display:none!important}
+ body.phone-draft .phonehead{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:8px;flex:none;height:44px;padding:0 8px 0 10px;background:#071324;border-bottom:2px solid #d3b56b;color:#fff;overflow:hidden}
+ body.phone-draft .phonehead img{height:28px;width:auto;max-width:118px;object-fit:contain;object-position:left center;background:#071324}
+ body.phone-draft .phonehead .phoneteam{font-weight:900;font-size:13px;letter-spacing:.04em;color:#e8c766}
+ body.phone-draft .phonehead .phonegrow{flex:1}
+ body.phone-draft .phonehead button{min-height:32px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:900}
+ body.phone-draft #phonePause{background:#b91c1c;color:#fff;border:1px solid #ffd766}
+ body.phone-draft #phonePause.paused{background:#15803d;border-color:#bbf7d0}
+ body.phone-draft #phoneMenuBtn{background:#102b46;color:#fff;border:1px solid #2b4d6d;min-width:36px;font-size:18px;line-height:1}
+ body.phone-draft .dc-toptabs{flex:none;padding:4px 8px;gap:6px;background:#071c31}
+ body.phone-draft .dc-toptabs button{min-height:30px;padding:4px 10px;font-size:12px;border-radius:7px}
+ body.phone-draft .phonestatus{display:block;flex:none;background:#071c31;color:#eef4ff;border-bottom:1px solid #183b56;padding:6px 10px 5px;cursor:pointer}
+ body.phone-draft .phonestatus-line{font-size:12px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.phone-draft .phonestatus-line .gold{color:#e8c766}
+ body.phone-draft .phoneticker{display:flex;gap:8px;overflow-x:auto;margin-top:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ body.phone-draft .phoneticker::-webkit-scrollbar{display:none}
+ body.phone-draft .phoneticker span{flex:none;font-size:11px;color:#dbe7f5;background:#102b46;border-radius:99px;padding:2px 8px;white-space:nowrap}
+ body.phone-draft .wrap{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:0;max-width:none;width:100%}
+ body.phone-draft .workspace{flex:1;min-height:0;margin:0;gap:0;display:flex;flex-direction:column}
+ body.phone-draft .workspace>*{display:none!important;width:100%;max-width:100%;min-height:0}
+ body.phone-draft[data-phone-tab="available"] .bestpanel,
+ body.phone-draft[data-phone-tab="board"] .draftboard{display:flex!important;flex-direction:column;flex:1;min-height:0;border-radius:0;border-left:0;border-right:0}
+ body.phone-draft[data-phone-tab="picks"] .rightrail,
+ body.phone-draft[data-phone-tab="trades"] .rightrail{display:flex!important;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+ body.phone-draft[data-phone-tab="picks"] .tradepanel,
+ body.phone-draft[data-phone-tab="trades"] .haulpanel{display:none!important}
+ body.phone-draft[data-phone-tab="picks"] .haulpanel,
+ body.phone-draft[data-phone-tab="trades"] .tradepanel{display:flex!important;flex-direction:column;flex:1;min-height:0;border-radius:0}
+ body.phone-draft .bestpanel h2,
+ body.phone-draft .weeklypulse{display:none}
+ body.phone-draft .bestpanel .controls,
+ body.phone-draft .poschips{flex:none;position:sticky;top:0;z-index:3}
+ body.phone-draft .bestscroll,
+ body.phone-draft .boardscroll,
+ body.phone-draft #draftBoard,
+ body.phone-draft .rightrail #haul,
+ body.phone-draft .rightrail .tradepanel #offers{flex:1;min-height:0;max-height:none!important;height:auto;overflow:auto;-webkit-overflow-scrolling:touch}
+ body.phone-draft .draftboard h2{padding:8px 12px 0;font-size:15px}
+ body.phone-draft .boardtabs{height:36px;margin-top:4px}
+ body.phone-draft .rightrail .haulpanel,
+ body.phone-draft .rightrail .tradepanel{background:#fffefa}
+ body.phone-draft .rightrail #haul{max-height:none!important}
+ body.phone-draft .phoneaction{display:none;flex:none;width:100%;min-height:40px;border:0;border-radius:0;background:#d3b56b;color:#10283e;font-weight:900;font-size:13px;padding:8px 12px;text-align:left}
+ body.phone-draft.phone-action .phoneaction{display:block}
+ body.phone-draft .phonetabs{display:flex;flex:none;height:54px;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:#071324;border-top:2px solid #d3b56b;gap:2px}
+ body.phone-draft .phonetabs button{flex:1;position:relative;background:transparent;color:#dbe7f5;border-radius:8px;font-size:12px;font-weight:800;padding:6px 2px;min-height:44px}
+ body.phone-draft .phonetabs button.sel{background:#102b46;color:#fff}
+ body.phone-draft .phonetabs .badgecount{position:absolute;top:3px;right:10px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#b91c1c;color:#fff;font-size:10px;line-height:16px;font-weight:900}
+ body.phone-draft .phonemenu{display:none;position:fixed;top:44px;right:8px;z-index:70;width:min(280px,calc(100vw - 16px));background:#fffefa;color:#10283e;border:1px solid #ccd5d9;border-radius:12px;padding:8px;box-shadow:0 12px 32px #0006}
+ body.phone-draft.phone-menu .phonemenu{display:block}
+ body.phone-draft .phonemenu button{display:block;width:100%;text-align:left;background:#f7f5ef;color:#10283e;border:1px solid #dbe1e3;margin:0 0 6px;min-height:40px}
+ body.phone-draft .phonemenu .seg{display:flex;margin:0 0 6px;border:1px solid #dbe1e3;border-radius:8px;overflow:hidden}
+ body.phone-draft .phonemenu .seg button{margin:0;border:0;border-radius:0;text-align:center;background:#fff}
+ body.phone-draft .phonemenu .seg button.sel{background:#102b46;color:#fff}
+ body.phone-draft .phoneback{display:none;position:fixed;inset:0;background:#0006;z-index:60}
+ body.phone-draft.phone-sheet .phoneback,
+ body.phone-draft.phone-menu .phoneback{display:block}
+ body.phone-draft .phonesheet{display:none;position:fixed;left:0;right:0;bottom:54px;z-index:65;max-height:58dvh;background:#fffefa;color:#10283e;border-radius:16px 16px 0 0;border:1px solid #d3b56b;border-bottom:0;box-shadow:0 -10px 30px #0005;overflow:hidden;flex-direction:column}
+ body.phone-draft.phone-recent .phonesheet.recent,
+ body.phone-draft.phone-offers .phonesheet.offers{display:flex}
+ body.phone-draft .phonesheet h2{margin:0;padding:12px 14px 8px;font-size:16px;background:#071c31;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px}
+ body.phone-draft .phonesheet .sheetclose{background:#102b46;color:#fff;border:1px solid #2b4d6d;min-height:32px;padding:4px 10px;border-radius:8px;font-size:12px}
+ body.phone-draft .bestpanel .controls label{font-size:0}
+ body.phone-draft .bestpanel .controls input{margin-top:0}
+ body.phone-draft .phonesheet .sheetbody{overflow:auto;padding:10px 12px 16px;-webkit-overflow-scrolling:touch}
+ body.phone-draft .phonesheet .offer{background:#f7f5ef;border-color:#d3b56b;color:#10283e}
+ body.phone-draft .phonesheet .offeracts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+ body.phone-draft .phonesheet .offeracts button{flex:1 1 90px;min-height:40px}
+ body.phone-draft .phonesheet .recentrow{padding:8px 0;border-bottom:1px solid #dbe1e3;font-size:13px}
+ body.phone-draft .settingsheet{display:none!important}
+ body.phone-draft.phone-settings .settingsheet{display:block!important;position:fixed;left:8px;right:8px;top:52px;z-index:72;max-height:calc(100dvh - 120px);overflow:auto;box-shadow:0 12px 32px #0006}
+ body.phone-draft .draftcomplete{margin:8px;flex:none}
+ body.phone-draft.news-open{height:auto;max-height:none;overflow:auto;display:block}
+ body.phone-draft.news-open .phonehead,
+ body.phone-draft.news-open .phonestatus,
+ body.phone-draft.news-open .phonetabs,
+ body.phone-draft.news-open .phoneaction,
+ body.phone-draft.news-open .phonesheet,
+ body.phone-draft.news-open .phonemenu,
+ body.phone-draft.news-open .phoneback{display:none!important}
+ body.phone-draft.news-open .wrap{overflow:visible;display:block;height:auto}
+}
+</style>
 </head><body>
+<header class="phonehead" id="phoneHead" aria-label="DraftCaster phone header">
+<img src="/img/draftcaster-card.jpg" alt="DraftCaster" width="1200" height="500">
+<span class="phoneteam" id="phoneTeam">NFL</span>
+<span class="phonegrow"></span>
+<button type="button" id="phonePause" aria-label="Pause draft">Pause</button>
+<button type="button" id="phoneMenuBtn" aria-label="Draft menu" aria-expanded="false">...</button>
+</header>
+<div class="phonemenu" id="phoneMenu" role="menu" aria-label="Draft controls">
+<button type="button" id="phoneSettingsBtn">Draft settings</button>
+<div class="seg" id="phoneSpeedSeg"><button type="button" data-speed="3100">Slow</button><button type="button" data-speed="1650" class="sel">Medium</button><button type="button" data-speed="0">Fast</button></div>
+<button type="button" id="phoneSoundBtn">Sound: On</button>
+<button type="button" id="phoneJumpBtn">Jump to my pick</button>
+<button type="button" id="phoneProposeBtn">Propose trade</button>
+<button type="button" id="phoneTradeRoomBtn">Trade Room</button>
+<button type="button" id="phoneShareBtn">Share / Recap</button>
+<button type="button" id="phoneRestartBtn">Restart draft</button>
+</div>
+<section class="phonestatus" id="phoneStatus" role="button" tabindex="0" aria-label="Live draft status and recent picks">
+<div class="phonestatus-line" id="phoneStatusLine">Waiting for the draft to start.</div>
+<div class="phoneticker" id="phoneTicker"></div>
+</section>
+<button type="button" class="phoneaction" id="phoneAction"></button>
+<nav class="phonetabs" id="phoneTabs" aria-label="Draft views">
+<button type="button" data-phone-tab="available" class="sel">Available</button>
+<button type="button" data-phone-tab="board">Board</button>
+<button type="button" data-phone-tab="picks">My Picks</button>
+<button type="button" data-phone-tab="trades">Trades <span class="badgecount" id="phoneOfferBadge" hidden></span></button>
+</nav>
+<div class="phoneback" id="phoneBack" hidden></div>
+<section class="phonesheet recent" id="recentSheet" aria-label="Recent picks" hidden>
+<h2>Recent picks <button type="button" class="sheetclose" data-close-sheet>Close</button></h2>
+<div class="sheetbody" id="recentSheetBody"></div>
+</section>
+<section class="phonesheet offers" id="offerSheet" aria-label="On the clock and trade offers" hidden>
+<h2 id="offerSheetTitle">Trade offers <button type="button" class="sheetclose" data-close-sheet>Close</button></h2>
+<div class="sheetbody" id="offerSheetBody"></div>
+</section>
 <div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
 <nav class="dc-toptabs" aria-label="DraftCaster sections">
 <button type="button" data-dc-tab="sim" class="sel">Simulator</button>
@@ -512,7 +669,7 @@ function start(){if(!D){$('status').textContent='DraftCaster is still loading. O
  closeCounterModal();
  let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}
  $('pause').disabled=$('jump').disabled=false;syncPauseBtn();$('share').disabled=true;clearTradeOffers();
- renderAll();run(false);
+ renderAll();run(false);if(window.syncPhoneDraft)syncPhoneDraft();
 }
 function cur(){return state?.picks[state.idx]}
 function avail(){return D.prospects.filter(p=>!state?.taken.has(p.consensus_rank))}
@@ -726,7 +883,7 @@ function arriveOnClock(pick){
  },wait);
 }
 function syncPauseBtn(){let b=$('pause');if(!b)return;let paused=!!state?.paused;b.textContent=paused?'▶ RESUME DRAFT':'❚❚ PAUSE DRAFT';b.classList.toggle('paused',paused);b.setAttribute('aria-pressed',paused?'true':'false');b.setAttribute('aria-label',paused?'Resume draft':'Pause draft');document.querySelector('.clockstrip')?.classList.toggle('paused',paused)}
-function togglePause(){if(!state||state.done)return;state.paused=!state.paused;clearTimeout(timer);clearTimeout(clockTimer);syncPauseBtn();if(state.paused){let pick=cur();$('status').innerHTML=`<span class="gold">PAUSED:</span> Draft stopped${pick?` before Pick ${pick.o} (${D.teams[pick.team].name})`:''}. Hit RESUME DRAFT to keep going.`}else{run(false)}}
+function togglePause(){if(!state||state.done)return;state.paused=!state.paused;clearTimeout(timer);clearTimeout(clockTimer);syncPauseBtn();if(state.paused){let pick=cur();$('status').innerHTML=`<span class="gold">PAUSED:</span> Draft stopped${pick?` before Pick ${pick.o} (${D.teams[pick.team].name})`:''}. Hit RESUME DRAFT to keep going.`}else{run(false)}if(window.syncPhoneDraft)syncPhoneDraft()}
 function chartVal(o){let c=D.charts.find(x=>x.pick==o)||D.charts[D.charts.length-1];return c[$('chart').value]}
 function compFor(target){return D.comps.slice().sort((a,b)=>Math.abs(a.target_pick-target)-Math.abs(b.target_pick-target))[0]}
 // Trade-down offer engine (Dec 20 2026): motivated buyers, varied packages.
@@ -815,6 +972,7 @@ function renderOfferDesk(flash){
  let oc=$('offerCount');if(oc)oc.textContent=offers.length?'('+offers.length+')':'';
  let desk=$('tradeDesk');if(flash&&desk&&offers.length){desk.classList.remove('flash');void desk.offsetWidth;desk.classList.add('flash')}
  if(pick&&pick.team==state.team){}
+ if(window.syncPhoneDraft)syncPhoneDraft();
 }
 function tradeOffers(){
  let pick=cur(); if(!pick||pick.team!=state.team)return;
@@ -1070,8 +1228,8 @@ function proposeTradeUp(){
    alert(fillCopy(copySeedPick(COPY.accept,'ac'+target.o),{N:gm.name,G:gm.gm,give:nextUser.o+(sweet?' + '+sweet.o:''),tgt:target.o,r:ratio.toFixed(2)}));renderAll();run(false);
  }else alert(fillCopy(copySeedPick(COPY.reject,'rj'+target.o+'_'+Math.round(ratio*100)),{G:gm.gm,pct:(ratio*100).toFixed(0),tgt:target.o})+' Historical comp: '+(compFor(target.o)?.on_screen_line||''));
 }
-function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;window.__movers=false;document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',!x.dataset.movers&&x.dataset.pos==($('pos').value||'')));paintDraftComplete();let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}renderAll()}
-function restartDraft(){clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();closeCounterModal();let recap=$('recapModal');if(recap&&recap.open)recap.close();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings (open)';$('status').textContent='Pick your team. Cowboys default. Jerry is waiting.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';clearTradeOffers();$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st)st.focus({preventScroll:true})}
+function finish(){if(!state||state.done)return;state.done=true;clearTimeout(timer);$('status').textContent='Draft complete.';$('share').disabled=false;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;window.__movers=false;document.querySelectorAll('#posChips button').forEach(x=>x.classList.toggle('sel',!x.dataset.movers&&x.dataset.pos==($('pos').value||'')));paintDraftComplete();let dc=$('draftComplete');if(dc){dc.classList.remove('roomhidden');dc.scrollIntoView({behavior:'smooth',block:'nearest'})}renderAll();if(window.syncPhoneDraft)syncPhoneDraft()}
+function restartDraft(){clearTimeout(timer);clearTimeout(clockTimer);clearTimeout(litTimer);state=null;lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;resetBoardLiveView();closeCounterModal();let recap=$('recapModal');if(recap&&recap.open)recap.close();let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let sb=$('settingsBtn');if(sb)sb.textContent='Draft settings (open)';$('status').textContent='Pick your team. Cowboys default. Jerry is waiting.';let tradeNote=$('cpuTradeNote');if(tradeNote){tradeNote.hidden=true;tradeNote.textContent=''}let tr=$('tradeRoom');if(tr)tr.textContent='Future picks: 2028 R1-R7 available, discounted 25%. QB premium applies in top 10 when a QB is best available. CPU-to-CPU trades can happen before CPU picks.';clearTradeOffers();$('share').disabled=true;$('pause').disabled=true;syncPauseBtn();$('jump').disabled=true;if(D){renderBoard();renderHaul();intel();renderDraftBoard()}if(sh)sh.scrollIntoView({behavior:'smooth',block:'nearest'});let st=$('startSettings');if(st)st.focus({preventScroll:true});if(window.syncPhoneDraft)syncPhoneDraft()}
 function classGrade(){if(!state?.grades.length)return'';let a=state.grades.reduce((x,y)=>x+y,0)/state.grades.length;return a>=85?'A':a>=70?'B':a>=55?'C':a>=40?'D':'F'}
 function escHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function stockPill(p){if(!p||!p.stock_tag)return'';let tag=p.stock_tag,d=Number(p.stock_delta)||0;if(tag=='Riser')return `<span class="stockpill riser">${d?`▲ +${d}`:'▲ RISER'}</span>`;if(tag=='Faller')return `<span class="stockpill faller">${d?`▼ ${d}`:'▼ FALLER'}</span>`;return `<span class="stockpill watch">WATCH</span>`}
@@ -1266,7 +1424,7 @@ function renderDraftBoard(){
  el.dataset.round=boardRound;
  syncRoundTabs();
 }
-function renderAll(){renderBoard();renderHaul();intel();if(!window.__tab||window.__tab=='order')renderDraftBoard();else if(typeof renderTab=='function')renderTab()}
+function renderAll(){renderBoard();renderHaul();intel();if(!window.__tab||window.__tab=='order')renderDraftBoard();else if(typeof renderTab=='function')renderTab();if(window.syncPhoneDraft)syncPhoneDraft()}
 
 let audioMaster=null;
 function updateSoundBtn(){let b=$('soundBtn');if(b)b.textContent='Sound: '+(soundOn?'On':'Off')}
@@ -1333,12 +1491,12 @@ function roleLabel(p){return p.role_detail||({QB:'pocket passer QB',RB:'early-do
 function renderBoard(){
  let moversOn=!!window.__movers;
  let list=(state?avail():D.prospects).filter(p=>(!moversOn||p.stock_tag)&&(!$('pos').value||p.position==$('pos').value)&&(! $('q').value||(p.name+' '+p.school).toLowerCase().includes($('q').value.toLowerCase())));
- if(!moversOn)list=list.slice(0,innerWidth<=760?35:80);
+ if(!moversOn)list=list.slice(0,innerWidth<=768?90:80);
  let myTeam=$('team').value;
  $('board').innerHTML=list.map(p=>`<tr><td>${p.consensus_rank}</td><td><a href="#" onclick="card(${p.consensus_rank});return false"><b>${p.name}</b></a>${stockPill(p)}<br><span class="small">${p.position_rank} · ${p.height||''} ${p.weight||''} · ${roleLabel(p)}</span></td><td><span class="badge ${needWeight(myTeam,p.position)>60?'need':''}">${p.position}</span></td><td>${p.school}</td><td>${p.projected_range||''}</td><td><span class="badge ${needWeight(myTeam,p.position)>75?'crit':''}">${needWeight(myTeam,p.position)||'-'}</span></td><td><button class="queuebtn ${window.__queue?.has(p.consensus_rank)?'on':''}" title="Queue" onclick="toggleQueue(${p.consensus_rank})">+</button> ${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</td></tr>`).join('')||`<tr><td colspan="7" class="small">No matching prospects on this filter.</td></tr>`;
- let cards=document.getElementById('boardCards');if(cards)cards.innerHTML=list.map(p=>{let nw=needWeight(myTeam,p.position);return `<article class="bestcard"><div class="rank">${p.consensus_rank}</div><div class="main"><a class="name" href="#" onclick="card(${p.consensus_rank});return false">${p.name}${stockPill(p)}</a><span class="meta">${p.position} \u00b7 ${p.school} \u00b7 ${p.projected_range||''}</span><span class="meta">${p.position_rank} \u00b7 ${p.height||''} ${p.weight||''} \u00b7 ${roleLabel(p)}</span><span class="meta needline">Need <span class="badge ${nw>75?'crit':nw>60?'need':''}">${nw||'-'}</span></span></div><div class="actions"><button class="queuebtn ${window.__queue?.has(p.consensus_rank)?'on':''}" title="Queue" onclick="toggleQueue(${p.consensus_rank})">+ Queue</button>${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</div></article>`}).join('')||'<p class="small" style="padding:12px">No matching prospects on this filter.</p>';
+ let cards=document.getElementById('boardCards');if(cards)cards.innerHTML=list.map(p=>{let nw=needWeight(myTeam,p.position);let queued=window.__queue?.has(p.consensus_rank);return `<article class="bestcard" data-rank="${p.consensus_rank}"><div class="rank">${p.consensus_rank}</div><div class="main"><span class="name">${escHtml(p.name)}${stockPill(p)}</span><span class="meta">${p.position} \u00b7 ${escHtml(p.school)}</span></div><span class="badge needchip ${nw>75?'crit':nw>60?'need':''}">${nw||'-'}</span><button type="button" class="queuebtn ${queued?'on':''}" title="Queue" aria-label="Queue ${escHtml(p.name)}" onclick="event.stopPropagation();toggleQueue(${p.consensus_rank})">${queued?'Q':'＋'}</button>${state&&cur()?.team==state.team?`<button type="button" class="draftbtn" onclick="event.stopPropagation();draft(${p.consensus_rank})">Draft</button>`:''}</article>`}).join('')||'<p class="small" style="padding:12px">No matching prospects on this filter.</p>';
 }
-let __lastMobile=innerWidth<=760;addEventListener('resize',()=>{let m=innerWidth<=760;if(m!==__lastMobile){__lastMobile=m;if(window.D)renderBoard()}});
+let __lastMobile=innerWidth<=768;addEventListener('resize',()=>{let m=innerWidth<=768;if(m!==__lastMobile){__lastMobile=m;if(window.D)renderBoard()}});
 window.draft=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);clearTradeOffers();makePick(p,cur(),true);run(false)}
 let __scoutP=null;function loadScouting(){return __scoutP||(__scoutP=fetch('scouting.json?v=20261220b',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})))}
 window.card=async function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);if(p.has_scouting&&!p.sr){let s=await loadScouting();p.sr=s[rank]||{}}let sr=p.sr||{};
@@ -1555,6 +1713,185 @@ window.addEventListener('resize',report);window.addEventListener('load',report);
 if(window.ResizeObserver){var ro=new ResizeObserver(report);['.masthead','.toolbar','.settingsheet','.clockstrip','.draftcomplete'].forEach(function(sel){var e=document.querySelector(sel);if(e)ro.observe(e);});}
 if(window.MutationObserver){new MutationObserver(report).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class','hidden']});}
 report();setTimeout(report,300);setTimeout(report,1200);})();
+</script>
+<script>
+/* Phone draft mode wiring. Desktop layout stays unchanged above 768px. */
+(function(){
+const PHONE_MQ='(max-width:768px)';
+const phoneScroll={available:0,board:0,picks:0,trades:0};
+let phoneTab='available';
+function isPhone(){return window.matchMedia(PHONE_MQ).matches}
+function phoneOn(){return isPhone()&&document.body.classList.contains('phone-draft')}
+function $(id){return document.getElementById(id)}
+function saveScroll(){
+  if(!phoneOn())return;
+  if(phoneTab==='available'){let el=document.querySelector('.bestscroll');if(el)phoneScroll.available=el.scrollTop}
+  else if(phoneTab==='board'){let el=$('draftBoard');if(el)phoneScroll.board=el.scrollTop}
+  else if(phoneTab==='picks'){let el=$('haul');if(el)phoneScroll.picks=el.scrollTop}
+  else if(phoneTab==='trades'){let el=$('offers');if(el)phoneScroll.trades=el.scrollTop}
+}
+function restoreScroll(){
+  requestAnimationFrame(()=>{
+    if(phoneTab==='available'){let el=document.querySelector('.bestscroll');if(el)el.scrollTop=phoneScroll.available||0}
+    else if(phoneTab==='board'){let el=$('draftBoard');if(el)el.scrollTop=phoneScroll.board||0}
+    else if(phoneTab==='picks'){let el=$('haul');if(el)el.scrollTop=phoneScroll.picks||0}
+    else if(phoneTab==='trades'){let el=$('offers');if(el)el.scrollTop=phoneScroll.trades||0}
+  });
+}
+function closeSheets(){
+  document.body.classList.remove('phone-sheet','phone-recent','phone-offers','phone-menu','phone-settings');
+  let back=$('phoneBack');if(back)back.hidden=true;
+  let menu=$('phoneMenuBtn');if(menu)menu.setAttribute('aria-expanded','false');
+  ['recentSheet','offerSheet'].forEach(id=>{let el=$(id);if(el)el.hidden=true});
+}
+function openSheet(kind){
+  closeSheets();
+  document.body.classList.add('phone-sheet',kind==='recent'?'phone-recent':'phone-offers');
+  let back=$('phoneBack');if(back)back.hidden=false;
+  let sheet=$(kind==='recent'?'recentSheet':'offerSheet');if(sheet)sheet.hidden=false;
+  if(kind==='recent')paintRecentSheet();
+  else paintOfferSheet();
+}
+function setPhoneTab(tab){
+  if(!tab)return;
+  saveScroll();
+  phoneTab=tab;
+  document.body.dataset.phoneTab=tab;
+  document.querySelectorAll('#phoneTabs [data-phone-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.phoneTab===tab));
+  if(tab==='board'){
+    window.__tab='order';
+    document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab==='order'));
+    if(typeof renderDraftBoard==='function')renderDraftBoard();
+    let pick=(typeof cur==='function'&&cur())||null;
+    let n=pick?pick.o:(typeof lastLitPick!=='undefined'?lastLitPick:null);
+    if(n&&typeof scrollBoardToPick==='function'){
+      const go=()=>scrollBoardToPick(n);
+      setTimeout(go,40);setTimeout(go,180);setTimeout(go,420);
+    }
+  }else restoreScroll();
+}
+window.setPhoneTab=setPhoneTab;
+function picksUntilMine(){
+  if(!state)return 0;
+  let n=0;
+  for(let i=state.idx;i<state.picks.length;i++){if(state.picks[i].team===state.team)return n;n++}
+  return n;
+}
+function paintStatus(){
+  let line=$('phoneStatusLine'),tick=$('phoneTicker'),teamEl=$('phoneTeam');
+  if(!line||!tick)return;
+  let team=state?state.team:($('team')&&$('team').value)||'';
+  if(teamEl)teamEl.textContent=team||'NFL';
+  if(!state){line.textContent='Pick your team, then hit Start Draft.';tick.innerHTML='';return}
+  let last=state.log[state.log.length-1];
+  let lastBit=last?('Last: #'+last.pick+' '+last.team+' '+last.player.name+' '+last.player.position):'Draft underway';
+  let pick=typeof cur==='function'?cur():null;
+  let live='';
+  if(state.done)live='Draft complete';
+  else if(state.paused)live='PAUSED'+(pick?' before #'+pick.o:'');
+  else if(pick&&pick.team===state.team)live='ON THE CLOCK #'+pick.o+' '+state.team;
+  else{
+    let next=state.picks.slice(state.idx).find(p=>p.team===state.team);
+    let n=picksUntilMine();
+    if(next)live='Next '+state.team+' #'+next.o+' · '+n+' pick'+(n===1?'':'s')+' away';
+    else if(pick)live=pick.team+' picking #'+pick.o;
+  }
+  line.innerHTML=lastBit+(live?' | <span class="gold">'+live+'</span>':'');
+  let recent=state.log.slice(-5).reverse();
+  tick.innerHTML=recent.length?recent.map(x=>'<span>#'+x.pick+' '+x.team+' '+x.player.name+' '+x.player.position+'</span>').join(''):'<span>No picks yet</span>';
+}
+function paintRecentSheet(){
+  let body=$('recentSheetBody');if(!body)return;
+  if(!state||!state.log.length){body.innerHTML='<p class="small">No picks yet. Recent selections will land here.</p>';return}
+  body.innerHTML=state.log.slice().reverse().slice(0,20).map(x=>'<div class="recentrow" data-player-rank="'+x.player.consensus_rank+'"><b>#'+x.pick+' '+x.team+'</b> '+x.player.name+' · '+x.player.position+' · '+x.player.school+'</div>').join('');
+}
+function offerCount(){return (state&&state.offers&&state.offers.length)||0}
+function onClock(){let pick=typeof cur==='function'?cur():null;return !!(state&&!state.done&&pick&&pick.team===state.team)}
+function paintAction(){
+  let bar=$('phoneAction'),badge=$('phoneOfferBadge');
+  let n=offerCount(),clock=onClock();
+  if(badge){badge.hidden=!n;badge.textContent=n?String(n):''}
+  if(!bar)return;
+  if(!clock&&!n){document.body.classList.remove('phone-action');bar.textContent='';return}
+  document.body.classList.add('phone-action');
+  let pick=typeof cur==='function'?cur():null;
+  let bits=[];
+  if(clock&&pick)bits.push("You're on the clock at #"+pick.o);
+  if(n)bits.push(n+' trade offer'+(n===1?'':'s'));
+  bar.textContent=bits.join(' | ');
+}
+function paintOfferSheet(){
+  let body=$('offerSheetBody'),title=$('offerSheetTitle');
+  if(!body)return;
+  let n=offerCount(),pick=typeof cur==='function'?cur():null;
+  if(title)title.textContent=onClock()&&pick?("You're on the clock at #"+pick.o):'Trade offers';
+  if(!n){
+    body.innerHTML='<p class="small">'+(onClock()?'No trade-down offers on this pick. Draft a player from Available, or wait for a call.':'Trade-down offers appear here when you are on the clock.')+'</p>';
+    return;
+  }
+  let offers=state.offers;
+  body.innerHTML=offers.map((o,i)=>'<div class="offer">'+(typeof fillCopy==='function'&&typeof copySeedPick==='function'?fillCopy(copySeedPick(COPY.offerIntro,'oi'+o.from+o.give),{G:D.teams[o.from].gm}):'')+' <b>'+D.teams[o.from].name+'</b> offer '+(typeof offerLabel==='function'?offerLabel(o):'')+' for pick #'+o.give+'. Chart: '+(o.diff>=0?'+':'')+o.diff+' for you.'+(typeof offerWhy==='function'?offerWhy(o):'')+'<div class="offeracts"><button type="button" onclick="acceptOffer('+i+')">Accept</button><button type="button" class="ghost" onclick="counterOffer('+i+')">Counter</button><button type="button" class="ghost" onclick="declineOffer('+i+')">Decline</button></div></div>').join('');
+}
+function syncPause(){
+  let b=$('phonePause');if(!b)return;
+  let paused=!!(state&&state.paused);
+  b.textContent=paused?'Resume':'Pause';
+  b.classList.toggle('paused',paused);
+  b.setAttribute('aria-label',paused?'Resume draft':'Pause draft');
+  b.disabled=!(state&&!state.done);
+}
+function syncMenuBits(){
+  let sound=$('phoneSoundBtn');if(sound)sound.textContent='Sound: '+(typeof soundOn!=='undefined'&&soundOn?'On':'Off');
+  let share=$('phoneShareBtn');if(share)share.disabled=!(state&&state.done);
+  let jump=$('phoneJumpBtn');if(jump)jump.disabled=!(state&&!state.done);
+  let speed=$('speed')&&$('speed').value;
+  document.querySelectorAll('#phoneSpeedSeg button').forEach(b=>b.classList.toggle('sel',b.dataset.speed==String(speed)));
+}
+function enterOrExit(){
+  let live=!!(state&&!state.done)||!!(state&&state.done);
+  let want=isPhone()&&!!state;
+  document.body.classList.toggle('phone-draft',want);
+  if(!want){closeSheets();document.body.classList.remove('phone-action');delete document.body.dataset.phoneTab;return}
+  if(!document.body.dataset.phoneTab)setPhoneTab(phoneTab||'available');
+  paintStatus();paintAction();syncPause();syncMenuBits();
+  if(document.body.classList.contains('phone-offers'))paintOfferSheet();
+  if(document.body.classList.contains('phone-recent'))paintRecentSheet();
+}
+window.syncPhoneDraft=enterOrExit;
+function bind(){
+  document.querySelectorAll('#phoneTabs [data-phone-tab]').forEach(b=>b.onclick=()=>setPhoneTab(b.dataset.phoneTab));
+  let pause=$('phonePause');if(pause)pause.onclick=()=>{if(typeof togglePause==='function')togglePause();syncPause();paintStatus()};
+  let menuBtn=$('phoneMenuBtn');if(menuBtn)menuBtn.onclick=()=>{
+    let open=!document.body.classList.contains('phone-menu');
+    closeSheets();
+    if(open){document.body.classList.add('phone-menu');let back=$('phoneBack');if(back)back.hidden=false;menuBtn.setAttribute('aria-expanded','true')}
+  };
+  let back=$('phoneBack');if(back)back.onclick=closeSheets;
+  document.querySelectorAll('[data-close-sheet]').forEach(b=>b.onclick=e=>{e.stopPropagation();closeSheets()});
+  let status=$('phoneStatus');if(status){status.onclick=()=>openSheet('recent');status.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSheet('recent')}}}
+  let action=$('phoneAction');if(action)action.onclick=()=>openSheet('offers');
+  let settings=$('phoneSettingsBtn');if(settings)settings.onclick=()=>{closeSheets();document.body.classList.add('phone-settings');let back=$('phoneBack');if(back)back.hidden=false};
+  document.querySelectorAll('#phoneSpeedSeg button').forEach(b=>b.onclick=()=>{if(typeof setDraftSpeed==='function')setDraftSpeed(b.dataset.speed);syncMenuBits()});
+  let sound=$('phoneSoundBtn');if(sound)sound.onclick=()=>{if(typeof toggleSound==='function')toggleSound();syncMenuBits()};
+  let jump=$('phoneJumpBtn');if(jump)jump.onclick=()=>{closeSheets();if(typeof run==='function')run(true)};
+  let propose=$('phoneProposeBtn');if(propose)propose.onclick=()=>{closeSheets();if(typeof proposeTradeUp==='function')proposeTradeUp()};
+  let room=$('phoneTradeRoomBtn');if(room)room.onclick=()=>{closeSheets();if(typeof showRoom==='function')showRoom('trade')};
+  let share=$('phoneShareBtn');if(share)share.onclick=()=>{closeSheets();if(typeof share==='function')share()};
+  let restart=$('phoneRestartBtn');if(restart)restart.onclick=()=>{closeSheets();if(typeof restartDraft==='function')restartDraft()};
+  let cards=$('boardCards');if(cards)cards.addEventListener('click',e=>{
+    if(e.target.closest('button'))return;
+    let row=e.target.closest('.bestcard[data-rank]');if(!row)return;
+    if(typeof window.card==='function')window.card(+row.dataset.rank);
+  });
+  let recent=$('recentSheetBody');if(recent)recent.addEventListener('click',e=>{
+    let row=e.target.closest('[data-player-rank]');if(!row)return;
+    if(typeof window.card==='function')window.card(+row.dataset.playerRank);
+  });
+  addEventListener('resize',()=>enterOrExit());
+}
+bind();
+enterOrExit();
+})();
 </script>
 <script src="/js/embeds.js" defer></script>
 <script src="news-central.js" defer></script>
