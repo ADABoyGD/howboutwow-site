@@ -398,6 +398,22 @@ html,body{overflow-x:hidden;max-width:100%}
 @keyframes deskFlash{0%{box-shadow:inset 0 0 0 3px #ffd766,0 0 30px #ffd766}100%{box-shadow:inset 0 0 0 2px #d3b56b,0 0 18px #d3b56b55}}
 .rightrail .tradepanel .offer{line-height:1.35;font-size:14px}
 #tradeDesk{scroll-margin-top:8px}
+<style>/* Gavin Dec 20: final Your Haul grade is one compact orange-line strip, players get the height */
+.rightrail .haulpanel h2{padding:8px 12px;font-size:15px}
+.rightrail .haulpanel .gradecard{display:flex;align-items:center;gap:8px;margin:0;padding:5px 12px;border-top:3px solid #e07b24;border-bottom:1px solid #e5d9b8;background:#fff8e6}
+.rightrail .haulpanel .gradecard>div:first-child{display:flex;align-items:center;gap:8px}
+.rightrail .haulpanel .gradecard .small{font-size:11px;font-weight:900;letter-spacing:.08em;color:#8a4b12;white-space:nowrap}
+.rightrail .haulpanel .gradecard .big{height:28px;width:36px;font-size:18px;border-width:1px;border-color:#e07b24}
+.rightrail .haulpanel #grade{font-size:12px;font-weight:800;color:#536578;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rightrail .haulmeta{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 8px;padding:5px 12px 8px}
+.rightrail .haulmeta>.small{margin:0!important;font-size:11px;font-weight:900;letter-spacing:.06em;white-space:nowrap}
+.rightrail .haulmeta .remaining{gap:4px}.rightrail .haulmeta .remaining span{padding:2px 7px;font-size:12px;border-radius:6px}
+.rightrail #haul{grid-column:1/-1;max-height:min(44dvh,400px);overflow:auto;margin:2px 0 0}
+.rightrail #haul .pick{font-size:13.5px;line-height:1.3;padding:6px 0}
+.rightrail.offerslive .haulpanel .gradecard{padding:4px 12px}
+.rightrail.offerslive .gradecard .big{height:26px;width:34px;font-size:17px}
+.rightrail.offerslive #haul{max-height:132px;margin-top:2px}
+@media(max-width:760px){.rightrail #haul{max-height:48dvh}.rightrail.offerslive #haul{max-height:132px}}
 </style></head><body>
 <div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
 <div class="wrap">
