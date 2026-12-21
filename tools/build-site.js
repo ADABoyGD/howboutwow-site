@@ -240,9 +240,40 @@ write('index.html', page({ path: '/', bodyClass: 'home', voice: 'dock', extraHea
     ${latest ? player(latest, { big: true }) : ''}
     <h1 class="now">${esc(latest?.title || 'How Bout Wow')}</h1><p><a class="btn" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe on YouTube</a></p></div>
     <div class="legs" aria-hidden="true"></div></div>
-  <div class="hero-copy hero-news"><p class="kicker">Cowboys News Feed</p>
-    <ul class="heads" data-news-mix="home">${news.slice(0,5).map(h=>`<li data-news-kind="site" data-date="${esc(h.published || h.date)}"><span class="tag">News</span><a href="/blog/${h.slug}/"><strong>${esc(h.title)}</strong></a><p>${esc((h.summary||'').slice(0,90))}</p></li>`).join('')}</ul>
-    <p><a class="btn" href="/news/">All news</a></p></div>
+  <div class="hero-copy hero-news" data-feed-tabs>
+    <div class="feed-tabs" role="tablist" aria-label="News feeds" aria-orientation="horizontal">
+      <button type="button" class="feed-tab" role="tab" id="tab-cowboys" data-feed="cowboys" aria-selected="true" aria-controls="panel-cowboys" tabindex="0">Cowboys News Feed</button>
+      <button type="button" class="feed-tab" role="tab" id="tab-draft" data-feed="draft" aria-selected="false" aria-controls="panel-draft" tabindex="-1">NFL Draft Central</button>
+    </div>
+    <div class="feed-panel" role="tabpanel" id="panel-cowboys" aria-labelledby="tab-cowboys">
+      <ul class="heads feed-scroll">${news.slice(0,5).map(h=>`<li data-news-kind="site" data-date="${esc(h.published || h.date)}"><span class="tag">News</span><a href="/blog/${h.slug}/"><strong>${esc(h.title)}</strong></a><p>${esc((h.summary||'').slice(0,90))}</p></li>`).join('')}</ul>
+      <p><a class="btn" href="/news/">All news</a></p>
+    </div>
+    <div class="feed-panel" role="tabpanel" id="panel-draft" aria-labelledby="tab-draft" hidden>
+      <ul class="heads feed-scroll" data-news-mix="draft"></ul>
+      <p class="feed-status" data-draft-status aria-live="polite">Loading NFL Draft stories.</p>
+      <p><a class="btn" href="/draftcaster/#news">Open News Central</a></p>
+    </div>
+    <script>
+    (function () {
+      var hash = (location.hash || '').replace(/^#/, '').toLowerCase();
+      var feed = '';
+      try { feed = (new URLSearchParams(location.search).get('feed') || '').toLowerCase(); } catch (e) { feed = ''; }
+      if (hash !== 'draft-central' && feed !== 'draft' && feed !== 'draft-central') return;
+      var cowboysTab = document.getElementById('tab-cowboys');
+      var draftTab = document.getElementById('tab-draft');
+      var cowboysPanel = document.getElementById('panel-cowboys');
+      var draftPanel = document.getElementById('panel-draft');
+      if (!cowboysTab || !draftTab || !cowboysPanel || !draftPanel) return;
+      cowboysTab.setAttribute('aria-selected', 'false');
+      cowboysTab.tabIndex = -1;
+      draftTab.setAttribute('aria-selected', 'true');
+      draftTab.tabIndex = 0;
+      cowboysPanel.hidden = true;
+      draftPanel.hidden = false;
+    })();
+    </script>
+  </div>
 </section>
 ${top10.length ? `<section class="band"><aside class="top10-box" aria-label="Cowboys Twitter Top 10"><div class="top10-head"><h2>Cowboys Twitter Live Top 10</h2></div><div class="top10-scroll"><ol class="top10-list">${top10.map(t=>`<li><span class="top10-rank">${t.rank}</span>${tweetEmbed(t.url,t.text)}<div class="top10-meta">@${esc(t.handle)} · ${t.engagement} engagement</div></li>`).join('')}</ol></div></aside></section>` : ''}
 ${section('cards-band', "Newbear's Den", `<p>Writing here is only what Newbear personally wrote. Below that, show highlights of his top moments, selected by How Bout Wow Staff. Those clips are not shorts and are not credited as Newbear writing.</p><ul class="cards">${posts.filter(p=>p.author==='Newbear Lesniewski' && p.category!=='episode').slice(0,6).map(postCard).join('')}</ul>${newbearHighlights.length ? `<div class="band-head"><h3>Newbear top moments</h3><a class="more" href="/reels/">All show highlights</a></div><ul class="reels">${newbearHighlights.slice(0,4).map(reelTile).join('')}</ul>` : ''}`, ['/features/', 'All features'])}
