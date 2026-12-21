@@ -223,16 +223,14 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img{max-width:100%}
 @media(max-width:760px){
  .bestpanel table{display:none}
  .bestcards{display:block}
- .bestcard{display:grid;grid-template-columns:38px minmax(0,1fr) 82px;gap:10px;align-items:center;padding:12px 10px;border-bottom:1px solid #dbe1e3;background:#fffefa;color:#10283e}
+ .bestcard{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 8px;border-bottom:1px solid #dbe1e3;background:#fffefa;color:#10283e}
  .bestcard:nth-child(even){background:#f8f8f4}
- .bestcard .rank{font-size:18px;font-weight:900;color:#536578;text-align:center}
+ .bestcard .rank{font-size:16px;font-weight:900;color:#536578;text-align:center}
  .bestcard .main{min-width:0}
- .bestcard .name{display:block;font-size:17px;line-height:1.2;font-weight:900;color:#10283e;text-decoration:none;overflow-wrap:normal;word-break:normal;hyphens:none}
- .bestcard .meta{display:block;margin-top:4px;font-size:12px;line-height:1.35;color:#536578;overflow-wrap:normal;word-break:normal}
- .bestcard .actions{display:flex;flex-direction:column;gap:6px;align-items:stretch}
- .bestcard .actions button{min-height:40px;padding:8px 6px;font-size:14px}
- .bestcard .queuebtn{min-height:34px!important;background:#fff;border:1px solid #dbe1e3}
- .bestcard .needline{margin-top:5px}
+ .bestcard .name{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:2px;font-size:16px;line-height:1.2;font-weight:900;color:#10283e;text-decoration:none;white-space:normal;overflow:visible;overflow-wrap:normal;word-break:normal;hyphens:none}
+ .bestcard .meta{display:block;margin-top:3px;font-size:12px;line-height:1.3;color:#536578;white-space:normal;overflow:visible;overflow-wrap:normal;word-break:normal;hyphens:none}
+ .bestcard .draftbtn{justify-self:end;align-self:center;white-space:nowrap}
+ .bestcard .needchip,.bestcard .queuebtn,.bestcard .actions,.bestcard .needline{display:none}
 }
 
 /* Mobile DraftCaster refine Dec 20 2026: full masthead art, compact War Room controls */
@@ -271,8 +269,8 @@ html,body{overflow-x:hidden;max-width:100%}
  .toolbar .seg button{min-height:34px;font-size:12px}
  .clockstrip .clock{font-size:15px}
  .mobiletabs a{padding:9px 6px;font-size:12px}
- .bestcard{grid-template-columns:34px minmax(0,1fr) 76px;gap:8px;padding:10px 8px}
- .bestcard .name{font-size:16px}
+ .bestcard{grid-template-columns:32px minmax(0,1fr) auto;gap:8px;padding:8px}
+ .bestcard .name{font-size:15px}
 }
 
 /* Laptop full-viewport fill Dec 20 2026: less header/footer waste, taller panels, larger rows */
@@ -362,8 +360,8 @@ html,body{overflow-x:hidden;max-width:100%}
 @media(max-width:760px){
  .weeklypulse{white-space:normal;padding:7px 10px}
  .poschips button.movers{min-width:68px;min-height:34px}
- .bestcard .name{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0}
- .bestcard .stockpill{margin-left:6px}
+ .bestcard .name{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:2px}
+ .bestcard .stockpill{margin-left:0}
  .dcactions button,.dcactions button.restartkeep{width:100%;font-size:16px;padding:12px 16px}
  .draftcomplete .dcgrade .big{font-size:30px}
 }
@@ -457,18 +455,15 @@ html,body{overflow-x:hidden;max-width:100%}
  .dc-toptabs button{flex:none;white-space:nowrap}
  .bestpanel table{display:none}
  .bestcards{display:block}
- .bestcard{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto auto;gap:6px;align-items:center;min-height:56px;height:56px;padding:0 8px;border-bottom:1px solid #dbe1e3;background:#fffefa;color:#10283e;cursor:pointer}
+ .bestcard{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:52px;height:auto;padding:7px 8px;border-bottom:1px solid #dbe1e3;background:#fffefa;color:#10283e;cursor:pointer}
  .bestcard:nth-child(even){background:#f8f8f4}
  .bestcard .rank{font-size:13px;font-weight:900;color:#536578;text-align:center}
- .bestcard .main{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px}
- .bestcard .name{display:flex;align-items:center;gap:4px;font-size:14px;line-height:1.15;font-weight:900;color:#10283e;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .bestcard .main{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
+ .bestcard .name{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:2px;font-size:15px;line-height:1.2;font-weight:900;color:#10283e;text-decoration:none;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;word-break:normal;hyphens:none}
  .bestcard .name .stockpill{flex:none;margin-left:0}
- .bestcard .meta{display:block;margin:0;font-size:11px;line-height:1.2;color:#536578;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .bestcard .needchip{min-width:28px;text-align:center;padding:2px 6px}
- .bestcard .queuebtn{width:32px;min-width:32px;height:32px;min-height:32px!important;padding:0;border-radius:8px;background:#fff;border:1px solid #dbe1e3;font-size:16px;line-height:1}
- .bestcard .queuebtn.on{background:#fae8b6}
- .bestcard .draftbtn{min-height:32px;padding:0 10px;font-size:12px;border-radius:8px}
- .bestcard .actions,.bestcard .needline{display:none}
+ .bestcard .meta{display:block;margin:0;font-size:12px;line-height:1.25;color:#536578;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;word-break:normal;hyphens:none}
+ .bestcard .draftbtn{justify-self:end;align-self:center;white-space:nowrap;min-height:32px;padding:0 10px;font-size:12px;border-radius:8px}
+ .bestcard .needchip,.bestcard .queuebtn,.bestcard .actions,.bestcard .needline{display:none}
  .bestpanel .controls{grid-template-columns:1fr;padding:8px 10px 0}
  .bestpanel .controls label:nth-child(2){display:none}
  .poschips{flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;scrollbar-width:none}
@@ -1525,7 +1520,7 @@ function renderBoard(){
  if(!moversOn)list=list.slice(0,innerWidth<=768?90:80);
  let myTeam=$('team').value;
  $('board').innerHTML=list.map(p=>`<tr><td>${p.consensus_rank}</td><td><a href="#" onclick="card(${p.consensus_rank});return false"><b>${p.name}</b></a>${stockPill(p)}<br><span class="small">${p.position_rank} · ${p.height||''} ${p.weight||''} · ${roleLabel(p)}</span></td><td><span class="badge ${needWeight(myTeam,p.position)>60?'need':''}">${p.position}</span></td><td>${p.school}</td><td>${p.projected_range||''}</td><td><span class="badge ${needWeight(myTeam,p.position)>75?'crit':''}">${needWeight(myTeam,p.position)||'-'}</span></td><td><button class="queuebtn ${window.__queue?.has(p.consensus_rank)?'on':''}" title="Queue" onclick="toggleQueue(${p.consensus_rank})">+</button> ${state&&cur()?.team==state.team?`<button onclick="draft(${p.consensus_rank})">Draft</button>`:''}</td></tr>`).join('')||`<tr><td colspan="7" class="small">No matching prospects on this filter.</td></tr>`;
- let cards=document.getElementById('boardCards');if(cards)cards.innerHTML=list.map(p=>{let nw=needWeight(myTeam,p.position);let queued=window.__queue?.has(p.consensus_rank);return `<article class="bestcard" data-rank="${p.consensus_rank}"><div class="rank">${p.consensus_rank}</div><div class="main"><span class="name">${escHtml(p.name)}${stockPill(p)}</span><span class="meta">${p.position} \u00b7 ${escHtml(p.school)}</span></div><span class="badge needchip ${nw>75?'crit':nw>60?'need':''}">${nw||'-'}</span><button type="button" class="queuebtn ${queued?'on':''}" title="Queue" aria-label="Queue ${escHtml(p.name)}" onclick="event.stopPropagation();toggleQueue(${p.consensus_rank})">${queued?'Q':'＋'}</button>${state&&cur()?.team==state.team?`<button type="button" class="draftbtn" onclick="event.stopPropagation();draft(${p.consensus_rank})">Draft</button>`:''}</article>`}).join('')||'<p class="small" style="padding:12px">No matching prospects on this filter.</p>';
+ let cards=document.getElementById('boardCards');if(cards)cards.innerHTML=list.map(p=>`<article class="bestcard" data-rank="${p.consensus_rank}"><div class="rank">${p.consensus_rank}</div><div class="main"><span class="name">${escHtml(p.name)}${stockPill(p)}</span><span class="meta">${p.position} \u00b7 ${escHtml(p.school)}</span></div>${state&&cur()?.team==state.team?`<button type="button" class="draftbtn" onclick="event.stopPropagation();draft(${p.consensus_rank})">Draft</button>`:''}</article>`).join('')||'<p class="small" style="padding:12px">No matching prospects on this filter.</p>';
 }
 let __lastMobile=innerWidth<=768;addEventListener('resize',()=>{let m=innerWidth<=768;if(m!==__lastMobile){__lastMobile=m;if(window.D)renderBoard()}});
 window.draft=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);clearTradeOffers();makePick(p,cur(),true);run(false)}
