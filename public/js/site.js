@@ -2,6 +2,65 @@
 (() => {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  // Homepage news tabs: Cowboys News Feed and NFL Draft Central.
+  const feedTabs = document.querySelector('[data-feed-tabs]');
+  if (feedTabs) {
+    const tabs = [...feedTabs.querySelectorAll('[role="tab"]')];
+    const panelFor = name => document.getElementById(name === 'draft' ? 'panel-draft' : 'panel-cowboys');
+    const wanted = () => {
+      const hash = (location.hash || '').replace(/^#/, '').toLowerCase();
+      const feed = (new URLSearchParams(location.search).get('feed') || '').toLowerCase();
+      return hash === 'draft-central' || feed === 'draft' || feed === 'draft-central' ? 'draft' : 'cowboys';
+    };
+    const select = (name, updateHash) => {
+      tabs.forEach(tab => {
+        const on = tab.dataset.feed === name;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+      });
+      ['cowboys', 'draft'].forEach(key => {
+        const panel = panelFor(key);
+        if (!panel) return;
+        const on = key === name;
+        panel.hidden = !on;
+        if (on) panel.removeAttribute('aria-hidden');
+        else panel.setAttribute('aria-hidden', 'true');
+      });
+      if (!updateHash) return;
+      const url = new URL(location.href);
+      if (name === 'draft') url.hash = 'draft-central';
+      else {
+        if (url.hash === '#draft-central') url.hash = '';
+        const feed = (url.searchParams.get('feed') || '').toLowerCase();
+        if (feed === 'draft' || feed === 'draft-central') url.searchParams.delete('feed');
+      }
+      const next = url.pathname + url.search + url.hash;
+      if (next !== location.pathname + location.search + location.hash) history.replaceState(null, '', next);
+    };
+    feedTabs.addEventListener('click', e => {
+      const tab = e.target.closest('[role="tab"]');
+      if (!tab || !feedTabs.contains(tab)) return;
+      select(tab.dataset.feed, true);
+    });
+    feedTabs.addEventListener('keydown', e => {
+      const tab = e.target.closest('[role="tab"]');
+      if (!tab) return;
+      const i = tabs.indexOf(tab);
+      let next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      else if (e.key === 'Enter') { select(tab.dataset.feed, true); return; }
+      if (!next) return;
+      e.preventDefault();
+      select(next.dataset.feed, true);
+      next.focus();
+    });
+    window.addEventListener('hashchange', () => select(wanted(), false));
+    select(wanted(), false);
+  }
+
   // mobile menu
   const menu = document.querySelector('.menu'), nav = document.getElementById('nav');
   menu?.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', open); });

@@ -1,4 +1,7 @@
-/* Mix Newbair draft stories from /mock-draft/news_hub_feed.json into the regular news area. */
+/* Newbair draft stories from /mock-draft/news_hub_feed.json.
+   Homepage NFL Draft Central tab lists every draft story on its own.
+   The Cowboys News Feed tab stays Cowboys-only.
+   The /news/ archive still mixes both feeds. */
 (() => {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const time = v => {
@@ -15,7 +18,7 @@
   const face = `<span class="newbair-face"><img src="${avatar}" alt="" width="22" height="22"></span>`;
 
   const homeItem = story => `<li class="newbair-head" data-news-kind="newbair" data-date="${esc(story.published)}">
-    <span class="tag">Draft News</span>
+    <span class="tag">${esc(story.category || 'Draft News')}</span>
     <a href="${esc(href(story.id))}"><strong>${esc(story.title)}</strong></a>
     <p class="newbair-attr">${face} By Newbair <span class="ai-pill">AI REPORTER</span></p>
     <p>${esc((story.blurb || '').slice(0, 90))}</p>
@@ -31,29 +34,39 @@
   function mix() {
     const roots = document.querySelectorAll('[data-news-mix]');
     if (!roots.length) return;
-    fetch('/mock-draft/news_hub_feed.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(feed => {
-      if (!feed) return;
+    fetch('/mock-draft/news_hub_feed.json', { cache: 'no-cache' }).then(r => {
+      if (!r.ok) throw new Error('feed');
+      return r.json();
+    }).then(feed => {
+      if (!feed) throw new Error('feed');
       const draft = [
-        ...(feed.blogs || []).map(b => ({ id: b.id, title: b.title, blurb: (b.body_markdown || '').split('\n')[0], published: b.published })),
-        ...(feed.briefs || []).map(b => ({ id: b.id, title: b.headline, blurb: b.brief, published: b.published }))
-      ];
+        ...(feed.blogs || []).map(b => ({ id: b.id, title: b.title, blurb: (b.body_markdown || '').split('\n')[0], published: b.published, category: 'Column' })),
+        ...(feed.briefs || []).map(b => ({ id: b.id, title: b.headline, blurb: b.brief, published: b.published, category: b.category || 'Draft News' }))
+      ].sort((a, b) => time(b.published) - time(a.published));
       roots.forEach(root => {
         const mode = root.dataset.newsMix;
-        const existing = [...root.children].map(li => ({ html: li.outerHTML, t: time(li.dataset.date), kind: li.dataset.newsKind || 'site' }));
-        const mixed = existing.concat(draft.map(s => ({ html: mode === 'home' ? homeItem(s) : cardItem(s), t: time(s.published), kind: 'newbair' })))
-          .sort((a, b) => b.t - a.t || a.kind.localeCompare(b.kind));
-        let keep = mixed;
-        if (mode === 'home') {
-          const top = mixed.slice(0, 5);
-          if (!top.some(x => x.kind === 'newbair')) {
-            const reserved = mixed.filter(x => x.kind === 'newbair').slice(0, 2);
-            const site = mixed.filter(x => x.kind !== 'newbair').slice(0, Math.max(0, 5 - reserved.length));
-            keep = site.concat(reserved).sort((a, b) => b.t - a.t || a.kind.localeCompare(b.kind));
-          } else keep = top;
+        if (mode === 'draft') {
+          const status = document.querySelector('[data-draft-status]');
+          root.innerHTML = draft.map(homeItem).join('');
+          if (status) {
+            status.hidden = draft.length > 0;
+            if (!draft.length) status.textContent = 'No NFL Draft stories in this edition.';
+          }
+          return;
         }
-        root.innerHTML = keep.map(x => x.html).join('');
+        if (mode === 'home' || mode === 'cowboys') return;
+        const existing = [...root.children].map(li => ({ html: li.outerHTML, t: time(li.dataset.date), kind: li.dataset.newsKind || 'site' }));
+        const mixed = existing.concat(draft.map(s => ({ html: cardItem(s), t: time(s.published), kind: 'newbair' })))
+          .sort((a, b) => b.t - a.t || a.kind.localeCompare(b.kind));
+        root.innerHTML = mixed.map(x => x.html).join('');
       });
-    }).catch(() => {});
+    }).catch(() => {
+      const status = document.querySelector('[data-draft-status]');
+      if (status && document.querySelector('[data-news-mix="draft"]')) {
+        status.hidden = false;
+        status.textContent = 'Draft stories did not load. Open News Central for the full archive.';
+      }
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mix);
