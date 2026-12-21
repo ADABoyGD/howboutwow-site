@@ -364,12 +364,20 @@ write('82-0-leaderboard/index.html', page({ title: '82-0 Leaderboard', path: '/8
 write('arcade/index.html', page({
   title: 'Arcade',
   path: '/arcade/',
-  desc: 'The How Bout Wow Arcade. Mike Irvin Punchout, DraftCaster: The Ultimate NFL Draft Simulator, HOWBOUT RUNNER, HOWBOUT WORD, HOWBOUT 20-0, and Jerry Genie, all in one place.',
+  desc: 'The How Bout Wow Arcade. Mike Irvin Punchout, HOWBOUT 20-0, Jerry Genie, DraftCaster: The Ultimate NFL Draft Simulator, HOWBOUT RUNNER, and HOWBOUT WORD, all in one place.',
   body: `
-<header class="page-head"><p class="kicker">How Bout Wow Arcade</p><h1>Pick your game.</h1><p>Six games, one tab. Fight thru the villains with Mike Irvin, run DraftCaster, run thru the NFC East, draft a perfect season, stump Jerry Genie, or keep your daily word streak alive.</p></header>
+<header class="page-head"><p class="kicker">How Bout Wow Arcade</p><h1>Pick your game.</h1><p>Six games, one tab. Fight thru the villains with Mike Irvin, draft a perfect season, stump Jerry Genie, run DraftCaster, run thru the NFC East, or keep your daily word streak alive.</p></header>
 <section class="band game-band"><a class="game-promo" href="/mike-irvin-punchout/" aria-label="Play Mike Irvin's Punchout">
   <img src="/img/mike-irvin-punchout.webp" alt="Coach Jimmy cartoon art" width="240" height="305" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Mike Irvin's Punchout. Fight thru historic Cowboys villains all the way to the final boss.</strong><span>Play as 88 against 13 Cowboys rivals with Coach Jimmy in your corner, then face Jerry Jones for the title.</span><span class="btn">Play Punchout</span></span>
+</a></section>
+<section class="band game-band"><a class="game-promo" href="/howbout20-0/" aria-label="Play HOWBOUT 20-0">
+  <img src="/img/howbout20-logo.webp?v=official1" alt="HOWBOUT 20-0 official logo" width="240" height="240" loading="lazy">
+  <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Draft 8 Cowboys. Chase 20-0.</strong><span>Simulate the season, faceoff with legendary playoff opponents and see if you can return this franchise to glory.</span><span class="btn">Start the draft</span></span>
+</a></section>
+<section class="band game-band"><a class="game-promo" href="/jerry-genie/" aria-label="Play Jerry Genie">
+  <img src="/img/jerry-genie.webp" alt="Jerry Genie cartoon art" width="240" height="300" loading="lazy">
+  <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Think of a Cowboy. Jerry Genie will guess him.</strong><span>Answer a few questions and see if Jerry Genie can name your player from 826 Cowboys starters going back to 1960, or try Deep Cut with all 1,300 Cowboys who ever played a game.</span><span class="btn">Play Jerry Genie</span></span>
 </a></section>
 <section class="band game-band"><a class="game-promo" href="/draftcaster/" aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator">
   <img class="wide-art" src="/img/draftcaster-card.jpg" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1200" height="500" loading="lazy">
@@ -382,14 +390,6 @@ write('arcade/index.html', page({
 <section class="band game-band"><a class="game-promo" href="/howbout-word/" aria-label="Play HOWBOUT WORD">
   <img src="/img/howbout-word.svg" alt="HOWBOUT WORD letter tiles" width="240" height="240" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Daily game</span><strong>HOWBOUT WORD. One Cowboys word. Six guesses.</strong><span>A new 5-letter Cowboys word every day, with a category clue. Blue means right spot, gold means wrong spot.</span><span class="btn">Play today</span></span>
-</a></section>
-<section class="band game-band"><a class="game-promo" href="/howbout20-0/" aria-label="Play HOWBOUT 20-0">
-  <img src="/img/howbout20-logo.webp?v=official1" alt="HOWBOUT 20-0 official logo" width="240" height="240" loading="lazy">
-  <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Draft 8 Cowboys. Chase 20-0.</strong><span>Simulate the season, faceoff with legendary playoff opponents and see if you can return this franchise to glory.</span><span class="btn">Start the draft</span></span>
-</a></section>
-<section class="band game-band"><a class="game-promo" href="/jerry-genie/" aria-label="Play Jerry Genie">
-  <img src="/img/jerry-genie.webp" alt="Jerry Genie cartoon art" width="240" height="300" loading="lazy">
-  <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Think of a Cowboy. Jerry Genie will guess him.</strong><span>Answer a few questions and see if Jerry Genie can name your player from 826 Cowboys starters going back to 1960, or try Deep Cut with all 1,300 Cowboys who ever played a game.</span><span class="btn">Play Jerry Genie</span></span>
 </a></section>`,
 }));
 
