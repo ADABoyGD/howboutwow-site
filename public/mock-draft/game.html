@@ -445,9 +445,18 @@ html,body{overflow-x:hidden;max-width:100%}
  .counteracts button{flex:1 1 140px}
  .rightrail .tradepanel .offer .offeracts button{flex:1 1 90px}
 }
-</style></head><body>
+</style>
+<link rel="stylesheet" href="/css/embeds.css">
+<link rel="stylesheet" href="news-central.css">
+</head><body>
 <div class="masthead"><span class="betabadge">BETA version 1.0</span><img src="/img/draftcaster-card.jpg" width="1200" height="500" fetchpriority="high" decoding="async" alt="DraftCaster: The Ultimate NFL Draft Simulator. The most powerful seat in the war room."></div>
+<nav class="dc-toptabs" aria-label="DraftCaster sections">
+<button type="button" data-dc-tab="sim" class="sel">Simulator</button>
+<button type="button" data-dc-tab="board">Big Board</button>
+<button type="button" data-dc-tab="news">News Central</button>
+</nav>
 <div class="wrap">
+<section id="newsCentral" aria-label="NFL Draft News Central"></section>
 <section class="toolbar" aria-label="Draft toolbar">
 <button type="button" id="settingsBtn">Draft settings (open)</button>
 <button type="button" id="proposeBtn">Propose trade</button>
@@ -1547,4 +1556,6 @@ if(window.ResizeObserver){var ro=new ResizeObserver(report);['.masthead','.toolb
 if(window.MutationObserver){new MutationObserver(report).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class','hidden']});}
 report();setTimeout(report,300);setTimeout(report,1200);})();
 </script>
+<script src="/js/embeds.js" defer></script>
+<script src="news-central.js" defer></script>
 </body></html>

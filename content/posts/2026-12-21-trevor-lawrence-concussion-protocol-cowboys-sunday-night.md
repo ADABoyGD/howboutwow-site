@@ -6,6 +6,7 @@ author: "HBW Staff"
 category: "news"
 summary: "Jaguars coach Liam Coen said Trevor Lawrence remains in concussion protocol but fully anticipates him doing the majority of the work this week before Sunday night at Dallas."
 source: "https://x.com/MiaOBrienTV/status/2135076143774544271"
+embeds: {"tweets":[{"url":"https://x.com/MiaOBrienTV/status/2135076143774544271","author":"@MiaOBrienTV","caption":"Mia O'Brien on Trevor Lawrence remaining in the concussion protocol."}],"videos":[]}
 ---
 
 The Cowboys still do not know for certain which Jaguars quarterback they will see Sunday night, but Jacksonville expects its starter to work this week.
@@ -19,7 +20,5 @@ Jacksonville also lost left tackle Cole Van Lanen to a fractured ankle Sunday. I
 Dallas hosts Jacksonville on Sunday night after being eliminated from the playoffs in the 30-23 loss at the Rams.
 
 Source: Mia O'Brien, Ed Werder and Ian Rapoport on X.
-
-<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><a href="https://x.com/MiaOBrienTV/status/2135076143774544271">View the original post on X</a></blockquote>
 
 Original report: https://x.com/MiaOBrienTV/status/2135076143774544271

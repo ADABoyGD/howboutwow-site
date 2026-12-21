@@ -6,6 +6,7 @@ author: "HBW Staff"
 category: "news"
 summary: "Stephen Jones said George Pickens sitting out the first drive at the Rams will be part of the Cowboys evaluation of signing him long term, and said Dallas is not in a rebuilding mode."
 source: "https://x.com/JoeJHoyt/status/2135080742703280366"
+embeds: {"tweets":[{"url":"https://x.com/JoeJHoyt/status/2135080742703280366","author":"@JoeJHoyt","caption":"Joseph Hoyt on Stephen Jones and the George Pickens benching."}],"videos":[]}
 ---
 
 George Pickens sitting out the first drive Sunday at the Rams is not closed business when it comes to his future in Dallas.
@@ -19,7 +20,5 @@ Pickens sat out the opening drive of the 30-23 loss at Los Angeles as a coach's 
 Jones also pushed back on a rebuild after the loss eliminated Dallas from the playoffs. "I don't think with what we have in place that we're in a rebuilding mode. I mean, Dak is in the prime of his career. I think we have one of the top offensive lines in the league. We got a good receiving corps, good running backs," Jones said, per Jon Machota.
 
 Source: Joseph Hoyt, 105.3 The Fan and Jon Machota on X.
-
-<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><a href="https://x.com/JoeJHoyt/status/2135080742703280366">View the original post on X</a></blockquote>
 
 Original report: https://x.com/JoeJHoyt/status/2135080742703280366
