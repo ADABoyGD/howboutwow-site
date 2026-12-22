@@ -485,13 +485,15 @@ html,body{overflow-x:hidden;max-width:100%}
  body.phone-draft .wrap>p.small,
  body.phone-draft #start{display:none!important}
  body.phone-draft .phonehead{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:8px;flex:none;height:40px;padding:0 8px 0 10px;background:#071324;border-bottom:2px solid #d3b56b;color:#fff;overflow:hidden}
- body.phone-draft .phonehead img{height:26px;width:auto;max-width:118px;object-fit:contain;object-position:left center;background:#071324}
+ body.phone-draft .phonehead img{height:26px;width:auto;max-width:96px;object-fit:contain;object-position:left center;background:#071324}
  body.phone-draft .phonehead .phoneteam{font-weight:900;font-size:13px;letter-spacing:.04em;color:#e8c766}
  body.phone-draft .phonehead .phonegrow{flex:1}
  body.phone-draft .phonehead button{min-height:30px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:900}
  body.phone-draft #phonePause{background:#b91c1c;color:#fff;border:1px solid #ffd766}
  body.phone-draft #phonePause.paused{background:#15803d;border-color:#bbf7d0}
- body.phone-draft #phoneMenuBtn{background:#102b46;color:#fff;border:1px solid #2b4d6d;min-width:36px;font-size:18px;line-height:1}
+ body.phone-draft #phoneHeaderRestart{background:#d3b56b;color:#071c31;border:2px solid #fffefa;min-width:92px;min-height:34px;font-size:13px;letter-spacing:.02em;box-shadow:0 2px 8px #0008}
+ body.phone-draft #phoneHeaderRestart:active{background:#e8c766}
+ body.phone-draft .phonetabs #phoneMenuBtn{color:#e8c766}
  body.phone-draft .dc-toptabs{display:none}
  body.phone-draft.news-open .dc-toptabs,
  body.phone-draft.board-open .dc-toptabs{display:flex;position:sticky;top:0;z-index:40;flex:none;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:4px 8px;background:#071c31}
@@ -550,7 +552,7 @@ html,body{overflow-x:hidden;max-width:100%}
  body.phone-draft .phonetabs button{flex:1;position:relative;background:transparent;color:#dbe7f5;border-radius:8px;font-size:12px;font-weight:800;padding:4px 2px;min-height:40px}
  body.phone-draft .phonetabs button.sel{background:#102b46;color:#fff}
  body.phone-draft .phonetabs .badgecount{position:absolute;top:3px;right:10px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#b91c1c;color:#fff;font-size:10px;line-height:16px;font-weight:900}
- body.phone-draft .phonemenu{display:none;position:fixed;top:40px;right:8px;z-index:70;width:min(280px,calc(100vw - 16px));max-height:calc(100dvh - 52px);overflow:auto;background:#fffefa;color:#10283e;border:1px solid #ccd5d9;border-radius:12px;padding:8px;box-shadow:0 12px 32px #0006}
+ body.phone-draft .phonemenu{display:none;position:fixed;bottom:56px;right:8px;z-index:70;width:min(280px,calc(100vw - 16px));max-height:calc(100dvh - 130px);overflow:auto;background:#fffefa;color:#10283e;border:1px solid #ccd5d9;border-radius:12px;padding:8px;box-shadow:0 12px 32px #0006}
  body.phone-draft.phone-menu .phonemenu{display:block}
  body.phone-draft .phonemenu button{display:block;width:100%;text-align:left;background:#f7f5ef;color:#10283e;border:1px solid #dbe1e3;margin:0 0 6px;min-height:40px}
  body.phone-draft .phonemenu .seg{display:flex;margin:0 0 6px;border:1px solid #dbe1e3;border-radius:8px;overflow:hidden}
@@ -609,7 +611,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <span class="phoneteam" id="phoneTeam">NFL</span>
 <span class="phonegrow"></span>
 <button type="button" id="phonePause" aria-label="Pause draft">Pause</button>
-<button type="button" id="phoneMenuBtn" aria-label="Draft menu" aria-expanded="false">...</button>
+<button type="button" id="phoneHeaderRestart" aria-label="Restart draft">&#8635; Restart</button>
 </header>
 <div class="phonemenu" id="phoneMenu" role="menu" aria-label="Draft controls">
 <button type="button" id="phoneBigBoardBtn">Big Board</button>
@@ -633,6 +635,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <button type="button" data-phone-tab="board">Board</button>
 <button type="button" data-phone-tab="picks">My Picks</button>
 <button type="button" data-phone-tab="trades">Trades <span class="badgecount" id="phoneOfferBadge" hidden></span></button>
+<button type="button" id="phoneMenuBtn" aria-label="Draft menu" aria-expanded="false">Menu</button>
 </nav>
 <div class="phoneback" id="phoneBack" hidden></div>
 <section class="phonesheet recent" id="recentSheet" aria-label="Recent picks" hidden>
@@ -1924,6 +1927,7 @@ function bind(){
   let room=$('phoneTradeRoomBtn');if(room)room.onclick=()=>{closeSheets();if(typeof showRoom==='function')showRoom('trade')};
   let share=$('phoneShareBtn');if(share)share.onclick=()=>{closeSheets();if(typeof share==='function')share()};
   let restart=$('phoneRestartBtn');if(restart)restart.onclick=()=>{closeSheets();if(typeof restartDraft==='function')restartDraft()};
+  let headerRestart=$('phoneHeaderRestart');if(headerRestart)headerRestart.onclick=()=>{closeSheets();if(typeof restartDraft==='function')restartDraft()};
   let cards=$('boardCards');if(cards)cards.addEventListener('click',e=>{
     if(e.target.closest('button'))return;
     let row=e.target.closest('.bestcard[data-rank]');if(!row)return;
