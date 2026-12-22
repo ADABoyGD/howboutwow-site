@@ -17,6 +17,6 @@ Joseph Hoyt reported Jones making the same point another way. "I don't know that
 
 Clarence Hill Jr. reported Jones saying he does not regret the move to Pettine while acknowledging the Cowboys have not improved on defense since moving away from Parker.
 
-That is the owner saying the quiet part out loud in a lost season. Dallas changed who calls the defense, the defense did not get better, and Jones is standing by the reasoning anyway. With the Cowboys eliminated and two games left, that admission lands squarely on the staff evaluation coming this offseason.
+That is the owner saying the quiet part out loud in a lost season. Dallas changed who calls the defense, the defense did not get better, and Jones is standing by the reasoning anyway. With the Cowboys eliminated at 5-9, that admission lands squarely on the staff evaluation coming this offseason.
 
 Sources: [Todd Archer on X](https://x.com/toddarcher/status/2135384690890863021), [Joseph Hoyt on X](https://x.com/JoeJHoyt/status/2135383708135723417), [Clarence Hill Jr. on X](https://x.com/clarencehilljr/status/2135384378276761721).
