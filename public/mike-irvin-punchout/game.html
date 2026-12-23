@@ -766,11 +766,11 @@ var OPPONENTS = [
     jersey:"#203731", trim:"#ffb612", shorts:"#ffb612", glove:"#2c4a3e",
     skin:"#5d3a26", hair:"bald", hairColor:"#100c0a", beard:true, scale:1.12, width:1.28,
     diff:0.68, styleKey:"tank", style:"THE TANK",
-    styleDesc:"A mountain. Huge health, a three-shot guard, short stuns, and he gets up strong. Slow, readable punches — that end fights when they land.",
+    styleDesc:"A mountain. Huge health, a three-shot guard, short stuns, and he gets up strong. Slow, readable, heavy punches — respect them, but no single shot ends it.",
     rival:["Dallas had to go through Reggie three straight postseasons, 1993 to 1995, on the road to those Super Bowls.",
            "Before Green Bay he anchored the Eagles' defense, including the 1989 Thanksgiving shutout of Dallas in the infamous Bounty Bowl.",
            "The Minister of Defense: 198 career sacks of quarterbacks who thought the play was over."],
-    hp:148, dmg:20, gap:0.74, windup:0.58, downs:3, feint:0.28, taunt:0.08, counter:0.36, guard:0.58, guardTime:1.5, guardHp:3,
+    hp:148, dmg:15, gap:0.74, windup:0.58, downs:3, feint:0.28, taunt:0.08, counter:0.36, guard:0.58, guardTime:1.5, guardHp:3,
     slip:0.12, readMult:1.05, stunHits:3, stunMult:0.78, enrageAt:0.35, armor:0.74, getup:[0.64,0.50],
     quote:"The Minister of Defense is in session, son. Say your prayers.",
     sig:"Hump Move Haymaker", tellPose:"raise", tellLabel:"Reggie raises both gloves like a club", tip:"His head guard takes <b>three body blows</b> to fold, and he only sits still for a short combo. Dig low, pop him, get out.",
@@ -1965,6 +1965,11 @@ function opponentDown(cleanKO){
 }
 function playerHit(dmg){
   if(P.invulnT > 0 || P.state !== "up") return;
+  // Gavin rule Dec 22, 2026: no one-hit knockdowns except Jerry.
+  // Fighters enter at 32 HP minimum, so capping every non-boss
+  // punch at 31 means the first landed shot can never put 88
+  // down. Jerry (boss) is exempt and keeps his one-hit threat.
+  if(!O.def || O.def.styleKey !== "boss") dmg = Math.min(dmg, 31);
   if(G.fightStats) G.fightStats.taken += dmg;
   P.hp -= dmg;
   P.hearts = Math.max(0, P.hearts - ((O.def.rank || 0) >= 7 ? 3 : 2));
@@ -5310,6 +5315,7 @@ function showCoachAdvice(){
   var biggest = def.moves[0];
   def.moves.forEach(function(m){ if(m.dmg > biggest.dmg) biggest = m; });
   var biggestDmg = Math.round(sd.dmg * biggest.dmg);
+  if(sd.styleKey !== "boss") biggestDmg = Math.min(biggestDmg, 31);
   var judges = idx <= 5 ? "Judges are fair — but knockdowns swing cards, coasting doesn't." :
     idx === OPPONENTS.length - 1 ? "<b>Judges work for Jerry</b> — knockdowns or you lose on points." :
     "Judges lean house from here — win rounds big; knockdowns swing it.";
@@ -5333,7 +5339,7 @@ function showCoachAdvice(){
     var winds = g.list.map(function(x){ return Math.max(0.40 - def.diff * 0.07, sd.windup * x.wind); });
     var wind = Math.max.apply(null, winds);
     var windMin = Math.min.apply(null, winds);
-    var dmgs = g.list.map(function(x){ return Math.round(sd.dmg * x.dmg); });
+    var dmgs = g.list.map(function(x){ var d = Math.round(sd.dmg * x.dmg); return sd.styleKey === "boss" ? d : Math.min(d, 31); });
     var dmgTxt = Math.min.apply(null, dmgs) === Math.max.apply(null, dmgs) ?
       Math.max.apply(null, dmgs) : Math.min.apply(null, dmgs) + "–" + Math.max.apply(null, dmgs);
     var windTxt = wind - windMin > 0.015 ? windMin.toFixed(2) + "–" + wind.toFixed(2) : wind.toFixed(2);
