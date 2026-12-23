@@ -48,18 +48,25 @@
     display:flex;flex-direction:column;
     width:100%;
     height:calc(100vh - var(--shell-bottom));
+    height:calc(100svh - var(--shell-bottom));
     height:calc(100dvh - var(--shell-bottom));
     min-height:0;
   }
   .hud{
     flex:0 0 auto;
-    display:flex;align-items:stretch;gap:10px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    grid-template-areas:
+      "left mid right"
+      "left tools right";
+    align-items:center;gap:4px 10px;
     background:linear-gradient(180deg,#0a2d5c,#041e42);
     color:#fff;padding:8px max(12px, calc((100% - 1240px)/2));
     border-bottom:3px solid var(--gold);
   }
-  .hud .side{flex:1;min-width:0;}
-  .hud .side.right{text-align:right;}
+  .hud .side{grid-area:auto;min-width:0;}
+  .hud .side.left{grid-area:left;}
+  .hud .side.right{grid-area:right;text-align:right;}
   .hud .name{font-family:"Archivo Black",sans-serif;font-size:clamp(13px,2.6vw,20px);letter-spacing:.04em;white-space:nowrap;}
   .hud .name .num{color:var(--gold);}
   .bar{height:14px;background:#1b1f27;border:2px solid #e8edf6;border-radius:8px;overflow:hidden;margin-top:3px;}
@@ -68,16 +75,16 @@
   .hud .sub{font-size:clamp(13px,2.4vw,17px);font-weight:600;letter-spacing:.06em;margin-top:2px;color:var(--silver);white-space:nowrap;}
   .hud .sub .hearts{color:#ff5d73;letter-spacing:.04em;font-size:.88em;}
   .hud .sub .stars{color:var(--gold);letter-spacing:.12em;}
-  .hud .mid{flex:0 0 auto;text-align:center;display:flex;flex-direction:column;justify-content:center;min-width:118px;}
+  .hud .mid{grid-area:mid;text-align:center;display:flex;flex-direction:column;justify-content:center;min-width:118px;}
   /* the round timer: big, centered, never squeezed or truncated —
      ROUND x/3 sits directly under it */
   .hud .clock{font-family:"Archivo Black",sans-serif;font-size:clamp(22px,4vw,31px);line-height:1;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 rgba(0,0,0,.55);}
   .hud .clock.low-time{color:#ff5d73;}
   .hud .score{font-size:clamp(13px,2.4vw,16px);font-weight:700;letter-spacing:.14em;color:var(--gold);white-space:nowrap;line-height:1.15;}
-  .hud .tools{display:flex;gap:6px;justify-content:center;margin-top:3px;}
+  .hud .tools{grid-area:tools;display:flex;gap:6px;justify-content:center;margin-top:0;}
   .hud .tools button{
     background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.45);
-    border-radius:8px;font-weight:700;letter-spacing:.08em;font-size:13px;padding:2px 10px;min-height:28px;
+    border-radius:999px;font-weight:700;letter-spacing:.08em;font-size:12px;padding:2px 9px;min-height:26px;
   }
   .hud .tools button:active{background:rgba(255,255,255,.3);}
   .hud .judges{
@@ -112,13 +119,71 @@
   .board-list .rk{color:var(--gold);min-width:28px;}
   .overlay.title-screen{
     align-items:flex-end;
-    background:linear-gradient(180deg,rgba(3,12,28,.04) 0%,rgba(3,12,28,.10) 38%,rgba(3,12,28,.70) 70%,rgba(3,12,28,.92) 100%);
+    overflow:hidden;
+    background:linear-gradient(180deg,rgba(3,12,28,0) 0%,rgba(3,12,28,.10) 40%,rgba(4,30,66,.88) 64%,#041e42 100%);
   }
-  .overlay.title-screen .panel{margin:0 auto 8px;max-width:640px;}
+  .overlay.title-screen .panel{
+    margin:0 auto 6px;max-width:640px;
+    background:#041e42;border:3px solid #f5b921;border-radius:16px;
+    padding:10px 12px 12px;box-shadow:0 8px 0 rgba(0,0,0,.45);
+  }
   .overlay.title-screen .controls-mini{display:none;}
   .overlay.title-screen .game-title{font-size:clamp(34px,7.4vw,68px);}
   .overlay.title-screen .tagline{margin:2px 0 8px;}
-  .title-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px;}
+  @media (min-width:641px){
+    .overlay.title-screen .panel{padding:8px 12px 10px;}
+    .overlay.title-screen .game-title{font-size:clamp(30px,5.2vw,52px);}
+    .overlay.title-screen .tagline{font-size:16px;margin:2px 0 6px;}
+  }
+  .overlay.title-screen .big-btn{
+    white-space:nowrap;width:min(100%,420px);
+    background:#f5b921;color:#231600;border:3px solid #fff;
+    box-shadow:0 5px 0 #8a5d00;
+  }
+  .title-tools{
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;
+    justify-content:center;margin:8px auto 0;max-width:420px;
+  }
+  .close-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:48px;padding:8px 16px;margin:8px 0 0;
+    background:#0a2d5c;color:#fff;border:2px solid #f5b921;border-radius:12px;
+    font-weight:700;letter-spacing:.06em;font-size:15px;
+  }
+  .overlay.continue-screen .panel,
+  .overlay.board-screen .panel,
+  .overlay.pause-screen .panel{
+    background:#041e42;border:3px solid #f5b921;border-radius:16px;
+    padding:12px 12px 14px;max-width:520px;
+  }
+  .overlay.board-screen .board-card{max-height:min(42vh,280px);overflow-y:auto;}
+  .overlay.pause-screen .ghost-btn,
+  .overlay.pause-screen .pg-toggle,
+  .overlay.continue-screen .ghost-btn,
+  .overlay.board-screen .ghost-btn,
+  .overlay.continue-screen .close-btn,
+  .overlay.board-screen .close-btn,
+  .overlay.pause-screen .close-btn{
+    display:flex;width:100%;margin:8px 0 0;
+    background:#0a2d5c;color:#fff;border:2px solid #f5b921;
+  }
+  .overlay.continue-screen .scene-actions{
+    flex-direction:column;align-items:stretch;
+  }
+  .overlay.continue-screen .scene-actions .big-btn{
+    width:100%;min-width:0;background:#f5b921;color:#231600;
+  }
+  .overlay.pause-screen .big-btn{background:#f5b921;color:#231600;}
+  .title-tools .ghost-btn,
+  .title-tools .pg-toggle,
+  .title-tools .board-btn{
+    margin:0;width:100%;min-height:42px;padding:6px 8px;
+    font-size:13px;letter-spacing:.05em;border-radius:10px;
+    background:#0a2d5c;color:#fff;border:2px solid #f5b921;
+  }
+  .title-tools .pg-toggle[aria-pressed="true"]{
+    background:#f5b921;color:#231600;border-color:#fff;
+  }
   .overlay.result-screen{align-items:flex-start;padding-top:10px;}
   .overlay.result-screen .share-preview{width:min(220px,62vw);max-height:168px;object-fit:contain;}
   .board-card{background:rgba(4,30,66,.94);border:3px solid #fff;border-radius:16px;padding:12px 14px;margin:8px auto 12px;max-width:520px;}
@@ -284,6 +349,9 @@
   body.save-mode .controls{display:none;}
   /* Coach Jimmy's report owns the screen: fight buttons step aside */
   body.advice-mode .controls{display:none;}
+  /* Title screen does not need the in-fight pad; hiding it frees
+     vertical room so the logo, start button, and arena stay on screen */
+  body.title-mode .controls{display:none;}
   .overlay.scene.save-scene{background:linear-gradient(180deg,rgba(3,12,28,0) 54%,rgba(3,12,28,.30) 82%,rgba(3,12,28,.70));}
   .overlay.scene.save-scene .panel{max-height:62%;display:flex;}
   .overlay.scene.save-scene .scene-card{width:100%;max-height:100%;overflow-y:auto;}
@@ -465,30 +533,51 @@
         "dodgel dodgel dodgel dodgel duck duck duck duck dodger dodger dodger dodger"
         "jabl jabl jabl body body body star star star jabr jabr jabr";
     }
-    .ctl{height:48px;min-height:48px;padding:3px;font-size:12.5px;letter-spacing:0;border-width:2.5px;border-radius:11px;line-height:1.02;box-shadow:0 3px 0 rgba(0,0,0,.5);}
+    .ctl{height:48px;min-height:48px;padding:3px 5px;font-size:12px;letter-spacing:0;border-width:2.5px;border-radius:11px;line-height:1.02;box-shadow:0 3px 0 rgba(0,0,0,.5);}
     .ctl:active,.ctl.pressed{transform:translateY(3px);}
     .ctl-main br{display:block;}
-    .ctl.dodge,.ctl.duck{font-size:14.5px;}
-    .ctl.jab,.ctl.body,.ctl.star{font-size:12.5px;}
+    .ctl.dodge,.ctl.duck{font-size:13.5px;}
+    .ctl.jab,.ctl.body,.ctl.star{font-size:11.5px;}
     .ctl small{display:none;}
-    .hud{display:grid;grid-template-columns:minmax(0,1.12fr) auto minmax(0,1fr);gap:5px;padding:5px 8px;}
-    .hud .side{min-width:0;overflow:hidden;}
-    .hud .mid{min-width:96px;}
-    .hud .name{font-size:clamp(11px,3.4vw,14px);letter-spacing:0;overflow:hidden;text-overflow:ellipsis;}
-    .bar{height:12px;}
-    .hud .sub{font-size:11px;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;}
-    .hud .sub .hearts{font-size:.84em;letter-spacing:-.03em;}
-    .hud .sub .stars{letter-spacing:0;}
-    .hud .clock{font-size:clamp(21px,6vw,24px);}
-    .hud .score{font-size:12px;letter-spacing:.08em;white-space:nowrap;}
-    .hud .tools{gap:4px;margin-top:3px;}
-    .hud .tools button{font-size:10px;padding:2px 7px;min-height:32px;letter-spacing:.04em;white-space:nowrap;}
+    .hud{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+      grid-template-areas:
+        "left mid right"
+        "tools tools tools";
+      gap:2px 6px;padding:4px 8px 5px;
+    }
+    .hud .side{min-width:0;overflow:visible;}
+    .hud .mid{min-width:68px;}
+    .hud .name{font-size:12px;letter-spacing:0;overflow:visible;text-overflow:clip;}
+    .bar{height:11px;}
+    .hud .sub{font-size:10px;letter-spacing:0;overflow:visible;text-overflow:clip;white-space:nowrap;}
+    .hud .sub .hearts{font-size:9px;letter-spacing:0;}
+    .hud .sub .stars{letter-spacing:0;font-size:10px;}
+    .hud .clock{font-size:20px;}
+    .hud .score{font-size:11px;letter-spacing:.06em;white-space:nowrap;}
+    .hud .tools{gap:5px;margin-top:1px;}
+    .hud .tools button{font-size:10px;padding:1px 8px;min-height:22px;letter-spacing:.05em;white-space:nowrap;border-radius:999px;}
     .hud .judges{min-width:0;padding:2px 4px 3px;}
-    .hud .judges .jrow{font-size:10px;gap:5px;}
-    .overlay.title-screen{padding:8px 8px 10px;}
-    .overlay.title-screen .game-title{font-size:34px;}
-    .overlay.title-screen .tagline{font-size:13.5px;margin:2px 0 6px;}
+    .hud .judges .jrow{font-size:10px;gap:4px;}
+    .overlay.title-screen{padding:6px 8px 8px;}
+    .overlay.title-screen .panel{padding:8px 8px 9px;border-width:2.5px;border-radius:14px;}
+    .overlay.title-screen .big-btn{width:100%;}
+    .overlay.title-screen .game-title{font-size:32px;}
+    .overlay.title-screen .tagline{font-size:13px;margin:2px 0 6px;}
     .overlay.title-screen .kicker{font-size:11px;}
+    .overlay.title-screen .panel .star-badge{width:26px;height:26px;margin-bottom:0;}
+    .title-tools{gap:6px;margin-top:7px;grid-template-columns:1fr 1fr 1fr;}
+    .title-tools .ghost-btn,
+    .title-tools .pg-toggle,
+    .title-tools .board-btn{
+      min-height:40px;font-size:11px;padding:5px 4px;letter-spacing:.03em;
+      background:#0a2d5c;color:#fff;border:2px solid #f5b921;
+    }
+    .overlay.continue-screen .result-title,
+    .overlay.board-screen .result-title,
+    .overlay.pause-screen .result-title{font-size:28px;}
+    .overlay.board-screen .board-card{max-height:220px;}
     .vs-row{gap:7px;margin:3px 0 4px;}
     .ghost-btn{margin-left:6px;margin-top:0;min-height:40px;padding:6px 12px;font-size:14px;vertical-align:top;}
     .overlay{padding:8px;}
@@ -555,7 +644,7 @@
   @media (max-height:540px) and (min-width:641px), (max-height:540px) and (orientation:landscape){
     .hud{padding:4px 8px;}
     .bar{height:9px;}
-    .hud .tools button{min-height:26px;padding:1px 8px;}
+    .hud .tools button{min-height:22px;padding:1px 8px;}
     .controls{
       gap:5px;padding:6px 8px;
       grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.1fr);
@@ -573,6 +662,16 @@
     .tip{font-size:12.5px;padding:3px 8px;margin-bottom:6px;}
     .result-title{font-size:32px;}
     .result-stats{margin:6px 0 8px;}
+  }
+  /* Short phone browser viewports: keep the title card in the lower
+     band so 88, the jumbotron, the logo, and Start stay on screen */
+  @media (max-width:640px) and (max-height:740px){
+    .overlay.title-screen .tagline{display:none;}
+    .overlay.title-screen .game-title{font-size:30px;}
+    .overlay.title-screen .big-btn{min-height:46px;padding:8px 14px;font-size:16px;background:#f5b921;color:#231600;}
+    .title-tools .ghost-btn,
+    .title-tools .pg-toggle,
+    .title-tools .board-btn{min-height:38px;background:#0a2d5c;color:#fff;border-color:#f5b921;}
   }
   @media (prefers-reduced-motion: reduce){
     .bar > i{transition:none;}
@@ -595,16 +694,16 @@
           <div class="jk">JUDGES</div>
           <div class="jrow" id="judgesRow"></div>
         </div>
-        <div class="tools">
-          <button type="button" id="pauseBtn" aria-label="Pause game">PAUSE</button>
-          <button type="button" id="soundBtn" aria-label="Toggle sound">SOUND ON</button>
-          <button type="button" id="pgBtn" aria-label="Toggle PG or uncensored Irvin audio">PG</button>
-        </div>
       </div>
       <div class="side right">
         <div class="name" id="oppName">THE RIVALS</div>
         <div class="bar" id="oppBarWrap"><i id="oppBar"></i></div>
         <div class="sub" id="oppSub">13 RIVALS + OWNER</div>
+      </div>
+      <div class="tools">
+        <button type="button" id="pauseBtn" aria-label="Pause game">PAUSE</button>
+        <button type="button" id="soundBtn" aria-label="Toggle sound">SOUND</button>
+        <button type="button" id="pgBtn" aria-label="Toggle PG or uncensored Irvin audio">UNCUT</button>
       </div>
     </div>
 
@@ -717,6 +816,10 @@ function setScrollLock(locked){
    montage and the save card share one screen */
 function setSaveMode(on){
   document.body.classList.toggle("save-mode", !!on);
+  layoutCanvas();
+}
+function setTitleMode(on){
+  document.body.classList.toggle("title-mode", !!on);
   layoutCanvas();
 }
 document.addEventListener("touchmove", function(e){
@@ -1364,7 +1467,11 @@ var IrvinAudio = {
     }
     var nodes = document.querySelectorAll("[data-pg-toggle]");
     for(var i=0;i<nodes.length;i++){
-      nodes[i].textContent = this.pg ? "IRVIN AUDIO: PG / CLEAN" : "IRVIN AUDIO: UNCENSORED";
+      if(nodes[i].hasAttribute("data-pg-compact")){
+        nodes[i].textContent = this.pg ? "AUDIO: PG" : "AUDIO: UNCUT";
+      } else {
+        nodes[i].textContent = this.pg ? "IRVIN AUDIO: PG / CLEAN" : "IRVIN AUDIO: UNCENSORED";
+      }
       nodes[i].setAttribute("aria-pressed", this.pg ? "true" : "false");
     }
   }
@@ -1894,6 +2001,7 @@ function tellBlock(kind){
   updateHud();
 }
 function startIntro(idx){
+  setTitleMode(false);
   setSaveMode(false);
   canvas.setAttribute("aria-label",
     "Boxing ring where Michael Irvin faces off against a Cowboys rival");
@@ -1918,6 +2026,7 @@ function startIntro(idx){
   showIntro();
 }
 function startFight(){
+  setTitleMode(false);
   document.body.classList.remove("advice-mode");
   Sound.trainingStop(); Sound.fightStop();
   G.celebration = null; G.celebrationPose = null; G.corner = null;
@@ -4407,7 +4516,19 @@ function drawScissors(x, y, rot, open, scale){
 }
 function drawIrvin(t){
   if(G.celebration || G.celebrationPose){ drawIrvinCelebration(t); return; }
+  if(G.screen === "title"){ drawIrvinTitle(t); return; }
   drawIrvinBack(t, 1);
+}
+function drawIrvinTitle(t){
+  // Featured Playmaker on the first screen: front-facing 88 in boxing
+  // gear, centered in the ring under the Texas Stadium banner and
+  // above the title card so the face and jersey stay fully visible.
+  var bob = reducedMotion ? 0 : Math.sin(t*2.2)*3;
+  var lift = window.innerWidth > 640 ? -352 : -308;
+  ctx.save();
+  ctx.translate(0, lift + bob);
+  drawIrvinFront(t, true, 0, 0, 1, window.innerWidth > 640 ? 0.78 : 0.68);
+  ctx.restore();
 }
 function drawIrvinCelebration(t){
   var c = G.celebration;
@@ -5662,7 +5783,7 @@ function render(dt){
     drawCornerScene(G.time);
   } else {
     drawArena(G.time);
-    if(O) drawOpponent(G.time);
+    if(G.screen !== "title" && O) drawOpponent(G.time);
     if(P) drawIrvin(G.time);
     drawReferee(G.time);
     drawWalkoutBanner();
@@ -5732,9 +5853,13 @@ function updateHud(force){
     }
   }
   var def = OPPONENTS[G.oppIndex];
-  setText(el.oppName, "oppName", window.innerWidth <= 430 ? def.short : def.short + " " + def.number);
+  if(G.screen === "title"){
+    setText(el.oppName, "oppName", window.innerWidth <= 430 ? "RIVALS" : "THE RIVALS");
+  } else {
+    setText(el.oppName, "oppName", window.innerWidth <= 430 ? def.short : def.short + " " + def.number);
+  }
   var sub = def.era;
-  if(G.screen === "title") sub = "★ FINAL BOSS ★";
+  if(G.screen === "title") sub = "13 RIVALS + OWNER";
   // stable during the fight: knockdown count only — the glove badge
   // and the BODY OPEN target carry the moment-to-moment cues
   if((G.screen === "fight" || G.screen === "corner" || G.screen === "walkout") && O)
@@ -5904,7 +6029,8 @@ function showLeaderboard(){
     '<div class="result-title">SPEEDRUN <span class="gold">BOARD</span></div>' +
     '<div class="board-card">' + boardHtml() + "</div>" +
     back +
-    '<button type="button" class="ghost-btn" data-act="title">TITLE</button>'
+    '<button type="button" class="close-btn" data-act="close-menu">CLOSE</button>',
+    "board-screen"
   );
 }
 function restoreResultScreen(){
@@ -5984,6 +6110,8 @@ function onOverlayAction(e){
     showLeaderboard();
   } else if(act === "board-back"){
     restoreResultScreen();
+  } else if(act === "close-menu"){
+    closeOpenMenu();
   } else if(act === "share-card"){
     shareResultCard();
   } else if(act === "download-card"){
@@ -5993,6 +6121,7 @@ function onOverlayAction(e){
   }
 }
 function showTitle(){
+  setTitleMode(true);
   showOverlay(
     STAR_SVG +
     '<div class="kicker">Mike Irvin\'s</div>' +
@@ -6000,9 +6129,8 @@ function showTitle(){
     '<p class="tagline">Fight thru historic Cowboys villains all the way to the final boss. <b>One Playmaker.</b><br>Slip their best shot, then let 88 eat.</p>' +
     '<button type="button" class="big-btn" data-act="start">★ START THE GAUNTLET</button>' +
     '<div class="title-tools">' +
-    '<button type="button" class="ghost-btn" data-act="continue-code">CONTINUE WITH SAVE CODE</button>' +
-    '<button type="button" class="ghost-btn" data-act="ladder">▼ RIVAL LADDER &amp; HOW TO FIGHT</button>' +
-    '<button type="button" class="pg-toggle" data-act="pg-toggle" data-pg-toggle aria-pressed="false">IRVIN AUDIO: UNCENSORED</button>' +
+    '<button type="button" class="ghost-btn" data-act="continue-code" aria-label="Continue with save code">SAVE CODE</button>' +
+    '<button type="button" class="pg-toggle" data-act="pg-toggle" data-pg-toggle data-pg-compact aria-pressed="false" aria-label="Toggle PG or uncensored Irvin audio">AUDIO: UNCUT</button>' +
     '<button type="button" class="board-btn" data-act="leaderboard">LEADERBOARD</button>' +
     "</div>" +
     '<div class="controls-mini"><b>◀ ▶</b> dodge &nbsp; <b>▼</b> duck &nbsp; <b>Z / X</b> head jab &nbsp; <b>C</b> body blow &nbsp; <b>SPACE</b> ✂ Playmaker Punch<br>Gloves over his face? Go low. The flashing target always connects. Watch each rival tell, move on the flash. Fight 1 keeps warm-up DODGE / DUCK badges. Later fights use the glove glint and sweep arc. Up to <b>3 rounds</b> a fight, Coach Jimmy in your corner between them. Mash for health while he talks. Three knockdowns in one round = TKO, either way. The count resets each round. Every 3 fighters, and again before Jerry: training camp, save your run. That last code drops you straight into the title fight. Jerry at the end is a week-long project. On a phone, use the big buttons under the ring.</div>',
@@ -6603,9 +6731,9 @@ function showContinue(){
       '<div class="form-error" id="continueError" aria-live="polite"></div>' +
       '<div class="scene-actions">' +
         '<button type="submit" class="big-btn">★ RESTORE MY RUN</button>' +
-        '<button type="button" class="ghost-btn" data-act="title">TITLE</button>' +
+        '<button type="button" class="close-btn" data-act="close-menu">CLOSE</button>' +
       '</div>' +
-    '</form>', "", true);
+    '</form>', "continue-screen", true);
   document.getElementById("continueForm").addEventListener("submit", function(e){
     e.preventDefault();
     Sound.ensure();
@@ -6638,9 +6766,24 @@ function showPause(){
     '<button type="button" class="big-btn" data-act="resume">RESUME</button>' +
     '<button type="button" class="pg-toggle" data-act="pg-toggle" data-pg-toggle aria-pressed="false">IRVIN AUDIO: UNCENSORED</button>' +
     '<button type="button" class="ghost-btn" data-act="rematch">RESTART FIGHT</button>' +
-    '<button type="button" class="ghost-btn" data-act="title">TITLE</button>'
+    '<button type="button" class="close-btn" data-act="close-menu">CLOSE</button>' +
+    '<button type="button" class="ghost-btn" data-act="title">TITLE</button>',
+    "pause-screen"
   );
   IrvinAudio.syncUi();
+}
+function closeOpenMenu(){
+  if(G.paused){
+    G.paused = false;
+    hideOverlay();
+    Sound.fightStart();
+    return;
+  }
+  if(G.screen === "over" && G.lastResult && overlay.classList.contains("board-screen")){
+    restoreResultScreen();
+    return;
+  }
+  showTitle();
 }
 
 /* ---------------- input ---------------- */
@@ -6682,7 +6825,7 @@ soundBtn.addEventListener("click", function(){
     IrvinClips.stop(); CoachShout.stop(); Sound.fightStop();
     if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
   } else if(G.screen === "fight") Sound.fightStart();
-  soundBtn.textContent = Sound.muted ? "SOUND OFF" : "SOUND ON";
+  soundBtn.textContent = Sound.muted ? "MUTED" : "SOUND";
   if(!Sound.muted) Sound.star();
 });
 var pgBtn = document.getElementById("pgBtn");
@@ -6694,6 +6837,14 @@ document.addEventListener("visibilitychange", function(){
 window.addEventListener("keydown", function(e){
   var k = e.key;
   var tag = e.target && e.target.tagName;
+  if(k === "Escape" && !overlay.hidden && (
+      overlay.classList.contains("continue-screen") ||
+      overlay.classList.contains("board-screen") ||
+      overlay.classList.contains("pause-screen"))){
+    closeOpenMenu();
+    e.preventDefault();
+    return;
+  }
   if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
   if(G.screen === "celebration" && (k === " " || k === "Enter" || k === "Escape")){
     if(G.celebration && G.celebration.t > 0.6) finishCelebration();
@@ -6809,9 +6960,8 @@ function frame(ts){
     }
   } else if(G.screen === "celebration"){
     updateCelebration(dt);
-  } else if(G.screen === "title" && O){
-    // Old Jerry showboats behind the title — the final boss looms
-    O.state = "taunt";
+  } else if(G.screen === "title" && P){
+    P.state = "up";
   }
   render(dt);
 }
@@ -6826,6 +6976,14 @@ renderLadder();
 setScrollLock(false);
 showTitle();
 layoutCanvas();
+overlay.addEventListener("click", function(e){
+  if(e.target !== overlay) return;
+  if(overlay.classList.contains("continue-screen") ||
+     overlay.classList.contains("board-screen") ||
+     overlay.classList.contains("pause-screen")){
+    closeOpenMenu();
+  }
+});
 requestAnimationFrame(frame);
 </script>
 </body>
