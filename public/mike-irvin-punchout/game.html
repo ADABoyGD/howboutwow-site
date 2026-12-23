@@ -2256,6 +2256,7 @@ function winFight(result){
     round:G.round, time:G.fightTime, score:G.score, stars:P ? P.stars : 0,
     punches:G.punchesLanded, downs:G.playerDownsTotal, champ:G.oppIndex >= OPPONENTS.length-1
   };
+  G.lastTimeBonus = timeBonus;
   recordLeaderboard(G.lastResult);
   renderLadder(); updateHud(true);
   beginCelebration(true, result, timeBonus);
@@ -2298,20 +2299,27 @@ function judgesPoints(){
   return { mine:mine, his:his };
 }
 function judgesCards(){
+  // Same totals the decision uses, split across three cards with a
+  // small wobble. House lean already lives in judgesPoints(), so the
+  // live HUD and the final cards cannot disagree.
   var pts = judgesPoints();
-  var lean = G.oppIndex <= 5 ? 0 : (G.oppIndex - 5);
   var cards = [];
   for(var i=0;i<3;i++){
     var wobble = (i - 1) * 2;
-    var house = 0;
-    if(G.oppIndex >= 6 && i === 2) house = lean * 6;
-    if(G.oppIndex >= 12) house = lean * 8;
     cards.push({
       mine: Math.max(0, pts.mine + wobble),
-      his: Math.max(0, pts.his + house - wobble)
+      his: Math.max(0, pts.his - wobble)
     });
   }
   return cards;
+}
+function judgesMajority(){
+  var cards = judgesCards();
+  var mineWins = 0;
+  for(var i=0;i<cards.length;i++){
+    if(cards[i].mine >= cards[i].his) mineWins++;
+  }
+  return { win: mineWins >= 2, cards: cards, mineWins: mineWins, pts: judgesPoints() };
 }
 function warmupCues(){ return G.oppIndex === 0; }
 function signaturePeakOpen(){
@@ -2322,15 +2330,16 @@ function dodgeAwayFrom(move){
 }
 function coachAdvice(){
   var tip = COACH_TIPS[G.oppIndex] || COACH_TIPS[0];
-  var pts = judgesPoints();
+  var verdict = judgesMajority();
+  var pts = verdict.pts;
   var extra;
-  if(P.hp < 35) extra = "You're hurt — mash, get your wind, slip first. No hero punches.";
-  else if(O.hp < O.maxHp * 0.3) extra = "He's fading — stay patient and finish him clean.";
-  else if(O.adaptHead > 2.2) extra = "He's reading your head shots — dig to the body.";
-  else if(O.adaptBody > 2.2) extra = "He's read the body blow — go upstairs.";
-  else if(pts.mine < pts.his) extra = "Behind on the cards — knockdowns swing judges. Take this round.";
-  else if(pts.mine > pts.his) extra = "Up on the cards, but judges forget fast — win it like it's tied.";
-  else extra = "Dead even on the cards — make the next exchange yours.";
+  if(P.hp < 35) extra = "You're hurt. Mash, get your wind, slip first. No hero punches.";
+  else if(O.hp < O.maxHp * 0.3) extra = "He's fading. Stay patient and finish him clean.";
+  else if(O.adaptHead > 2.2) extra = "He's reading your head shots. Dig to the body.";
+  else if(O.adaptBody > 2.2) extra = "He's read the body blow. Go upstairs.";
+  else if(!verdict.win) extra = "Behind on the cards. Knockdowns swing judges. Take this round.";
+  else if(verdict.mineWins === 3) extra = "Up on the cards, but judges forget fast. Win it like it's tied.";
+  else extra = "Split cards. Make the next exchange yours.";
   if(P.stars > 0) extra += " Scissors in your pocket — spend 'em standing tall.";
   else if(P.starCharge > 0) extra += " Keep banking clean plays for that star.";
   return { tip:tip, extra:extra, pts:pts };
@@ -2400,8 +2409,8 @@ function startNextRound(){
 function decisionResult(){
   resetFightersToNeutral();   // no down pose into the celebration
   Voice.say("To the judges' cards we go!", {priority:true});
-  var pts = judgesPoints();
-  if(pts.mine >= pts.his) winFight("decision");
+  var verdict = judgesMajority();
+  if(verdict.win) winFight("decision");
   else loseFight("decision");
 }
 
@@ -2595,9 +2604,11 @@ function doPunch(side){
     P.uppercutT = 0;
     enterStunned(2.4, 0);
     landPunch(22, false);
-    if(O.hp <= 0 || O.hp < O.maxHp * 0.22){
+    if(O.state !== "down" && (O.hp <= 0 || O.hp < O.maxHp * 0.22)){
       opponentDown(false);
-      setBanner("STAR FLASH COUNTER — DOWN HE GOES!", "#ffd34d", 1.6, true);
+      setBanner("STAR FLASH COUNTER! DOWN HE GOES!", "#ffd34d", 1.6, true);
+    } else if(O.state === "down"){
+      setBanner("STAR FLASH COUNTER! DOWN HE GOES!", "#ffd34d", 1.6, true);
     } else {
       earnStar("SIGNATURE STAR COUNTER");
       setBanner("STAR FLASH COUNTER!", "#ffd34d", 1.5, true);
@@ -5818,13 +5829,23 @@ function shareButtonsHtml(){
     "</div>";
 }
 function showLeaderboard(){
+  var back = (G.screen === "over" && G.lastResult) ?
+    '<button type="button" class="big-btn" data-act="board-back">BACK TO RESULT</button>' : "";
   showOverlay(
     STAR_SVG +
     '<div class="kicker">How Bout Wow</div>' +
     '<div class="result-title">SPEEDRUN <span class="gold">BOARD</span></div>' +
     '<div class="board-card">' + boardHtml() + "</div>" +
-    '<button type="button" class="big-btn" data-act="title">TITLE</button>'
+    back +
+    '<button type="button" class="ghost-btn" data-act="title">TITLE</button>'
   );
+}
+function restoreResultScreen(){
+  if(!G.lastResult){ showTitle(); return; }
+  if(G.lastResult.won){
+    if(G.lastResult.champ) showChampion(G.lastResult.result);
+    else showWin(G.lastResult.result, G.lastTimeBonus || 0);
+  } else showLose(G.lastResult.result);
 }
 function showOverlay(html, cls, noFocus){
   overlay.className = "overlay" + (cls ? " " + cls : "");
@@ -5894,6 +5915,8 @@ function onOverlayAction(e){
     IrvinAudio.toggle();
   } else if(act === "leaderboard"){
     showLeaderboard();
+  } else if(act === "board-back"){
+    restoreResultScreen();
   } else if(act === "share-card"){
     shareResultCard();
   } else if(act === "download-card"){
@@ -6160,7 +6183,7 @@ function isCheckpoint(){
 function showWin(result, timeBonus){
   var def = OPPONENTS[G.oppIndex];
   var next = OPPONENTS[G.oppIndex+1];
-  var pts = judgesPoints();
+  var verdict = judgesMajority();
   showOverlay(
     '<div class="kicker">' + (result === "tko" ? "TKO · Three knockdowns in one round" : result === "decision" ? "Decision" : "Knockout") + "</div>" +
     '<div class="result-title">' + def.short + ' IS <span class="gold">DONE!</span></div>' +
@@ -6168,7 +6191,7 @@ function showWin(result, timeBonus){
     '<div class="result-stats">' +
       statBox(fmtTime(G.fightTime), "Fight time") +
       statBox(G.score.toLocaleString(), "Score") +
-      (result === "decision" ? statBox(pts.mine + "–" + pts.his, "Judges") :
+      (result === "decision" ? statBox(verdict.mineWins + "-" + (3 - verdict.mineWins) + " judges", "Judges") :
                                statBox("+" + timeBonus.toLocaleString(), "Time bonus")) +
     "</div>" +
     (isCheckpoint() ?
@@ -6183,16 +6206,16 @@ function showWin(result, timeBonus){
 }
 function showLose(result){
   var def = OPPONENTS[G.oppIndex];
-  var pts = judgesPoints();
+  var verdict = judgesMajority();
   showOverlay(
     '<div class="kicker">' + (result === "tko" ? "TKO · Three knockdowns in one round" : result === "decision" ? "Decision" : "Knockout") + "</div>" +
     '<div class="result-title">DOWN GOES <span class="gold">88</span></div>' +
-    '<p class="quote">' + def.name + " takes this one. The Playmaker wants a rematch — " +
-    "watch the windup flash, slip late, and make him pay.</p>" +
+    '<p class="quote">' + def.name + " takes this one. The Playmaker wants a rematch. " +
+    "Watch the windup flash, slip late, and make him pay.</p>" +
     '<div class="result-stats">' +
       statBox(fmtTime(G.fightTime), "Survived") +
       statBox(G.score.toLocaleString(), "Score") +
-      (result === "decision" ? statBox(pts.mine + "–" + pts.his, "Judges") :
+      (result === "decision" ? statBox((3 - verdict.mineWins) + "-" + verdict.mineWins + " judges", "Judges") :
                                statBox(P.bestCombo + " hits", "Best combo")) +
     "</div>" +
     '<button type="button" class="big-btn" data-act="rematch">↻ REMATCH ' + def.short + "</button>" +
