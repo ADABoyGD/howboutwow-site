@@ -720,7 +720,8 @@ The Dec 23 work is two merged pull requests on `main`: PR #26 (cues, strategy, a
 - **Dodge punches (jabs and hooks):** the punching glove coils back left or right with a bright gold-white knuckle and eye glint, plus a high rising synth chirp. That telegraphs both timing and side.
 - **Duck sweeps (clotheslines and wide hooks):** both shoulders drop wide with a red-orange horizontal sweep arc glint at chest height, plus a low brassy whoosh. Shape, color, and pitch all say duck.
 - **Feints:** the glove twitches with no flash and no chirp. Players learn to trust the flash, the same way Tyson's yellow blink was the real tell.
-- **One-shot counter windows:** a white-gold star flash plus a sharp chime on the peak frames of signature moves.
+- **One-shot counter windows:** an electric cyan and white bullseye / target crosshair snaps onto the rival's head and chin during the last `0.16s` of a signature windup, plus a quick target lock-on ping. The star is reserved for Playmaker earns.
+- **Playmaker star earn (any cause):** whenever the player actually gains a star (`0->1`, `1->2`, `2->3`), a spinning golden 5-point star pops in the ring with a rising NES *Punch-Out!!* chime. Clean-hit meter fill, opposite-hand slip bonus crossing the 20-hit threshold, signature counters, showboat pops, and every other `earnStar(...)` path share that same celebration. Stars already maxed at 3 do not fire it. Landing a signature bullseye counter still calls `earnStar(...)` when it does not instant-KO, so the star is the effect of the counter.
 
 **Explicit exclusions (Gavin's design calls).** These stay out unless Gavin changes course.
 
@@ -755,7 +756,7 @@ The Dec 23 work is two merged pull requests on `main`: PR #26 (cues, strategy, a
 ### 15.3 Guardrails for Muse
 
 - Preserve `HBW88-` save code compatibility and all 14 rivals.
-- Keep Option C cues intact: warm-up badges on Fight #1 only, pure visual and audio cues on Fights #2 through #14.
+- Keep Option C cues intact: warm-up badges on Fight #1 only, pure visual and audio cues on Fights #2 through #14. Golden in-ring spinning star plus rising chime means a Playmaker star was earned. Electric cyan/white bullseye means the signature counter window is open.
 - Leave jab blocking and Coach Jimmy pre-fight boosts out unless Gavin explicitly changes course.
 - Keep the `PG` / `UNCUT` Irvin audio toggle working cleanly.
 - Edit `public/mike-irvin-punchout/game.html` for game changes. Change the generated `/mike-irvin-punchout/` page only through `tools/build-site.js`, then rebuild with `npm run build`.
