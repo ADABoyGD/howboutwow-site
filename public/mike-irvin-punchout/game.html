@@ -119,24 +119,28 @@
   .board-list .rk{color:var(--gold);min-width:28px;}
   .overlay.title-screen{
     align-items:flex-end;
-    overflow:hidden;
+    overflow:visible;
+    padding:10px 10px 14px;
     background:linear-gradient(180deg,rgba(3,12,28,0) 0%,rgba(3,12,28,.10) 40%,rgba(4,30,66,.88) 64%,#041e42 100%);
   }
   .overlay.title-screen .panel{
-    margin:0 auto 6px;max-width:640px;
+    margin:0 auto 10px;max-width:min(640px,100%);width:100%;
     background:#041e42;border:3px solid #f5b921;border-radius:16px;
-    padding:10px 12px 12px;box-shadow:0 8px 0 rgba(0,0,0,.45);
+    padding:10px 12px 14px;box-shadow:0 8px 0 rgba(0,0,0,.45);
+    overflow:visible;
   }
   .overlay.title-screen .controls-mini{display:none;}
   .overlay.title-screen .game-title{font-size:clamp(34px,7.4vw,68px);}
   .overlay.title-screen .tagline{margin:2px 0 8px;}
   @media (min-width:641px){
-    .overlay.title-screen .panel{padding:8px 12px 10px;}
+    .overlay.title-screen .panel{padding:8px 12px 12px;}
     .overlay.title-screen .game-title{font-size:clamp(30px,5.2vw,52px);}
     .overlay.title-screen .tagline{font-size:16px;margin:2px 0 6px;}
   }
   .overlay.title-screen .big-btn{
-    white-space:nowrap;width:min(100%,420px);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    white-space:nowrap;width:min(100%,420px);max-width:100%;
+    margin:0 auto;line-height:1.15;overflow:visible;
     background:#f5b921;color:#231600;border:3px solid #fff;
     box-shadow:0 5px 0 #8a5d00;
   }
@@ -560,9 +564,12 @@
     .hud .tools button{font-size:10px;padding:1px 8px;min-height:22px;letter-spacing:.05em;white-space:nowrap;border-radius:999px;}
     .hud .judges{min-width:0;padding:2px 4px 3px;}
     .hud .judges .jrow{font-size:10px;gap:4px;}
-    .overlay.title-screen{padding:6px 8px 8px;}
-    .overlay.title-screen .panel{padding:8px 8px 9px;border-width:2.5px;border-radius:14px;}
-    .overlay.title-screen .big-btn{width:100%;}
+    .overlay.title-screen{padding:6px 8px 12px;overflow:visible;}
+    .overlay.title-screen .panel{padding:8px 8px 12px;border-width:2.5px;border-radius:14px;margin:0 auto 10px;max-width:100%;}
+    .overlay.title-screen .big-btn{
+      display:flex;align-items:center;justify-content:center;text-align:center;
+      width:100%;max-width:100%;margin:0 auto;line-height:1.15;overflow:visible;
+    }
     .overlay.title-screen .game-title{font-size:32px;}
     .overlay.title-screen .tagline{font-size:13px;margin:2px 0 6px;}
     .overlay.title-screen .kicker{font-size:11px;}
@@ -668,7 +675,11 @@
   @media (max-width:640px) and (max-height:740px){
     .overlay.title-screen .tagline{display:none;}
     .overlay.title-screen .game-title{font-size:30px;}
-    .overlay.title-screen .big-btn{min-height:46px;padding:8px 14px;font-size:16px;background:#f5b921;color:#231600;}
+    .overlay.title-screen .big-btn{
+      display:flex;align-items:center;justify-content:center;text-align:center;
+      min-height:46px;padding:8px 14px;font-size:16px;line-height:1.15;
+      background:#f5b921;color:#231600;max-width:100%;overflow:visible;
+    }
     .title-tools .ghost-btn,
     .title-tools .pg-toggle,
     .title-tools .board-btn{min-height:38px;background:#0a2d5c;color:#fff;border-color:#f5b921;}
@@ -6127,7 +6138,7 @@ function showTitle(){
     '<div class="kicker">Mike Irvin\'s</div>' +
     '<div class="game-title">PUNCH<span class="punch">OUT</span></div>' +
     '<p class="tagline">Fight thru historic Cowboys villains all the way to the final boss. <b>One Playmaker.</b><br>Slip their best shot, then let 88 eat.</p>' +
-    '<button type="button" class="big-btn" data-act="start">★ START THE GAUNTLET</button>' +
+    '<button type="button" class="big-btn" data-act="start">START THE GAME</button>' +
     '<div class="title-tools">' +
     '<button type="button" class="ghost-btn" data-act="continue-code" aria-label="Continue with save code">SAVE CODE</button>' +
     '<button type="button" class="pg-toggle" data-act="pg-toggle" data-pg-toggle data-pg-compact aria-pressed="false" aria-label="Toggle PG or uncensored Irvin audio">AUDIO: UNCUT</button>' +
