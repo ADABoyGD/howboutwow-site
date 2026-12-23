@@ -729,7 +729,7 @@
     <div class="howto-grid">
       <div class="note">
         <h3><span class="ic">◀ ▶</span> SLIP THE PUNCH</h3>
-        <p>Every rival has a <b>signature tell</b> before he throws: Green's feet dance, Moss points at the sky, Blandino waves it off, T.O. spreads his arms on the star, Jerry's glasses glint, each with his own sound. Fight 1 keeps the warm-up <b>DODGE NOW</b> / <b>DUCK NOW</b> badges so you can learn the new tells. From McNabb on the ring stays clean: a punching glove coils back with a <b>gold-white knuckle glint</b> and a high chirp (dodge), both shoulders drop with a <b>red-orange chest sweep</b> and a low whoosh (duck), a glove twitch with no flash is a feint, and a <b>white-gold star flash</b> on a signature peak is the one-shot counter. Don't jump on the tell: <b>move when it flashes</b>, slip it clean, and he's wide open. Either dodge works cleanly on a punch. Slipping <b>away</b> from the punching hand charges your Playmaker special slightly faster. Duck a sweep and the next head shot is an uppercut. Dodge early against a feinter and he'll hold the punch until your dodge dies. From Lott on, each man has a <b>second signature hook</b> with its own tell: most coil low and come under (that's a <b>duck</b>), but Montana and Jerry wind a <b>big hook</b> way back over the shoulder (that's a <b>dodge</b>, and it's fast). Every rival also has one <b>named signature sequence</b>. Survive or interrupt the signature and you earn star charge plus the punish window.</p>
+        <p>Every rival has a <b>signature tell</b> before he throws: Green's feet dance, Moss points at the sky, Blandino waves it off, T.O. spreads his arms on the star, Jerry's glasses glint, each with his own sound. Fight 1 keeps the warm-up <b>DODGE NOW</b> / <b>DUCK NOW</b> badges so you can learn the new tells. From McNabb on the ring stays clean: a punching glove coils back with a <b>gold-white knuckle glint</b> and a high chirp (dodge), both shoulders drop with a <b>red-orange chest sweep</b> and a low whoosh (duck), a glove twitch with no flash is a feint, and an <b>electric cyan and white bullseye crosshair</b> on a signature peak is the one-shot counter. Don't jump on the tell: <b>move when it flashes</b>, slip it clean, and he's wide open. Either dodge works cleanly on a punch. Slipping <b>away</b> from the punching hand charges your Playmaker special slightly faster. Duck a sweep and the next head shot is an uppercut. Dodge early against a feinter and he'll hold the punch until your dodge dies. From Lott on, each man has a <b>second signature hook</b> with its own tell: most coil low and come under (that's a <b>duck</b>), but Montana and Jerry wind a <b>big hook</b> way back over the shoulder (that's a <b>dodge</b>, and it's fast). Every rival also has one <b>named signature sequence</b>. Survive or interrupt the signature and you earn star charge plus the punish window.</p>
       </div>
       <div class="note">
         <h3><span class="ic">▼</span> READ THE GUARD</h3>
@@ -737,7 +737,7 @@
       </div>
       <div class="note">
         <h3><span class="ic">★</span> EARN THE STAR</h3>
-        <p>Pop a rival while he's showboating, counter him mid-windup, or answer his signature sequence to earn star charge — through Lawrence Taylor one clean play earns a <b>★</b>, Reggie through Blandino it takes two charges, and <b>from Lott on it takes three</b>. There is also a guaranteed clean-boxing route: <b>land 20 punches without getting hit</b> and you earn one charge, every time, against anybody. A slip <b>away</b> from the punching hand also counts one clean hit toward that 20. The HUD tracks the streak; taking a shot resets it to zero, while a blocked punch does not. Only one earned star carries into the next fight. Cash it in with <b>SPACE</b> and 88 pulls the scissors for the Playmaker Punch: it lands whenever he's on his feet and cuts right through a head guard. Better still, a Playmaker that drops him <b>sometimes keeps him down for the full ten</b> — a clean knockout before a three-knockdowns-in-one-round TKO, likelier the more he's already been down, and rarer against the top men.</p>
+        <p>Pop a rival while he's showboating, counter him mid-windup, or answer his signature sequence to earn star charge. Through Lawrence Taylor one clean play earns a <b>★</b>, Reggie through Blandino it takes two charges, and <b>from Lott on it takes three</b>. There is also a guaranteed clean-boxing route: <b>land 20 punches without getting hit</b> and you earn one charge, every time, against anybody. A slip <b>away</b> from the punching hand also counts one clean hit toward that 20. The HUD tracks the streak; taking a shot resets it to zero, while a blocked punch does not. When a Playmaker star is earned, a spinning golden star pops in the ring with the classic rising chime. Only one earned star carries into the next fight. Cash it in with <b>SPACE</b> and 88 pulls the scissors for the Playmaker Punch: it lands whenever he's on his feet and cuts right through a head guard. Better still, a Playmaker that drops him <b>sometimes keeps him down for the full ten</b>, a clean knockout before a three-knockdowns-in-one-round TKO, likelier the more he's already been down, and rarer against the top men.</p>
       </div>
       <div class="note">
         <h3><span class="ic">♥</span> MIND YOUR HEARTS</h3>
@@ -1292,7 +1292,15 @@ var Sound = {
     this.grunt(215, 66, 0.3, 0.36, 0.012);                    // 88's "oof"
     this.tone(320, 0.2, "sawtooth", 0.11, 104, 0.01);         // pain buzz, falling
   },
-  star:function(){ this.tone(1318,0.14,"triangle",0.2); this.tone(1760,0.22,"triangle",0.2,null,0.09); },
+  star:function(){
+    // Classic NES Punch-Out star get: bright rising chiptune arpeggio
+    this.tone(784,0.07,"square",0.13);
+    this.tone(988,0.07,"square",0.13,null,0.06);
+    this.tone(1175,0.07,"square",0.14,null,0.12);
+    this.tone(1568,0.09,"square",0.15,null,0.18);
+    this.tone(1976,0.16,"triangle",0.16,null,0.26);
+    this.tone(2637,0.12,"sine",0.08,null,0.32);
+  },
   bell:function(){ for(var i=0;i<3;i++){ this.tone(1175,0.5,"triangle",0.18,null,i*0.28); this.tone(1568,0.4,"sine",0.08,null,i*0.28);} },
   count:function(){ this.tone(660,0.12,"triangle",0.14); },
   cheer:function(){ this.noise(1.1,0.22,1100,"bandpass",0,700); this.noise(0.9,0.14,1800,"bandpass",0.15,900); },
@@ -1341,10 +1349,12 @@ var Sound = {
     this.noise(0.05,0.16,900,"bandpass",0,420);
     this.tone(220,0.07,"triangle",0.12,140);
   },
-  starChime:function(){
-    this.tone(2093,0.08,"triangle",0.16);
-    this.tone(2637,0.12,"triangle",0.14,null,0.05);
-    this.tone(3136,0.16,"sine",0.1,null,0.1);
+  targetLock:function(){
+    // Signature peak: cyan lock-on ping, unlike the dodge chirp,
+    // duck whoosh, or golden Playmaker star chime
+    this.tone(2489,0.045,"square",0.12);
+    this.tone(3136,0.06,"square",0.10,2093,0.04);
+    this.noise(0.035,0.07,7200,"highpass",0.015);
   },
   walkoutSting:function(){
     this.tone(196,0.18,"square",0.12);
@@ -1724,6 +1734,7 @@ var G = {
   saveEmail:"", newsletter:false, saveCode:"", savedAtIndex:-1,
   showFirstHints:false, firstHintsDone:false, hintMove:null,
   walkoutT:0, walkoutTotal:2, jumboReplay:null, refSlide:0, peakChimed:false,
+  starEarnFx:null,
   lastResult:null
 };
 var ROUND_LENGTH = 60;   // real seconds; the clock shows a 3:00 round
@@ -2067,7 +2078,7 @@ function startFight(){
   G.fightTime = 0;
   G.screen = "walkout"; G.paused = false;
   G.walkoutT = 2; G.walkoutTotal = 2;
-  G.jumboReplay = null; G.refSlide = 0; G.peakChimed = false;
+  G.jumboReplay = null; G.refSlide = 0; G.peakChimed = false; G.starEarnFx = null;
   G.banner = null; G.buffered = null; G.particles = []; G.floaters = []; G.confetti = []; G.impacts = []; G.puffs = [];
   // Fight 1 only: warm-up badges plus the first-tell teaching line.
   G.showFirstHints = G.oppIndex === 0;
@@ -2280,6 +2291,12 @@ function addCleanHit(){
     setTimeout(function(){ if(P && O && G.screen === "fight") earnStar("20 CLEAN HITS"); }, 0);
   }
 }
+function celebrateStarEarn(){
+  // Any path that actually awards a Playmaker star (0->1, 1->2, 2->3)
+  // gets the classic in-ring spinning star and rising NES chime.
+  Sound.star();
+  G.starEarnFx = { t:0.75, total:0.75 };
+}
 function earnStar(why){
   // popped him showboating — 88 lets him know about it
   if(why === "CAUGHT HIM SHOWBOATING")
@@ -2296,7 +2313,7 @@ function earnStar(why){
   if(P.starCharge >= need){
     P.starCharge = 0;
     P.stars++;
-    Sound.star();
+    celebrateStarEarn();
     burst(f.x, f.y-70, 14, ["#ffd34d","#fff3cf"], 220);
     setBanner("★ STAR EARNED!", "#ffd34d", 1.5, true);
     Voice.say(pick(["How 'bout that! Star earned!", "Playmaker time! Let the scissors fly!", "That's how you do it, baby!"]));
@@ -2830,18 +2847,18 @@ function doPunch(side){
   flashButton(side < 0 ? "btnJabL" : "btnJabR");
   if(O.state === "down" || O.state === "getup" || O.state === "starReel"){ missFeedback(false); return; }
   if(signaturePeakOpen()){
-    // Hidden one-shot: punch on the white-gold star flash of a signature.
+    // Hidden one-shot: punch on the cyan bullseye of a signature peak.
     P.uppercutT = 0;
     enterStunned(2.4, 0);
     landPunch(22, false);
     if(O.state !== "down" && (O.hp <= 0 || O.hp < O.maxHp * 0.22)){
       opponentDown(false);
-      setBanner("STAR FLASH COUNTER! DOWN HE GOES!", "#ffd34d", 1.6, true);
+      setBanner("BULLSEYE COUNTER! DOWN HE GOES!", "#7af0ff", 1.6, true);
     } else if(O.state === "down"){
-      setBanner("STAR FLASH COUNTER! DOWN HE GOES!", "#ffd34d", 1.6, true);
+      setBanner("BULLSEYE COUNTER! DOWN HE GOES!", "#7af0ff", 1.6, true);
     } else {
-      earnStar("SIGNATURE STAR COUNTER");
-      setBanner("STAR FLASH COUNTER!", "#ffd34d", 1.5, true);
+      earnStar("SIGNATURE BULLSEYE COUNTER");
+      setBanner("BULLSEYE COUNTER!", "#7af0ff", 1.5, true);
     }
     G.score += 400;
     G.flashWhite = 0.45;
@@ -3492,7 +3509,7 @@ function updateOpponent(dt){
       O.t -= dt;
       if(O.move && O.move.sig && O.t <= 0.16 && !G.peakChimed){
         G.peakChimed = true; O.peakOpen = true;
-        Sound.starChime();
+        Sound.targetLock();
       }
       if(O.t <= 0) resolveStrike();
       break;
@@ -3621,6 +3638,84 @@ function starPath(cx, cy, r, rot){
     if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
   }
   ctx.closePath();
+}
+function drawSignatureBullseye(headDX, t){
+  // Electric cyan/white target on the rival's head/chin during the
+  // last 0.16s of a signature windup. Distinct from dodge gold, duck
+  // red-orange, and the golden Playmaker star.
+  var snap = reducedMotion ? 1 : clamp((0.16 - O.t) / 0.045, 0.62, 1);
+  var flash = reducedMotion ? 0.92 : 0.72 + 0.28*Math.abs(Math.sin(t*30));
+  ctx.save();
+  ctx.translate(headDX, -400);
+  ctx.scale(snap, snap);
+  ctx.strokeStyle = "rgba(90,240,255," + flash + ")";
+  ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.arc(0, 0, 42, 0, 6.29); ctx.stroke();
+  ctx.strokeStyle = "rgba(255,255,255," + flash + ")";
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(0, 0, 28, 0, 6.29); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, 10, 0, 6.29); ctx.stroke();
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(0, -56); ctx.lineTo(0, -34);
+  ctx.moveTo(0, 56); ctx.lineTo(0, 34);
+  ctx.moveTo(-56, 0); ctx.lineTo(-34, 0);
+  ctx.moveTo(56, 0); ctx.lineTo(34, 0);
+  ctx.stroke();
+  ctx.strokeStyle = "rgba(90,240,255," + flash + ")";
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(0, -56); ctx.lineTo(0, -34);
+  ctx.moveTo(0, 56); ctx.lineTo(0, 34);
+  ctx.moveTo(-56, 0); ctx.lineTo(-34, 0);
+  ctx.moveTo(56, 0); ctx.lineTo(34, 0);
+  ctx.stroke();
+  ctx.fillStyle = "rgba(210,252,255," + (0.45 + flash*0.45) + ")";
+  ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, 6.29); ctx.fill();
+  ctx.restore();
+}
+function drawPlaymakerStar(){
+  if(!G.starEarnFx || G.starEarnFx.t <= 0) return;
+  var fx = G.starEarnFx;
+  var prog = 1 - fx.t / fx.total;
+  var f = (O && O.def) ? oppFacePos() : { x:W/2, y:280 };
+  var pop;
+  if(prog < 0.18) pop = 0.22 + (prog/0.18)*0.98;
+  else if(prog < 0.32) pop = 1.2 - ((prog-0.18)/0.14)*0.2;
+  else pop = 1;
+  var fade = prog > 0.72 ? Math.max(0, (1-prog)/0.28) : 1;
+  var rot = reducedMotion ? -Math.PI/2 : (-Math.PI/2 + prog * Math.PI * 2.6);
+  var r = 68 * pop;
+  ctx.save();
+  ctx.globalAlpha = fade;
+  ctx.translate(f.x, f.y + 18);
+  ctx.rotate(reducedMotion ? 0 : prog * 0.8);
+  for(var i=0;i<10;i++){
+    var a = i * Math.PI/5;
+    var inner = r * 0.72;
+    var outer = r * (1.18 + (reducedMotion ? 0 : 0.18*Math.sin(prog*18 + i)));
+    ctx.strokeStyle = i%2 ? "rgba(255,246,214,0.9)" : "rgba(245,185,33,0.95)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a)*inner, Math.sin(a)*inner);
+    ctx.lineTo(Math.cos(a)*outer, Math.sin(a)*outer);
+    ctx.stroke();
+  }
+  ctx.rotate(reducedMotion ? 0 : -prog * 0.8);
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "#fff6d6";
+  ctx.lineWidth = 10;
+  starPath(0, 0, r, rot);
+  ctx.stroke();
+  ctx.fillStyle = "#f5b921";
+  starPath(0, 0, r, rot);
+  ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  starPath(0, 0, r*0.38, rot);
+  ctx.fill();
+  ctx.restore();
 }
 function roundRect(x,y,w,h,r){
   ctx.beginPath();
@@ -4452,8 +4547,8 @@ function drawOpponent(t){
     ctx.restore();
   }
   // v2 tell grammar on every fight: gold-white knuckle glint for dodge
-  // punches, red-orange chest sweep for ducks, twitch-only feints, and a
-  // white-gold star flash on a signature peak. Fight 1 also keeps the
+  // punches, red-orange chest sweep for ducks, twitch-only feints, and an
+  // electric cyan bullseye on a signature peak. Fight 1 also keeps the
   // warm-up DODGE/DUCK badges and draining bar.
   if((st === "tell" || st === "windup") && O.move){
     var side2 = O.move.side;
@@ -4495,14 +4590,7 @@ function drawOpponent(t){
       ctx.fill();
     }
     if(signaturePeakOpen()){
-      ctx.save();
-      ctx.fillStyle = "#fff6d6";
-      starPath(headDX, -430, 28 + (reducedMotion ? 0 : Math.abs(strobe)*8), t*4);
-      ctx.fill();
-      ctx.fillStyle = "#f5b921";
-      starPath(headDX, -430, 16, -t*3);
-      ctx.fill();
-      ctx.restore();
+      drawSignatureBullseye(headDX, t);
     }
     if(warmupCues()){
       var bx = side2 < 0 ? -152 : 152, by = -368;
@@ -5913,6 +6001,7 @@ function render(dt){
   ctx.restore();
   drawFx(dt);
   drawBannerAndHints(G.time);
+  drawPlaymakerStar();
   if(G.flashRed > 0){
     ctx.fillStyle = "rgba(215,38,61," + (G.flashRed*0.45) + ")";
     ctx.fillRect(VIEW.visX,VIEW.visY,VIEW.visW,VIEW.visH);
@@ -6242,7 +6331,7 @@ function showTitle(){
     '<button type="button" class="pg-toggle" data-act="pg-toggle" data-pg-toggle data-pg-compact aria-pressed="false" aria-label="Toggle PG or uncensored Irvin audio">AUDIO: UNCUT</button>' +
     '<button type="button" class="board-btn" data-act="leaderboard">LEADERBOARD</button>' +
     "</div>" +
-    '<div class="controls-mini"><b>◀ ▶</b> dodge &nbsp; <b>▼</b> duck &nbsp; <b>Z / X</b> head jab &nbsp; <b>C</b> body blow &nbsp; <b>SPACE</b> ✂ Playmaker Punch<br>Gloves over his face? Go low. The flashing target always connects. Watch each rival tell, move on the flash. Fight 1 keeps warm-up DODGE / DUCK badges. Later fights use the glove glint and sweep arc. Up to <b>3 rounds</b> a fight, Coach Jimmy in your corner between them. Mash for health while he talks. Three knockdowns in one round = TKO, either way. The count resets each round. Every 3 fighters, and again before Jerry: training camp, save your run. That last code drops you straight into the title fight. Jerry at the end is a week-long project. On a phone, use the big buttons under the ring.</div>',
+    '<div class="controls-mini"><b>◀ ▶</b> dodge &nbsp; <b>▼</b> duck &nbsp; <b>Z / X</b> head jab &nbsp; <b>C</b> body blow &nbsp; <b>SPACE</b> ✂ Playmaker Punch<br>Gloves over his face? Go low. The flashing target always connects. Watch each rival tell, move on the flash. Fight 1 keeps warm-up DODGE / DUCK badges. Later fights use the glove glint and sweep arc. A cyan bullseye on a signature peak is the one-shot counter. Earn a Playmaker star and a spinning gold star pops in the ring. Up to <b>3 rounds</b> a fight, Coach Jimmy in your corner between them. Mash for health while he talks. Three knockdowns in one round = TKO, either way. The count resets each round. Every 3 fighters, and again before Jerry: training camp, save your run. That last code drops you straight into the title fight. Jerry at the end is a week-long project. On a phone, use the big buttons under the ring.</div>',
     "title-screen"
   );
   IrvinAudio.syncUi();
@@ -6437,6 +6526,7 @@ function showCoachAdvice(){
       '<div class="advice-sec"><h3>★ SIGNATURE — ' + sig.name + '</h3><ul>' +
         '<li>Tell: <b>' + sig.tell + '</b>.</li>' +
         '<li>Answer: <b>' + sig.answer + '</b>. Correct answer earns star charge and the punish window; after a knockdown it returns faster.</li>' +
+        '<li>Peak window: last <b>0.16s</b> of the signature windup, a cyan-white <b>bullseye</b> snaps on his chin. Punch then for a one-shot counter.</li>' +
       '</ul></div>' +
       '<div class="advice-sec"><h3>HIS PUNCHES — <span class="tell-line">tell: ' + def.tellLabel +
         (sd.feint > 0.35 ? " (tell length varies)" : "") + "</span></h3>" +
@@ -6454,6 +6544,7 @@ function showCoachAdvice(){
           "<li><b>" + starNeed + " clean play" + (starNeed === 1 ? "" : "s") + "</b>: honest showboat pop, counterpunch, or signature answer.</li>" +
           "<li>Guaranteed route: <b>20 landed punches without getting hit</b> earns one charge. HUD tracks it; taking a shot resets it.</li>" +
           "<li>" + plan.show + " First showboat always honest.</li>" +
+          "<li>A full star pops a spinning gold star in the ring with the rising chime.</li>" +
           "<li>Playmaker: standing, <b>through guard</b>. Save for low HP, may keep him down ten. 1 ★ carries over.</li>" +
         "</ul></div>" +
         '<div class="advice-box danger"><h3>DANGER</h3><ul>' +
@@ -7021,6 +7112,10 @@ function frame(ts){
   if(G.banner){
     G.banner.t -= dt;
     if(G.banner.t <= 0) G.banner = null;
+  }
+  if(G.starEarnFx){
+    G.starEarnFx.t -= dt;
+    if(G.starEarnFx.t <= 0) G.starEarnFx = null;
   }
   if(G.jumboReplay){
     G.jumboReplay.t -= dt;
