@@ -546,8 +546,8 @@
     .hud .name{font-size:12px;letter-spacing:0;overflow:visible;text-overflow:clip;}
     .bar{height:11px;}
     .hud .sub{font-size:10px;letter-spacing:0;overflow:visible;text-overflow:clip;white-space:nowrap;}
-    .hud .sub .hearts{font-size:9px;letter-spacing:0;}
-    .hud .sub .stars{letter-spacing:0;font-size:10px;}
+    .hud .sub .hearts{font-size:8px;letter-spacing:-0.03em;}
+    .hud .sub .stars{letter-spacing:-0.02em;font-size:9px;}
     .hud .clock{font-size:20px;}
     .hud .score{font-size:11px;letter-spacing:.06em;white-space:nowrap;}
     .hud .tools{gap:5px;margin-top:1px;}
@@ -4593,15 +4593,56 @@ function drawIrvin(t){
   if(G.screen === "title"){ drawIrvinTitle(t); return; }
   drawIrvinBack(t, 1);
 }
+function titleFighterGrow(){
+  return window.innerWidth > 640 ? 0.78 : 0.68;
+}
+function titleOpenBandWorld(){
+  // World-space window between the Texas Stadium banner (or the cropped
+  // top of the arena) and the top edge of the title card.
+  var pad = 12 / Math.max(VIEW.scale, 0.001);
+  var top = VIEW.visY + pad;
+  if(VIEW.visY < 24) top = Math.max(top, 54 + pad);
+  var bottom = VIEW.visY + VIEW.visH - pad;
+  var stageEl = document.getElementById("stage");
+  var panel = overlay && overlay.querySelector(".title-screen .panel");
+  if(stageEl && panel){
+    var stageRect = stageEl.getBoundingClientRect();
+    var panelRect = panel.getBoundingClientRect();
+    if(stageRect.height > 10 && panelRect.height > 10){
+      var cardScreen = panelRect.top - stageRect.top;
+      bottom = VIEW.visY + cardScreen / VIEW.scale - pad;
+    }
+  }
+  return { top:top, bottom:bottom };
+}
 function drawIrvinTitle(t){
   // Featured Playmaker on the first screen: front-facing 88 in boxing
-  // gear, centered in the ring under the Texas Stadium banner and
-  // above the title card so the face and jersey stay fully visible.
+  // gear, parked in the open arena between the Texas Stadium banner
+  // and the title card so the head, gloves, and jersey stay visible
+  // on tall phones, short phones, and desktop.
   var bob = reducedMotion ? 0 : Math.sin(t*2.2)*3;
-  var lift = window.innerWidth > 640 ? -352 : -308;
+  var grow = titleFighterGrow();
+  var sc = 0.88 * grow;
+  var hairLocal = -318 * sc;
+  var torsoLocal = 60 * sc;
+  var mikeH = torsoLocal - hairLocal;
+  var band = titleOpenBandWorld();
+  var minHair = band.top;
+  var maxHair = band.bottom - mikeH;
+  var hairWorld;
+  if(maxHair >= minHair){
+    // Keep a little air above the card, then sit in the remaining gap
+    // so tall screens do not leave a huge empty pocket over his head.
+    var slack = maxHair - minHair;
+    hairWorld = minHair + slack * 0.42;
+  } else {
+    // Band is shorter than the fighter: pin the jersey above the card.
+    hairWorld = maxHair;
+  }
+  var lift = hairWorld - 676 - hairLocal;
   ctx.save();
   ctx.translate(0, lift + bob);
-  drawIrvinFront(t, true, 0, 0, 1, window.innerWidth > 640 ? 0.78 : 0.68);
+  drawIrvinFront(t, true, 0, 0, 1, grow);
   ctx.restore();
 }
 function drawIrvinCelebration(t){
