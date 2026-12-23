@@ -636,6 +636,8 @@ html,body{overflow-x:hidden;max-width:100%}
 .setupchart .setuplbl{flex:none;white-space:nowrap}
 .setupchart select{flex:1;height:36px;min-height:36px}
 .setuphelp{display:block;margin:8px 0 0;color:#9fb6cf;font-size:12px;line-height:1.35}
+.setuperror{margin:8px 0 0;color:#ffb4b4;font-size:12px;font-weight:800;line-height:1.35}
+.setuperror[hidden]{display:none}
 #phoneBackToDraft{display:none;width:100%;margin-top:10px;min-height:44px;background:#0e2540;color:#fff;border:1px solid #1e3b5c;border-radius:8px;font-weight:800}
 @media(max-width:900px){
  .settingsheet{padding:10px;margin-top:0}
@@ -738,6 +740,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <label>Chaos <span id="chaosVal">45</span><input id="chaos" type="range" min="0" max="100" value="45"></label>
 </div>
 <div class="setupactions"><button type="button" class="primary" id="startSettings" disabled>Start Draft</button></div>
+<p class="setuperror" id="setupError" hidden></p>
 <label class="setupchart"><span class="setuplbl">Trade chart</span><select id="chart" aria-label="Trade chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
 <button type="button" id="phoneBackToDraft">Back to draft</button>
 <p class="setuphelp">Pick your team, rounds and speed, then hit Start Draft. 2027 consensus board: 300 prospects. GM tendencies, real trade charts, historical comps. Updated Dec 20, 2026.</p>
@@ -767,7 +770,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <script>
 let D,state=null,timer=null,audioCtx=null,soundOn=localStorage.getItem('draftcasterSound')!='off',lastLitPick=null,lastClockChimePick=null,boardRound='live',boardFollow=true,clockArrivedPick=null,clockTimer=null,litTimer=null,boardAutoScrollUntil=0,boardPaintKey='';
 const $=id=>document.getElementById(id);
-fetch('data.json?v=20261221a',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}).then(d=>{D=d;init()}).catch(e=>{console.error(e);let s=$('status');if(s)s.textContent='DraftCaster data failed to load. Hard refresh the page and try again.';let b=$('start');if(b)b.textContent='Data failed to load';});
+fetch('data.json?v=20261221a',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}).then(d=>{D=d;init()}).catch(e=>{console.error(e);let msg='DraftCaster data failed to load. Hard refresh the page and try again.';let s=$('status');if(s)s.textContent=msg;let b=$('start');if(b)b.textContent='Data failed to load';let ss=$('startSettings');if(ss){ss.disabled=true;ss.textContent='Data failed to load'}let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}});
 function init(){
  let curTeam=$('team').value||'DAL';$('team').innerHTML=Object.entries(D.teams).sort((x,y)=>x[1].name.localeCompare(y[1].name)).map(([a,t])=>`<option value="${a}" ${a==curTeam?'selected':''}>${t.name}</option>`).join('');
  [...new Set(D.prospects.map(p=>p.position))].sort().forEach(p=>$('pos').innerHTML+=`<option>${p}</option>`);
@@ -781,7 +784,7 @@ function showRoom(name){let panel=$('v2');if(!panel)return;let opening=panel.cla
 function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<span class="needslabel">Needs:</span> ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}`}
 $('team').onchange=()=>{if(!D)return;intel();renderBoard();renderDraftBoard()};
 function resetBoardLiveView(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs();let db=boardScroller();if(db){boardAutoScrollUntil=Date.now()+120;db.scrollTop=0}}
-function start(){if(!D){$('status').textContent='DraftCaster is still loading. One second, then hit Start Draft.';return}let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
+function start(){if(!D){let msg='DraftCaster is still loading. One second, then hit Start Draft.';$('status').textContent=msg;let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}return}let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
  let rounds=+$('rounds').value;
  state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[],seed:(Math.random()*4294967296)>>>0,cpuTrades:[],userTrades:[],offOwner:{},cpuFutureSent:[],userFutureSent:[],counter:null};
  closeCounterModal();
