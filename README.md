@@ -695,7 +695,7 @@ The ladder, in fight order:
 | 1 | Darrell Green | Tutorial speedster. Signature `4.09 BLUR`. |
 | 2 | Donovan McNabb | Scrambler. First fight with pure visual and audio cues. |
 | 3 | Bill Romanowski | Cheap-shot tank. Two-shot guard. |
-| 4 | Lawrence Taylor | Side-specific slips start here. |
+| 4 | Lawrence Taylor | Either dodge works. Opposite-hand slips charge Playmaker slightly faster. |
 | 5 | Reggie White | Three-shot guard. |
 | 6 | Randy Moss | Glass-cannon showboat. |
 | 7 | Dean Blandino | Replay official. House judges start here. |
@@ -727,7 +727,7 @@ The Dec 23 work is two merged pull requests on `main`: PR #26 (cues, strategy, a
 - **No jab blocking.** Fights stay aggressive and movement-driven: slip, duck, counter.
 - **No Coach Jimmy pre-fight boost.** Runs stay pure and skill-based. Between-round corner mash stays in the game as recovery after a round.
 
-**Strategy and depth (PR #26).** Side-specific dodging starts at Lawrence Taylor (Fight #4). Slip away from the coiled glove. Dodging into the hook clips 88. Duck a sweep and the next head shot is an uppercut. Hidden one-shot signature counters count one knockdown cleanly. Coach Jimmy reports the 3-judge cards between rounds, using the same math as the final decision, including the biased house judges from Dean Blandino through Jerry Jones. The in-fight HUD stays clear of the scorecard.
+**Strategy and depth (PR #26).** Either dodge side cleanly evades any punch from Fight #1 through Fight #14. Sweeps still require Duck. Slipping away from the punching hand charges the Playmaker special slightly faster: each opposite-hand slip adds +1 `cleanHits` toward the existing 20-hit star-charge threshold, and only while `stars < 3`. Same-hand slips still evade, restore a heart, and open the punish window, with no extra charge. Duck a sweep and the next head shot is an uppercut. Hidden one-shot signature counters count one knockdown cleanly. Coach Jimmy reports the 3-judge cards between rounds, using the same math as the final decision, including the biased house judges from Dean Blandino through Jerry Jones. The in-fight HUD stays clear of the scorecard.
 
 **Rank-by-rank tightening of body-blow windows (PR #27).** Body-open pauses are real reflex checks. Hesitating snaps the guard shut and clears `BODY OPEN` immediately. Windows shrink rung by rung across all 14 fights. Guard openings drop from `1.22s` (Green #1) to `0.99s` (L.T. #4) to `0.75s` (T.O. #9) to `0.59s` (Montana #13) to `0.55s` (Jerry #14). Matching tighter showboats run `0.96s` down to `0.50s`. Head-cover flashes run `0.54s` down to `0.29s`. Multi-shot guards still allow the follow-up mash once you connect on time. Green stays fair for a first-time player. Jerry is a reflex check.
 

@@ -729,7 +729,7 @@
     <div class="howto-grid">
       <div class="note">
         <h3><span class="ic">◀ ▶</span> SLIP THE PUNCH</h3>
-        <p>Every rival has a <b>signature tell</b> before he throws: Green's feet dance, Moss points at the sky, Blandino waves it off, T.O. spreads his arms on the star, Jerry's glasses glint, each with his own sound. Fight 1 keeps the warm-up <b>DODGE NOW</b> / <b>DUCK NOW</b> badges so you can learn the new tells. From McNabb on the ring stays clean: a punching glove coils back with a <b>gold-white knuckle glint</b> and a high chirp (dodge), both shoulders drop with a <b>red-orange chest sweep</b> and a low whoosh (duck), a glove twitch with no flash is a feint, and a <b>white-gold star flash</b> on a signature peak is the one-shot counter. Don't jump on the tell: <b>move when it flashes</b>, slip it clean, and he's wide open. From L.T. on, slip <b>away</b> from the punching glove. Duck a sweep and the next head shot is an uppercut. Dodge early against a feinter and he'll hold the punch until your dodge dies. From Lott on, each man has a <b>second signature hook</b> with its own tell: most coil low and come under (that's a <b>duck</b>), but Montana and Jerry wind a <b>big hook</b> way back over the shoulder (that's a <b>dodge</b>, and it's fast). Every rival also has one <b>named signature sequence</b>. Survive or interrupt the signature and you earn star charge plus the punish window.</p>
+        <p>Every rival has a <b>signature tell</b> before he throws: Green's feet dance, Moss points at the sky, Blandino waves it off, T.O. spreads his arms on the star, Jerry's glasses glint, each with his own sound. Fight 1 keeps the warm-up <b>DODGE NOW</b> / <b>DUCK NOW</b> badges so you can learn the new tells. From McNabb on the ring stays clean: a punching glove coils back with a <b>gold-white knuckle glint</b> and a high chirp (dodge), both shoulders drop with a <b>red-orange chest sweep</b> and a low whoosh (duck), a glove twitch with no flash is a feint, and a <b>white-gold star flash</b> on a signature peak is the one-shot counter. Don't jump on the tell: <b>move when it flashes</b>, slip it clean, and he's wide open. Either dodge works cleanly on a punch. Slipping <b>away</b> from the punching hand charges your Playmaker special slightly faster. Duck a sweep and the next head shot is an uppercut. Dodge early against a feinter and he'll hold the punch until your dodge dies. From Lott on, each man has a <b>second signature hook</b> with its own tell: most coil low and come under (that's a <b>duck</b>), but Montana and Jerry wind a <b>big hook</b> way back over the shoulder (that's a <b>dodge</b>, and it's fast). Every rival also has one <b>named signature sequence</b>. Survive or interrupt the signature and you earn star charge plus the punish window.</p>
       </div>
       <div class="note">
         <h3><span class="ic">▼</span> READ THE GUARD</h3>
@@ -737,7 +737,7 @@
       </div>
       <div class="note">
         <h3><span class="ic">★</span> EARN THE STAR</h3>
-        <p>Pop a rival while he's showboating, counter him mid-windup, or answer his signature sequence to earn star charge — through Lawrence Taylor one clean play earns a <b>★</b>, Reggie through Blandino it takes two charges, and <b>from Lott on it takes three</b>. There is also a guaranteed clean-boxing route: <b>land 20 punches without getting hit</b> and you earn one charge, every time, against anybody. The HUD tracks the streak; taking a shot resets it to zero, while a blocked punch does not. Only one earned star carries into the next fight. Cash it in with <b>SPACE</b> and 88 pulls the scissors for the Playmaker Punch: it lands whenever he's on his feet and cuts right through a head guard. Better still, a Playmaker that drops him <b>sometimes keeps him down for the full ten</b> — a clean knockout before a three-knockdowns-in-one-round TKO, likelier the more he's already been down, and rarer against the top men.</p>
+        <p>Pop a rival while he's showboating, counter him mid-windup, or answer his signature sequence to earn star charge — through Lawrence Taylor one clean play earns a <b>★</b>, Reggie through Blandino it takes two charges, and <b>from Lott on it takes three</b>. There is also a guaranteed clean-boxing route: <b>land 20 punches without getting hit</b> and you earn one charge, every time, against anybody. A slip <b>away</b> from the punching hand also counts one clean hit toward that 20. The HUD tracks the streak; taking a shot resets it to zero, while a blocked punch does not. Only one earned star carries into the next fight. Cash it in with <b>SPACE</b> and 88 pulls the scissors for the Playmaker Punch: it lands whenever he's on his feet and cuts right through a head guard. Better still, a Playmaker that drops him <b>sometimes keeps him down for the full ten</b> — a clean knockout before a three-knockdowns-in-one-round TKO, likelier the more he's already been down, and rarer against the top men.</p>
       </div>
       <div class="note">
         <h3><span class="ic">♥</span> MIND YOUR HEARTS</h3>
@@ -1766,7 +1766,8 @@ function bodyPauseFor(rank, kind){
 /* Dodge and duck windows start generous and tighten one rung at a
    time. Each window stays longer than that fight's flash-to-impact
    so moving ON the flash still covers the punch, NES Punch-Out style.
-   L.T. (#4) is the first side-specific slip, so his window stays wide. */
+   Either dodge side evades a punch on every fight. L.T. (#4) keeps
+   a wide window while the ladder tightens one rung at a time. */
 var EVADE_PAUSE = [
   { dodge:0.56, duck:0.60 },
   { dodge:0.55, duck:0.59 },
@@ -2202,11 +2203,7 @@ function landPunch(dmg, isStar, isBody){
     // punches without taking a shot earns one star charge against
     // anybody, Reggie included. Getting hit resets the streak in
     // playerHit; a blocked punch costs a heart but not the streak.
-    P.cleanHits = (P.cleanHits || 0) + 1;
-    if(P.cleanHits >= 20){
-      P.cleanHits = 0;
-      setTimeout(function(){ if(P && O && G.screen === "fight") earnStar("20 CLEAN HITS"); }, 0);
-    }
+    addCleanHit();
   }
   G.score += isStar ? 400 : (isBody ? 120 : 50 + P.combo*5);
   burst(f.x + rand(-26,26), f.y + rand(-16,26), isStar?34:(isBody?18:12),
@@ -2272,6 +2269,16 @@ function missFeedback(isBody, big){
    and only one earned star carries into the next fight. */
 function starChargesNeeded(){
   return G.oppIndex >= 7 ? 3 : (G.oppIndex >= 4 ? 2 : 1);
+}
+function addCleanHit(){
+  // Shared 20-clean-hit star-charge route: landed punches, plus
+  // opposite-hand slips (Gavin, Dec 23). Getting hit still resets
+  // the streak in playerHit.
+  P.cleanHits = (P.cleanHits || 0) + 1;
+  if(P.cleanHits >= 20){
+    P.cleanHits = 0;
+    setTimeout(function(){ if(P && O && G.screen === "fight") earnStar("20 CLEAN HITS"); }, 0);
+  }
 }
 function earnStar(why){
   // popped him showboating — 88 lets him know about it
@@ -3328,21 +3335,17 @@ function resolveStrike(){
   O.state = "strike"; O.t = 0.2;
   var punched = move.type === "punch" && P.dodgeT > 0;
   var ducked = move.type === "sweep" && P.duckT > 0;
-  var sideStrict = (O.def.rank || 0) >= 3;
-  var slippedClean = punched && (!sideStrict || dodgeAwayFrom(move));
-  var evaded = slippedClean || ducked;
-  if(punched && sideStrict && !dodgeAwayFrom(move)){
-    // Dodging into the hook clips 88. Slip away from the coiled glove.
-    playerHit(Math.round(O.def.dmg * move.dmg * 0.86));
-    setBanner("SLIP AWAY FROM THAT GLOVE!", "#ff9d5c", 1.1, true);
-    return;
-  }
+  // Either dodge side cleanly evades any punch, Fight #1 through #14.
+  // Sweeps still require Duck. Slipping away from the punching hand
+  // charges the Playmaker slightly faster (see addCleanHit below).
+  var evaded = punched || ducked;
   if(evaded){
     if(G.fightStats) G.fightStats.slips++;
     if(G.roundStats) G.roundStats.slips++;
     Sound.whoosh();
     P.hearts = clamp(P.hearts + 1, 0, P.maxHearts);
     G.score += 100;
+    if(punched && dodgeAwayFrom(move) && P.stars < 3) addCleanHit();
     if(move.sig && move.chain && O.hitsLeft > 0){
       // Signature chains must be evaded shot by shot (Green/Rice
       // routes, Rodgers/Montana triples, Eli's lucky second, Jerry's
@@ -6428,7 +6431,7 @@ function showCoachAdvice(){
       '<div class="timing-strip">' +
         '<div class="t-tell"><b>1 · TELL — DON\'T MOVE</b>Gold badge. Move/punch now = held/blocked −1♥.</div>' +
         '<div class="t-flash"><b>2 · FLASH — MOVE</b>Red/white strobe + “!”. Per punch ↓. ' +
-          (idx >= 3 ? "Slip <b>away</b> from the glove." : "Dodge either way.") + "</div>" +
+          "Dodge either way. Slip <b>away</b> from the punching hand to charge the Playmaker slightly faster." + "</div>" +
         '<div class="t-slip"><b>3 · SLIP — EAT</b>+1♥, open ~' + stunSecs + "s / " + cap + " hits, alternate hands.</div>" +
       "</div>" +
       '<div class="advice-sec"><h3>★ SIGNATURE — ' + sig.name + '</h3><ul>' +
