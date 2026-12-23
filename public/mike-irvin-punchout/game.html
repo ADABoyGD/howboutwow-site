@@ -840,7 +840,7 @@ var OPPONENTS = [
     rival:["Ran down Tony Dorsett from behind as a rookie in 1983 — Washington finally had somebody who could match Dallas speed.",
            "The face of Washington's secondary for 20 seasons, straight through the Irvin era.",
            "Won two Super Bowls in Washington while Dallas spent the 80s chasing his team."],
-    hp:100, dmg:12, gap:0.78, windup:0.58, downs:3, feint:0.20, taunt:0.10, counter:0.22, guard:0.42, guardTime:1.6, guardHp:1,
+    hp:124, dmg:11, gap:0.78, windup:0.58, downs:3, feint:0.20, taunt:0.10, counter:0.22, guard:0.42, guardTime:1.6, guardHp:1,
     slip:0.58, readMult:1.2, stunHits:4, stunMult:0.88, getup:[0.54,0.40], extraBody:0.65, extraBody3:0.25,
     quote:"You can't catch what you can't see, 88. Fastest man alive, remember?",
     sig:"4.09 BLUR", tellPose:"speed", tellLabel:"Green's feet start dancing", tip:"He's quick and he <b>slips pokes</b>. Don't chase him. <b>Dodge</b> the jab, then let both hands go before he dances away.",
@@ -848,7 +848,7 @@ var OPPONENTS = [
     moves:[
       {name:"SPEED JAB", type:"punch", side:-1, dmg:0.7, wind:0.82, hits:2, w:3},
       {name:"SPEED JAB", type:"punch", side:1, dmg:0.8, wind:0.85, w:3},
-      {name:"ANKLE SWEEP", type:"sweep", side:1, dmg:1.0, wind:1.05, w:1}
+      {name:"ANKLE SWEEP", type:"sweep", side:1, dmg:1.36, wind:1.05, w:1}
     ]
   },
   {
@@ -860,14 +860,14 @@ var OPPONENTS = [
     rival:["His 14-second scramble at Texas Stadium in 2004 — dodging everybody, then a 60-yard bomb — is still Eagles fans' favorite Dallas highlight.",
            "Closed the 2008 season by hanging a 44–6 loss on Dallas that stole the Cowboys' playoff spot.",
            "Quarterbacked the Eagles teams that owned the NFC East in the early 2000s."],
-    hp:112, dmg:13, gap:0.76, windup:0.60, downs:3, feint:0.36, taunt:0.09, counter:0.28, guard:0.44, guardTime:1.6, guardHp:1,
+    hp:138, dmg:13, gap:0.77, windup:0.60, downs:3, feint:0.36, taunt:0.09, counter:0.28, guard:0.44, guardTime:1.6, guardHp:1,
     slip:0.54, readMult:1.15, stunHits:4, stunMult:0.86, getup:[0.57,0.43], extraBody:0.35,
     quote:"Fourteen seconds, Michael. That's how long I can run from your whole defense.",
     sig:"14-Second Scramble", tellPose:"scramble", tellLabel:"McNabb starts dancing side to side", tip:"He <b>slips pokes</b> and scrambles low — the sweep needs a <b>duck</b>. Make him miss, then he's yours.",
     winLine:"No more scrambling, Donovan. 88 closed the pocket.",
     moves:[
       {name:"SCRAMBLE SWEEP", type:"sweep", side:1, dmg:1.05, wind:1.0, w:3},
-      {name:"DEEP BALL", type:"punch", side:-1, dmg:1.15, wind:1.0, w:2},
+      {name:"DEEP BALL", type:"punch", side:-1, dmg:1.12, wind:1.0, w:2},
       {name:"QUICK SLANT", type:"punch", side:1, dmg:0.85, wind:0.88, hits:2, w:2}
     ]
   },
@@ -880,13 +880,13 @@ var OPPONENTS = [
     rival:["The enforcer on the mid-90s Eagles defenses that made Dallas earn every single yard in the NFC East.",
            "Built a league-wide reputation for hits at — and past — the echo of the whistle.",
            "Won Super Bowls with San Francisco and Denver, two more teams that stood in Dallas' way."],
-    hp:124, dmg:15, gap:0.76, windup:0.58, downs:3, feint:0.48, taunt:0.09, counter:0.38, guard:0.48, guardTime:1.55, guardHp:2,
+    hp:152, dmg:15, gap:0.76, windup:0.58, downs:3, feint:0.48, taunt:0.09, counter:0.38, guard:0.48, guardTime:1.55, guardHp:2,
     slip:0.32, readMult:1.12, stunHits:4, stunMult:0.84, enrageAt:0.45, counterSpeed:0.84, getup:[0.59,0.45], extraBody:0.15,
     quote:"Cheap shots? Nah. I just play to the echo of the whistle, Playmaker.",
     sig:"Echo-of-the-Whistle Hook", tellPose:"sneer", tellLabel:"Romanowski rolls that shoulder and sneers", tip:"He <b>feints</b> and his counter comes <b>fast</b> — don't dodge early, and don't admire a blocked punch.",
     winLine:"Dirty doesn't beat great. Next.",
     moves:[
-      {name:"CHEAP-SHOT HOOK", type:"punch", side:1, dmg:1.15, wind:0.98, w:3},
+      {name:"CHEAP-SHOT HOOK", type:"punch", side:1, dmg:1.12, wind:0.98, w:3},
       {name:"RABBIT PUNCH", type:"punch", side:-1, dmg:0.95, wind:0.88, w:2},
       {name:"LEG WHIP", type:"sweep", side:-1, dmg:1.05, wind:1.02, w:2}
     ]
@@ -900,14 +900,14 @@ var OPPONENTS = [
     rival:["Terrorized Dallas quarterbacks off the edge for over a decade — game plans started with finding number 56.",
            "His 1986 MVP season carried the Giants past Dallas to the division and a Super Bowl.",
            "The most feared defender of the Cowboys' 80s, and the standard every pass rusher since gets measured against."],
-    hp:138, dmg:18, gap:0.72, windup:0.56, downs:3, feint:0.36, taunt:0.08, counter:0.38, guard:0.50, guardTime:1.5, guardHp:2,
+    hp:160, dmg:15, gap:0.74, windup:0.56, downs:3, feint:0.36, taunt:0.08, counter:0.38, guard:0.50, guardTime:1.5, guardHp:2,
     slip:0.28, readMult:1.12, stunHits:4, stunMult:0.82, enrageAt:0.50, armor:0.78, counterSpeed:0.88, getup:[0.60,0.46],
     quote:"I'm coming off the edge all night, Michael. All. Night.",
     sig:"Blindside Clothesline", tellPose:"crouch", tellLabel:"L.T. sinks low into his stance", tip:"The clothesline is a <b>sweep</b> — <b>duck</b> it. And don't try to body-blow him out of his rush; he runs through it.",
     winLine:"Even the greatest pass rusher can't sack 88.",
     moves:[
-      {name:"BLINDSIDE RUSH", type:"punch", side:-1, dmg:1.2, wind:0.92, w:3},
-      {name:"CLOTHESLINE", type:"sweep", side:1, dmg:1.4, wind:1.08, w:3},
+      {name:"BLINDSIDE RUSH", type:"punch", side:-1, dmg:1.12, wind:0.92, w:3},
+      {name:"CLOTHESLINE", type:"sweep", side:1, dmg:1.34, wind:1.08, w:3},
       {name:"UPPERCUT", type:"punch", side:1, dmg:1.05, wind:0.98, w:2}
     ]
   },
@@ -920,14 +920,14 @@ var OPPONENTS = [
     rival:["Dallas had to go through Reggie three straight postseasons, 1993 to 1995, on the road to those Super Bowls.",
            "Before Green Bay he anchored the Eagles' defense, including the 1989 Thanksgiving shutout of Dallas in the infamous Bounty Bowl.",
            "The Minister of Defense: 198 career sacks of quarterbacks who thought the play was over."],
-    hp:148, dmg:15, gap:0.74, windup:0.58, downs:3, feint:0.28, taunt:0.08, counter:0.36, guard:0.58, guardTime:1.5, guardHp:3,
+    hp:178, dmg:17, gap:0.79, windup:0.58, downs:3, feint:0.28, taunt:0.08, counter:0.36, guard:0.58, guardTime:1.5, guardHp:3,
     slip:0.12, readMult:1.05, stunHits:3, stunMult:0.78, enrageAt:0.35, armor:0.74, getup:[0.64,0.50],
     quote:"The Minister of Defense is in session, son. Say your prayers.",
     sig:"Hump Move Haymaker", tellPose:"raise", tellLabel:"Reggie raises both gloves like a club", tip:"His head guard takes <b>three body blows</b> to fold, and he only sits still for a short combo. Dig low, pop him, get out.",
     winLine:"The Minister got out-preached by the Playmaker.",
     moves:[
-      {name:"HUMP MOVE", type:"sweep", side:-1, dmg:1.35, wind:1.08, w:3},
-      {name:"HAYMAKER", type:"punch", side:1, dmg:1.3, wind:1.02, w:3},
+      {name:"HUMP MOVE", type:"sweep", side:-1, dmg:1.22, wind:1.08, w:3},
+      {name:"HAYMAKER", type:"punch", side:1, dmg:1.20, wind:1.02, w:3},
       {name:"CLUB ARM", type:"punch", side:-1, dmg:1.05, wind:0.94, w:2}
     ]
   },
@@ -936,17 +936,17 @@ var OPPONENTS = [
     jersey:"#4f2683", trim:"#ffc62f", shorts:"#e8edf6", glove:"#5d3396",
     skin:"#7c4f33", hair:"braids", hairColor:"#14100c", mustache:true, goatee:true, scale:1.06, width:0.92,
     diff:0.70, styleKey:"deep", style:"DEEP THREAT",
-    styleDesc:"Glass cannon. One enormous over-the-top shot that takes forever to load — and takes half your health if you watch it land. Catch him showboating and he folds fast.",
+    styleDesc:"Glass cannon. One enormous over-the-top shot that takes forever to load, and it is his heaviest punch if you watch it land. Catch him showboating and he folds fast.",
     rival:["Thanksgiving 1998 at Texas Stadium: three catches, 163 yards, three touchdowns — as a rookie Dallas had passed on in the draft.",
            "Knocked Dallas out of the 1999 playoffs with Minnesota, scoring again in the wild-card rout.",
            "The receiver Cowboys fans still argue about: the one who got away, then made them pay for a decade."],
-    hp:134, dmg:19, gap:0.78, windup:0.59, downs:3, feint:0.42, taunt:0.13, counter:0.36, guard:0.44, guardTime:1.5, guardHp:1,
+    hp:168, dmg:18, gap:0.76, windup:0.59, downs:3, feint:0.42, taunt:0.13, counter:0.36, guard:0.44, guardTime:1.5, guardHp:1,
     slip:0.42, readMult:1.1, stunHits:4, stunMult:0.90, tauntTime:1.05, baitBonus:0.10, getup:[0.52,0.38],
     quote:"Straight cash, homie. And today I'm cashing in on 88.",
     sig:"Over-the-Top Bomb", tellPose:"deep", tellLabel:"Moss points one glove at the sky", tip:"The bomb loads <b>slow</b> and lands like a truck. Move on the flash. He showboats often and folds quick: <b>pop him for star charge</b>.",
     winLine:"Mossed? Nah. 88 just out-jumped him.",
     moves:[
-      {name:"OVER-THE-TOP BOMB", type:"punch", side:1, dmg:1.55, wind:1.28, w:3},
+      {name:"OVER-THE-TOP BOMB", type:"punch", side:1, dmg:1.24, wind:1.28, w:3},
       {name:"GO ROUTE SWEEP", type:"sweep", side:-1, dmg:1.1, wind:1.02, w:2},
       {name:"QUICK HITCH", type:"punch", side:-1, dmg:0.85, wind:0.86, hits:2, w:2}
     ]
@@ -960,13 +960,13 @@ var OPPONENTS = [
     rival:["January 2015, divisional round at Green Bay: Dez Bryant's fourth-down catch was overturned on replay and Dallas lost 26–21. Cowboys fans have never forgiven it — or him.",
            "As the NFL's VP of Officiating, Blandino oversaw the replay system and defended the reversal: Bryant, he said, never completed the process of the catch.",
            "“Dez Caught It” became a Cowboys rallying cry for years — and the league later rewrote the catch rule, which only made it sting more."],
-    hp:138, dmg:18, gap:0.71, windup:0.56, downs:3, feint:0.46, taunt:0.09, counter:0.44, guard:0.56, guardTime:1.5, guardHp:2,
+    hp:176, dmg:17, gap:0.74, windup:0.56, downs:3, feint:0.46, taunt:0.09, counter:0.44, guard:0.56, guardTime:1.5, guardHp:2,
     slip:0.28, readMult:1.18, adaptRate:1.45, stunHits:3, stunMult:0.84, armor:0.9, baitBonus:0.06, counterSpeed:0.94, getup:[0.57,0.43],
     quote:"Upon further review, Michael... it was never a catch.",
     sig:"Upon Further Review", tellPose:"nocatch", tellLabel:"Blandino waves it off — no catch", tip:"He <b>feints</b> and <b>learns repeats off the tape</b> — mix head and body, wait for the <b>flash</b>, and never throw the same punch twice.",
     winLine:"DEZ CAUGHT IT. And 88 just proved it.",
     moves:[
-      {name:"INCOMPLETE PASS", type:"punch", side:1, dmg:1.2, wind:0.95, w:3},
+      {name:"INCOMPLETE PASS", type:"punch", side:1, dmg:1.16, wind:0.95, w:3},
       {name:"PROCESS OF THE CATCH", type:"punch", side:-1, dmg:0.85, wind:0.88, hits:2, w:2},
       {name:"YELLOW FLAG SWEEP", type:"sweep", side:1, dmg:1.15, wind:1.0, w:2}
     ]
@@ -980,16 +980,16 @@ var OPPONENTS = [
     rival:["The enforcer of the 49ers dynasty that blocked Dallas in the early 80s, starting with the 1981 NFC title game.",
            "Won four Super Bowls in San Francisco while the Cowboys rebuilt from scratch.",
            "Famously had part of a fingertip amputated rather than miss time — that was the standard Dallas had to match."],
-    hp:136, dmg:18, gap:0.74, windup:0.56, downs:3, feint:0.34, taunt:0.07, counter:0.42, guard:0.52, guardTime:1.5, guardHp:2,
+    hp:186, dmg:19, gap:0.74, windup:0.56, downs:3, feint:0.34, taunt:0.07, counter:0.42, guard:0.52, guardTime:1.5, guardHp:2,
     slip:0.20, readMult:1.15, adaptRate:1.5, stunHits:3, stunMult:0.84, armor:0.88, counterSpeed:0.94, getup:[0.56,0.42],
     quote:"I gave up a fingertip to keep playing. You think I'm scared of you?",
     sig:"Enforcer Cross", tellPose:"point", tellLabel:"Lott points a glove right at 88", tip:"He counters blocked punches and <b>learns repeats fast</b>. And watch the coil: his <b>NO-FINGERTIP HOOK</b> comes low — <b>duck</b> that one, dodge the cross.",
     winLine:"The enforcer just got enforced upon.",
     moves:[
-      {name:"ENFORCER CROSS", type:"punch", side:1, dmg:1.25, wind:0.92, w:3},
+      {name:"ENFORCER CROSS", type:"punch", side:1, dmg:1.18, wind:0.92, w:3},
       {name:"HEADHUNTER HOOK", type:"punch", side:-1, dmg:1.1, wind:0.88, w:2},
       {name:"CUT BLOCK SWEEP", type:"sweep", side:1, dmg:1.15, wind:1.02, w:2},
-      {name:"NO-FINGERTIP HOOK", type:"sweep", side:-1, dmg:1.5, wind:0.9, w:3, alt:true,
+      {name:"NO-FINGERTIP HOOK", type:"sweep", side:-1, dmg:1.32, wind:0.9, w:3, alt:true,
        tellPose:"coil", tellLabel:"Lott coils low — that hook comes UNDER"}
     ]
   },
@@ -1002,16 +1002,16 @@ var OPPONENTS = [
     rival:["September 2000: scored twice at Texas Stadium and celebrated on the midfield star both times, until George Teague knocked him off it.",
            "Then tormented Dallas again as an Eagle, the face of the 2004 team that ran the NFC East.",
            "Later became a Cowboy himself — but Cowboys fans met him first as the man who disrespected the star."],
-    hp:140, dmg:19, gap:0.78, windup:0.60, downs:3, feint:0.36, taunt:0.16, counter:0.34, guard:0.46, guardTime:1.5, guardHp:2,
+    hp:196, dmg:21, gap:0.74, windup:0.60, downs:3, feint:0.36, taunt:0.16, counter:0.34, guard:0.46, guardTime:1.5, guardHp:2,
     slip:0.30, readMult:1.05, stunHits:4, stunMult:0.95, enrageAt:0.45, tauntTime:1.25, baitBonus:0.18, getup:[0.55,0.40],
     quote:"Get your popcorn ready, 88. And stay off my star.",
     sig:"Star Celebration Haymaker", tellPose:"starpose", tellLabel:"T.O. spreads his arms on the star", tip:"He <b>showboats often</b> — pop the honest one for star charge. Gloves not all the way up? That's <b>bait</b>. Shoulder drops low? <b>POPCORN HOOK</b> — duck it.",
     winLine:"The star is safe. T.O. just got shown the door.",
     moves:[
-      {name:"STAR HAYMAKER", type:"punch", side:1, dmg:1.4, wind:1.05, w:3},
+      {name:"STAR HAYMAKER", type:"punch", side:1, dmg:1.20, wind:1.05, w:3},
       {name:"POPCORN COMBO", type:"punch", side:-1, dmg:0.85, wind:0.88, hits:2, w:2},
       {name:"SHARPIE SWEEP", type:"sweep", side:1, dmg:1.15, wind:1.0, w:2},
-      {name:"POPCORN HOOK", type:"sweep", side:-1, dmg:1.45, wind:0.95, w:3, alt:true,
+      {name:"POPCORN HOOK", type:"sweep", side:-1, dmg:1.24, wind:0.95, w:3, alt:true,
        tellPose:"coil", tellLabel:"T.O. drops that shoulder — hook comes LOW"}
     ]
   },
@@ -1024,7 +1024,7 @@ var OPPONENTS = [
     rival:["Scored in the 1994 NFC title game as San Francisco ended Dallas' three-peat bid, 38–28.",
            "The other name in every greatest-receiver argument — the measuring stick Irvin's whole career gets judged against.",
            "Tormented Dallas secondaries for 15 years in the rivalry that defined the NFC."],
-    hp:144, dmg:18.5, gap:0.71, windup:0.54, downs:3, feint:0.40, taunt:0.08, counter:0.32, guard:0.54, guardTime:1.45, guardHp:2,
+    hp:192, dmg:20, gap:0.71, windup:0.54, downs:3, feint:0.40, taunt:0.08, counter:0.32, guard:0.54, guardTime:1.45, guardHp:2,
     slip:0.40, readMult:1.1, adaptRate:1.2, stunHits:3, stunMult:0.84, getup:[0.55,0.40],
     quote:"Records don't lie, Michael. Greatest receiver ever — and it ain't close.",
     sig:"Precision Combo", tellPose:"tap", tellLabel:"Rice taps his gloves together — twice", tip:"His combo throws <b>three times</b> — slip the first shot. But when the tapping stops and he coils low, that's the <b>GOAT HOOK</b>: <b>duck</b>, don't dodge.",
@@ -1033,7 +1033,7 @@ var OPPONENTS = [
       {name:"PRECISION COMBO", type:"punch", side:-1, dmg:0.72, wind:0.88, hits:3, w:3},
       {name:"SLANT STRIKE", type:"punch", side:1, dmg:1.05, wind:0.88, w:2},
       {name:"YAC SWEEP", type:"sweep", side:-1, dmg:1.1, wind:0.98, w:2},
-      {name:"GOAT HOOK", type:"sweep", side:1, dmg:1.4, wind:0.88, w:3, alt:true,
+      {name:"GOAT HOOK", type:"sweep", side:1, dmg:1.24, wind:0.88, w:3, alt:true,
        tellPose:"coil", tellLabel:"Rice stops tapping and coils LOW"}
     ]
   },
@@ -1046,16 +1046,16 @@ var OPPONENTS = [
     rival:["January 2008: walked into Texas Stadium and beat the 13–3 Cowboys 21–17 in the divisional round, on the way to a Super Bowl.",
            "December 2011: rallied the Giants from 12 down in the final minutes at Dallas, 37–34 — the blocked-field-goal game.",
            "Closed that season by beating Dallas 31–14 in a win-and-in finale for the NFC East, then won another Super Bowl."],
-    hp:146, dmg:18, gap:0.70, windup:0.55, downs:3, feint:0.38, taunt:0.09, counter:0.38, guard:0.52, guardTime:1.45, guardHp:2,
+    hp:202, dmg:22, gap:0.71, windup:0.55, downs:3, feint:0.38, taunt:0.09, counter:0.38, guard:0.52, guardTime:1.45, guardHp:2,
     slip:0.25, readMult:1.05, adaptRate:1.1, stunHits:3, stunMult:0.90, enrageAt:0.55, tauntTime:1.1, getup:[0.58,0.44],
     quote:"You never know which Eli is showing up, Michael. That's the problem.",
     sig:"Helmet Catch Haymaker", tellPose:"helmet", tellLabel:"Eli raises both gloves over his head", tip:"He's <b>sloppy early, lethal late</b> and gets up strong. Gloves drop to his belt? <b>FOURTH-QUARTER HOOK</b> comes low — duck it.",
     winLine:"Fourth quarter's over, Eli. 88 just ran out your clock.",
     moves:[
-      {name:"HELMET CATCH HAYMAKER", type:"punch", side:1, dmg:1.4, wind:1.08, w:2},
+      {name:"HELMET CATCH HAYMAKER", type:"punch", side:1, dmg:1.20, wind:1.08, w:2},
       {name:"MANNINGHAM SIDELINE", type:"punch", side:-1, dmg:0.85, wind:0.88, hits:2, w:3},
       {name:"ESCAPE-THE-SACK SWEEP", type:"sweep", side:1, dmg:1.15, wind:0.98, w:2},
-      {name:"FOURTH-QUARTER HOOK", type:"sweep", side:-1, dmg:1.5, wind:1.0, w:3, alt:true,
+      {name:"FOURTH-QUARTER HOOK", type:"sweep", side:-1, dmg:1.24, wind:1.0, w:3, alt:true,
        tellPose:"coil", tellLabel:"Eli's gloves drop to his belt — hook comes LOW"}
     ]
   },
@@ -1068,16 +1068,16 @@ var OPPONENTS = [
     rival:["January 2015: beat Dallas 26–21 in the divisional round on one leg — the Dez Bryant catch game.",
            "January 2017: his impossible sideline throw to Jared Cook with three seconds left set up the kick that ended Dallas' season, 34–31.",
            "Later that year he drove Green Bay down the field in the final minute at AT&T Stadium and threw the winner with 11 seconds left."],
-    hp:148, dmg:19, gap:0.68, windup:0.54, downs:3, feint:0.50, taunt:0.07, counter:0.42, guard:0.56, guardTime:1.45, guardHp:2,
+    hp:212, dmg:24, gap:0.69, windup:0.54, downs:3, feint:0.50, taunt:0.07, counter:0.42, guard:0.56, guardTime:1.45, guardHp:2,
     slip:0.35, readMult:1.15, adaptRate:1.35, stunHits:3, stunMult:0.82, baitBonus:0.08, getup:[0.56,0.42],
     quote:"Relax, Michael. I only need three seconds and one sideline.",
     sig:"Hail Mary Haymaker", tellPose:"belt", tellLabel:"Rodgers mimes the championship belt", tip:"He <b>feints and baits</b>, then throws the bomb. Belt hand dips? <b>DISCOUNT-DOUBLE HOOK</b> comes low — duck. Wait for the <b>flash</b>, mix your punches.",
     winLine:"No Hail Mary this time, Aaron. 88 knocked it down.",
     moves:[
-      {name:"HAIL MARY", type:"punch", side:1, dmg:1.45, wind:1.12, w:2},
+      {name:"HAIL MARY", type:"punch", side:1, dmg:1.20, wind:1.12, w:2},
       {name:"BACK-SHOULDER COMBO", type:"punch", side:-1, dmg:0.85, wind:0.88, hits:2, w:3},
       {name:"FREE-PLAY SWEEP", type:"sweep", side:1, dmg:1.15, wind:0.98, w:2},
-      {name:"DISCOUNT-DOUBLE HOOK", type:"sweep", side:-1, dmg:1.5, wind:0.92, w:3, alt:true,
+      {name:"DISCOUNT-DOUBLE HOOK", type:"sweep", side:-1, dmg:1.22, wind:0.92, w:3, alt:true,
        tellPose:"coil", tellLabel:"Rodgers dips that belt hand — hook comes LOW"}
     ]
   },
@@ -1090,16 +1090,16 @@ var OPPONENTS = [
     rival:["Drove San Francisco 89 yards in the 1981 NFC title game and threw The Catch to Dwight Clark, beating Dallas 28–27.",
            "Four Super Bowl rings with the 49ers dynasty that kept Dallas out of the big game through the 80s.",
            "Joe Cool: the quarterback every Cowboys fan of the era measured heartbreak against."],
-    hp:154, dmg:19, gap:0.66, windup:0.50, downs:3, feint:0.52, taunt:0.07, counter:0.52, guard:0.58, guardTime:1.45, guardHp:2,
+    hp:208, dmg:23, gap:0.68, windup:0.50, downs:3, feint:0.52, taunt:0.07, counter:0.52, guard:0.58, guardTime:1.45, guardHp:2,
     slip:0.30, readMult:1.2, adaptRate:1.4, stunHits:3, stunMult:0.80, baitBonus:0.10, getup:[0.56,0.42],
     quote:"Cool under pressure, Michael. Two minutes, no timeouts — that's my whole life.",
     sig:"The Catch Counter", tellPose:"quiet", tellLabel:"Joe goes quiet and his eyes narrow", tip:"Joe feints, counters, and <b>baits</b> like a surgeon. Glove coils way back? That <b>BIG HOOK</b> is fast and heavy — dodge on the flash, no early jump.",
     winLine:"Joe Cool just got iced by 88.",
     moves:[
       {name:"TWO-MINUTE DRILL", type:"punch", side:1, dmg:0.9, wind:0.88, hits:2, w:3},
-      {name:"BACK-SHOULDER BOMB", type:"punch", side:-1, dmg:1.45, wind:0.92, w:2},
+      {name:"BACK-SHOULDER BOMB", type:"punch", side:-1, dmg:1.18, wind:0.92, w:2},
       {name:"BOOTLEG SWEEP", type:"sweep", side:1, dmg:1.15, wind:0.98, w:2},
-      {name:"JOE COOL BIG HOOK", type:"punch", side:1, dmg:1.55, wind:0.82, w:3, alt:true,
+      {name:"JOE COOL BIG HOOK", type:"punch", side:1, dmg:1.22, wind:0.82, w:3, alt:true,
        tellPose:"bigcoil", tellLabel:"Joe coils that glove WAY back — BIG HOOK"}
     ]
   },
@@ -1114,7 +1114,7 @@ var OPPONENTS = [
     rival:["Bought the Cowboys in 1989 and fired Tom Landry — the most powerful man in the building ever since.",
            "Built the 90s dynasty Irvin starred on — then spent since 1994 holding the team back trying to prove he can win his way without Jimmy. The drought is the receipt.",
            "Owner, general manager, final boss: to finish the gauntlet, 88 has to beat the man who signs the checks."],
-    hp:185, dmg:20, gap:0.66, windup:0.47, downs:3, feint:0.65, taunt:0.10, counter:0.55,
+    hp:280, dmg:26, gap:0.69, windup:0.47, downs:3, feint:0.65, taunt:0.10, counter:0.55,
     guard:0.62, guardTime:1.35, guardHp:3, getup:[0.55, 0.42],
     slip:0.45, stunHits:3, stunMult:0.76,
     quote:"I bought this team, Michael. Owner, GM, coach — and tonight, final boss. I'm all in!",
@@ -1122,9 +1122,9 @@ var OPPONENTS = [
     winLine:"The owner just got owned. HOW 'BOUT THEM COWBOYS!",
     moves:[
       {name:"OWNER'S BOX COMBO", type:"punch", side:-1, dmg:0.9, wind:0.9, hits:2, w:3},
-      {name:"HELICOPTER SWEEP", type:"sweep", side:1, dmg:1.3, wind:1.0, w:2},
-      {name:"ALL-IN HAYMAKER", type:"punch", side:1, dmg:1.45, wind:0.95, w:2},
-      {name:"HOSTILE TAKEOVER HOOK", type:"punch", side:-1, dmg:1.5, wind:0.84, w:3, alt:true,
+      {name:"HELICOPTER SWEEP", type:"sweep", side:1, dmg:1.22, wind:1.0, w:2},
+      {name:"ALL-IN HAYMAKER", type:"punch", side:1, dmg:1.28, wind:0.95, w:2},
+      {name:"HOSTILE TAKEOVER HOOK", type:"punch", side:-1, dmg:1.32, wind:0.84, w:3, alt:true,
        tellPose:"bigcoil", tellLabel:"Jerry winds that gold glove WAY back — BIG HOOK"}
     ]
   }
@@ -1137,7 +1137,9 @@ var OPPONENTS = [
    First use gets a longer tell and a banner naming the answer; after
    a knockdown the same sequence returns on a shorter cooldown with a
    slightly quicker windup. Non-Jerry damage still caps at 31 in
-   playerHit, and Reggie's signature stays at his nerfed power. */
+   playerHit. Signature multipliers stay close to each rival's
+   heavy shot so the ladder never spikes out of order. */
+
 var SIG_MOVES = [
   {key:"green", name:"4.09 BLUR", type:"punch", side:-1, dmg:0.72, wind:0.92, hits:3, chain:true,
    tell:"Green's feet blur side to side", answer:"DODGE ALL THREE BLINK JABS, THEN COUNTER",
@@ -1148,13 +1150,13 @@ var SIG_MOVES = [
   {key:"romanowski", name:"CHEAP-SHOT GLOVE TOUCH", type:"sweep", side:1, dmg:1.08, wind:0.98, interrupt:"head",
    tell:"Romanowski grins and drops the glove", answer:"JAB THE LATE TELL OR DUCK THE DIRTY HOOK",
    punish:"DIRTY DOESN'T BEAT GREAT — COUNTER!"},
-  {key:"lt", name:"L.T. BLITZ CHARGE", type:"punch", side:-1, dmg:1.22, wind:1.06, interrupt:"body",
+  {key:"lt", name:"L.T. BLITZ CHARGE", type:"punch", side:-1, dmg:1.16, wind:1.06, interrupt:"body",
    tell:"L.T. sinks into a three-point stance", answer:"TIMED BODY BLOW STOPS THE CHARGE, OR DODGE",
    punish:"STOPPED L.T. COLD — NOW EAT!", stunDur:2.25},
   {key:"reggie", name:"HUMP MOVE", type:"sweep", side:-1, dmg:1.12, wind:1.08,
    tell:"Reggie raises both clubs — prayer hands", answer:"DUCK THE HAYMAKER, THEN THREE BODY SHOTS",
    punish:"DUCKED THE HUMP — DIG LOW THREE TIMES!", bodyAllowance:3, stunDur:2.2},
-  {key:"moss", name:"MOON OVER THE TOP", type:"punch", side:1, dmg:1.3, wind:1.12,
+  {key:"moss", name:"MOON OVER THE TOP", type:"punch", side:1, dmg:1.22, wind:1.12,
    tell:"Moss crouches and looks over his shoulder", answer:"DODGE THE LEAP, PUNISH THE MOON TAUNT",
    punish:"HE'S MOONING THE CROWD — POP HIM!", bodyAllowance:2, stunDur:2.35},
   {key:"blandino", name:"INCOMPLETE PROCESS", type:"punch", side:1, dmg:1.08, wind:1.04, interrupt:"body", shield:true,
@@ -1178,7 +1180,7 @@ var SIG_MOVES = [
   {key:"montana", name:"THE CATCH TRIPLE", type:"punch", side:1, dmg:1.04, wind:0.96, hits:3, chain:true,
    tell:"Joe smiles — three precise uppercuts coming", answer:"DODGE LEFT THROUGH ALL THREE, ONE OPENING",
    punish:"COOL JOE MISSED — TAKE THE OPENING!", stunDur:1.95},
-  {key:"jerry", name:"DYNAMITE BLINK HOOKS", type:"punch", side:-1, dmg:1.34, wind:0.9, hits:3, chain:true,
+  {key:"jerry", name:"DYNAMITE BLINK HOOKS", type:"punch", side:-1, dmg:1.22, wind:0.9, hits:3, chain:true,
    tell:"Jerry's glasses glint — blink hooks first", answer:"SURVIVE ALL THREE HOOKS, THEN COUNTER",
    punish:"SURVIVED THE OWNER'S OPENING — COUNTER!", stunDur:1.9}
 ];
@@ -1731,7 +1733,7 @@ var O = null;   // opponent state for current fight
 function newPlayer(hp){
   return {
     hp:hp, maxHp:100, hearts:10, maxHearts:10, stars:0, starCharge:0, cleanHits:0,
-    dodgeT:0, dodgeDir:0, duckT:0, evadeRecT:0, punchT:0, punchSide:-1, starPunchT:0, uppercutT:0,
+    dodgeT:0, dodgeDur:0.44, dodgeDir:0, duckT:0, duckDur:0.48, evadeRecT:0, punchT:0, punchSide:-1, starPunchT:0, uppercutT:0,
     bodyPunchT:0, bodySide:1,
     cooldown:0, staggerT:0, invulnT:0, hitT:0, downs:0, roundDowns:0, combo:0, bestCombo:0,
     state:"up", count:0, countT:0, mash:0, mashNeed:14, fall:0, tko:false, getupT:0
@@ -1761,6 +1763,33 @@ function bodyPauseFor(rank, kind){
   var row = BODY_PAUSE[rank] || BODY_PAUSE[0];
   return row[kind] || row.guard;
 }
+/* Dodge and duck windows start generous and tighten one rung at a
+   time. Each window stays longer than that fight's flash-to-impact
+   so moving ON the flash still covers the punch, NES Punch-Out style.
+   L.T. (#4) is the first side-specific slip, so his window stays wide. */
+var EVADE_PAUSE = [
+  { dodge:0.56, duck:0.60 },
+  { dodge:0.55, duck:0.59 },
+  { dodge:0.54, duck:0.58 },
+  { dodge:0.54, duck:0.58 },
+  { dodge:0.53, duck:0.57 },
+  { dodge:0.52, duck:0.56 },
+  { dodge:0.51, duck:0.55 },
+  { dodge:0.50, duck:0.54 },
+  { dodge:0.49, duck:0.53 },
+  { dodge:0.48, duck:0.52 },
+  { dodge:0.47, duck:0.51 },
+  { dodge:0.46, duck:0.50 },
+  { dodge:0.45, duck:0.49 },
+  { dodge:0.44, duck:0.48 }
+];
+function evadePauseFor(rank, kind){
+  var row = EVADE_PAUSE[rank] || EVADE_PAUSE[0];
+  return row[kind] || row.dodge;
+}
+function evadePause(kind){
+  return evadePauseFor((O && O.def && O.def.rank) || 0, kind);
+}
 function bodyPause(kind){
   return bodyPauseFor((O && O.def && O.def.rank) || 0, kind);
 }
@@ -1771,23 +1800,19 @@ function guardFollowupTime(remaining){
   return remaining * 0.46 + (0.30 - rank * 0.008);
 }
 function newOpponent(def){
-  // Compound ramp: Green stays the tutorial. McNabb steps up ~10%
-  // harder than he used to be, and every rung after him compounds a
-  // little more — health, damage, pace, reads, counters, getups —
-  // until Jerry is brutal. `ramp` (0 at Green, 0.10 at McNabb,
-  // ~0.64 at Jerry) drives every system below so the whole ladder
-  // tunes from one curve and ports cleanly to the site build.
+  // Compound ramp still drives pace, reads, counters, and getups.
+  // Health and damage are authored on the fighter card as the live
+  // fight values, so the 14-rung ladder stays a steady climb and
+  // mid-ladder heavy hands cannot spike out of order.
   var boss = def.styleKey === "boss";
   var idx = OPPONENTS.indexOf(def);
   if(idx < 0) idx = OPPONENTS.length - 1;
   var ramp = idx === 0 ? 0 : 0.10 + (idx - 1) * 0.045;
-  var hpMult = (1.10 + def.diff * 0.38) * (boss ? 1.16 : 1) * (1 + ramp * 0.18);
   var scaled = {};
   for(var k in def) scaled[k] = def[k];
   scaled.rank = idx; scaled.ramp = ramp;
-  scaled.hp = Math.round(def.hp * hpMult);
-  scaled.dmg = Math.round(def.dmg * (1.08 + def.diff * 0.27) *
-                 (boss ? 0.98 : 1) * (1 + ramp * 0.34) * 10) / 10;
+  scaled.hp = Math.round(def.hp);
+  scaled.dmg = Math.round(def.dmg * 10) / 10;
   scaled.gap = def.gap * (0.93 - def.diff * 0.11) * (boss ? 0.92 : 1) / (1 + ramp * 0.28);
   scaled.windup = def.windup * (0.97 - def.diff * 0.07) / (1 + ramp * 0.22);
   // sharper reads, faster counters, shorter stuns, stronger getups
@@ -2758,25 +2783,19 @@ function doDodge(dir){
   // one committed move: no re-dodging mid-dodge, and a recovery beat
   // after it ends — mashing dodge is standing still with extra steps
   if(P.dodgeT > 0 || P.duckT > 0 || P.evadeRecT > 0) return;
-  P.dodgeDir = dir; P.dodgeT = 0.44; P.duckT = 0;
+  P.dodgeDir = dir; P.dodgeDur = evadePause("dodge"); P.dodgeT = P.dodgeDur; P.duckT = 0;
   Sound.whoosh();
   flashButton(dir < 0 ? "btnDodgeL" : "btnDodgeR");
   feintCheck();
 }
 function feintCheck(){
-  // moving on the tell (or well before the flash) against a feinter:
-  // he holds the punch until 88 is back in front of it
+  // moving on the tell (before the flash) against a feinter:
+  // he holds the punch until 88 is back in front of it.
+  // Moving ON the flash is the correct answer and is never a jump.
   if(O.state === "tell" && !O.cueCombo && O.t > 0.1 &&
      Math.random() < O.def.feint * 0.9){
     O.t += 0.5; O.tellTotal += 0.5; O.cueTotal += 0.5;
     setBanner(O.def.short + " HELD IT — WAIT FOR THE FLASH!", "#ff9d5c", 1.1);
-    Sound.warn();
-  } else if(O.state === "windup" && !O.feinted && !O.cueCombo &&
-            O.t > O.windTotal * 0.88 &&
-            Math.random() < O.def.feint * 0.75){
-    // jumped the flash itself: he holds it until the dodge dies
-    O.feinted = true; O.t += 0.48; O.windTotal += 0.48; O.cueTotal += 0.48;
-    setBanner(O.def.short + " FEINTED — HE HELD IT!", "#ff9d5c", 1.1);
     Sound.warn();
   }
 }
@@ -2787,7 +2806,7 @@ function doDuck(){
   if(queueIfBusy(doDuck, "btnDuck", true)) return;
   if(!canAct()) return;
   if(P.dodgeT > 0 || P.duckT > 0 || P.evadeRecT > 0) return;
-  P.duckT = 0.48; P.dodgeT = 0;
+  P.duckDur = evadePause("duck"); P.duckT = P.duckDur; P.dodgeT = 0;
   Sound.whoosh();
   flashButton("btnDuck");
   feintCheck();
@@ -3214,6 +3233,12 @@ function startWindup(move, speedScale, opts){
   // because feinters vary the tell so rhythm-jumping gets held
   O.windTotal = Math.max(0.40 - O.def.diff * 0.07,
     O.def.windup * move.wind * scale / O.speedUp);
+  // Flash means MOVE NOW. Keep flash-to-impact inside the current
+  // dodge/duck window so a correct reaction on the cue still covers
+  // the punch. Long personality lives in the tell, not in a windup
+  // that outlasts the slip.
+  var evadeCover = evadePauseFor(O.def.rank || 0, move.type === "sweep" ? "duck" : "dodge") - 0.06;
+  if(O.windTotal > evadeCover) O.windTotal = evadeCover;
   O.tellTotal = opts.combo ? Math.max(0.24, 0.30 - ramp * 0.06) :
     Math.max(0.30, (0.54 - O.def.diff * 0.18) * scale / Math.sqrt(O.speedUp));
   if(opts.tellScale) O.tellTotal *= opts.tellScale;
@@ -4754,11 +4779,15 @@ function drawIrvinBack(t, sx){
   var cx = W/2, baseY = 676;
   var dodgeX = 0, lean = 0, duckY = 0;
   if(P.dodgeT > 0){
-    var dp = Math.sin((0.44 - P.dodgeT)/0.44 * Math.PI);
+    var dodgeDur = P.dodgeDur || 0.44;
+    var dp = Math.sin((dodgeDur - P.dodgeT)/dodgeDur * Math.PI);
     dodgeX = dp * 168 * P.dodgeDir;
     lean = dp * 0.2 * P.dodgeDir;
   }
-  if(P.duckT > 0) duckY = Math.sin((0.48 - P.duckT)/0.48 * Math.PI) * 52;
+  if(P.duckT > 0){
+    var duckDur = P.duckDur || 0.48;
+    duckY = Math.sin((duckDur - P.duckT)/duckDur * Math.PI) * 52;
+  }
   var shakeX = 0, shakeY = 0;
   if(P.hitT > 0 && !reducedMotion){ shakeX = rand(-7,7); shakeY = rand(-5,5); }
   var bob = (G.screen === "fight" && P.state === "up") ? Math.sin(t*3.4)*4 : Math.sin(t*2)*3;
@@ -6233,8 +6262,8 @@ var COACH_PLANS = [
     win:["<b>Three</b> body blows fold the guard — dig, pop the head, get out.","Only ~3 clean hits per opening. Make them count.","Patience wins: slip, chip, repeat. Don't trade."] },
   { style:"<b>DEEP THREAT.</b> Glass cannon. One enormous slow bomb, and he showboats often and folds quick.",
     show:"Showboats <b>often</b>. Your best star farm so far. Gloves not all the way up? Bait.",
-    danger:"Dodge the bomb on the flash and your dodge <b>dies before it lands</b> — wait, per row above.",
-    win:["Let the bomb's bar drain, slip it late, punish.","Pop honest showboats for star charge.","One body blow folds the guard. He folds fast — press him."] },
+    danger:"The bomb loads slow on the tell. Move on the <b>flash</b> and the slip covers it.",
+    win:["Move on the flash, then punish.","Pop honest showboats for star charge.","One body blow folds the guard. He folds fast — press him."] },
   { style:"<b>REPLAY REVERSAL.</b> Reviews everything: feints like a replay hold, counters blocks, learns off the tape.",
     show:"Showboat can be bait — gloves all the way up or leave it.",
     danger:"Same punch twice = seen it. Judges lean house now.",
@@ -6312,22 +6341,20 @@ function showCoachAdvice(){
   var moveRows = moveGroups.map(function(g){
     var m = g.list[0];
     // flash-to-impact at round-1 speed; counters/hurt/late rounds run quicker
-    var winds = g.list.map(function(x){ return Math.max(0.40 - def.diff * 0.07, sd.windup * x.wind); });
+    var evadeDur = evadePauseFor(idx, m.type === "sweep" ? "duck" : "dodge");
+    var winds = g.list.map(function(x){
+      var w = Math.max(0.40 - def.diff * 0.07, sd.windup * x.wind);
+      return Math.min(w, evadeDur - 0.06);
+    });
     var wind = Math.max.apply(null, winds);
     var windMin = Math.min.apply(null, winds);
     var dmgs = g.list.map(function(x){ var d = Math.round(sd.dmg * x.dmg); return sd.styleKey === "boss" ? d : Math.min(d, 31); });
     var dmgTxt = Math.min.apply(null, dmgs) === Math.max.apply(null, dmgs) ?
       Math.max.apply(null, dmgs) : Math.min.apply(null, dmgs) + "–" + Math.max.apply(null, dmgs);
     var windTxt = wind - windMin > 0.015 ? windMin.toFixed(2) + "–" + wind.toFixed(2) : wind.toFixed(2);
-    var evadeDur = m.type === "sweep" ? 0.48 : 0.44;
     var when;
     if(wind <= 0.38) when = "⚡ <b>INSTANT</b> on the flash";
-    else if(wind <= evadeDur) when = "Move right <b>ON the flash</b>";
-    else {
-      var wait = wind - 0.34;
-      var barPct = Math.round(0.34 / (tellSecs + wind) * 100);
-      when = "Flash, <b>WAIT ~" + wait.toFixed(2) + "s</b> (bar ≈" + barPct + "%), then move";
-    }
+    else when = "Move right <b>ON the flash</b>";
     var notes = "";
     var hits = Math.max.apply(null, g.list.map(function(x){ return x.hits || 1; }));
     if(hits > 1) notes += " ×" + hits + " combo: slip the 1st = dead; tagged, next flash is fast — move again.";
@@ -6359,7 +6386,8 @@ function showCoachAdvice(){
       "</div>" +
       '<div class="timing-strip">' +
         '<div class="t-tell"><b>1 · TELL — DON\'T MOVE</b>Gold badge. Move/punch now = held/blocked −1♥.</div>' +
-        '<div class="t-flash"><b>2 · FLASH — MOVE</b>Red/white strobe + “!”. Per punch ↓. Dodge either way.</div>' +
+        '<div class="t-flash"><b>2 · FLASH — MOVE</b>Red/white strobe + “!”. Per punch ↓. ' +
+          (idx >= 3 ? "Slip <b>away</b> from the glove." : "Dodge either way.") + "</div>" +
         '<div class="t-slip"><b>3 · SLIP — EAT</b>+1♥, open ~' + stunSecs + "s / " + cap + " hits, alternate hands.</div>" +
       "</div>" +
       '<div class="advice-sec"><h3>★ SIGNATURE — ' + sig.name + '</h3><ul>' +
