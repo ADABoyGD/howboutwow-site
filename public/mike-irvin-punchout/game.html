@@ -80,6 +80,48 @@
     border-radius:8px;font-weight:700;letter-spacing:.08em;font-size:13px;padding:2px 10px;min-height:28px;
   }
   .hud .tools button:active{background:rgba(255,255,255,.3);}
+  .hud .judges{
+    display:none;margin-top:3px;padding:3px 6px 4px;
+    background:rgba(4,30,66,.72);border:1.5px solid rgba(245,185,33,.55);
+    border-radius:8px;color:#fff;min-width:148px;
+  }
+  .hud .judges.on{display:block;}
+  .hud .judges .jk{font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;}
+  .hud .judges .jrow{display:flex;justify-content:center;gap:7px;font-family:"Archivo Black",sans-serif;font-size:11px;letter-spacing:.02em;line-height:1.15;}
+  .hud .judges .jrow span{white-space:nowrap;}
+  .hud .judges .ahead{color:#7be495;}
+  .hud .judges .behind{color:#ff8fa3;}
+  .hud .judges .tied{color:#ffd34d;}
+  .pg-toggle,.share-row button,.board-btn{
+    min-height:48px;
+  }
+  .pg-toggle{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(245,185,33,.7);
+    border-radius:12px;font-weight:700;letter-spacing:.08em;font-size:14px;padding:8px 14px;
+  }
+  .pg-toggle[aria-pressed="true"]{background:linear-gradient(180deg,#ffd34d,var(--gold));color:#231600;border-color:#fff;}
+  .share-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px;}
+  .share-row button,.board-btn{
+    background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.45);
+    border-radius:12px;font-weight:700;letter-spacing:.08em;font-size:14px;padding:8px 14px;
+  }
+  .share-preview{display:block;width:min(280px,78vw);margin:8px auto 4px;border:3px solid var(--gold);border-radius:12px;background:#041e42;}
+  .board-list{list-style:none;margin:8px 0 12px;padding:0;text-align:left;}
+  .board-list li{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.16);font-weight:700;color:#fff;}
+  .board-list .rk{color:var(--gold);min-width:28px;}
+  .overlay.title-screen{
+    align-items:flex-end;
+    background:linear-gradient(180deg,rgba(3,12,28,.04) 0%,rgba(3,12,28,.10) 38%,rgba(3,12,28,.70) 70%,rgba(3,12,28,.92) 100%);
+  }
+  .overlay.title-screen .panel{margin:0 auto 8px;max-width:640px;}
+  .overlay.title-screen .controls-mini{display:none;}
+  .overlay.title-screen .game-title{font-size:clamp(34px,7.4vw,68px);}
+  .overlay.title-screen .tagline{margin:2px 0 8px;}
+  .title-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px;}
+  .overlay.result-screen{align-items:flex-start;padding-top:10px;}
+  .overlay.result-screen .share-preview{width:min(220px,62vw);max-height:168px;object-fit:contain;}
+  .board-card{background:rgba(4,30,66,.94);border:3px solid #fff;border-radius:16px;padding:12px 14px;margin:8px auto 12px;max-width:520px;}
 
   .stage{
     position:relative;flex:1 1 auto;min-height:0;
@@ -414,17 +456,16 @@
   footer{margin-top:20px;font-size:15px;font-weight:500;color:var(--muted);text-align:center;letter-spacing:.03em;}
   @media (max-width:640px){
     .howto-grid{grid-template-columns:1fr;}
-    /* two rows of short wide buttons (42px each), so the ring gets
-       the saved height; labels still wrap to two full lines */
+    /* two rows of 48px touch buttons with comfortable spacing */
     .controls{
-      gap:5px;padding:5px 6px 6px;
+      gap:6px;padding:6px 7px 8px;
       grid-template-columns:repeat(12,minmax(0,1fr));
-      grid-auto-rows:42px;
+      grid-auto-rows:48px;
       grid-template-areas:
         "dodgel dodgel dodgel dodgel duck duck duck duck dodger dodger dodger dodger"
         "jabl jabl jabl body body body star star star jabr jabr jabr";
     }
-    .ctl{height:42px;min-height:42px;padding:2px;font-size:12.5px;letter-spacing:0;border-width:2.5px;border-radius:11px;line-height:1.02;box-shadow:0 3px 0 rgba(0,0,0,.5);}
+    .ctl{height:48px;min-height:48px;padding:3px;font-size:12.5px;letter-spacing:0;border-width:2.5px;border-radius:11px;line-height:1.02;box-shadow:0 3px 0 rgba(0,0,0,.5);}
     .ctl:active,.ctl.pressed{transform:translateY(3px);}
     .ctl-main br{display:block;}
     .ctl.dodge,.ctl.duck{font-size:14.5px;}
@@ -441,7 +482,13 @@
     .hud .clock{font-size:clamp(21px,6vw,24px);}
     .hud .score{font-size:12px;letter-spacing:.08em;white-space:nowrap;}
     .hud .tools{gap:4px;margin-top:3px;}
-    .hud .tools button{font-size:10px;padding:1px 6px;min-height:24px;letter-spacing:.04em;white-space:nowrap;}
+    .hud .tools button{font-size:10px;padding:2px 7px;min-height:32px;letter-spacing:.04em;white-space:nowrap;}
+    .hud .judges{min-width:0;padding:2px 4px 3px;}
+    .hud .judges .jrow{font-size:10px;gap:5px;}
+    .overlay.title-screen{padding:8px 8px 10px;}
+    .overlay.title-screen .game-title{font-size:34px;}
+    .overlay.title-screen .tagline{font-size:13.5px;margin:2px 0 6px;}
+    .overlay.title-screen .kicker{font-size:11px;}
     .vs-row{gap:7px;margin:3px 0 4px;}
     .ghost-btn{margin-left:6px;margin-top:0;min-height:40px;padding:6px 12px;font-size:14px;vertical-align:top;}
     .overlay{padding:8px;}
@@ -514,7 +561,7 @@
       grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.1fr);
       grid-template-areas:"dodgel duck jabl body star jabr dodger";
     }
-    .ctl{height:44px;min-height:44px;padding:4px 2px;font-size:12px;}
+    .ctl{height:48px;min-height:48px;padding:4px 2px;font-size:12px;}
     .ctl small{display:none;}
     .panel .star-badge{width:28px;height:28px;}
     .game-title{font-size:38px;}
@@ -544,9 +591,14 @@
       <div class="mid">
         <div class="clock" id="clock" aria-label="Round timer">3:00</div>
         <div class="score" id="score">ROUND 1/3</div>
+        <div class="judges" id="judgesCard" aria-live="polite">
+          <div class="jk">JUDGES</div>
+          <div class="jrow" id="judgesRow"></div>
+        </div>
         <div class="tools">
           <button type="button" id="pauseBtn" aria-label="Pause game">PAUSE</button>
           <button type="button" id="soundBtn" aria-label="Toggle sound">SOUND ON</button>
+          <button type="button" id="pgBtn" aria-label="Toggle PG or uncensored Irvin audio">PG</button>
         </div>
       </div>
       <div class="side right">
@@ -583,7 +635,7 @@
     <div class="howto-grid">
       <div class="note">
         <h3><span class="ic">◀ ▶</span> SLIP THE PUNCH</h3>
-        <p>Every rival has a <b>signature tell</b> before he throws — Green's feet dance, Moss points at the sky, Blandino waves it off — no catch — T.O. spreads his arms on the star, Jerry's glasses glint — with his own sound to match. The badge by his glove tells you what's coming: <b>◀▶ DODGE</b> a punch, <b>▼ DUCK</b> a sweep. Don't jump on the tell, though: <b>move when it flashes NOW</b>, slip it clean, and he's wide open. Dodge early against a feinter and he'll hold the punch until your dodge dies and you're back in front of it — and you can't chain dodges, so every move is a commitment. From Lott on, each man has a <b>second signature hook</b> with its own tell: most coil low and come under (that's a <b>duck</b>), but Montana and Jerry wind a <b>big hook</b> way back over the shoulder (that's a <b>dodge</b>, and it's fast). Every rival also has one <b>named signature sequence</b> — Green and Rice blink through multi-jab routes, L.T. charges, Blandino hides behind the rulebook, Moss leaps and taunts, T.O. baits you on the star, Rodgers and Montana throw in rhythm, and Jerry opens with blink hooks. The first time it comes, Coach Jimmy's banner names the answer; after you put him down once, it returns faster. Survive or interrupt the signature and you earn star charge plus the punish window.</p>
+        <p>Every rival has a <b>signature tell</b> before he throws: Green's feet dance, Moss points at the sky, Blandino waves it off, T.O. spreads his arms on the star, Jerry's glasses glint, each with his own sound. Fight 1 keeps the warm-up <b>DODGE NOW</b> / <b>DUCK NOW</b> badges so you can learn the new tells. From McNabb on the ring stays clean: a punching glove coils back with a <b>gold-white knuckle glint</b> and a high chirp (dodge), both shoulders drop with a <b>red-orange chest sweep</b> and a low whoosh (duck), a glove twitch with no flash is a feint, and a <b>white-gold star flash</b> on a signature peak is the one-shot counter. Don't jump on the tell: <b>move when it flashes</b>, slip it clean, and he's wide open. From L.T. on, slip <b>away</b> from the punching glove. Duck a sweep and the next head shot is an uppercut. Dodge early against a feinter and he'll hold the punch until your dodge dies. From Lott on, each man has a <b>second signature hook</b> with its own tell: most coil low and come under (that's a <b>duck</b>), but Montana and Jerry wind a <b>big hook</b> way back over the shoulder (that's a <b>dodge</b>, and it's fast). Every rival also has one <b>named signature sequence</b>. Survive or interrupt the signature and you earn star charge plus the punish window.</p>
       </div>
       <div class="note">
         <h3><span class="ic">▼</span> READ THE GUARD</h3>
@@ -693,7 +745,7 @@ var OPPONENTS = [
     hp:100, dmg:12, gap:0.78, windup:0.58, downs:3, feint:0.20, taunt:0.10, counter:0.22, guard:0.42, guardTime:1.6, guardHp:1,
     slip:0.58, readMult:1.2, stunHits:4, stunMult:0.88, getup:[0.54,0.40], extraBody:0.65, extraBody3:0.25,
     quote:"You can't catch what you can't see, 88. Fastest man alive, remember?",
-    sig:"4.2 Speed Jab", tellPose:"speed", tellLabel:"Green's feet start dancing", tip:"He's quick and he <b>slips pokes</b> — don't chase him. <b>Dodge</b> the jab, then let both hands go before he dances away.",
+    sig:"4.09 BLUR", tellPose:"speed", tellLabel:"Green's feet start dancing", tip:"He's quick and he <b>slips pokes</b>. Don't chase him. <b>Dodge</b> the jab, then let both hands go before he dances away.",
     winLine:"Speed kills — but 88 runs right through it.",
     moves:[
       {name:"SPEED JAB", type:"punch", side:-1, dmg:0.7, wind:0.82, hits:2, w:3},
@@ -1168,9 +1220,29 @@ var Sound = {
     else this.warn();
   },
   flashCue:function(type){
-    // the MOVE NOW sound: rising for a punch you dodge, falling for a sweep you duck
-    if(type === "sweep"){ this.tone(784,0.09,"square",0.1); this.tone(587,0.12,"square",0.1,null,0.07); }
-    else { this.tone(1175,0.09,"square",0.1); this.tone(1568,0.12,"square",0.1,null,0.07); }
+    // Universal tell grammar: dodge punches chirp high and rising;
+    // duck sweeps drop a low brassy whoosh. Unmistakable in pitch.
+    if(type === "sweep"){
+      this.tone(196,0.16,"sawtooth",0.13,98);
+      this.tone(147,0.22,"triangle",0.16,73,0.04);
+      this.noise(0.22,0.16,420,"lowpass",0,180);
+    } else {
+      this.tone(1318,0.07,"square",0.11,1760);
+      this.tone(1760,0.11,"triangle",0.13,2349,0.06);
+    }
+  },
+  starChime:function(){
+    this.tone(2093,0.08,"triangle",0.16);
+    this.tone(2637,0.12,"triangle",0.14,null,0.05);
+    this.tone(3136,0.16,"sine",0.1,null,0.1);
+  },
+  walkoutSting:function(){
+    this.tone(196,0.18,"square",0.12);
+    this.tone(247,0.18,"square",0.12,null,0.16);
+    this.tone(294,0.18,"square",0.13,null,0.32);
+    this.tone(392,0.28,"square",0.15,null,0.5);
+    this.tone(523,0.42,"triangle",0.16,null,0.78);
+    this.noise(0.18,0.1,1800,"bandpass",0.5,700);
   },
   /* 8-bit training-camp loop: square-wave lead, triangle bass, noise hats.
      An original little workout tune in C–Am–F–G, scheduled a beat ahead. */
@@ -1204,6 +1276,47 @@ var Sound = {
   },
   trainingStop:function(){
     if(this.songTimer){ clearInterval(this.songTimer); this.songTimer = null; }
+  },
+  fightTimer:null, fightStep:0, fightNextAt:0, fightBpm:132,
+  fightTempo:function(){
+    var bpm = 132;
+    if(typeof G !== "undefined" && G.round >= 3) bpm = 154;
+    if(typeof O !== "undefined" && O && O.enraged) bpm = Math.max(bpm, 166);
+    return bpm;
+  },
+  fightStart:function(){
+    this.ensure();
+    if(!this.ctx || this.muted) return;
+    this.trainingStop();
+    if(this.fightTimer) return;
+    var self = this;
+    this.fightStep = 0;
+    this.fightBpm = this.fightTempo();
+    this.fightNextAt = this.ctx.currentTime + 0.05;
+    var lead = [392,0,494,523, 587,523,494,392, 440,0,523,587, 659,587,523,440,
+                392,494,587,784, 740,659,587,494, 523,587,659,784, 880,784,659,523];
+    var bass = [98,0,98,0, 110,0,110,0, 87,0,87,0, 98,0,123,0,
+                98,0,98,0, 82,0,82,0, 87,0,98,0, 110,0,98,123];
+    function schedule(){
+      if(!self.ctx || self.muted) return;
+      self.fightBpm = self.fightTempo();
+      var stepDur = 60 / self.fightBpm / 2;
+      while(self.fightNextAt < self.ctx.currentTime + 0.28){
+        var delay = Math.max(0, self.fightNextAt - self.ctx.currentTime);
+        var i = self.fightStep % 32;
+        if(lead[i]) self.tone(lead[i], stepDur*0.86, "square", 0.042, null, delay);
+        if(bass[i]) self.tone(bass[i], stepDur*1.55, "triangle", 0.13, null, delay);
+        if(i % 2 === 0) self.noise(0.03, 0.038, 7200, "highpass", delay);
+        if(i % 8 === 4) self.noise(0.08, 0.08, 1600, "bandpass", delay);
+        self.fightStep++;
+        self.fightNextAt += stepDur;
+      }
+    }
+    schedule();
+    this.fightTimer = setInterval(schedule, 90);
+  },
+  fightStop:function(){
+    if(this.fightTimer){ clearInterval(this.fightTimer); this.fightTimer = null; }
   }
 };
 
@@ -1216,6 +1329,36 @@ var Sound = {
    Per-clip cooldowns keep signature lines special instead of spammy,
    the synth announcer below stays quiet while a clip is talking, and
    the SOUND toggle / pause stops a clip cold. */
+var PG_AUDIO_KEY = "hbw-punchout-pg-audio";
+var PROFANE_CLIPS = { stupid:1, sick:1, face:1, shitting:1 };
+var IrvinAudio = {
+  pg:false,
+  load:function(){
+    try{ this.pg = localStorage.getItem(PG_AUDIO_KEY) === "1"; }catch(e){ this.pg = false; }
+    this.syncUi();
+  },
+  setPg:function(on){
+    this.pg = !!on;
+    try{ localStorage.setItem(PG_AUDIO_KEY, this.pg ? "1" : "0"); }catch(e){}
+    if(this.pg) IrvinClips.stop();
+    this.syncUi();
+  },
+  toggle:function(){ this.setPg(!this.pg); },
+  allows:function(name){ return !(this.pg && PROFANE_CLIPS[name]); },
+  syncUi:function(){
+    var btn = document.getElementById("pgBtn");
+    if(btn){
+      btn.textContent = this.pg ? "PG" : "UNCUT";
+      btn.setAttribute("aria-pressed", this.pg ? "true" : "false");
+      btn.title = this.pg ? "PG / Clean Irvin audio" : "Uncensored Irvin audio";
+    }
+    var nodes = document.querySelectorAll("[data-pg-toggle]");
+    for(var i=0;i<nodes.length;i++){
+      nodes[i].textContent = this.pg ? "IRVIN AUDIO: PG / CLEAN" : "IRVIN AUDIO: UNCENSORED";
+      nodes[i].setAttribute("aria-pressed", this.pg ? "true" : "false");
+    }
+  }
+};
 var IrvinClips = {
   files:{
     homes:    { src:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAAAAAAAAAAAA//tgwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAyAAA0CgAKDw8UFBkZHh4jIygoLS0yMjc3PDxBQUZGS0tQUFVVWlpfX2RkaWlubnNzeHh9fYKCh4eMjJGRlpabm6CgpaWqqq+vtLS5ub6+w8PIyM3N0tLX19zc4eHm5uvr8PD19fr6//8AAAAATGF2YzYyLjI4AAAAAAAAAAAAAAAAJAQLAAAAAAAANAoinKbRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//tgxAADi2SDEgzpg4HQlWJOuYAAWo2AxhjB/OWdMcoIjqn3EuROtdt16evG38hlU8DAgIjixYvuvve52fv9hweUYWUpde/dfY4JBYXmaEYOc2f4vfD6wfAgIOEAIA+D48Hw9UCAYPw/1HOn6P//DAIMUER8BAXNF78yrwDGhzFhAYNAbFoZuyl7dy13YnH2UFWYMQW+JAKCx65nhlJqCTYObayu1IGkMpl1LuzSSyCq8sXFDztMFbxRRt2TwLWZS579bsXu6lNW1Yuaz53t/ueO6/SqESKv6f6oMP6v/1uPf/s61QAUKUgHbYFPQAAABW02HUBAkibWwhjVWmlU3dDU3YVQ//tixBAADyyZJZmXgAIuIOg3NPAAEAUBNJQwfZ2F6RshQIUFvV4rxKQztBEQQWBrEkJ4r2MMxUIkTBhH2n9uJf000rC4ZlWrjDU6OSC5QyHA+bl3QmHWukKVjGzgf2bm//9n+yJze7////////3gAERwAWwlEiUVmMRloEI40wJJY/ZNG0oUIaW0kcEr6esj3TObXQXU7SfHAVDEiwGB3VmVcRgb0bHhc+J6vEG1v93gK2+bp9u3OwHJJF3Fix6PHsedi1i92xwvibdIkfftqv9a63//73vrN4lP/n238W////+IlJ+CYPicXWAYSWR8CQQMkA+s+o8rKoAVZnVVi2SVtwpAV//7YMQGAA34p2v894Ax9TDqtYeNeGDvMtTDGT5jVgKxUaVp/nswhdCSFaz3VmO2M98Ni7gC1koigGJlGi4rUFkVq1g/FguejcFscGjKseRNVjUpTGfBPxXPILfPf+mfnERo0/6k98v6IoCINrPs2cu//sPE0//iCHuADcAkAApZbqGeimy/bRpAz9m+MQkiEwYESBMwmCp2dcKN5Sn+4GINB2JuDqFuntAdKw536DXSBPRovmI+h5P1xSA6BEk/cqAAuERb//+aIg0IwAgAA4iF/z0Tziezbl//7nTRPd3ie58rmiUX5kGAKfS/p4cW8QAEJwwD6KglqSmACnZJI11P1LRyCP/7YMQHgA61o22niRVR3jPt/PaKrCmhvzCwlzHQyWvDnxlOOCT2jkIg6YVHGRTn/RjHRyOTflcnb1K5FFt9iH//1uKRSUsmgaoSoMDuR3VJa9T9R0iL/9e8/5gvZAiDxttJe3/Fa6URRY+P//MoQBMEwvaLUx/3VjJZLGcZo2zAExBS1siOOfBdy+OJfG8GeLCIIDlMhwc4puqb52h96vDtQU9z5PvQL6/yafqLzM73+p2vQ1LXQND/a5wK4bC+Oc3TUqut9FhSj5K3Kc0gtkKvrSWdbIelTM8juzglZt7SVup9yGMDiGCOX9jA2CkZ/7esQ9WyAQVTAAABUkTUdhE011GFNP/7YMQIgAzoq2PsPQlB9JwqMaYK0BTVrA6iB5CeF2VLGwEzROjkLCdRN1Q16nr3j+0BWa11f6oTlHDWHM3zDxEp/TpBW213vQ2aMygERDa1RLpKjSyQ2vUpSdfM1fz7zQ4RBMlrF3GTwC/mMAAQAAABROC0B/DPoS6U4JFTCEBFTbA9bMlM4Pr9c9psaXMAgRZ59nkTeDgDfbj8Qpp+RLQi92/ZytmCwBk/MhLISpvTOLphd1wlGLr1ILXdHYUCbsZUARJHe3916PqzFUKMYfk7yyt15KAVuZ8Vruh1SxrEvKnf3NKu//1KgAQAABmmnalwRoEwgQJgczaAyYMSMyqZU0T7hP/7YsQOAA/daU0tMFMB/S0rNaYhMT0s9ZbIndMEDYe5S4JOXYQYaGiEuE0Grq+VHWuJwpHkyVlRFDYpmKjmXfZPoDZ6rjd5yDAzMdGDOAkBlBGaqfojGP1wXe9VZZHXOrdbt56W9v7TtI3qvMtKKHSTFTqgwlFcS0JChAAAFKOx0HjUeC0Ao4M5ZQ1gcBSYLAxFSN+Eg3sVtLrUWkj5SJtlKUorZXGxhw52FpXUd002Ye9TQuU4w0IpLQ3zzVyY4uKv/3a0oWgySzyFefjn5aRcXQOBQ0t6/////+5nb45YwaZeWZFFxPUTODREoOBRpxBHzWp7eI3VogGZAKJAblkOruZ6duL/+2DEBwAOMWddrKSrQew0bDWCmvhuAmiA2JkiyYo4z5vFYwuDg1OAfIEXXQ4qE2YyOtKQt+omhkVkYhmWZXY4/OQTAMWMcPt3++yM1u7MNajpUq/70Q40PCJwcif/5EdEQjH7MKl+UREjovlMoO7hNwyJAoRR3Wk+AAUQAQAEm7DTuMjP3SLT2oMKwsAqzHZjctltM0NxnVZel4ySWUXMInZxmH41l39eJvD476KqhAed0SqKNGCAcDBc5OvtMQgcD4ufuRkXciCDP/+RCFH6//+lLKxmVWKnIRk2V19U/HKNOTLumB5KL19g9v//dsCY1yrV0INXhRI7bHZXQ1QU+QkxJwr/+2DECIANWMV156TWIZ6WrLGGIPDUe4E3ajgw3LyrlbWT4evcQGbqRm92kZl82/v/NXC44jiu3iEADydb/v+spNRmHF79/zJ1jHQBBo5n9MTxWKFQkAr00OE6H/9ZejuQNciw5QKMEJYYHI0KE6uIA3iASV9sNTGioUOrlwi5rUx0XiS+6OnmZgS4F6ZbBL8B/BEIArCAODr/+0EFyIFUS5kqB1D///g4eUTRBQ+Yjj5WSlUiTTR5cwIzCVJuS1x9//FFW+NF3PsF1AQ8XPurQXbQPNIi6pAwFTMAAAkBxFZrDhwo6iVnNaQ2S6ceARPuuJKqAxLrrh6hRrj4Pj8KAROtKLj/+2DEFwAM4LFf7LCpgZwV6vGWDTCL5n4eCKMR1ORYdGKRLtWcaUVIZrJpX85RQOPcEqibFEy3FmC4ef+1RtR4ZxIHS1rpVgK4vTimxZKAglAAAAXTOi7pjsHvE56lhMklFAjXCKvVEc+otH1fEHGlItnQ9CobDmMAaC47eW7JcMOQVNZDdmPA1NSMVnyhQQoh2v3pF+uFDRxtynuMj3p1OP3e73HrKPUoVZB0a8+eAxEkWAvpQALhYABKM90dZ4YMnAyeEuChqKA3xazZBQUAxYgbSQhpmL9WkCIwAxQsvef+VQJcrnQoQOQAOa5UuqHK6iWEzO9H9ZQoTXVOpSImCS7L66r/+2LEKAANXV9brCRLQacW6hmXmPhPodWztVumz6NvbaqS01sbeJh6sZLAyNDSvEkUAAPuWsCP/M7NwwmRGairSSEoyXMx3S7pVSwbq1QPp3GUkKPRxvnKeEqWrnbf8oK0O97vRkEHyVWm58+xSERjQVH//dv/TNRFLAuNmjUOhccGqBwwUIsd/tX5daamVPFBFS3Uhr+0TvEFAE8AAApyPF4wDKtIoiuDGKXk+cFLJGFTAs5Z9pkzwkJBhAR/6Pamkrux3X62psdz7bb7ZHeheu65lV9dGTyLJ+upj3qOzhxB1RCjkSdxhbT3Q2Rjjq4QRCNRBxw/y5SIBoWBGqAACqx5H4NC//tgxDYADElfW0wYSUGIs2xksJqw9IPcGNOYyumuhnsvyRwpVv+RmvJFJlyW/yXkf48x//Ixm2FvHzj+O0d8uizkGiN/73pnhyenkxAAhNmGLCMewAg/2Gb39h08JpmIe7vfF3+9shjZ4yE4wyriNbNgUoyC4KHBcXDs5eaxh2CHpvBu3mfNBuczozPbu7vVuqGapDJTV0uruEp93ZghGo7/VrdstDof5/qZaWRvd8f5kNJ+FtcZKSGFsYXr7O48ZftXeou//r7cYa0NAcbHqDZSv/nf+tDtU5lRLFNGkgDzOOUMgTE9ZDjJ2eB6uz9VT9snY06xqMolK+esDoVeBMS16uIa//tgxEuADR1naYYI0cGjnS388w5Qy0qPzWvDTM9RZzHhvFjBgosh+/S8SEGO5/fplfj8yNdMwYdcZRg08w9OGw4hJ4DtZHWVm0Q6LBRTP66jc3eGQQdBAYxTGmYaUYiY8IrBFeMy0gWJEW1fiXpFjWtBOoGCHmcv0GX/FWq/VI7Vmh4OHgmGZnQzxakiVmo8CVTdURswooRAU6KtrrpBRc0K37HlQCDIFOAqLMZ7i3//qQBRWlhADQfExJ/GLgoCoSrehixFV6iMOIJhvTszgkuRNG4WdMtKu2SuyOQl5lHCKqmf/noQI5HqQ2UKTgKbeEpVYZISW2kTYewESX7JUPPRk1Gy//tgxFqATDinZcewY8GAk2w49I2g1cUICUFFYDpLU0zX2VARRIUAAgBVqsDUBARTQzKkKJbpyREimCkUaeZWBsb2BYPRUacbhEgRq0QYts6woX2kQKvuyPaJKqFNAiLmGlVkRKgTiqHqpDxl1cYETKDvrvsXZWMi8uo8yrsFwWQhNopWzd//0OIS0SokdqRSSspgJukDsMIXgpIj68E4gGVwOZVshWSCsvrFsOfNsjWCwMz9xwdrM53YRF6yOplC0ceKlETu8r3bVF3OJPFDtv10tN6qyM1F/T1bR5S9/r9jP/Uru/s29HlKY/iMgGyLjWipYwBXqAQ5W3pb7jwCgtCoMQbV//tgxHGADLyDYcy8Z0Grry39hhT8I6MQEZAD0zQy2QOwpOA6Bf3vThwxOLyf5t214sX8ijJhDeOR5zt3L1Oj4fWGRHw1aF+vVBiBApXsn49iVKPBWSOm94wOAQhFCjTcKAKKGA4YDluIj9AD0gADAUclqNgTXZep0MuHgTw5mQzEw1KKdswhshALLhEYU07Zo6woVMW2vnuoPRgTBNM9ChAiQFGPIZlePIUQiNIohS4U521DL7aDYoGUh2ntigs1a3tWNCbK3XntwMMBAjfQkxPtem+NwAb8AJYDct8ymW96y4PS+Ei/BjyQuUMuo5MgTI40FC5Egk775UW9K3y73KHxkYIp//tixIEADOTZdeYYcKGrm2y1hgz451wZ1qkmzsFJbOuD/84Lz7+fOG9e0GPGUEHD1oMFYJKfVeMVofa+aP1gdqgi4Nn2i15BhEBgu5SgArEoAGIA66jbVx0bV0xWj3XYkzQH6d+fpu/DK2HoSAokyqnMLIn9nx/l8tcKQx9RQhRWvnXECrYbGmXqQNjK+f/cHENcTgLaxChpJBVh0OIa1oukhPwMytYWZwqtREPIrQG6RsilaoALbSCIAU5fPsRV8ZGJlKWvbVj0LZTRsAcPqiREpoZaJpE05+/eWu4YbJYujnaloJUSdlmCGdTSmLU5Uv6PrSomycsmcpDoOhxVn3CTZm/7rf/7YMSQgEz81WesJG0Bnhrs/YMN2KQv7t6Wec6au7mKUrfs1KOZ7sYR3EZiqc99YAEnoCCALTvuKOMSFvCSHgUGlAlD0M7kpwM3tLVbGTeQl8+ONr+4su0pTDO1UI1oZkQ44GZgZWvVmdndPy5VQoUgcSVkmuyFaqSGd03l/+lej5v/ZW9rkBwooEKFJITP4pPt7v1C+iXcstUABS0gAAJNzYkhZV4xdUVQjIgEMuPD4RCQfAsiDyi+wHHsIyYgNqWn2xAZCpAdDSjpG6Or1DBgERWgGyb3wMUNzubdyaD41/PulBEeIbXVMwQlQBmSzCl7h7tTT6LB6gK4jKi9yRM15N1Iq//7YMSggA1td2GsJEuJpyirtYYI+WgoswACi8AAAAU7qAsHmlHAoA4UZoCy1qjrblsWgaxOME8auZD6CI1eXAzh6UiQmGI8SIKzbS/ViabLbt4FZ39FtYOrscMOvGGc1/syQyMXO82dkiXey2VTns57W0+XtPlb+IbdEBu6q602q1JdVfcKUVuIaSx+ibQAAUeEAAABKd3sqZI4HawTKgZJ839DtggEkkvh1aIid5Ngbu4hAZXqzt/H6WdgIRyTNW85BIQDyPDy0eaZmViWT6sr6IqvsaKGKr2dtlcLq22hpVs1JOz6oZ9TOqGYphoGKwQF8SZ1YitUuTzuW6ikii24ABXQAP/7YMStgA3M3VetJGmB1i0qdaYJuQAEOXQyMh2amc5pCtKaTEnctuRHn5isOxKWvx9yBpr6l1Rx7XIp8NxCqgZIy59d+3/mQh80YGT6NXUTfYlbHgnh/SPUmy187x/Kkmc59XLmU+z+9QRoefT/59zIlUEoBQ4yAwWuTg6RdYy4Ew7XV2+L1QAZLiAAAW3PTjgFc5jYBa8SIsPh5t3BRuUucuVIrVHWG0t1kKkDlT8Eo4MQ6iEJswjOLW0VHCIdMKlYrGIjW0IpiNqTqcpmOK1qxjspWoY5NyPox9Fv1pWz//9nT4RMdyO/O1u2j0HjBQcJUAgh3rADAEfpAABacmcFOemDQf/7YsSzgA5Zc1fssKfB1alqNaSOkGGl5FfYOu8kniqoK4rNIGVRG5dPXwpTFM2BM/pK7078PsrGYNmZmccWqXrMDcnqJnoaAlhzLhCRTfC/b1r6b0+qv/VCF+aR6TRJnZlP//5/edWL71cr1zz/7lwLDh2ZYvWTx0tKKjABd4gAAAlt2c9ByifEAP0uaE7WkQj3wFkyhRUv6NqoxK46gYYMyutxjrznD7/C7nzjW/105NlLPlVzuLT9Pec1EqdP+jITshQ5RTZ7NBCPo5/713d/pZ9yX3RjEKFOIABgAD2u/mogZGDzBGiJpRAWgrgIUBLxLagqZcYgIdiaK1ZYIhCIY+iM/pf/+2DEt4AOFWVRrTypQcovanWWDXiQlkTybqrmvztWJaoDocRawR4wxhigYGG045uZoOE4INlFo8F/7nE7YR/nK6Xp5/06dM5JQgUifA3MKwkz9/Of5pUE2i3zL+TO9sOmVMnPhQwWoavueLQ3UDOal0MsUVdMgS8QDgd7QXqOcJmKxbUKJcZM63RvjDgiYJSXVaX9ML8zv81pEzJzrQkuM23v597cwxVnQRTiDERnltTlSyGY2MXrBcULu0oQBQThkFwVDAQFCCIyXNVy7LRpRuy3KenPNb3d2XdRaN/fMmXokjrma4IFHYwRwuYRsh9jnOArDy6CcAAOgQGU9h19GkyUxiv/+2DEvYANUXdZ56RLyeGu67mGDPySdUJpODiAQod7TwZSHqUU4YPI7nrI/AoUg1dM2YdAXlpz7CKC1Fk7XYv8KYojj068U0WaiYESgjDqwguSMoN3+XLvnGNdWqQUtCArMMcUXrrK0lImqrhSNBAGL+TY/iYJluSpPDLdH9CYkQaSxFcPqM2Tx9ZeKWM+yzPlM3zUZaXmLy6s8mKCDryNj9u55ed+LSV150f/mM2N3dsTr+N18eyBwZaWt3Sa3JcjgpD7kd76L5NXfI0IkBQ1J+Fg8lA1LCPGMdFedumMZICcISDkbAzyCnGA4dAmHoCoTNCWTx+jVO4U6GF1PaEbEht6UdD/+2DExAAQnW9hx5kR4Zgdq7jzDZjMLrCdBQy0OZWx1p5bnVDKRQj5wv0/p9WE6sRdvKcKl7pn+UYsJlLkWfzt8rCYyzWIRLJ/2nf/iMvp5ghYR+arkmecvHYoQSASx6AJWGY5ll9LehqlOVHbUzKvppTMV5bM1n2IBmZkBEoUr8iofouQYBj4auIiGdh8maAzGLp/vrmkz9t40Hqa/RAQHkXX6tSOq61rs9t2MrGnoLXOzOvfOSv+4sdgQQQCoQf6ORYHiLuFUMAAI/i6VLwcQpAjB/o92r0JUKUeRKssigNZMIzcr9nzYrMbtOZrVhLnd5653/22/vuwPeEdwkg1nTIrsgj/+2DExoAOOTtdx5hVga0vbDj2DKiFVK+hhUcgdJ1EoHMxXRypsqGSzqyJoX2qlaPq0tzN2czU69CKhmOruK01UUa8yCQsAAYvgNgG9ABw8fDpScjsLxcOzpAUuL1UtNpMjt5lyjo//d8xjleafs9uQD79iXN73JA40DNM3XmpeOm1+c13+3U7HSr/+CVudLX3S1NDPSvR5/rZ72vU4FKEgsNVE/r4XCqIIhkmrO9//iqrEZJCZoggAqCQEQkgqBM0HkCCcYA3HgskVX8AzzTUVlsSAhSEx+r3f/9mklXW/Zn81EwKlWr+v7MxhTzNBQYyJK6SKHPs7kCKVWvI5jAJDnNf63X/+2LE0AANsW9j54xTwbOu6/jzFfhM3t7v1S9ig2dW965vsqA/KYKi8UdtTerK29sOwMyyJSgBNDDaRRO83rQrNdRZagPRLTDZa1p+jJa59pyzjaJes18PEMFogayiAhPlSQklAEkz2nMp4Nx32NezQiYdR6/45GZDFlggbORXmRMRDgRtKVLBGNAyqjjHWzSKGDsSjzoqdV06awAhKCAgAV5CIAJHjMDBEKNTRO8PCO7PIfZ23ZY7/tvXklWNT8auW5r5LY+vqHHbbeUUMPys1CcFqtHFta78Eajzh4jUHRWt/6/qtjSrunuPSvfladpS4/xkzCPUOsK3Ubk/rMz3KfkwgyBm//tgxNsADg05W8YYs8nCrWs8wwm5Rp9Ct7+veVmYdE613Q8tVdkZBRTs1BiEipYBECeKvyAAAKkoAAElS6X0XagYZCEZohoQTqTsQBefSWT1mMxaCpHNAdkNLWLoG5n/irlGq9d0m1SyWDsk//7kJU0slFV9zUM50WVAwuzs61qrld6J6O4Puf//VeqI6G7Ub6qXM7MnC7uRImtkzg//vtVAIEAABvJQQdEEKpoigX1DQ3KCY5cDePO5kJmGHR6OFCy4vIz5ljDiOAmhGOz7KhCmmy5SZl/8tU9qetetdS0WwuNLfq5DKpJp0daS0LVZSls0IpTPd2WhVNVbK0iPXqvr/lNR//tgxOKADUD1VYwwZ4IrruoxpIroeaWForZ5e22c0h7iHuYifaEdmmoAEGAAVfMQkCJwFMAJIVVItDQwICGINDlsaZOgIDIECs8vj0zCJ6qjBwLAKTPiYZnu/4W3+62tgt1iFSrlUns31UwpzSGreCRVYWw4CMjKCetB5FYlqhlJo72IUiMVWv/9/6URx1U2nT8krIVJQrBR6+4Kng0AAEhVGSSA3dMRcIRHY26xxaZArZh4AI+Ky0Ihbeys2Qrz/rrylu8D5iwhRJJ7BprTWgjW5I4JYnFqvktLhQ8/i/s0hHrSqrDz/27Zmf/Q5J+ev+eZ5zk+kWYpgQglIsHc9facfooE//tgxOAADYF7WaygT4ndManllgnxI4A0gX37uFJRWP/2AABgAAfmg4+AaZjHZvVgFGBHEI5F3VmpEV0vaUt8gTlURtC2HrcRsTkYtUhEpO7KqNailSN9A6NZtSqUOkVhRXcQZnDGnZK61Kq5GKdk1kKxn1VnKr3duq////XVxSjMQPDiMw/bbKh7jny4Su2OdvpDFQRrgkugYxpj/mOAGLhJxgluA6sVeBreoedS/NQ7T5ROrnuSgIa62AxZamVGyl3I2/7Valfs0qSsmliAJQxmiwg9Ds/SdT8ur2dRNnvMiCp33Wl6L6pT+jrV/qjkZzvaUVM323K7xRQHF3BoU8xytlV+//tixOYADqVtTyykTcHKrKr1hg01WRmDYhqtWBAMHDRlwsACBVy/IuyUBC5CLjwChTEJfP08bt6l9qqDApqW4VQRFRc7kVeW0js6upH+QxnzLsrm6orvpkrKRMMwmYHeBu0Tay6Om0j3l/3k5WHdHexva0rb12UPI6vMOQ/lKzy1qrEVCfIunp1kTs0inf90Ui6EOCNSancCn3mRgEAFpoKijNrDeVXRKARmASo0ylNVYYU9MBKCwJDtuWVYZleFurKK9+xVjCCOo/tZmrmz56z1x1JorlHCrWDRw4OEYOhOaFBHU6eK7oZdIrUKh8SVF1w1O9KWsQafKLZt9fCKrsJjganRXP/7YMTqgg4pY0ktJK8Bw60pJZMWYFWvzUfXsVdSOML+s9QPIjqhOt1cnUc5YkmqAENQ8AXmEmQssFNHsDxmsgbDzQzWdaBHyi1JTxbkedzQsSF75EvaRNCIetycQ+13FoMmv+Ort84PYMq2v+9FNqpXchnO36xYU3MJBLdPv5jhXf+zf/Xsmy/pZGFjqHikbVXpSspjugQ0usAASDApTN3FUqVp0gZjAZZdr7EV6v087zReKstlFmBLvb2eWMSZRKfvXRRA8LvZNJQc93d49AhIPbz4g0faZx0kgvKxbr3KZJriNt9TAghN5bd15mx1GEM1xBxYSsPn/4+oqlKRm/5RI/nqXP/7YMTxAhDxZz4NsFPCDrCopaQKuL/aP4ru0I8u20kk9KkXPmNPfPXjzYpXABNljCkaaaq8HWdxeR4lKJifarXyVI8lTii2BPwIzhtWQfBfye8XNps68cXA8lW1qQWI6DW2Ok5xhnVW3Z0IlX7TMIudFQ6V65H/c15FMRUbbrb7Ft+lZPpf9faVJt4sm2vSE+CDBHLIXtyhHZCc45aCfpwwAA2GiZmCjQSWcb2LiwmIPH0DBGGAJCYlCxPGJcH4nCorA2pXTLI4pxQlNvc3d/Qh6AAQ79+7oMERg1pFytCszQ8u3adbMvykJNvy/5VI+Xz///z37z+UvZqh2nZ5H3X+moJlVP/7YMTjAA1NjUssIE/KCi9oYaMiqDWyd15/YWdFqFXVKgEoAnqNggUNOwFBkQaN7bMLWGdF22Wu1GYnFZPW1JZDS0sOui6929YlEai1qlnah4Xf+b9BSGY9iQ8vjaS8X6g1pLiepvuoiZaKLH3crU2xnjBLBzLY6Br7miAZ0I3T7vVlVPvJqVX1b0/LNrMdshRykX3qgxVKAhn3fzSZAcBA4RZvgcTDsF6mTPHDaPzuTzOHRkbr0zbJWSyYiBEs2TpkQfCXna6SLw/vxqbqogO0oupGX8OKxdeU1naQJVn9R9Z+TzJnGPkK4NnbJoZtnjEblHJwE8Er3rgJB3QKlCAIHJ8VpP/7YMTkgA6Zn1WnlTfJvbMpYYSNOD49yEhgEI0MhaKsmQ7Z/64BgALaNQEqDgbg4SB5xFAhGbAuZRxfkFQzJAQKQslVlcHkykmE1yCK9WcRmXV///as5oImbON1tpwkw8e55USGKSQpT0c0zST6UiVNyKWlLn1002/VNb+X/zz/L8oMFQ8idSYjT/vv//y0SAkXGBO/oEIDALNdOUZfBuCgm8IMDsQBArC96PjQhgdxpaCIiCCNMRAvulUpkFuKDYYqp3iJvbys//I19IKmqivy+WowgYCBJCG0SKzSlKusoZKW8YzoyWZ1GsXVlV0U1vT/f+j5Sud6P/1/ZEcpSJdQok3qYP/7YsTqAk99l0asoFcB358o0ZSN+ESH5aoBAAANYOgLKogM0HmOEFQyIc4pA1RtvDQikqTBrEsmpjAXoR0Yg+PRMHtwRSTETjIXj0TOpx7AsxmZ+9YzgWnIzF7aAdNLy84rTLDQn0NWTWD4oilqIU1quU2y9KpZ40dcwVF0LZaq94WOL3uepGsZf1/+3d8fx+qOUh6Vc/8f+9/0hWbV1QTDThccO4+2FV4s4gg33NA5aGibAXbBlgtkY0ZIuDj2jvy+rkuVEgRa0VUkhKdxHFoZMx+TWTPwS9f+qIBO2bdstdV3JkqVc3FITHAxnVjHR2IZUbSe61oJDBJwQwqlkZiRz3meyIz/+2DE6IIOGX9GrKRt0cox6TGUibhXl////qr2IlP/+rjiDGjrofe37eUAABVIJkGy23E4U9xKpsIVJLoUAYKrWTJn272t0MtkHwcHMgs6Hl8FI33+Cjqf9u2iyICv52T1vq8iT3EWKpKfZHc7knIrIy1SjaM/U6DA3TkK0p2RH//7v+0SrFOCGCkfZf/KrDmmCKOCd2pSwcGJAgb30ebFexLQwnwDGYxBnAgFhOt0Uzlz33lcV2YHQpELArUJiRphtyQbRTnckh1vN/vyiUAUnhF8rg3FaK1kzlEIwGFDParHZncpgoQymKV2RSbMi1bfaj3fTlIp2N///+tzkOJBPT/7Hd3/+2DE7oISHZE+zTENycQuKWWUlbkoUoQxw786JQEAC9IGmGG3hUIAl5xg4AbA0IACphV4NFDS4ugjG7jq0UNrNDtKZGy8KcWF6zKU2fjZO1hzR/J+dmxWCMvq1pIMUl1UbyC7pEEYclsUKfGl/9lm7zhDEQ56IzulO1XHN0QwcOlk5Vcxt/////dyEVWJv/syGK80Mrk+F2JOAY7hogm1QbLgJMI6gc2RXgolRkKFOMzBvYelD9yQpILICqwoVV68sNChtqypAaNy///jUCwNbLmWkRPgZbiGRGeIWki8AyzHNSnL0xb36Iy+iKLgAFoKnIUxDigdY6bKYujf6+2n/qZrHM7/+2DE5YIN0X1TrBhPgdIuqXGUifDOyfmIInREZHYtldur9eIqAAAEIACvCFjBl8xioBnTYoYEDctslOBhwQXYcmmxWVx6OPyvQzxEPjV1xv0frAdUHTXOvv1+ZnJyWWjy4wOy8pRfVk2UMvk4e3EFTJ1jTeZn/uUcrPUjMq/K8js9c7GyvyoghP/1v0/5DFzlMr1p5FEGJXOYCiASY0Y4OZ/eYakcsSaAetg2bUxAEiOmVEJRpMv1ehjKG2p8po7ekz9bGeryj0fjAvMsGLHYPj0+/8YUEJvU6nZGg44eIKzK2M5EJVTLe6PqQMavnOs4dGn2ZafUxhZxmEN0Mkrtog4pWKb/+2LE7AKPiXVArTBPwe6y6GWUlfj/1f//UYqHORGBVvTM4kKgg1DI5rXMw5rzdQAAHCAWDJJLHHnMAxlwe5t2qoTXpjMXijN5idqODKDTLE5UyJhV4lxii9SMCYPZTbv+rQeSYPiLWpkqUcoWDszIhbbmn2VD7WZ715mF4TtQy0IPT92KWj////2MjytfqllYs6rY/sjVacgq/9TQgC3XbjbCHAMscQoEC0CE1Y69nHuPxK9gk8whxsQSQvVrr1bKNdbO2o3W39/q0kX1ljrx24JbJlpwgYqO70drWIZWRWm3fvjkEXot2EimduegWRfy9FbRrev6/nbYlzlQWAFykSsyAm+l//tgxOiCjtlfQW0wT8IKr+fJp4n4AAIAEBIyV6kaTJ0wskOiMM8HGQw4CLlPEymJsucJ2NNZlWzFR/DLkYaY+wDxx5pNZlHKUMr+/VExGTx2OeCmpNITYuaKILmn5PlTvXdBzKqpO7+/Uo4hnPOPGDmKvecddUMvajE7dcjaO5jlMaic6iqsYVGnHCw2BGiFWP0HuKCvfmUWIpYAJ2+AODm4XmlJBNY64UqiSEEgczFnDp0z9ySK0MV3t7IZbYDRAiMTpYsEg8PvXnDzr7VbnRrIAqdeohSudXMQNnwZBgTGXah7yAyK5XGBq8t7+0wJ3sDYv5CsjFlHfrUpj736e1Petckt//tgxOOCDZ2DTawgr8Gnq6kdhJW40uzFCxQQ2zjJFPtunv/xAQAANsZGRgRTQYBHGlZni8BC9/04kyg4BeeQsUi0Js42LkbcBolKjB0cdBJGKSOcTMahHfu1uWqoVUWaIcliGZEq0wf0MbDNuUsSfVUk6zUSv9r1M7BlM8zfq3si/7oyVvP+h7Vq2iz0IB2QO8z8Zc77CFYDPS478zBEGe5goHTO0MMJQkGMkPygJDgZSTCG6QeKTkggxoe/6sh6tzVobLfamM7XrX69FLN6dmddmaa6rLJEMEJBwQJATgip57Pk8ruCDYPjq0v5z34ev6F+Tms/4p/4NPTp8Pn3Iv8ldi+T//tgxPADEL2bQ00kr8HjrGgJpIopuTCgbCUUYatgnZhyRI4D8Yr/8QAAl2S4VxzAKJmYsjS4plGjJA0g5RsIYo4fxAC1OP5OXScKJPdZhUrt+1D0tL3SgBSFRESaDYSoOKOl+hGFBnYyFehTO7LczmYcIlO/rdCl3Q5js++ndPz09N/9H1/f5ZGO49NWW6BWrNZc/S4AAayAQlNEwQkNCyDSwsXVzTgsQAzLIaWKhLkLE7L8nwECyJZCYS6pCjqo9exojPkKDLZ8842KcBAgbriaJQWLCud7qN+0ysI0tDGX/81vw+F4g8TOWFwvTFv/p+cv73iJLmZ90LyTePSIwZmh3H4R//tgxOiCDyFjPs2kUYnrLegltg15cGyHVy+DGQIEkToAAp6AEgoL7mAiZnc4aAXnAigYbonr1Q3ZdAjcS6UBR51YzMv0qRqQkUiJl78GsXk9o5W19+1m2vkqmnkb1bNRIvQ96PdmRz0OxjPdnLveampM5oop1ED3pd2ulmf9ltrra67V/uLloR7FKpnqzqhyBGMYI9VTmZK3dAABDokwZAWDMugNH/N9PDO6pAsBgdCpgcNPKpF/c4Bf6NWWTro4kQRbTIVpoR1BdFlvp2f94UCmkgLmsWBRkCqpMqPfutQOC/VSii297/7k+uiOvD55Zkc5DmX/xC4Sw/I81/pQ3HX8GZ2///tixOaADZ13RY0wR8nrMqettI2gPDv8PBDRB3CuN8sAAAZBEAoDGTKLzSUwJRNiHAydIpLKRLCDrWwZLxe8qX8P1Haac4utaC+bimsLjFdr2H0VjCmc7LZCQqDBroUrq2erlKmarrmVfoxm3uhKMf9f/vW49ngjmZUJul1Vop3OeDrgnKqB1yM4JSiBC5QTGlSxeS/0gAgqxEgmAbCFUBEsYtqxgUw09YBmrvwRLoehyTSukjFNNz9+k+9Ob9ctrM/rT0RgtjvA4vf+jd5qsP42HJnlctk9lWVyWWxEBcMJMFBXVLVaNQ2f3xZLBwJZbZXr7LKqxLEtctXEwey2djonKTt2K//7YMTrAA89ez+NpK+J2C7nsaMN6VfXsIT0+V/SQqITCCH4AO74jPzZBE2BD04YpgiRtAd64KcT+8UjY+3Gz/////hKATe3/1dMkafHTsKCYhlnwkkbCO9EoRNEXOnj5yzJFhWjUtrUDwPu2frLu82ZXiPRlWSG7XS6fQJtfEPWFtk3CL3MeRlT4bW5rUItSKUTkxwtWfHgciGdnUcidJ4f7ihicPyCpjpOo00MT5w0SDOd86OWCnHsrGXUARFLvO1r7WvE8dJwYpTt7fPtXDahntdepqd/qO/iZLTkL2sv/GZA1N+zRWaYurnwgAJSEaxdB8jqBYJgEC9WOR+BFAhE8tupP//7YMTrAA7FeTuNMEnCeSen8ZYOeZ22nj+FBSbHyRtCNRbKF4W6HPucMR7WUoiVxR6nxTVIGYc1HC821p8WWSMMEzySyHxMDSA67htr0hIjW+Sc9UKmE9zFb3ImRnuInEAAAJhE2TxbUNRJ71R2k9AP+8KOf6q0zvZRzEAwOxjt3h/kqcOAJQyRpS772ii+OTLMYCQXWKSaiXctMRJ2rQWSXRpZYINkBYsBxsV/0LcHxahupMmRc5yA+LhtodCDPQirNyT+7REAElsQN4aZul4J0eq+YzEf0RQmmeysMNgnUK2pm6JnTnFlts4aFPpZBwkRUCD5/5fZJwn4qmXbtFMqSGLq8P/7YMTYgBQxa1GnvNPJkherPPYMeMiLystpHeyvN1T6f//p+3PRNkka/ww1ykQS5ARa/P/s14Qt9RDW37ebZEAlJrhUhGU+eMA5DrN9D0ShJxR22FtPbowUiqRoXh+Ky0bQeF//NyCX7vv+NXbPn83Z9791sOnl5twSIScjSC3PJwIDG3uvQN4ieRyJlfz/v82+8uTyGlR/3nwu675g2a/oMwyDaBosZbqYyYS8wxqrPEIjVIAFJpgepIZPMOtJqgXFhSjKODaVaSeH/IwE/qbmsmjU+tZn/7a/276jjQmtSrzj+TqpRp2kZKvsVCroKU1jQM3NmwzkrZ/tGbznV////Rv8i//7YsTNgAz4wVPnjNEBoS2rtPGKqyItk2DKQIUahSzOP5fDI2FZZd0RyC5kVneFNUpJAKcXSHFuLgKIlSbPxSDiJHFPAsTNpFOHs7ONIMSyzQmWQOVA/2QalVbKQpFEmIpELhqIjm227EcpVbuYjvKzqFmQpHZ2p2vbzt//8lXEXWCamYBPGQnly6W/Pm1z6IpKJf9CZIsQQAcAAAAWSGoUoJRCp86cAiekiMr18sUIK1SfOfcsazteyfrSZnmfWrZvAu2p4uIZqy4loOrhyVTUwVhYUn0RN1bQSY7EUuMyrVzVZgxHNgngvHpuK4m8VCZMIFQAqB46XKPZLFqo0aguKIHMqHT/+2DE3gAOdVthp5hzkbSsa/zzDiJVJUILEx1ALPzxYekvc2tuVzxKYlZ4pAFOAAAVWpQExUJ1j7Y0GhTapoOXTXljRnrKzPfmvqVbikqnL/5G0SjpMnYtH1dU1G1smrUrFxxRS5VehKUB2jRYzp0SvpToopKnAB7O1tUA4ebQ7HNn62b5ZVsqbU2/b0v2ciJFK1OV8lbsoI7OUXsrKOT+/pESJmGRGwAABcfC4BsA/C1CCdhsmmOfaFWeuMEcHxxxUiylRdVc1X/wphCa1LDxo2yRyDlB4ZBkikUsRbjB2aYRFoKwwgmkIgjCCSVk3K0gdFxN/88tMr8d//8////+yp9MeSH/+2DE5YANLSlb54iyWhGdqDzHo8AIrGjQzqpqTEEHXThqlbnf/1DZZDGv+WqZZb/y0HTUcGx0YgrcjjI34zggsHcAsOLqJkRvhISAwIEbgECwMQHIaWi8kd+BQUAQNAkZAeFBsUBgCqEvDpKJV/AYWA2DABoQDQUAAmAw1AOVDHDlE2UFEWFd/gKFgbHADgYiYuARgKgKXFDDklwpmJVIcTRuj/xcxOjrFdIgOgdgm8LoB8JOUlrRMjJM4k//yJmZcIEYG7k8gZmJkaIG61srX9Sv//UbGiaKRogZqNkAdBgE/t2L1UxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+2DE5oAPKV1D56RTyagmaH6YgABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+2DE64AY/bEYGaoAAAAANIOAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=", dur:1.27 }, // "Let me tell you something, Holmes."
@@ -1287,6 +1430,7 @@ var IrvinClips = {
   startNow:function(name){
     var el = this.els[name];
     if(!el || Sound.muted) return false;
+    if(!IrvinAudio.allows(name)) return false;
     if(typeof G !== "undefined" && G.paused) return false;
     // a real clip outranks the synth announcer — cut him off
     if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
@@ -1309,7 +1453,7 @@ var IrvinClips = {
      startDelay (ms, e.g. let the scissors snip land first) */
   play:function(name, opts){
     opts = opts || {};
-    if(Sound.muted || !this.els[name]) return false;
+    if(Sound.muted || !this.els[name] || !IrvinAudio.allows(name)) return false;
     var now = performance.now();
     var cooldown = opts.cooldown != null ? opts.cooldown : 4000;
     if(this.lastPlayed[name] && now - this.lastPlayed[name] < cooldown)
@@ -1349,7 +1493,7 @@ var IrvinClips = {
   },
   /* knockdown lines alternate so neither wears out */
   knockdown:function(){
-    var order = ["face", "mouth"];
+    var order = IrvinAudio.pg ? ["mouth"] : ["face", "mouth"];
     var name = order[this.knockdownTurn % order.length];
     if(this.play(name, { cooldown:8000, delay:true, startDelay:200 })){
       this.knockdownTurn++;
@@ -1358,6 +1502,7 @@ var IrvinClips = {
     return false;
   }
 };
+IrvinAudio.load();
 IrvinClips.init();
 
 /* Coach Jimmy shout cue: original synthesized voice, not a clone.
@@ -1386,6 +1531,9 @@ var CoachShout = {
   },
   shout:function(type){
     if(Sound.muted || (typeof G!=="undefined" && G.paused)) return;
+    // Fight 1 warm-up only: later fights stay arcade-clean and the
+    // flash/chirp grammar carries the tell without a spoken spoiler.
+    if(typeof G!=="undefined" && G.oppIndex !== 0) return;
     if(typeof IrvinClips!=="undefined" && IrvinClips.busy()) return;
     var el=this.els[type==="sweep"?"duck":"dodge"];
     if(!el) return;
@@ -1460,7 +1608,9 @@ var G = {
   round:1, roundTime:0, corner:null,
   fightStats:null,
   saveEmail:"", newsletter:false, saveCode:"", savedAtIndex:-1,
-  showFirstHints:false, firstHintsDone:false, hintMove:null
+  showFirstHints:false, firstHintsDone:false, hintMove:null,
+  walkoutT:0, walkoutTotal:2, jumboReplay:null, refSlide:0, peakChimed:false,
+  lastResult:null
 };
 var ROUND_LENGTH = 60;   // real seconds; the clock shows a 3:00 round
 var P = null;   // player state for current fight
@@ -1469,7 +1619,7 @@ var O = null;   // opponent state for current fight
 function newPlayer(hp){
   return {
     hp:hp, maxHp:100, hearts:10, maxHearts:10, stars:0, starCharge:0, cleanHits:0,
-    dodgeT:0, dodgeDir:0, duckT:0, evadeRecT:0, punchT:0, punchSide:-1, starPunchT:0,
+    dodgeT:0, dodgeDir:0, duckT:0, evadeRecT:0, punchT:0, punchSide:-1, starPunchT:0, uppercutT:0,
     bodyPunchT:0, bodySide:1,
     cooldown:0, staggerT:0, invulnT:0, hitT:0, downs:0, roundDowns:0, combo:0, bestCombo:0,
     state:"up", count:0, countT:0, mash:0, mashNeed:14, fall:0, tko:false, getupT:0
@@ -1535,7 +1685,7 @@ function newOpponent(def){
     bodyInStun:0, bodyAllowance:1, guardCooldown:0, afterCombo:false, blockReward:false,
     counterClosed:false, neutralT:0, stunHitCount:0, lastJabSide:0, sameJabStreak:0,
     tauntBait:false, tauntCount:1,   // the opening showboat is always honest
-    tellTotal:0, cueTotal:0, cueCombo:false,
+    tellTotal:0, cueTotal:0, cueCombo:false, feintTwitch:0, peakOpen:false,
     sigCooldown: idx === OPPONENTS.length-1 ? 1.0 : 5.5 + idx * 0.35,
     sigSeen:false, sigActive:false, sigRewarded:false, sigStunBonus:0,
     jerryTimeoutUsed:false
@@ -1715,14 +1865,15 @@ function startIntro(idx){
   updateHud(true); renderLadder();
   // 88 talks first on the VS card — except Blandino, who gets the
   // only fitting greeting. Cooldown keeps rematch-clicking quiet.
+  Sound.fightStop();
   IrvinClips.stop();
-  IrvinClips.play(def.short === "BLANDINO" ? "shitting" : "homes",
+  IrvinClips.play(def.short === "BLANDINO" ? (IrvinAudio.pg ? "homes" : "shitting") : "homes",
     { cooldown:15000 });
   showIntro();
 }
 function startFight(){
   document.body.classList.remove("advice-mode");
-  Sound.trainingStop();
+  Sound.trainingStop(); Sound.fightStop();
   G.celebration = null; G.celebrationPose = null; G.corner = null;
   G.round = 1; G.roundTime = 0;
   G.fightStats = { dealt:0, taken:0, slips:0 };
@@ -1733,21 +1884,31 @@ function startFight(){
   P = newPlayer(carryHp);
   P.stars = Math.min(1, G.carryStars || 0);
   O = newOpponent(def);
+  O.state = "taunt"; O.t = 9999;
   G.scoreAtFightStart = G.score;
   G.fightTime = 0;
-  G.screen = "fight"; G.paused = false;
+  G.screen = "walkout"; G.paused = false;
+  G.walkoutT = 2; G.walkoutTotal = 2;
+  G.jumboReplay = null; G.refSlide = 0; G.peakChimed = false;
   G.banner = null; G.buffered = null; G.particles = []; G.floaters = []; G.confetti = []; G.impacts = []; G.puffs = [];
-  // minimal one-time hints on the very first fight only; after that
-  // the fight screen stays quiet (instructions live on the title,
-  // intro, how-to and Coach Jimmy's corner)
-  G.showFirstHints = G.oppIndex === 0 && !G.firstHintsDone;
-  if(G.showFirstHints) G.firstHintsDone = true;
+  // Fight 1 only: warm-up badges plus the first-tell teaching line.
+  G.showFirstHints = G.oppIndex === 0;
   G.hintMove = null;
   hideOverlay();
-  Sound.ensure(); Sound.bell();
+  Sound.ensure(); Sound.walkoutSting();
+  setBanner(def.short + ": " + def.quote, "#ffd34d", 2.0, true);
+  updateHud(true); renderLadder();
+}
+function beginBout(){
+  if(G.screen !== "walkout") return;
+  G.screen = "fight";
+  G.roundTime = 0;
+  O.state = "taunt"; O.t = 1.35; O.tauntBait = false;
+  Sound.bell();
+  Sound.fightStart();
   Voice.say("Round one! Playmaker time, baby!", {priority:true});
   setBanner("ROUND 1", "#ffd34d", 1.6, true);
-  updateHud(true); renderLadder();
+  updateHud(true);
 }
 function resetRun(){
   G.score = 0; G.totalTime = 0; G.playerDownsTotal = 0; G.punchesLanded = 0;
@@ -1901,6 +2062,9 @@ function landPunch(dmg, isStar, isBody){
     O.pendingCleanKO = Math.random() < koChance;
     if(O.pendingCleanKO){ O.hp = 0; O.pendingDown = true; }
     O.hitsLeft = 0; O.guardLeft = 0;
+    if(O.pendingDown){
+      G.jumboReplay = { t:2.4, total:2.4, name:O.def.short, clean:!!O.pendingCleanKO };
+    }
     setBanner(O.pendingCleanKO ? "✂ CLEAN KNOCKOUT!" : "✂ PLAYMAKER PUNCH!",
               "#ffd34d", 1.5, true);
   } else if(isBody){
@@ -2022,6 +2186,7 @@ function opponentDown(cleanKO){
     Math.floor(rand(6 - rampC * 1.2, 8.4 - rampC * 1.6));
   P.combo = 0;
   G.score += O.cleanKO ? 2000 : 1000;
+  G.refSlide = 0;
   Sound.cheer(); Sound.bell();
   IrvinClips.knockdown();
   Voice.say(O.cleanKO ? "Clean knockout! How 'bout that!" :
@@ -2070,6 +2235,7 @@ function playerDown(){
   IrvinClips.play("pain", { cooldown:8000, priority:true });
   Voice.say(isTKO ? "Oh no. That's three times down this round." :
             "Get up, champ! The Playmaker always gets up!", {priority:true});
+  G.refSlide = 0;
   if(!isTKO)
     setBanner(P.roundDowns === 2 ? "88 DOWN AGAIN!" : "DOWN GOES 88!",
               "#ff5d73", 1.8, true);
@@ -2084,11 +2250,24 @@ function winFight(result){
   G.carryStars = Math.min(1, P.stars);   // one star carries, no banked arsenal
   P.hp = clamp(P.hp + 26, 0, 100);   // heal between fights
   Sound.cheer(); dropConfetti(160);
+  Sound.fightStop();
+  G.lastResult = {
+    won:true, result:result, opp:OPPONENTS[G.oppIndex].name, short:OPPONENTS[G.oppIndex].short,
+    round:G.round, time:G.fightTime, score:G.score, stars:P ? P.stars : 0,
+    punches:G.punchesLanded, downs:G.playerDownsTotal, champ:G.oppIndex >= OPPONENTS.length-1
+  };
+  recordLeaderboard(G.lastResult);
   renderLadder(); updateHud(true);
   beginCelebration(true, result, timeBonus);
 }
 function loseFight(result){
   Sound.boo();
+  Sound.fightStop();
+  G.lastResult = {
+    won:false, result:result, opp:OPPONENTS[G.oppIndex].name, short:OPPONENTS[G.oppIndex].short,
+    round:G.round, time:G.fightTime, score:G.score, stars:P ? P.stars : 0,
+    punches:G.punchesLanded, downs:G.playerDownsTotal, champ:false
+  };
   beginCelebration(false, result, 0);
 }
 /* ---------------- rounds, corner, Coach Jimmy ---------------- */
@@ -2110,13 +2289,36 @@ var COACH_TIPS = [
 ];
 function judgesPoints(){
   // Knockdowns swing cards; coasting doesn't. And from Blandino on
-  // the judges lean house — by Jerry they work for the owner, so a
+  // the judges lean house. By Jerry they work for the owner, so a
   // passive slip-and-chip night loses on points. Put him down.
   var st = G.fightStats || {dealt:0,taken:0,slips:0};
   var bias = G.oppIndex <= 5 ? 0 : (G.oppIndex - 5) * 24;
   var mine = Math.round(st.dealt + (O ? O.downs*130 : 0) + st.slips*3);
   var his = Math.round(st.taken*1.3 + (P ? P.downs*150 : 0) + bias);
   return { mine:mine, his:his };
+}
+function judgesCards(){
+  var pts = judgesPoints();
+  var lean = G.oppIndex <= 5 ? 0 : (G.oppIndex - 5);
+  var cards = [];
+  for(var i=0;i<3;i++){
+    var wobble = (i - 1) * 2;
+    var house = 0;
+    if(G.oppIndex >= 6 && i === 2) house = lean * 6;
+    if(G.oppIndex >= 12) house = lean * 8;
+    cards.push({
+      mine: Math.max(0, pts.mine + wobble),
+      his: Math.max(0, pts.his + house - wobble)
+    });
+  }
+  return cards;
+}
+function warmupCues(){ return G.oppIndex === 0; }
+function signaturePeakOpen(){
+  return !!(O && O.move && O.move.sig && O.state === "windup" && O.t <= 0.16 && O.t > 0);
+}
+function dodgeAwayFrom(move){
+  return P.dodgeDir === -move.side;
 }
 function coachAdvice(){
   var tip = COACH_TIPS[G.oppIndex] || COACH_TIPS[0];
@@ -2140,6 +2342,7 @@ function endRound(){
   // the next round still wearing a down pose.
   G.screen = "corner";
   G.banner = null;
+  Sound.fightStop();
   resetFightersToNeutral();
   var adv = coachAdvice();
   G.corner = { t:11, total:11, mash:0, advice:adv, lastMashAt:-99 };
@@ -2188,6 +2391,7 @@ function startNextRound(){
   O.speedUp = Math.min(1.65, O.speedUp * (1.06 + (O.def.ramp || 0) * 0.05));   // championship rounds come quicker
   O.enraged = O.hp < O.maxHp * (O.def.enrageAt || 0.35);
   Sound.bell();
+  Sound.fightStart();
   Voice.say("Round " + G.round + "! Let's go, Playmaker!", {priority:true});
   setBanner("ROUND " + G.round, "#ffd34d", 1.6, true);
   if(boost.hp > 0) floater(W/2, 420, "+" + boost.hp + " HEALTH!", "#7be495", 38, true);
@@ -2386,6 +2590,33 @@ function doPunch(side){
   P.cooldown = 0.29; P.punchT = 0.24; P.punchSide = side;
   flashButton(side < 0 ? "btnJabL" : "btnJabR");
   if(O.state === "down" || O.state === "getup" || O.state === "starReel"){ missFeedback(false); return; }
+  if(signaturePeakOpen()){
+    // Hidden one-shot: punch on the white-gold star flash of a signature.
+    P.uppercutT = 0;
+    enterStunned(2.4, 0);
+    landPunch(22, false);
+    if(O.hp <= 0 || O.hp < O.maxHp * 0.22){
+      opponentDown(false);
+      setBanner("STAR FLASH COUNTER — DOWN HE GOES!", "#ffd34d", 1.6, true);
+    } else {
+      earnStar("SIGNATURE STAR COUNTER");
+      setBanner("STAR FLASH COUNTER!", "#ffd34d", 1.5, true);
+    }
+    G.score += 400;
+    G.flashWhite = 0.45;
+    updateHud();
+    return;
+  }
+  if(P.uppercutT > 0 && (O.state === "stunned" || O.state === "recover" || O.state === "idle")){
+    P.uppercutT = 0;
+    enterStunned(1.7, 1);
+    landPunch(11, false);
+    floater(W/2, 360, "UPPERCUT!", "#ffd34d", 40, true);
+    setBanner("DUCK AND UPPERCUT!", "#7be495", 1.2, true);
+    G.score += 180;
+    updateHud();
+    return;
+  }
   var sigMove = O.move && O.move.sig ? O.move : null;
   var counterWindow = O.state === "windup" && !O.counterClosed && !(sigMove && sigMove.shield) &&
     O.t <= O.windTotal * ((sigMove && sigMove.interrupt === "head") ? 0.94 :
@@ -2776,6 +3007,10 @@ function startWindup(move, speedScale, opts){
   O.t = O.tellTotal;
   O.cueTotal = O.tellTotal + O.windTotal;
   O.hitsLeft = opts.hitsLeft != null ? opts.hitsLeft : (move.hits || 1) - 1;
+  O.feintTwitch = 0; O.peakOpen = false; G.peakChimed = false;
+  if(!opts.combo && O.def.feint > 0.18 && Math.random() < O.def.feint * 0.55){
+    O.feintTwitch = Math.min(0.28, O.tellTotal * 0.45);
+  }
   if(G.showFirstHints && !G.hintMove) G.hintMove = move;
   Sound.tell(move.tellPose || O.def.tellPose);
   CoachShout.shout(move.type);
@@ -2849,8 +3084,17 @@ function resolveStrike(){
   var move = O.move;
   if(P.state !== "up"){ holdOpponentNeutral(); return; }
   O.state = "strike"; O.t = 0.2;
-  var evaded = (move.type === "punch" && P.dodgeT > 0) ||
-               (move.type === "sweep" && P.duckT > 0);
+  var punched = move.type === "punch" && P.dodgeT > 0;
+  var ducked = move.type === "sweep" && P.duckT > 0;
+  var sideStrict = (O.def.rank || 0) >= 3;
+  var slippedClean = punched && (!sideStrict || dodgeAwayFrom(move));
+  var evaded = slippedClean || ducked;
+  if(punched && sideStrict && !dodgeAwayFrom(move)){
+    // Dodging into the hook clips 88. Slip away from the coiled glove.
+    playerHit(Math.round(O.def.dmg * move.dmg * 0.86));
+    setBanner("SLIP AWAY FROM THAT GLOVE!", "#ff9d5c", 1.1, true);
+    return;
+  }
   if(evaded){
     if(G.fightStats) G.fightStats.slips++;
     Sound.whoosh();
@@ -2871,13 +3115,14 @@ function resolveStrike(){
       return;
     }
     enterStunned(move.sig ? (move.stunDur || 2.0) : 1.9, 0);
+    if(ducked) P.uppercutT = 1.15;
     if(move.sig){
       if(move.bodyAllowance) O.bodyAllowance = move.bodyAllowance;
       if(move.stunBonus) O.sigStunBonus = move.stunBonus;
       if(!O.sigRewarded){ O.sigRewarded = true; earnStar("SIGNATURE ANSWERED"); }
       setBanner(move.punish, "#7be495", 1.5);
     } else {
-      setBanner(move.type === "sweep" ? "DUCKED IT — NOW LET 'EM FLY!" : "SLIPPED IT — NOW LET 'EM FLY!", "#7be495", 1.4);
+      setBanner(move.type === "sweep" ? "DUCKED IT — UPPERCUT NOW!" : "SLIPPED IT — NOW LET 'EM FLY!", "#7be495", 1.4);
     }
     updateHud();
   } else {
@@ -2986,14 +3231,20 @@ function updateOpponent(dt){
       break;
     case "tell":
       O.t -= dt;
+      if(O.feintTwitch > 0) O.feintTwitch = Math.max(0, O.feintTwitch - dt);
       if(O.t <= 0){
         O.state = "windup"; O.t = O.windTotal;
-        Sound.flashCue(O.move.type);   // MOVE NOW
+        O.feintTwitch = 0;
+        Sound.flashCue(O.move.type);   // MOVE NOW grammar chirp / whoosh
         updateHud();
       }
       break;
     case "windup":
       O.t -= dt;
+      if(O.move && O.move.sig && O.t <= 0.16 && !G.peakChimed){
+        G.peakChimed = true; O.peakOpen = true;
+        Sound.starChime();
+      }
       if(O.t <= 0) resolveStrike();
       break;
     case "strike":
@@ -3051,7 +3302,7 @@ function updateOpponent(dt){
 }
 function updatePlayer(dt){
   var wasEvading = P.dodgeT > 0 || P.duckT > 0;
-  ["dodgeT","duckT","evadeRecT","punchT","starPunchT","bodyPunchT","cooldown","staggerT","invulnT","hitT"].forEach(function(k){
+  ["dodgeT","duckT","evadeRecT","punchT","starPunchT","bodyPunchT","cooldown","staggerT","invulnT","hitT","uppercutT"].forEach(function(k){
     if(P[k] > 0) P[k] -= dt;
   });
   // evade just ended: a short recovery where 88 is back in front of
@@ -3168,9 +3419,39 @@ function drawArena(t){
     ctx.font = "26px 'Archivo Black', sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     var jbText = "TEXAS STADIUM · 88 vs THE RIVALS";
-    var jbScale = Math.min(1, (jbW - 84) / ctx.measureText(jbText).width);
-    ctx.translate(W/2, 32); ctx.scale(jbScale, jbScale);
-    ctx.fillText(jbText, 0, 0);
+    if(G.jumboReplay && G.jumboReplay.t > 0){
+      var rp = 1 - G.jumboReplay.t / G.jumboReplay.total;
+      jbText = "REPLAY  ·  " + (G.jumboReplay.clean ? "CLEAN KO" : "PLAYMAKER") + "  ·  " + G.jumboReplay.name;
+      ctx.fillStyle = "#041e42";
+      roundRect(W/2-jbW/2+8, 12, jbW-16, 38, 8); ctx.fill();
+      ctx.fillStyle = "rgba(245,185,33," + (0.18 + 0.22*Math.sin(rp*18)) + ")";
+      ctx.fillRect(W/2-jbW/2+10, 14, (jbW-20)*rp, 34);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "22px 'Archivo Black', sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      var rpScale = Math.min(1, (jbW - 36) / ctx.measureText(jbText).width);
+      ctx.save();
+      ctx.translate(W/2, 32); ctx.scale(rpScale, rpScale);
+      ctx.fillText(jbText, 0, 0);
+      ctx.restore();
+      // slow-mo cartoon of the scissors knockdown
+      ctx.save();
+      ctx.translate(W/2 + 150, 31);
+      ctx.scale(0.42, 0.42);
+      ctx.fillStyle = "#6f4630";
+      ctx.beginPath(); ctx.arc(-18, 4, 10, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "#1663c7";
+      ctx.fillRect(-28, 10, 22, 16);
+      ctx.fillStyle = "#ffd34d";
+      ctx.fillRect(-8 + rp*22, 8, 18, 8);
+      ctx.fillStyle = O && O.def ? O.def.skin : "#8a5a3b";
+      ctx.beginPath(); ctx.arc(28, 10 + rp*10, 10, 0, 6.29); ctx.fill();
+      ctx.restore();
+    } else {
+      var jbScale = Math.min(1, (jbW - 84) / ctx.measureText(jbText).width);
+      ctx.translate(W/2, 32); ctx.scale(jbScale, jbScale);
+      ctx.fillText(jbText, 0, 0);
+    }
     ctx.restore();
   }
   // spotlights
@@ -3361,8 +3642,27 @@ function drawOpponent(t){
       else { gr = {x:186*wd, y:-404}; grR = 44; gl = {x:-34, y:-230}; }
       mouth = "shout";
     }
+    if(O.move && O.move.type === "punch"){
+      if(tside < 0){ gl.x -= 28 * tprog; gl.y -= 18 * tprog; }
+      else { gr.x += 28 * tprog; gr.y -= 18 * tprog; }
+    } else if(O.move && O.move.type === "sweep"){
+      bodyDY += 18 * tprog;
+      gl.x -= 36 * tprog; gr.x += 36 * tprog;
+      gl.y += 22 * tprog; gr.y += 22 * tprog;
+    }
+    if(O.feintTwitch > 0){
+      var tw = Math.sin(t*42) * 10;
+      if(tside < 0) gl.x += tw; else gr.x += tw;
+    }
   } else if(st === "windup"){
     var prog = 1 - clamp(O.t / O.windTotal, 0, 1);
+    if(O.move && O.move.type === "sweep"){
+      bodyDY += 16 + prog * 10;
+      gl = {x:-150*wd, y:-188}; gr = {x:150*wd, y:-188};
+    } else if(O.move){
+      if(O.move.side < 0){ gl = {x:-168*wd, y:-338}; glR = 42; }
+      else { gr = {x:168*wd, y:-338}; grR = 42; }
+    }
     if(O.move && O.move.sig){
       // production identity without touching reaction timing
       if(O.move.key === "green" || O.move.key === "rice")
@@ -3392,6 +3692,15 @@ function drawOpponent(t){
     } else {
       if(side < 0){ gl = {x:-158*wd, y:-322}; glR = 40; }
       else { gr = {x:158*wd, y:-322}; grR = 40; }
+    }
+    // v2 grammar: punch glove coils farther back; sweeps drop both shoulders
+    if(O.move.type === "sweep"){
+      bodyDY += 10;
+      gl.x -= 18; gr.x += 18; gl.y += 16; gr.y += 16;
+    } else if(side < 0){
+      gl.x -= 22; gl.y -= 16;
+    } else {
+      gr.x += 22; gr.y -= 16;
     }
   } else if(st === "strike"){
     eyes = "angry"; mouth = "shout";
@@ -3878,81 +4187,90 @@ function drawOpponent(t){
     ctx.fillText(openBody2 ? "▼ BODY OPEN ▼" : "★ HEAD OPEN ★", 0, ty);
     ctx.restore();
   }
-  // punch cue: badge naming the evade from the tell through the strike,
-  // a draining bar for the timing, and a flashing ring + "!" on the glove.
-  // Gold = get ready, orange = wait, red/white strobe = MOVE NOW.
+  // v2 tell grammar on every fight: gold-white knuckle glint for dodge
+  // punches, red-orange chest sweep for ducks, twitch-only feints, and a
+  // white-gold star flash on a signature peak. Fight 1 also keeps the
+  // warm-up DODGE/DUCK badges and draining bar.
   if((st === "tell" || st === "windup") && O.move){
     var side2 = O.move.side;
     var gp = side2 < 0 ? gl : gr;
-    var moveNow = st === "windup";   // the flash IS the windup
+    var moveNow = st === "windup";
     var strobe = reducedMotion ? 0 : Math.sin(t*26);
     var pulse = reducedMotion ? 0.65 :
       (moveNow ? 0.75 + 0.25*strobe : 0.45 + 0.35*Math.sin(t*(st === "tell" ? 10 : 18)));
-    ctx.strokeStyle = moveNow ? "rgba(255,93,115,"+pulse+")" :
-      (st === "tell" ? "rgba(255,211,77,"+pulse+")" : "rgba(255,157,92,"+pulse+")");
-    ctx.lineWidth = moveNow ? 8 : 6;
-    ctx.beginPath(); ctx.arc(gp.x, gp.y, (side2<0?glR:grR)+13, 0, 6.29); ctx.stroke();
-    if(st === "windup"){
-      ctx.fillStyle = moveNow ? (strobe > 0 ? "#ffffff" : "#ff5d73") : "#ffd34d";
-      ctx.font = (moveNow ? 62 : 48) + "px 'Archivo Black', sans-serif";
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.lineWidth = 8; ctx.strokeStyle = "#041e42";
-      var bangY = -442 + (reducedMotion ? 0 : Math.sin(t*14)*5);
-      ctx.strokeText("!", headDX + 92, bangY);
-      ctx.fillText("!", headDX + 92, bangY);
-    }
-    // evade badge beside his head, on the punching side
-    var bx = side2 < 0 ? -152 : 152, by = -368;
-    if(O.move.sig){
+    var feinting = st === "tell" && O.feintTwitch > 0;
+    if(feinting){
+      ctx.strokeStyle = "rgba(199,204,212,0.55)";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(gp.x, gp.y, (side2<0?glR:grR)+8, 0, 6.29); ctx.stroke();
+    } else if(O.move.type === "sweep"){
       ctx.save();
-      ctx.translate(bx, by - 78);
-      ctx.fillStyle = "rgba(4,30,66,0.92)";
-      roundRect(-128, -24, 256, 42, 21); ctx.fill();
-      ctx.strokeStyle = "#ffd34d"; ctx.lineWidth = 3; ctx.stroke();
-      ctx.fillStyle = "#ffd34d";
-      ctx.font = "700 24px 'Barlow Condensed', sans-serif";
+      ctx.strokeStyle = moveNow ? "rgba(255,122,48," + pulse + ")" : "rgba(232,93,38," + (0.35+pulse*0.3) + ")";
+      ctx.lineWidth = moveNow ? 10 : 6;
+      ctx.beginPath();
+      ctx.moveTo(-150, -228);
+      ctx.quadraticCurveTo(0, -198, 150, -228);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255,186,92," + pulse + ")";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-132, -222);
+      ctx.quadraticCurveTo(0, -196, 132, -222);
+      ctx.stroke();
+      ctx.restore();
+    } else if(moveNow){
+      var glintR = (side2<0?glR:grR) + 10;
+      var gg = ctx.createRadialGradient(gp.x-6, gp.y-8, 2, gp.x, gp.y, glintR+8);
+      gg.addColorStop(0, "rgba(255,255,255," + pulse + ")");
+      gg.addColorStop(0.45, "rgba(255,236,170," + (pulse*0.85) + ")");
+      gg.addColorStop(1, "rgba(245,185,33,0)");
+      ctx.fillStyle = gg;
+      ctx.beginPath(); ctx.arc(gp.x, gp.y, glintR+8, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      starPath(gp.x - 8, gp.y - 10, 9 + pulse*4, t*2);
+      ctx.fill();
+    }
+    if(signaturePeakOpen()){
+      ctx.save();
+      ctx.fillStyle = "#fff6d6";
+      starPath(headDX, -430, 28 + (reducedMotion ? 0 : Math.abs(strobe)*8), t*4);
+      ctx.fill();
+      ctx.fillStyle = "#f5b921";
+      starPath(headDX, -430, 16, -t*3);
+      ctx.fill();
+      ctx.restore();
+    }
+    if(warmupCues()){
+      var bx = side2 < 0 ? -152 : 152, by = -368;
+      ctx.save();
+      ctx.translate(bx, by);
+      var bScale = moveNow && !reducedMotion ? 1 + 0.07*Math.abs(strobe) : 1;
+      ctx.scale(bScale, bScale);
+      ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+      ctx.fillStyle = moveNow ? (strobe > 0 ? "#d7263d" : "#ffffff") :
+        (st === "tell" ? "#f5b921" : "#e85d26");
+      roundRect(-108, -44, 216, 88, 44); ctx.fill();
+      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      ctx.strokeStyle = "#041e42"; ctx.lineWidth = 7; ctx.stroke();
+      ctx.fillStyle = moveNow && strobe <= 0 ? "#d7263d" : (moveNow ? "#ffffff" : "#231600");
+      ctx.font = "40px 'Archivo Black', sans-serif";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("★ " + O.move.name, 0, 1);
-      if(O.move.key === "blandino"){
-        // yellow flag in the air: the body window is the answer
-        ctx.fillStyle = "#ffd34d";
-        ctx.beginPath();
-        ctx.moveTo(112, -34); ctx.lineTo(158, -22); ctx.lineTo(112, -8);
-        ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(112, -34); ctx.lineTo(112, 8); ctx.stroke();
+      ctx.fillText(O.move.type === "sweep" ? "▼ DUCK" : "◀▶ DODGE", 0, moveNow ? -13 : 2);
+      if(moveNow){
+        ctx.font = "30px 'Archivo Black', sans-serif";
+        ctx.fillText("NOW!", 0, 24);
+      }
+      var remain = st === "tell" ? O.t + O.windTotal : O.t;
+      var frac = clamp(remain / Math.max(O.cueTotal, 0.01), 0, 1);
+      ctx.fillStyle = "rgba(4,30,66,0.92)";
+      roundRect(-88, 52, 176, 18, 8); ctx.fill();
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+      if(frac > 0){
+        ctx.fillStyle = moveNow ? "#ff5d73" : "#ffd34d";
+        roundRect(-84, 56, 168*frac, 10, 4); ctx.fill();
       }
       ctx.restore();
     }
-    ctx.save();
-    ctx.translate(bx, by);
-    var bScale = moveNow && !reducedMotion ? 1 + 0.07*Math.abs(strobe) : 1;
-    ctx.scale(bScale, bScale);
-    ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
-    ctx.fillStyle = moveNow ? (strobe > 0 ? "#d7263d" : "#ffffff") :
-      (st === "tell" ? "#f5b921" : "#e85d26");
-    roundRect(-108, -44, 216, 88, 44); ctx.fill();
-    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-    ctx.strokeStyle = "#041e42"; ctx.lineWidth = 7; ctx.stroke();
-    ctx.fillStyle = moveNow && strobe <= 0 ? "#d7263d" : (moveNow ? "#ffffff" : "#231600");
-    if(st !== "tell" && !moveNow) ctx.fillStyle = "#ffffff";
-    ctx.font = "40px 'Archivo Black', sans-serif";
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(O.move.type === "sweep" ? "▼ DUCK" : "◀▶ DODGE", 0, moveNow ? -13 : 2);
-    if(moveNow){
-      ctx.font = "30px 'Archivo Black', sans-serif";
-      ctx.fillText("NOW!", 0, 24);
-    }
-    // timing bar: drains to the strike; empty + strobing means move
-    var remain = st === "tell" ? O.t + O.windTotal : O.t;
-    var frac = clamp(remain / Math.max(O.cueTotal, 0.01), 0, 1);
-    ctx.fillStyle = "rgba(4,30,66,0.85)";
-    roundRect(-88, 52, 176, 16, 8); ctx.fill();
-    if(frac > 0){
-      ctx.fillStyle = moveNow ? "#ff5d73" : "#ffd34d";
-      roundRect(-84, 55.5, 168*frac, 9, 4); ctx.fill();
-    }
-    ctx.restore();
   }
   // stunned stars
   if(st === "stunned" || st === "starReel"){
@@ -5005,6 +5323,72 @@ function drawSaveScene(t){
   ctx.restore();
 }
 
+function drawReferee(t){
+  var counting = G.screen === "fight" && (
+    (O && (O.state === "down" || O.state === "getup" || O.tko)) ||
+    (P && (P.state === "down" || P.state === "getup" || P.tko))
+  );
+  var deciding = G.screen === "celebration" && G.celebration && G.celebration.result === "decision";
+  if(!counting && !deciding && G.screen !== "walkout") {
+    G.refSlide = Math.max(0, (G.refSlide || 0) - 0.08);
+    if(G.refSlide <= 0) return;
+  } else {
+    G.refSlide = Math.min(1, (G.refSlide || 0) + 0.08);
+  }
+  var slide = G.refSlide || 0;
+  if(slide <= 0) return;
+  var x = lerp(-90, 198, slide);
+  var y = 536;
+  var count = 0;
+  if(O && O.state === "down") count = O.count;
+  if(P && P.state === "down") count = P.count;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(0.92, 0.92);
+  ctx.fillStyle = "rgba(4,20,44,0.28)";
+  ctx.beginPath(); ctx.ellipse(0, 10, 46, 10, 0, 0, 6.29); ctx.fill();
+  ctx.strokeStyle = "#1a1f28"; ctx.lineWidth = 16; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(-14, -70); ctx.lineTo(-18, -8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(14, -70); ctx.lineTo(18, -8); ctx.stroke();
+  ctx.fillStyle = "#f4f6fa";
+  roundRect(-34, -168, 68, 96, 10); ctx.fill();
+  ctx.fillStyle = "#14161c";
+  for(var sx=-30; sx<30; sx+=16) ctx.fillRect(sx, -166, 8, 92);
+  ctx.fillStyle = "#e8b48f";
+  ctx.beginPath(); ctx.arc(0, -188, 22, 0, 6.29); ctx.fill();
+  ctx.fillStyle = "#14161c";
+  ctx.beginPath(); ctx.arc(0, -196, 22, Math.PI, Math.PI*2); ctx.fill();
+  var arm = counting ? -40 - Math.min(count, 10) * 6 : -20;
+  ctx.strokeStyle = "#e8b48f"; ctx.lineWidth = 10;
+  ctx.beginPath(); ctx.moveTo(24, -140); ctx.lineTo(48, arm); ctx.stroke();
+  if(counting && count > 0){
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "28px 'Archivo Black', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(String(count), 58, arm - 8);
+  }
+  if((O && O.tko) || (P && P.tko) || deciding){
+    ctx.strokeStyle = "#ffd34d"; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(-28, -150); ctx.lineTo(28, -118); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(28, -150); ctx.lineTo(-28, -118); ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawWalkoutBanner(){
+  if(G.screen !== "walkout" || !O) return;
+  ctx.save();
+  ctx.fillStyle = "rgba(4,30,66,0.88)";
+  roundRect(W/2-280, 86, 560, 78, 14); ctx.fill();
+  ctx.strokeStyle = "#f5b921"; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = "#f5b921";
+  ctx.font = "700 18px 'Barlow Condensed', sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("WALKOUT  ·  FIGHT " + (G.oppIndex+1) + " OF " + OPPONENTS.length, W/2, 108);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "26px 'Archivo Black', sans-serif";
+  ctx.fillText(O.def.name, W/2, 138);
+  ctx.restore();
+}
 function drawFx(dt){
   // particles
   for(var i=G.particles.length-1;i>=0;i--){
@@ -5202,6 +5586,8 @@ function render(dt){
     drawArena(G.time);
     if(O) drawOpponent(G.time);
     if(P) drawIrvin(G.time);
+    drawReferee(G.time);
+    drawWalkoutBanner();
   }
   ctx.restore();
   drawFx(dt);
@@ -5223,7 +5609,7 @@ function render(dt){
 
 /* ---------------- HUD / ladder ---------------- */
 var el = {};
-["playerBar","playerBarWrap","oppBar","oppBarWrap","hearts","stars","clock","score","oppName","oppSub","chips","btnStar"].forEach(function(id){
+["playerBar","playerBarWrap","oppBar","oppBarWrap","hearts","stars","clock","score","oppName","oppSub","chips","btnStar","judgesCard","judgesRow"].forEach(function(id){
   el[id] = document.getElementById(id);
 });
 var lastHud = {};
@@ -5253,14 +5639,27 @@ function updateHud(force){
   var clockLeft = Math.max(0, (ROUND_LENGTH - (G.roundTime || 0)) * 3);
   setText(el.clock, "clock", fmtTime(clockLeft));
   el.clock.classList.toggle("low-time", G.screen === "fight" && clockLeft <= 10);
-  setText(el.score, "score", (G.screen === "fight" || G.screen === "corner" || G.screen === "intro") ? "ROUND " + G.round + "/3" : "SCORE " + G.score.toLocaleString());
+  setText(el.score, "score", (G.screen === "fight" || G.screen === "corner" || G.screen === "intro" || G.screen === "walkout") ? "ROUND " + G.round + "/3" : "SCORE " + G.score.toLocaleString());
+  var fighting = G.screen === "fight" || G.screen === "corner" || G.screen === "walkout";
+  if(el.judgesCard){
+    el.judgesCard.classList.toggle("on", fighting && !!O);
+    if(fighting && O && el.judgesRow){
+      var cards = judgesCards();
+      var html = "";
+      for(var ji=0;ji<cards.length;ji++){
+        var cls = cards[ji].mine > cards[ji].his ? "ahead" : (cards[ji].mine < cards[ji].his ? "behind" : "tied");
+        html += '<span class="' + cls + '">J' + (ji+1) + " " + cards[ji].mine + "-" + cards[ji].his + "</span>";
+      }
+      if(lastHud.judges !== html){ lastHud.judges = html; el.judgesRow.innerHTML = html; }
+    }
+  }
   var def = OPPONENTS[G.oppIndex];
   setText(el.oppName, "oppName", window.innerWidth <= 430 ? def.short : def.short + " " + def.number);
   var sub = def.era;
   if(G.screen === "title") sub = "★ FINAL BOSS ★";
   // stable during the fight: knockdown count only — the glove badge
   // and the BODY OPEN target carry the moment-to-moment cues
-  if((G.screen === "fight" || G.screen === "corner") && O)
+  if((G.screen === "fight" || G.screen === "corner" || G.screen === "walkout") && O)
     sub = "DOWN " + O.roundDowns + "/" + def.downs;
   setText(el.oppSub, "oppSub", sub);
 }
@@ -5311,6 +5710,122 @@ function renderLadder(){
 
 /* ---------------- overlay screens ---------------- */
 var STAR_SVG = '<svg class="star-badge" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,38 97,38 68,59 79,93 50,72 21,93 32,59 3,38 39,38" fill="#f5b921" stroke="#ffffff" stroke-width="4"/></svg>';
+var BOARD_KEY = "hbw-punchout-leaderboard";
+function loadBoard(){
+  try{
+    var raw = localStorage.getItem(BOARD_KEY);
+    var list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list : [];
+  }catch(e){ return []; }
+}
+function saveBoard(list){
+  try{ localStorage.setItem(BOARD_KEY, JSON.stringify(list.slice(0, 12))); }catch(e){}
+}
+function recordLeaderboard(entry){
+  if(!entry || !entry.won) return;
+  var list = loadBoard();
+  list.push({
+    score: entry.score || 0,
+    time: entry.champ ? (G.totalTime || entry.time || 0) : (entry.time || 0),
+    opp: entry.short || entry.opp || "",
+    result: entry.result || "",
+    champ: !!entry.champ,
+    at: Date.now()
+  });
+  list.sort(function(a,b){
+    if(!!b.champ !== !!a.champ) return b.champ ? 1 : -1;
+    if(b.score !== a.score) return b.score - a.score;
+    return a.time - b.time;
+  });
+  saveBoard(list);
+}
+function boardHtml(){
+  var list = loadBoard();
+  if(!list.length) return '<p class="tagline">No saved runs yet. Win a fight to post a score.</p>';
+  var html = '<ol class="board-list">';
+  list.slice(0, 8).forEach(function(row, i){
+    html += '<li><span class="rk">' + (i+1) + '</span><span>' +
+      (row.champ ? "CHAMP" : row.opp) + " · " + (row.result || "").toUpperCase() +
+      '</span><span>' + Number(row.score||0).toLocaleString() + " · " + fmtTime(row.time||0) + "</span></li>";
+  });
+  return html + "</ol>";
+}
+function makeResultCard(entry){
+  var c = document.createElement("canvas");
+  c.width = 1080; c.height = 1350;
+  var g = c.getContext("2d");
+  g.fillStyle = "#041e42"; g.fillRect(0,0,1080,1350);
+  g.fillStyle = "#0a2d5c"; g.fillRect(40,40,1000,1270);
+  g.strokeStyle = "#f5b921"; g.lineWidth = 10; g.strokeRect(56,56,968,1238);
+  g.fillStyle = "#f5b921"; g.font = "700 36px sans-serif"; g.textAlign = "center";
+  g.fillText("HOW BOUT WOW", 540, 140);
+  g.fillStyle = "#ffffff"; g.font = "700 64px sans-serif";
+  g.fillText("MIKE IRVIN'S PUNCHOUT", 540, 220);
+  g.fillStyle = entry && entry.won ? "#7be495" : "#ff8fa3";
+  g.font = "700 52px sans-serif";
+  g.fillText(entry && entry.won ? (entry.champ ? "UNDISPUTED CHAMPION" : "WIN") : "REMATCH TIME", 540, 310);
+  g.fillStyle = "#ffffff"; g.font = "700 44px sans-serif";
+  g.fillText("88 vs " + ((entry && (entry.opp || entry.short)) || "THE RIVALS"), 540, 400);
+  g.fillStyle = "#c7ccd4"; g.font = "700 32px sans-serif";
+  var result = entry ? String(entry.result || "").toUpperCase() : "";
+  g.fillText(result + "  ·  ROUND " + ((entry && entry.round) || 1), 540, 470);
+  g.fillStyle = "#f5b921"; g.font = "700 40px sans-serif";
+  g.fillText("TIME  " + fmtTime(entry && entry.time || 0), 540, 560);
+  g.fillText("SCORE  " + Number(entry && entry.score || 0).toLocaleString(), 540, 630);
+  g.fillText("STARS  " + ((entry && entry.stars) || 0), 540, 700);
+  g.fillStyle = "#ffffff"; g.font = "700 28px sans-serif";
+  g.fillText("Punchouts, highlights, and Cowboys talk.", 540, 820);
+  g.fillStyle = "#f5b921"; g.font = "700 30px sans-serif";
+  g.fillText("howboutwow.com", 540, 880);
+  g.fillStyle = "#93a2ba"; g.font = "24px sans-serif";
+  g.fillText("Unofficial fan game. How 'bout them Cowboys.", 540, 1180);
+  return c;
+}
+function downloadResultCard(){
+  var card = makeResultCard(G.lastResult || { won:false, opp:"THE RIVALS", score:G.score, time:G.totalTime, round:G.round });
+  var a = document.createElement("a");
+  a.href = card.toDataURL("image/png");
+  a.download = "howboutwow-punchout-result.png";
+  a.click();
+}
+function copyResultCard(){
+  var card = makeResultCard(G.lastResult || { won:false, opp:"THE RIVALS", score:G.score, time:G.totalTime, round:G.round });
+  if(card.toBlob && navigator.clipboard && window.ClipboardItem){
+    card.toBlob(function(blob){
+      try{ navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); }catch(e){}
+    });
+  } else if(navigator.clipboard){
+    navigator.clipboard.writeText("How Bout Wow Punchout: " + ((G.lastResult && G.lastResult.opp) || "88") + " · " + G.score);
+  }
+}
+function shareResultCard(){
+  var card = makeResultCard(G.lastResult || { won:false, opp:"THE RIVALS", score:G.score, time:G.totalTime, round:G.round });
+  if(card.toBlob && navigator.share){
+    card.toBlob(function(blob){
+      var file = new File([blob], "howboutwow-punchout-result.png", { type:"image/png" });
+      navigator.share({ title:"How Bout Wow Punchout", text:"88 just stepped in the ring.", files:[file] }).catch(function(){ downloadResultCard(); });
+    });
+  } else downloadResultCard();
+}
+function shareButtonsHtml(){
+  var card = makeResultCard(G.lastResult || { won:false, opp:"THE RIVALS", score:G.score, time:G.totalTime, round:G.round });
+  return '<img class="share-preview" alt="How Bout Wow fight result card" src="' + card.toDataURL("image/png") + '">' +
+    '<div class="share-row">' +
+    '<button type="button" data-act="share-card">SHARE CARD</button>' +
+    '<button type="button" data-act="download-card">DOWNLOAD</button>' +
+    '<button type="button" data-act="copy-card">COPY</button>' +
+    '<button type="button" data-act="leaderboard">LEADERBOARD</button>' +
+    "</div>";
+}
+function showLeaderboard(){
+  showOverlay(
+    STAR_SVG +
+    '<div class="kicker">How Bout Wow</div>' +
+    '<div class="result-title">SPEEDRUN <span class="gold">BOARD</span></div>' +
+    '<div class="board-card">' + boardHtml() + "</div>" +
+    '<button type="button" class="big-btn" data-act="title">TITLE</button>'
+  );
+}
 function showOverlay(html, cls, noFocus){
   overlay.className = "overlay" + (cls ? " " + cls : "");
   overlay.innerHTML = '<div class="panel">' + html + "</div>";
@@ -5350,6 +5865,7 @@ function onOverlayAction(e){
   } else if(act === "title"){
     setSaveMode(false);
     Sound.trainingStop();
+    Sound.fightStop();
     IrvinClips.stop();
     G.screen = "title"; G.corner = null; G.paused = false; G.oppIndex = OPPONENTS.length - 1;
     G.celebration = null; G.celebrationPose = null;
@@ -5369,11 +5885,21 @@ function onOverlayAction(e){
   } else if(act === "continue-code"){
     showContinue();
   } else if(act === "resume"){
-    G.paused = false; hideOverlay();
+    G.paused = false; hideOverlay(); Sound.fightStart();
   } else if(act === "again"){
     resetRun();
     G.beaten = {}; G.unlocked = 0;
     startIntro(0);
+  } else if(act === "pg-toggle"){
+    IrvinAudio.toggle();
+  } else if(act === "leaderboard"){
+    showLeaderboard();
+  } else if(act === "share-card"){
+    shareResultCard();
+  } else if(act === "download-card"){
+    downloadResultCard();
+  } else if(act === "copy-card"){
+    copyResultCard();
   }
 }
 function showTitle(){
@@ -5383,10 +5909,16 @@ function showTitle(){
     '<div class="game-title">PUNCH<span class="punch">OUT</span></div>' +
     '<p class="tagline">Fight thru historic Cowboys villains all the way to the final boss. <b>One Playmaker.</b><br>Slip their best shot, then let 88 eat.</p>' +
     '<button type="button" class="big-btn" data-act="start">★ START THE GAUNTLET</button>' +
-    '<div><button type="button" class="ghost-btn" style="margin:12px 6px 0 0" data-act="continue-code">CONTINUE WITH SAVE CODE</button>' +
-    '<button type="button" class="ghost-btn" style="margin:12px 0 0" data-act="ladder">▼ RIVAL LADDER &amp; HOW TO FIGHT</button></div>' +
-    '<div class="controls-mini"><b>◀ ▶</b> dodge &nbsp; <b>▼</b> duck &nbsp; <b>Z / X</b> head jab &nbsp; <b>C</b> body blow &nbsp; <b>SPACE</b> ✂ Playmaker Punch<br>Gloves over his face? Go low — the flashing target always connects. Watch each rival’s tell, move on the flash. Up to <b>3 rounds</b> a fight, Coach Jimmy in your corner between them — mash for health while he talks. Three knockdowns in one round = TKO, either way — the count resets each round. Every 3 fighters, and again before Jerry: training camp, save your run — that last code drops you straight into the title fight. Jerry at the end is a week-long project. On a phone, use the big buttons under the ring.</div>'
+    '<div class="title-tools">' +
+    '<button type="button" class="ghost-btn" data-act="continue-code">CONTINUE WITH SAVE CODE</button>' +
+    '<button type="button" class="ghost-btn" data-act="ladder">▼ RIVAL LADDER &amp; HOW TO FIGHT</button>' +
+    '<button type="button" class="pg-toggle" data-act="pg-toggle" data-pg-toggle aria-pressed="false">IRVIN AUDIO: UNCENSORED</button>' +
+    '<button type="button" class="board-btn" data-act="leaderboard">LEADERBOARD</button>' +
+    "</div>" +
+    '<div class="controls-mini"><b>◀ ▶</b> dodge &nbsp; <b>▼</b> duck &nbsp; <b>Z / X</b> head jab &nbsp; <b>C</b> body blow &nbsp; <b>SPACE</b> ✂ Playmaker Punch<br>Gloves over his face? Go low. The flashing target always connects. Watch each rival tell, move on the flash. Fight 1 keeps warm-up DODGE / DUCK badges. Later fights use the glove glint and sweep arc. Up to <b>3 rounds</b> a fight, Coach Jimmy in your corner between them. Mash for health while he talks. Three knockdowns in one round = TKO, either way. The count resets each round. Every 3 fighters, and again before Jerry: training camp, save your run. That last code drops you straight into the title fight. Jerry at the end is a week-long project. On a phone, use the big buttons under the ring.</div>',
+    "title-screen"
   );
+  IrvinAudio.syncUi();
 }
 function showIntro(){
   document.body.classList.remove("advice-mode"); layoutCanvas();
@@ -5644,7 +6176,9 @@ function showWin(result, timeBonus){
         (next === OPPONENTS[OPPONENTS.length-1] ?
           "🚲 SAVE BEFORE JERRY ▶" : "🚲 TRAINING CAMP — SAVE ▶") + "</button>" :
       '<button type="button" class="big-btn" data-act="next">NEXT: ' + next.name + " ▶</button>") +
-    '<button type="button" class="ghost-btn" data-act="title">TITLE</button>'
+    shareButtonsHtml() +
+    '<button type="button" class="ghost-btn" data-act="title">TITLE</button>',
+    "result-screen"
   );
 }
 function showLose(result){
@@ -5662,7 +6196,9 @@ function showLose(result){
                                statBox(P.bestCombo + " hits", "Best combo")) +
     "</div>" +
     '<button type="button" class="big-btn" data-act="rematch">↻ REMATCH ' + def.short + "</button>" +
-    '<button type="button" class="ghost-btn" data-act="title">TITLE</button>'
+    shareButtonsHtml() +
+    '<button type="button" class="ghost-btn" data-act="title">TITLE</button>',
+    "result-screen"
   );
 }
 function showChampion(result){
@@ -5682,7 +6218,9 @@ function showChampion(result){
       statBox(G.playerDownsTotal, "Times down") +
     "</div>" +
     '<button type="button" class="big-btn" data-act="again">↻ RUN IT BACK</button>' +
-    '<button type="button" class="ghost-btn" data-act="title">TITLE</button>'
+    shareButtonsHtml() +
+    '<button type="button" class="ghost-btn" data-act="title">TITLE</button>',
+    "result-screen"
   );
 }
 function showCorner(){
@@ -6008,9 +6546,11 @@ function showPause(){
     '<div class="result-title">PAUSED</div>' +
     '<p class="tagline">Catch your breath, 88.</p>' +
     '<button type="button" class="big-btn" data-act="resume">RESUME</button>' +
+    '<button type="button" class="pg-toggle" data-act="pg-toggle" data-pg-toggle aria-pressed="false">IRVIN AUDIO: UNCENSORED</button>' +
     '<button type="button" class="ghost-btn" data-act="rematch">RESTART FIGHT</button>' +
     '<button type="button" class="ghost-btn" data-act="title">TITLE</button>'
   );
+  IrvinAudio.syncUi();
 }
 
 /* ---------------- input ---------------- */
@@ -6041,19 +6581,22 @@ var soundBtn = document.getElementById("soundBtn");
 function togglePause(){
   if(G.screen !== "fight") return;
   G.paused = !G.paused;
-  if(G.paused){ IrvinClips.stop(); CoachShout.stop(); showPause(); } else hideOverlay();
+  if(G.paused){ IrvinClips.stop(); CoachShout.stop(); Sound.fightStop(); showPause(); }
+  else { hideOverlay(); Sound.fightStart(); }
 }
 pauseBtn.addEventListener("click", function(){ Sound.ensure(); togglePause(); });
 soundBtn.addEventListener("click", function(){
   Sound.ensure();
   Sound.muted = !Sound.muted;
   if(Sound.muted){
-    IrvinClips.stop(); CoachShout.stop();
+    IrvinClips.stop(); CoachShout.stop(); Sound.fightStop();
     if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
-  }
+  } else if(G.screen === "fight") Sound.fightStart();
   soundBtn.textContent = Sound.muted ? "SOUND OFF" : "SOUND ON";
   if(!Sound.muted) Sound.star();
 });
+var pgBtn = document.getElementById("pgBtn");
+if(pgBtn) pgBtn.addEventListener("click", function(){ Sound.ensure(); IrvinAudio.toggle(); });
 document.addEventListener("visibilitychange", function(){
   if(document.hidden && G.screen === "fight" && !G.paused) togglePause();
 });
@@ -6103,6 +6646,7 @@ stage.addEventListener("pointerup", function(e){
     if(G.celebration && G.celebration.t > 0.6) finishCelebration();
     touchStart = null; return;
   }
+  if(G.screen === "walkout"){ beginBout(); touchStart = null; return; }
   if(G.screen === "corner"){ cornerMash(); touchStart = null; return; }
   if(!touchStart || G.screen !== "fight" || G.paused) { touchStart = null; return; }
   var dx = e.clientX - touchStart.x, dy = e.clientY - touchStart.y;
@@ -6131,12 +6675,19 @@ function frame(ts){
     G.banner.t -= dt;
     if(G.banner.t <= 0) G.banner = null;
   }
+  if(G.jumboReplay){
+    G.jumboReplay.t -= dt;
+    if(G.jumboReplay.t <= 0) G.jumboReplay = null;
+  }
   if(G.hitstop > 0){
     G.hitstop -= dt;
     render(0);
     return;
   }
-  if(G.screen === "fight"){
+  if(G.screen === "walkout"){
+    G.walkoutT -= dt;
+    if(G.walkoutT <= 0) beginBout();
+  } else if(G.screen === "fight"){
     if(P.state !== "getup"){   // referee's breather: the clock waits too
       G.fightTime += dt;
       G.totalTime += dt;
@@ -6158,6 +6709,7 @@ function frame(ts){
     } else {
       updatePlayer(dt);
       if(G.screen === "fight") updateOpponent(dt);
+      updateHud();
     }
   } else if(G.screen === "corner"){
     if(G.corner){
