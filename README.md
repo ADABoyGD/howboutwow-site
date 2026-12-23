@@ -9,6 +9,7 @@ The new home of How Bout Wow: a stadium-style site with the video wall, the blog
 - **Daily headlines.** They scroll across the top of every page like a stadium ribbon board and live at `/headlines/`.
 - **Reels.** The best moments from each episode, playing right off the YouTube episode at the right second. Muse can also cut them as clips for the Facebook page and YouTube Shorts.
 - **The store** at `/store`. Four original pieces are listed as coming soon: the How Bout Wow Hoodie, the Their Era Was An Aura Tee, the WOW Cap and the Bring The Wow Crewneck. The full store guide is in `STORE.md`, and `GAVIN-MERCH.md` walks through turning on sales.
+- **Mike Irvin's Punchout** at `/mike-irvin-punchout/`. Play as 88 against a 14-fight Cowboys villain ladder with Coach Jimmy in the corner. The game file, design record, and Muse guardrails are in Section 15.
 - **Talent, About and Team Up pages**, the newsletter signup in the footer, an RSS feed at `/feed.xml` and a sitemap.
 
 ## The daily content
@@ -676,3 +677,86 @@ Each reel keeps a real option at every position in that pool (a non-legend at th
 Wild Cards were removed at Gavin's direction. The regular-season schedule was eased and boss games use a wider luck divisor than regular-season games. In 10,000 attempted runs per strategy, completed legal drafts finished at these rates: random median 6 wins and 0.01 percent 20-0, typical top-rated pick median 14 wins and 1.10 percent 20-0, sharp scarcity-aware pick median 14 wins and 1.34 percent 20-0. Four or more legends landed in 0.23 percent of typical and sharp runs.
 
 Newbear top moments rule, Gavin Dec 16, 2026: Newbear's Den may also show show highlights of Newbear top moments that are not shorts, cued to verified transcript timestamps, clearly labeled show highlights selected by How Bout Wow Staff. Never credit those clips as Newbear writing. His written timeline remains only posts he personally wrote.
+
+## 15. Mike Irvin's Punchout
+
+Muse and anyone else working in this repo: this is the record of what Mike Irvin's Punchout is, what shipped, and the design thinking behind each call. Read it before changing `public/mike-irvin-punchout/game.html`.
+
+### 15.1 What it is and where it lives
+
+Mike Irvin's Punchout is a single-file HTML5 canvas arcade boxing game at `public/mike-irvin-punchout/game.html`. It is live at https://howboutwow.com/mike-irvin-punchout/. The page wrapper is built by `tools/build-site.js` and loads that file in an iframe. Coach Jimmy shout clips sit beside the game as `coach-dodge.mp3` and `coach-duck.mp3`. Promo art is `public/img/mike-irvin-punchout.webp`. The home page and `/arcade/` both link to the game.
+
+The game is inspired by NES *Mike Tyson's Punch-Out!!*. You play as Michael Irvin (#88) in Texas Stadium against a 14-rival Cowboys villain gauntlet, from Fight #1 Darrell Green through Fight #14 Jerry Jones. Coach Jimmy works your corner. Training camp every three fighters, and again right before Jerry, writes an `HBW88-` password save. The pre-Jerry code restores straight to the title fight.
+
+The ladder, in fight order:
+
+| Fight | Rival | Why he is on the card |
+| --- | --- | --- |
+| 1 | Darrell Green | Tutorial speedster. Signature `4.09 BLUR`. |
+| 2 | Donovan McNabb | Scrambler. First fight with pure visual and audio cues. |
+| 3 | Bill Romanowski | Cheap-shot tank. Two-shot guard. |
+| 4 | Lawrence Taylor | Side-specific slips start here. |
+| 5 | Reggie White | Three-shot guard. |
+| 6 | Randy Moss | Glass-cannon showboat. |
+| 7 | Dean Blandino | Replay official. House judges start here. |
+| 8 | Ronnie Lott | Second signature hook starts here. Star charge takes three. |
+| 9 | Terrell Owens | Showboat, bait, and the star celebration. |
+| 10 | Jerry Rice | Elite pace. Three-shot guard. |
+| 11 | Eli Manning | Fourth-quarter hook. |
+| 12 | Aaron Rodgers | Hail Mary and free-play sweep. |
+| 13 | Joe Montana | Joe Cool big hook. Dodge it. |
+| 14 | Jerry Jones | Final boss. Five-shot guard. Judges work for the owner. |
+
+Fights last up to 3 rounds. Three knockdowns in the same round is a TKO. A clean ten-count ends it any round. From Blandino on the judges lean house. Against Jerry, put him down or lose on points.
+
+This is an unofficial fan game with original cartoon art, not affiliated with or endorsed by Michael Irvin, Jerry Jones, the Dallas Cowboys, or the NFL.
+
+### 15.2 Core design thinking and shipped upgrades (Dec 23, 2026)
+
+The Dec 23 work is two merged pull requests on `main`: PR #26 (cues, strategy, and production) and PR #27 (rank-by-rank body-blow windows). Mobile title-screen cleanup is still in progress.
+
+**Mike Tyson-style cue system, Option C (PR #26).** `"DODGE NOW!"` / `"DUCK NOW!"` text badges and the draining timing bars come off the ring from Fight #2 (McNabb) through Fight #14 (Jerry). The thinking: once a player knows the grammar, text boxes clutter an arcade ring. Players should read opponents by consistent visual and audio tells, the way Tyson taught players to watch the blink. Fight #1 (Darrell Green) keeps the warm-up text badges and Coach Jimmy shouts alongside the new universal cues, so a first-time player learns the grammar naturally. From McNabb on, Coach Jimmy stays quiet on those shouts. The flash and chirp carry the tell.
+
+- **Dodge punches (jabs and hooks):** the punching glove coils back left or right with a bright gold-white knuckle and eye glint, plus a high rising synth chirp. That telegraphs both timing and side.
+- **Duck sweeps (clotheslines and wide hooks):** both shoulders drop wide with a red-orange horizontal sweep arc glint at chest height, plus a low brassy whoosh. Shape, color, and pitch all say duck.
+- **Feints:** the glove twitches with no flash and no chirp. Players learn to trust the flash, the same way Tyson's yellow blink was the real tell.
+- **One-shot counter windows:** a white-gold star flash plus a sharp chime on the peak frames of signature moves.
+
+**Explicit exclusions (Gavin's design calls).** These stay out unless Gavin changes course.
+
+- **No jab blocking.** Fights stay aggressive and movement-driven: slip, duck, counter.
+- **No Coach Jimmy pre-fight boost.** Runs stay pure and skill-based. Between-round corner mash stays in the game as recovery after a round.
+
+**Strategy and depth (PR #26).** Side-specific dodging starts at Lawrence Taylor (Fight #4). Slip away from the coiled glove. Dodging into the hook clips 88. Duck a sweep and the next head shot is an uppercut. Hidden one-shot signature counters count one knockdown cleanly. The live 3-judge HUD scorecard uses the same math as the final decision, including the biased house judges from Dean Blandino through Jerry Jones.
+
+**Rank-by-rank tightening of body-blow windows (PR #27).** Body-open pauses are real reflex checks. Hesitating snaps the guard shut and clears `BODY OPEN` immediately. Windows shrink rung by rung across all 14 fights. Guard openings drop from `1.22s` (Green #1) to `0.99s` (L.T. #4) to `0.75s` (T.O. #9) to `0.59s` (Montana #13) to `0.55s` (Jerry #14). Matching tighter showboats run `0.96s` down to `0.50s`. Head-cover flashes run `0.54s` down to `0.29s`. Multi-shot guards still allow the follow-up mash once you connect on time. Green stays fair for a first-time player. Jerry is a reflex check.
+
+| Fight | Rival | Guard | Showboat | Cover |
+| --- | --- | ---: | ---: | ---: |
+| 1 | Green | 1.22s | 0.96s | 0.54s |
+| 2 | McNabb | 1.14s | 0.91s | 0.51s |
+| 3 | Romanowski | 1.06s | 0.86s | 0.48s |
+| 4 | L.T. | 0.99s | 0.82s | 0.46s |
+| 5 | Reggie | 0.93s | 0.78s | 0.44s |
+| 6 | Moss | 0.88s | 0.74s | 0.42s |
+| 7 | Blandino | 0.83s | 0.71s | 0.40s |
+| 8 | Lott | 0.79s | 0.68s | 0.38s |
+| 9 | T.O. | 0.75s | 0.65s | 0.37s |
+| 10 | Rice | 0.71s | 0.62s | 0.35s |
+| 11 | Eli | 0.67s | 0.59s | 0.34s |
+| 12 | Rodgers | 0.63s | 0.56s | 0.32s |
+| 13 | Montana | 0.59s | 0.53s | 0.31s |
+| 14 | Jerry | 0.55s | 0.50s | 0.29s |
+
+**Entertainment, production, and polish (PR #26).** 8-bit chiptune fight music speeds up in Round 3 and on enrage. Each rival gets a 2-second walkout sting and a trash-talk entrance banner. An animated referee handles counts and TKOs. Playmaker knockdowns get a slow-mo Texas Stadium jumbotron replay. After a fight, one tap shares a How Bout Wow fight-result card. A `localStorage` speedrun and high-score leaderboard includes `BACK TO RESULT`. The `PG` / `UNCUT` (Uncensored) Michael Irvin audio toggle stays on the HUD. Darrell Green's signature is aligned to `4.09 BLUR`.
+
+**Mobile-first title screen and HUD cleanup (in progress).** Real-world Android and iOS in-app browsers still need layout work. The title screen should hide the in-fight touch pad, keep Jerry Jones and the stadium banner unobstructed on short phone viewports (`360×640` / `390×700`), organize secondary menu buttons in a clean compact grid, stop narrow-screen top HUD truncation (`IRV...` / `JE...`), and keep in-fight touch targets at `>=48px`.
+
+### 15.3 Guardrails for Muse
+
+- Preserve `HBW88-` save code compatibility and all 14 rivals.
+- Keep Option C cues intact: warm-up badges on Fight #1 only, pure visual and audio cues on Fights #2 through #14.
+- Leave jab blocking and Coach Jimmy pre-fight boosts out unless Gavin explicitly changes course.
+- Keep the `PG` / `UNCUT` Irvin audio toggle working cleanly.
+- Edit `public/mike-irvin-punchout/game.html` for game changes. Change the generated `/mike-irvin-punchout/` page only through `tools/build-site.js`, then rebuild with `npm run build`.
+- After a game change, play Fight #1 and Fight #2, confirm an `HBW88-` code still round-trips, and check the live page at https://howboutwow.com/mike-irvin-punchout/.
