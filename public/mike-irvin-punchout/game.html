@@ -583,7 +583,7 @@
     <div class="howto-grid">
       <div class="note">
         <h3><span class="ic">◀ ▶</span> SLIP THE PUNCH</h3>
-        <p>Every rival has a <b>signature tell</b> before he throws — Green's feet dance, Moss points at the sky, Blandino waves it off — no catch — T.O. spreads his arms on the star, Jerry's glasses glint — with his own sound to match. The badge by his glove tells you what's coming: <b>◀▶ DODGE</b> a punch, <b>▼ DUCK</b> a sweep. Don't jump on the tell, though: <b>move when it flashes NOW</b>, slip it clean, and he's wide open. Dodge early against a feinter and he'll hold the punch until your dodge dies and you're back in front of it — and you can't chain dodges, so every move is a commitment. From Lott on, each man has a <b>second signature hook</b> with its own tell: most coil low and come under (that's a <b>duck</b>), but Montana and Jerry wind a <b>big hook</b> way back over the shoulder (that's a <b>dodge</b>, and it's fast).</p>
+        <p>Every rival has a <b>signature tell</b> before he throws — Green's feet dance, Moss points at the sky, Blandino waves it off — no catch — T.O. spreads his arms on the star, Jerry's glasses glint — with his own sound to match. The badge by his glove tells you what's coming: <b>◀▶ DODGE</b> a punch, <b>▼ DUCK</b> a sweep. Don't jump on the tell, though: <b>move when it flashes NOW</b>, slip it clean, and he's wide open. Dodge early against a feinter and he'll hold the punch until your dodge dies and you're back in front of it — and you can't chain dodges, so every move is a commitment. From Lott on, each man has a <b>second signature hook</b> with its own tell: most coil low and come under (that's a <b>duck</b>), but Montana and Jerry wind a <b>big hook</b> way back over the shoulder (that's a <b>dodge</b>, and it's fast). Every rival also has one <b>named signature sequence</b> — Green and Rice blink through multi-jab routes, L.T. charges, Blandino hides behind the rulebook, Moss leaps and taunts, T.O. baits you on the star, Rodgers and Montana throw in rhythm, and Jerry opens with blink hooks. The first time it comes, Coach Jimmy's banner names the answer; after you put him down once, it returns faster. Survive or interrupt the signature and you earn star charge plus the punish window.</p>
       </div>
       <div class="note">
         <h3><span class="ic">▼</span> READ THE GUARD</h3>
@@ -591,7 +591,7 @@
       </div>
       <div class="note">
         <h3><span class="ic">★</span> EARN THE STAR</h3>
-        <p>Pop a rival while he's showboating, or counter him mid-windup, to earn a <b>★</b> — through Lawrence Taylor one clean play does it, Reggie through Blandino it takes two, and <b>from Lott on it takes three</b>, so the scissors stay special. Only one earned star carries into the next fight. Cash it in with <b>SPACE</b> and 88 pulls the scissors for the Playmaker Punch: it lands whenever he's on his feet and cuts right through a head guard. Better still, a Playmaker that drops him <b>sometimes keeps him down for the full ten</b> — a clean knockout before a three-knockdowns-in-one-round TKO, likelier the more he's already been down, and rarer against the top men.</p>
+        <p>Pop a rival while he's showboating, counter him mid-windup, or answer his signature sequence to earn star charge — through Lawrence Taylor one clean play earns a <b>★</b>, Reggie through Blandino it takes two charges, and <b>from Lott on it takes three</b>. There is also a guaranteed clean-boxing route: <b>land 20 punches without getting hit</b> and you earn one charge, every time, against anybody. The HUD tracks the streak; taking a shot resets it to zero, while a blocked punch does not. Only one earned star carries into the next fight. Cash it in with <b>SPACE</b> and 88 pulls the scissors for the Playmaker Punch: it lands whenever he's on his feet and cuts right through a head guard. Better still, a Playmaker that drops him <b>sometimes keeps him down for the full ten</b> — a clean knockout before a three-knockdowns-in-one-round TKO, likelier the more he's already been down, and rarer against the top men.</p>
       </div>
       <div class="note">
         <h3><span class="ic">♥</span> MIND YOUR HEARTS</h3>
@@ -979,6 +979,61 @@ var OPPONENTS = [
     ]
   }
 ];
+
+/* Named signature sequences, Dec 22 2026. The dodge/duck reaction
+   baseline Gavin approved stays put: signatures add identity around
+   it (chains you must evade shot by shot, a shield, a trap, an
+   interrupt window, a longer punish) instead of shrinking the flash.
+   First use gets a longer tell and a banner naming the answer; after
+   a knockdown the same sequence returns on a shorter cooldown with a
+   slightly quicker windup. Non-Jerry damage still caps at 31 in
+   playerHit, and Reggie's signature stays at his nerfed power. */
+var SIG_MOVES = [
+  {key:"green", name:"4.09 BLUR", type:"punch", side:-1, dmg:0.72, wind:0.92, hits:3, chain:true,
+   tell:"Green's feet blur side to side", answer:"DODGE ALL THREE BLINK JABS, THEN COUNTER",
+   punish:"CAUGHT THE BLUR — LET 'EM FLY!"},
+  {key:"mcnabb", name:"DRY-HEAVE SCRAMBLE", type:"punch", side:1, dmg:1.02, wind:1.02, hits:2, chain:true, interrupt:"body",
+   tell:"McNabb doubles over, hands on knees", answer:"BODY BLOW THE WINDUP OR DODGE BOTH SHOTS",
+   punish:"HE'S GASSED — PUNISH HIM!", bodyAllowance:2},
+  {key:"romanowski", name:"CHEAP-SHOT GLOVE TOUCH", type:"sweep", side:1, dmg:1.08, wind:0.98, interrupt:"head",
+   tell:"Romanowski grins and drops the glove", answer:"JAB THE LATE TELL OR DUCK THE DIRTY HOOK",
+   punish:"DIRTY DOESN'T BEAT GREAT — COUNTER!"},
+  {key:"lt", name:"L.T. BLITZ CHARGE", type:"punch", side:-1, dmg:1.22, wind:1.06, interrupt:"body",
+   tell:"L.T. sinks into a three-point stance", answer:"TIMED BODY BLOW STOPS THE CHARGE, OR DODGE",
+   punish:"STOPPED L.T. COLD — NOW EAT!", stunDur:2.25},
+  {key:"reggie", name:"HUMP MOVE", type:"sweep", side:-1, dmg:1.12, wind:1.08,
+   tell:"Reggie raises both clubs — prayer hands", answer:"DUCK THE HAYMAKER, THEN THREE BODY SHOTS",
+   punish:"DUCKED THE HUMP — DIG LOW THREE TIMES!", bodyAllowance:3, stunDur:2.2},
+  {key:"moss", name:"MOON OVER THE TOP", type:"punch", side:1, dmg:1.3, wind:1.12,
+   tell:"Moss crouches and looks over his shoulder", answer:"DODGE THE LEAP, PUNISH THE MOON TAUNT",
+   punish:"HE'S MOONING THE CROWD — POP HIM!", bodyAllowance:2, stunDur:2.35},
+  {key:"blandino", name:"INCOMPLETE PROCESS", type:"punch", side:1, dmg:1.08, wind:1.04, interrupt:"body", shield:true,
+   tell:"Blandino reaches for the flag — rulebook up", answer:"HEAD IS SHIELDED: BODY BLOW THE FLAG WINDOW",
+   punish:"DEZ CAUGHT IT — MAKE HIM PAY!", stunDur:2.15},
+  {key:"lott", name:"PINKY-SACRIFICE CHARGE", type:"sweep", side:-1, dmg:1.18, wind:0.98,
+   tell:"Lott wags the pinky and lowers his shoulder", answer:"DUCK THE KAMIKAZE CHARGE INTO THE CORNER",
+   punish:"CHARGED INTO THE CORNER — EXTRA HITS!", stunBonus:2, stunDur:2.1},
+  {key:"owens", name:"STAR-STOMP BAIT", type:"punch", side:1, dmg:1.22, wind:1.02, trap:true,
+   tell:"T.O. pulls the Sharpie and poses on the star", answer:"DO NOT CHASE THE POSE — DODGE, THEN PUNISH",
+   punish:"STAR BAIT FAILED — MAKE HIM PAY!", stunDur:2.2},
+  {key:"rice", name:"ROUTE TREE", type:"punch", side:-1, dmg:0.84, wind:0.94, hits:3, chain:true,
+   tell:"Rice taps twice and starts the route", answer:"DODGE THE WHOLE ROUTE, COUNTER WHEN HE TIRES",
+   punish:"ROUTE JUMPED — COUNTER!", stunDur:2.05},
+  {key:"eli", name:"HELMET-CATCH HEAVE", type:"punch", side:1, dmg:1.14, wind:1.0, hits:2, chain:true,
+   tell:"Eli shrugs and escapes the sack", answer:"DODGE TWICE — THE LUCKY SECOND SHOT IS REAL",
+   punish:"LUCK RAN OUT — PUNISH HIM!", stunDur:2.05},
+  {key:"rodgers", name:"HAIL MARY TRIPLE", type:"punch", side:-1, dmg:1.16, wind:1.0, hits:3, chain:true,
+   tell:"Rodgers checks the belt and rolls out", answer:"DODGE THREE DEEP BOMBS IN RHYTHM",
+   punish:"HAIL MARY DENIED — COUNTER!", stunDur:2.1},
+  {key:"montana", name:"THE CATCH TRIPLE", type:"punch", side:1, dmg:1.04, wind:0.96, hits:3, chain:true,
+   tell:"Joe smiles — three precise uppercuts coming", answer:"DODGE LEFT THROUGH ALL THREE, ONE OPENING",
+   punish:"COOL JOE MISSED — TAKE THE OPENING!", stunDur:1.95},
+  {key:"jerry", name:"DYNAMITE BLINK HOOKS", type:"punch", side:-1, dmg:1.34, wind:0.9, hits:3, chain:true,
+   tell:"Jerry's glasses glint — blink hooks first", answer:"SURVIVE ALL THREE HOOKS, THEN COUNTER",
+   punish:"SURVIVED THE OWNER'S OPENING — COUNTER!", stunDur:1.9}
+];
+function signatureMove(){ return SIG_MOVES[O.def.rank || 0]; }
+function signaturePhase2(){ return O.downs > 0 || O.enraged; }
 
 /* ---------------- sound (synthesized effects + Irvin clips) ---------------- */
 var Sound = {
@@ -1413,7 +1468,7 @@ var O = null;   // opponent state for current fight
 
 function newPlayer(hp){
   return {
-    hp:hp, maxHp:100, hearts:10, maxHearts:10, stars:0, starCharge:0,
+    hp:hp, maxHp:100, hearts:10, maxHearts:10, stars:0, starCharge:0, cleanHits:0,
     dodgeT:0, dodgeDir:0, duckT:0, evadeRecT:0, punchT:0, punchSide:-1, starPunchT:0,
     bodyPunchT:0, bodySide:1,
     cooldown:0, staggerT:0, invulnT:0, hitT:0, downs:0, roundDowns:0, combo:0, bestCombo:0,
@@ -1480,7 +1535,10 @@ function newOpponent(def){
     bodyInStun:0, bodyAllowance:1, guardCooldown:0, afterCombo:false, blockReward:false,
     counterClosed:false, neutralT:0, stunHitCount:0, lastJabSide:0, sameJabStreak:0,
     tauntBait:false, tauntCount:1,   // the opening showboat is always honest
-    tellTotal:0, cueTotal:0, cueCombo:false
+    tellTotal:0, cueTotal:0, cueCombo:false,
+    sigCooldown: idx === OPPONENTS.length-1 ? 1.0 : 5.5 + idx * 0.35,
+    sigSeen:false, sigActive:false, sigRewarded:false, sigStunBonus:0,
+    jerryTimeoutUsed:false
   };
 }
 
@@ -1517,7 +1575,7 @@ function pickMove(){
 }
 /* clean hits he will sit still for before he shells up and takes his turn */
 function stunCap(){
-  return O.def.stunHits || 4;
+  return (O.def.stunHits || 4) + (O.sigStunBonus || 0);
 }
 /* counterattacks get quicker up the ladder, but stay dodgeable */
 function counterScale(){
@@ -1564,6 +1622,7 @@ function enterStunned(dur, hits, bodyUsed){
   O.hitsLeft = 0;
   O.afterCombo = false;
   O.blockReward = false;
+  O.sigStunBonus = 0;
 }
 /* combo's over: he shells up, shoves off, and comes back swinging */
 function shellUp(bannerText, bannerColor){
@@ -1572,6 +1631,7 @@ function shellUp(bannerText, bannerColor){
   O.state = "recover";
   O.t = clamp(0.64 - O.def.diff * 0.38 - (O.def.ramp || 0) * 0.06, 0.24, 0.64);
   O.afterCombo = true;
+  O.sigStunBonus = 0;
   O.blockT = Math.max(O.blockT, 0.55);
   O.blockKind = "shell";   // gloves mid-chest, elbows tucked: BOTH targets covered
   O.blockReward = false;
@@ -1796,6 +1856,17 @@ function landPunch(dmg, isStar, isBody){
   if(isBody) O.bodyHitT = 0.5;
   P.combo++; P.bestCombo = Math.max(P.bestCombo, P.combo);
   G.punchesLanded++;
+  if(!isStar){
+    // Guaranteed clean-boxing route (Gavin, Dec 22): 20 landed
+    // punches without taking a shot earns one star charge against
+    // anybody, Reggie included. Getting hit resets the streak in
+    // playerHit; a blocked punch costs a heart but not the streak.
+    P.cleanHits = (P.cleanHits || 0) + 1;
+    if(P.cleanHits >= 20){
+      P.cleanHits = 0;
+      setTimeout(function(){ if(P && O && G.screen === "fight") earnStar("20 CLEAN HITS"); }, 0);
+    }
+  }
   G.score += isStar ? 400 : (isBody ? 120 : 50 + P.combo*5);
   burst(f.x + rand(-26,26), f.y + rand(-16,26), isStar?34:(isBody?18:12),
         isBody ? ["#ffb37b","#ffffff","#e85d26","#ffd34d"] : ["#ffd34d","#ffffff","#f5b921","#ffe9a8"],
@@ -1974,7 +2045,7 @@ function playerHit(dmg){
   P.hp -= dmg;
   P.hearts = Math.max(0, P.hearts - ((O.def.rank || 0) >= 7 ? 3 : 2));
   P.hitT = 0.3; P.staggerT = 0.5 + (O.def.ramp || 0) * 0.08;
-  P.invulnT = 0.45; P.combo = 0;
+  P.invulnT = 0.45; P.combo = 0; P.cleanHits = 0;
   G.flashRed = 0.4;
   if(!reducedMotion) G.shake = Math.max(G.shake, 10);
   Sound.hurt(dmg);   // distinct get-hit sound, scaled by the shot
@@ -2315,9 +2386,11 @@ function doPunch(side){
   P.cooldown = 0.29; P.punchT = 0.24; P.punchSide = side;
   flashButton(side < 0 ? "btnJabL" : "btnJabR");
   if(O.state === "down" || O.state === "getup" || O.state === "starReel"){ missFeedback(false); return; }
-  var counterWindow = O.state === "windup" && !O.counterClosed &&
-    O.t <= O.windTotal * (0.56 - O.def.diff*0.22) *
-           (1 - Math.min(0.22, O.adaptHead*0.045));
+  var sigMove = O.move && O.move.sig ? O.move : null;
+  var counterWindow = O.state === "windup" && !O.counterClosed && !(sigMove && sigMove.shield) &&
+    O.t <= O.windTotal * ((sigMove && sigMove.interrupt === "head") ? 0.94 :
+           (0.56 - O.def.diff*0.22) *
+           (1 - Math.min(0.22, O.adaptHead*0.045)));
   var openHead = O.state === "stunned" ||
     (O.state === "taunt" && !O.tauntBait) || counterWindow ||
     (O.state === "recover" && !O.afterCombo) ||
@@ -2330,7 +2403,22 @@ function doPunch(side){
     return;
   }
   notePlayerMove("head");
-  if(O.state === "guard"){
+  if(sigMove && sigMove.shield && (O.state === "tell" || O.state === "windup")){
+    readBlock("head", { keepState:true, noSlip:true,
+      banner:"RULEBOOK SHIELD — HEAD'S COVERED, GO BODY!" });
+  } else if(sigMove && sigMove.trap && O.state === "tell"){
+    readBlock("head", { alwaysCounter:true,
+      banner:"YOU CHASED THE STAR POSE — IT WAS BAIT!" });
+  } else if(sigMove && sigMove.interrupt === "head" && O.state === "tell" &&
+            O.t <= O.tellTotal * 0.38){
+    // Romanowski's fake glove touch: jab the late tell, earn charge
+    enterStunned(1.7, 1);
+    landPunch(7, false);
+    if(O.state === "stunned"){
+      earnStar("SIGNATURE INTERRUPTED");
+      setBanner(sigMove.punish, "#7be495", 1.4);
+    }
+  } else if(O.state === "guard"){
     // head's covered — jabbing it just burns a heart and invites a counter
     P.hearts = Math.max(0, P.hearts - 1);
     P.combo = 0;
@@ -2451,9 +2539,11 @@ function doBody(){
   // like any other repeat. Mix in head shots or slip the punch instead.
   var bodyRead = O.lastMoveKind === "body" && O.sameMoveStreak >= 2 &&
                  G.time - O.lastMoveAt < 3.2;
+  var sigMoveB = O.move && O.move.sig ? O.move : null;
   var interruptWindow = O.state === "windup" && !bodyRead &&
-    O.t <= O.windTotal * (0.62 - O.def.diff*0.24) * (O.def.armor || 1) *
-           (1 - Math.min(0.22, O.adaptBody*0.045));
+    O.t <= O.windTotal * ((sigMoveB && sigMoveB.interrupt === "body") ? 0.94 :
+           (0.62 - O.def.diff*0.24) * (O.def.armor || 1) *
+           (1 - Math.min(0.22, O.adaptBody*0.045)));
   var openBody = O.state === "guard" ||
     (O.state === "stunned" && O.bodyInStun < O.bodyAllowance) ||
     (O.state === "taunt" && !O.tauntBait) || interruptWindow ||
@@ -2467,7 +2557,10 @@ function doBody(){
     return;
   }
   notePlayerMove("body");
-  if(O.state === "guard"){
+  if(sigMoveB && sigMoveB.trap && O.state === "tell"){
+    readBlock("body", { alwaysCounter:true,
+      banner:"YOU CHASED THE STAR POSE — IT WAS BAIT!" });
+  } else if(O.state === "guard"){
     // the whole point of the guard: ribs are wide open and the target is
     // flashing, so this connects — winded or not, no exceptions. Cracking
     // it is chip damage; the payoff is the head combo after it folds.
@@ -2526,11 +2619,16 @@ function doBody(){
   } else if(O.state === "tell"){
     tellBlock("body");
   } else if(interruptWindow){
-    // timed right, the low shot interrupts him — a wider window than
-    // the head counter, but no star for it
-    enterStunned(1.25, 1, true);
+    // timed right, the low shot interrupts him. A signature charge
+    // stopped this way (L.T., Blandino's flag window, McNabb winded)
+    // earns star charge; an ordinary interrupt still does not.
+    enterStunned(sigMoveB ? (sigMoveB.stunDur || 1.9) : 1.25, 1, true);
+    if(sigMoveB && sigMoveB.bodyAllowance) O.bodyAllowance = sigMoveB.bodyAllowance;
     landPunch(6, false, true);
-    if(O.state === "stunned")
+    if(O.state === "stunned" && sigMoveB){
+      earnStar("SIGNATURE INTERRUPTED");
+      setBanner(sigMoveB.punish, "#7be495", 1.4);
+    } else if(O.state === "stunned")
       setBanner(O.bodyAllowance > 1 ?
         "INTERRUPTED HIM LOW — RIBS STILL OPEN!" :
         "INTERRUPTED HIM LOW — HEAD COUNTERS EARN STAR CHARGE", "#ffd34d", 1.3);
@@ -2660,6 +2758,7 @@ function startWindup(move, speedScale, opts){
   if(P.state !== "up"){ holdOpponentNeutral(); return; }
   var scale = speedScale || 1;
   O.move = move; O.state = "tell"; O.feinted = false;
+  O.sigActive = !!move.sig;
   O.afterCombo = false; O.blockReward = false; O.tauntBait = false;
   O.counterClosed = false;
   O.cueCombo = !!opts.combo;
@@ -2671,6 +2770,7 @@ function startWindup(move, speedScale, opts){
     O.def.windup * move.wind * scale / O.speedUp);
   O.tellTotal = opts.combo ? Math.max(0.24, 0.30 - ramp * 0.06) :
     Math.max(0.30, (0.54 - O.def.diff * 0.18) * scale / Math.sqrt(O.speedUp));
+  if(opts.tellScale) O.tellTotal *= opts.tellScale;
   if(!opts.combo && O.def.feint > 0.35)
     O.tellTotal *= rand(0.9, 1.3);   // no metronome to jump
   O.t = O.tellTotal;
@@ -2680,6 +2780,27 @@ function startWindup(move, speedScale, opts){
   Sound.tell(move.tellPose || O.def.tellPose);
   CoachShout.shout(move.type);
   updateHud();
+}
+function startSignature(){
+  var base = signatureMove();
+  if(!base || P.state !== "up") return false;
+  var move = {};
+  for(var k in base) move[k] = base[k];
+  move.sig = true;
+  move.tellPose = O.def.tellPose;
+  var phase2 = signaturePhase2();
+  var first = !O.sigSeen;
+  O.sigSeen = true;
+  O.sigRewarded = false;
+  O.sigCooldown = (phase2 ? 9.5 : 12.5) + (O.def.rank || 0) * 0.25;
+  // Teaching first use: longer tell, banner names the answer. The
+  // flash-to-impact windup keeps the approved reaction baseline;
+  // phase 2 is only a touch quicker, like every late-fight speedup.
+  startWindup(move, phase2 ? 0.94 : 1.0, { tellScale: first ? 1.45 : 1.18 });
+  setBanner(first ? "SIGNATURE: " + move.name + " — " + move.answer :
+            (phase2 ? "PHASE 2: " : "SIGNATURE: ") + move.name,
+            "#ffd34d", first ? 1.9 : 1.25, true);
+  return true;
 }
 function startGuard(force){
   if(P.state !== "up"){ holdOpponentNeutral(); return false; }
@@ -2735,15 +2856,38 @@ function resolveStrike(){
     Sound.whoosh();
     P.hearts = clamp(P.hearts + 1, 0, P.maxHearts);
     G.score += 100;
-    enterStunned(1.9, 0);
-    setBanner(move.type === "sweep" ? "DUCKED IT — NOW LET 'EM FLY!" : "SLIPPED IT — NOW LET 'EM FLY!", "#7be495", 1.4);
+    if(move.sig && move.chain && O.hitsLeft > 0){
+      // Signature chains must be evaded shot by shot (Green/Rice
+      // routes, Rodgers/Montana triples, Eli's lucky second, Jerry's
+      // blink hooks). Each shot keeps its own tell and flash.
+      var left = O.hitsLeft - 1;
+      var next = {};
+      for(var kk in move) next[kk] = move[kk];
+      next.side = -move.side; next.wind = 0.72;
+      startWindup(next, 0.92, {combo:true, hitsLeft:left});
+      setBanner(left > 0 ? move.name + " — " + (left + 1) + " MORE, MOVE ON THE FLASH!" :
+                move.name + " — LAST ONE, MOVE ON THE FLASH!", "#ff9d5c", 0.95);
+      updateHud();
+      return;
+    }
+    enterStunned(move.sig ? (move.stunDur || 2.0) : 1.9, 0);
+    if(move.sig){
+      if(move.bodyAllowance) O.bodyAllowance = move.bodyAllowance;
+      if(move.stunBonus) O.sigStunBonus = move.stunBonus;
+      if(!O.sigRewarded){ O.sigRewarded = true; earnStar("SIGNATURE ANSWERED"); }
+      setBanner(move.punish, "#7be495", 1.5);
+    } else {
+      setBanner(move.type === "sweep" ? "DUCKED IT — NOW LET 'EM FLY!" : "SLIPPED IT — NOW LET 'EM FLY!", "#7be495", 1.4);
+    }
     updateHud();
   } else {
     playerHit(Math.round(O.def.dmg * move.dmg));
     if(O.hitsLeft > 0 && P.state === "up"){
       var remaining = O.hitsLeft - 1;
       // quick next shot of the combo (Rice throws three)
-      var m2 = {name:move.name, type:move.type, side:-move.side, dmg:move.dmg, wind:0.5};
+      var m2 = {};
+      for(var k2 in move) m2[k2] = move[k2];
+      m2.side = -move.side; m2.wind = 0.5;
       startWindup(m2, 0.72, {combo:true, hitsLeft:remaining});   // every shot gets its cue
       setBanner(remaining > 0 ? "HERE COMES ANOTHER ONE — MOVE ON THE FLASH!" :
                 "HERE COMES THE LAST ONE — MOVE ON THE FLASH!", "#ff9d5c", 0.9);
@@ -2758,6 +2902,7 @@ function updateOpponent(dt){
   if(O.starHitT > 0) O.starHitT -= dt;
   if(O.dodgeAnimT > 0) O.dodgeAnimT -= dt;
   if(O.guardCooldown > 0) O.guardCooldown -= dt;
+  if(G.screen === "fight" && O.sigCooldown > 0) O.sigCooldown -= dt;
   // what he's learned about your punches fades slowly — mix it up and
   // he has to start reading you all over again
   var adaptDecay = Math.max(0.025, 0.05 - (O.def.ramp || 0) * 0.03);
@@ -2782,7 +2927,18 @@ function updateOpponent(dt){
     case "idle":
       O.t -= dt;
       if(O.t <= 0){
-        if(O.forceTaunt || Math.random() < O.def.taunt){
+        if(O.def.styleKey === "boss" && !O.jerryTimeoutUsed &&
+           O.hp > 0 && O.hp < O.maxHp * 0.38){
+          // Jerry calls timeout once and heals a little — but he
+          // showboats honestly while he does it, so pop him.
+          O.jerryTimeoutUsed = true;
+          O.hp = Math.min(O.maxHp, O.hp + Math.round(O.maxHp * 0.10));
+          O.state = "taunt"; O.t = 1.35; O.tauntBait = false;
+          setBanner("JERRY CALLS TIMEOUT — POP HIM WHILE HE HEALS!", "#ffd34d", 1.6, true);
+          updateHud();
+        } else if(O.sigCooldown <= 0 && startSignature()){
+          // named signature sequence
+        } else if(O.forceTaunt || Math.random() < O.def.taunt){
           var earnedTaunt = O.forceTaunt;
           O.forceTaunt = false;
           startTaunt(earnedTaunt);
@@ -2885,7 +3041,8 @@ function updateOpponent(dt){
         O.hp = Math.round(O.maxHp * (O.downs === 1 ? gu[0] : gu[1]));
         O.speedUp = Math.min(1.65, O.speedUp * (1.16 + (O.def.ramp || 0) * 0.08)); O.enraged = false;
         O.guardCooldown = 0;
-        setBanner(O.def.short + " BEATS THE COUNT — AND GUARDS HIS HEAD!", "#ff9d5c", 1.4);
+        O.sigCooldown = Math.max(O.sigCooldown, 4.5);
+        setBanner(O.def.short + " BEATS THE COUNT — SIGNATURE RETURNS FASTER!", "#ff9d5c", 1.4);
         Sound.cheer();
         startGuard(true);
       }
@@ -3206,6 +3363,16 @@ function drawOpponent(t){
     }
   } else if(st === "windup"){
     var prog = 1 - clamp(O.t / O.windTotal, 0, 1);
+    if(O.move && O.move.sig){
+      // production identity without touching reaction timing
+      if(O.move.key === "green" || O.move.key === "rice")
+        bodyDX += Math.sin(t*22) * 34;
+      else if(O.move.key === "moss") bodyDY -= Math.sin(prog*Math.PI) * 54;
+      else if(O.move.key === "lt" || O.move.key === "lott"){
+        bodyScale *= 1 + prog * 0.10; bodyDY += prog * 12;
+      } else if(O.move.key === "jerry") bodyScale *= 1 + prog * 0.06;
+      else if(O.move.key === "reggie") bodyDY += Math.sin(prog*Math.PI) * 10;
+    }
     var side = O.move.side;
     lean = side * 0.13 * prog;
     headDX = side * 12 * prog; headDY = 8*prog;
@@ -3736,6 +3903,27 @@ function drawOpponent(t){
     }
     // evade badge beside his head, on the punching side
     var bx = side2 < 0 ? -152 : 152, by = -368;
+    if(O.move.sig){
+      ctx.save();
+      ctx.translate(bx, by - 78);
+      ctx.fillStyle = "rgba(4,30,66,0.92)";
+      roundRect(-128, -24, 256, 42, 21); ctx.fill();
+      ctx.strokeStyle = "#ffd34d"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = "#ffd34d";
+      ctx.font = "700 24px 'Barlow Condensed', sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("★ " + O.move.name, 0, 1);
+      if(O.move.key === "blandino"){
+        // yellow flag in the air: the body window is the answer
+        ctx.fillStyle = "#ffd34d";
+        ctx.beginPath();
+        ctx.moveTo(112, -34); ctx.lineTo(158, -22); ctx.lineTo(112, -8);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(112, -34); ctx.lineTo(112, 8); ctx.stroke();
+      }
+      ctx.restore();
+    }
     ctx.save();
     ctx.translate(bx, by);
     var bScale = moveNow && !reducedMotion ? 1 + 0.07*Math.abs(strobe) : 1;
@@ -5057,6 +5245,7 @@ function updateHud(force){
   var sStr = "";
   for(var j=0;j<3;j++) sStr += j < stars ? "★" : "☆";
   if(P && P.starCharge > 0) sStr += " " + P.starCharge + "/" + starChargesNeeded();
+  if(P && P.cleanHits >= 5) sStr += " · " + P.cleanHits + "/20 CLEAN";
   setText(el.stars, "stars", sStr);
   el.btnStar.classList.toggle("no-stars", stars <= 0);
   // round timer lives in the HUD center at all times: 3:00 at the
@@ -5298,6 +5487,7 @@ function showCoachAdvice(){
   var idx = G.oppIndex;
   var def = OPPONENTS[idx];
   var plan = COACH_PLANS[idx];
+  var sig = SIG_MOVES[idx];
   // the scaled def the fight will actually use
   var sd = (O && O.def && O.def.rank === idx) ? O.def : newOpponent(def).def;
   var ramp = sd.ramp || 0;
@@ -5386,6 +5576,10 @@ function showCoachAdvice(){
         '<div class="t-flash"><b>2 · FLASH — MOVE</b>Red/white strobe + “!”. Per punch ↓. Dodge either way.</div>' +
         '<div class="t-slip"><b>3 · SLIP — EAT</b>+1♥, open ~' + stunSecs + "s / " + cap + " hits, alternate hands.</div>" +
       "</div>" +
+      '<div class="advice-sec"><h3>★ SIGNATURE — ' + sig.name + '</h3><ul>' +
+        '<li>Tell: <b>' + sig.tell + '</b>.</li>' +
+        '<li>Answer: <b>' + sig.answer + '</b>. Correct answer earns star charge and the punish window; after a knockdown it returns faster.</li>' +
+      '</ul></div>' +
       '<div class="advice-sec"><h3>HIS PUNCHES — <span class="tell-line">tell: ' + def.tellLabel +
         (sd.feint > 0.35 ? " (tell length varies)" : "") + "</span></h3>" +
         '<div class="move-list">' + moveRows + "</div></div>" +
@@ -5399,7 +5593,8 @@ function showCoachAdvice(){
           "<li>Opening: <b>1 body max</b>, rest head." + extraBodyNote + sameGloveNote + "</li>" +
         "</ul></div>" +
         '<div class="advice-box"><h3>★ EARN THE STAR</h3><ul>' +
-          "<li><b>" + starNeed + " clean play" + (starNeed === 1 ? "" : "s") + "</b>: honest showboat pop or counterpunch.</li>" +
+          "<li><b>" + starNeed + " clean play" + (starNeed === 1 ? "" : "s") + "</b>: honest showboat pop, counterpunch, or signature answer.</li>" +
+          "<li>Guaranteed route: <b>20 landed punches without getting hit</b> earns one charge. HUD tracks it; taking a shot resets it.</li>" +
           "<li>" + plan.show + " First showboat always honest.</li>" +
           "<li>Playmaker: standing, <b>through guard</b>. Save for low HP, may keep him down ten. 1 ★ carries over.</li>" +
         "</ul></div>" +
