@@ -639,7 +639,7 @@
       </div>
       <div class="note">
         <h3><span class="ic">▼</span> READ THE GUARD</h3>
-        <p>Gloves up over his face? His head's covered but his ribs are wide open — dig in the <b>BODY BLOW</b> (<b>C</b>) to crack the guard. Elbows down over his ribs? Then his head is the target. Whatever he covers, hit the other one — and when the <b>flashing target</b> is up, that shot <b>always connects</b>, even if 88 is winded; folding the guard earns a heart back. The tougher rivals need two body shots to fold that guard — Reggie White and the elite men from Rice on need three, and Jerry needs five. Late men offer the guard less often, so don't wait around for it. If his gloves drop to mid-chest with elbows tucked, he's <b>shelled up</b> — both targets are covered, so wait for his tell instead of feeding him counters. But the body blow is a <b>setup, not a finisher</b>: once he's folded, go to the head. The first three men sometimes leave their ribs open for one more low shot — Green most often, McNabb less, Romanowski rarely — and a BODY OPEN target on his ribs will say so. Keep digging low past that and he'll drop his elbows, read it, and counter — and these rivals learn. Spam one punch — even mashing one glove in a combo — and the higher-ranked men will read the rhythm, block it, slip it, and make you pay. Alternate hands. If a showboat's gloves aren't all the way up, he's <b>baiting</b> you.</p>
+        <p>Gloves up over his face? His head's covered but his ribs are wide open, so dig in the <b>BODY BLOW</b> (<b>C</b>) to crack the guard. Elbows down over his ribs? Then his head is the target. Whatever he covers, hit the other one, and when the <b>flashing target</b> is up, that shot <b>always connects</b>, even if 88 is winded; folding the guard earns a heart back. The tougher rivals need two body shots to fold that guard. Reggie White and the elite men from Rice on need three, and Jerry needs five. Late men offer the guard less often, and every rung up the ladder the ribs close faster, so dig the moment they flash. Hesitate and the guard snaps back up. If his gloves drop to mid-chest with elbows tucked, he's <b>shelled up</b>: both targets are covered, so wait for his tell instead of feeding him counters. But the body blow is a <b>setup, not a finisher</b>: once he's folded, go to the head. The first three men sometimes leave their ribs open for one more low shot. Green most often, McNabb less, Romanowski rarely, and a BODY OPEN target on his ribs will say so. Keep digging low past that and he'll drop his elbows, read it, and counter, and these rivals learn. Spam one punch, even mashing one glove in a combo, and the higher-ranked men will read the rhythm, block it, slip it, and make you pay. Alternate hands. If a showboat's gloves aren't all the way up, he's <b>baiting</b> you.</p>
       </div>
       <div class="note">
         <h3><span class="ic">★</span> EARN THE STAR</h3>
@@ -845,7 +845,7 @@ var OPPONENTS = [
     hp:134, dmg:19, gap:0.78, windup:0.59, downs:3, feint:0.42, taunt:0.13, counter:0.36, guard:0.44, guardTime:1.5, guardHp:1,
     slip:0.42, readMult:1.1, stunHits:4, stunMult:0.90, tauntTime:1.05, baitBonus:0.10, getup:[0.52,0.38],
     quote:"Straight cash, homie. And today I'm cashing in on 88.",
-    sig:"Over-the-Top Bomb", tellPose:"deep", tellLabel:"Moss points one glove at the sky", tip:"The bomb loads <b>slow</b> and lands like a truck — move on the flash. He showboats long and folds quick: <b>pop him for star charge</b>.",
+    sig:"Over-the-Top Bomb", tellPose:"deep", tellLabel:"Moss points one glove at the sky", tip:"The bomb loads <b>slow</b> and lands like a truck. Move on the flash. He showboats often and folds quick: <b>pop him for star charge</b>.",
     winLine:"Mossed? Nah. 88 just out-jumped him.",
     moves:[
       {name:"OVER-THE-TOP BOMB", type:"punch", side:1, dmg:1.55, wind:1.28, w:3},
@@ -1230,6 +1230,16 @@ var Sound = {
       this.tone(1318,0.07,"square",0.11,1760);
       this.tone(1760,0.11,"triangle",0.13,2349,0.06);
     }
+  },
+  bodyOpen:function(){
+    // short rising ping the instant ribs come open
+    this.tone(988,0.06,"triangle",0.11,1318);
+    this.tone(1318,0.08,"square",0.07,1760,0.04);
+  },
+  guardClose:function(){
+    // dry snap when a body-blow pause ends unused
+    this.noise(0.05,0.16,900,"bandpass",0,420);
+    this.tone(220,0.07,"triangle",0.12,140);
   },
   starChime:function(){
     this.tone(2093,0.08,"triangle",0.16);
@@ -1625,6 +1635,39 @@ function newPlayer(hp){
     state:"up", count:0, countT:0, mash:0, mashNeed:14, fall:0, tko:false, getupT:0
   };
 }
+/* Body-blow pause windows shrink one rung at a time, Green through Jerry.
+   guard: gloves up, ribs open. taunt: honest showboat. cover: he just
+   blocked a head shot and left the body flashing. Seconds, no jitter,
+   so each fight is strictly tighter than the one before it. */
+var BODY_PAUSE = [
+  { guard:1.22, taunt:0.96, cover:0.54 },
+  { guard:1.14, taunt:0.91, cover:0.51 },
+  { guard:1.06, taunt:0.86, cover:0.48 },
+  { guard:0.99, taunt:0.82, cover:0.46 },
+  { guard:0.93, taunt:0.78, cover:0.44 },
+  { guard:0.88, taunt:0.74, cover:0.42 },
+  { guard:0.83, taunt:0.71, cover:0.40 },
+  { guard:0.79, taunt:0.68, cover:0.38 },
+  { guard:0.75, taunt:0.65, cover:0.37 },
+  { guard:0.71, taunt:0.62, cover:0.35 },
+  { guard:0.67, taunt:0.59, cover:0.34 },
+  { guard:0.63, taunt:0.56, cover:0.32 },
+  { guard:0.59, taunt:0.53, cover:0.31 },
+  { guard:0.55, taunt:0.50, cover:0.29 }
+];
+function bodyPauseFor(rank, kind){
+  var row = BODY_PAUSE[rank] || BODY_PAUSE[0];
+  return row[kind] || row.guard;
+}
+function bodyPause(kind){
+  return bodyPauseFor((O && O.def && O.def.rank) || 0, kind);
+}
+function guardFollowupTime(remaining){
+  // After the first crack, leftover shots still need the 0.44s body
+  // cooldown. Slack shrinks by rank so late men still demand a mash.
+  var rank = (O && O.def && O.def.rank) || 0;
+  return remaining * 0.46 + (0.30 - rank * 0.008);
+}
 function newOpponent(def){
   // Compound ramp: Green stays the tutorial. McNabb steps up ~10%
   // harder than he used to be, and every rung after him compounds a
@@ -1656,7 +1699,7 @@ function newOpponent(def){
   // the guard is a free opening, so late men offer it less often,
   // for less time, and it takes more digging to fold
   scaled.guard = (def.guard || 0.4) * (1 - ramp * 0.28);
-  scaled.guardTime = (def.guardTime || 1.5) * (1 - ramp * 0.18);
+  scaled.guardTime = bodyPauseFor(idx, "guard");
   scaled.guardHp = (def.guardHp || 1) + (idx >= 9 ? 1 : 0) + (boss ? 1 : 0);
   var gu0 = def.getup || [0.55, 0.4];
   scaled.getup = [Math.min(0.70, gu0[0] + ramp * 0.07),
@@ -1672,7 +1715,7 @@ function newOpponent(def){
   }
   def = scaled;
   return {
-    def:def, hp:def.hp, maxHp:def.hp, state:"taunt", t:1.5,
+    def:def, hp:def.hp, maxHp:def.hp, state:"taunt", t:bodyPauseFor(idx, "taunt"),
     move:null, windTotal:1, hitsLeft:0, feinted:false, speedUp:1,
     hitT:0, blockT:0, dodgeAnimT:0, dodgeDir:1, downs:0, roundDowns:0,
     count:0, countT:0, countTarget:10, fall:0, vulnerableHits:0,
@@ -1732,8 +1775,11 @@ function counterScale(){
   return clamp((1.02 - O.def.diff * 0.34 - (O.def.ramp || 0) * 0.08) *
                (O.def.counterSpeed || 1), 0.54, 1.0);
 }
-/* how long the other target stays open after he covers one of them */
-function blockWindow(){
+/* how long the other target stays open after he covers one of them.
+   Head covered / body open uses the rank table so that pause shrinks
+   every rung. Body covered / head open keeps the old punish window. */
+function blockWindow(kind){
+  if(kind === "head") return bodyPause("cover");
   return clamp(0.68 - O.def.diff * 0.27 - (O.def.ramp || 0) * 0.08, 0.34, 0.68);
 }
 /* chance he reads a punch thrown at him while he's on guard (neutral,
@@ -1903,7 +1949,8 @@ function beginBout(){
   if(G.screen !== "walkout") return;
   G.screen = "fight";
   G.roundTime = 0;
-  O.state = "taunt"; O.t = 1.35; O.tauntBait = false;
+  O.state = "taunt"; O.t = bodyPause("taunt"); O.tauntBait = false;
+  Sound.bodyOpen();
   Sound.bell();
   Sound.fightStart();
   Voice.say("Round one! Playmaker time, baby!", {priority:true});
@@ -2278,7 +2325,7 @@ var COACH_TIPS = [
   "Romanowski feints and cheap-shots. Wait for the flash, not the sneer — his counter comes right after a block.",
   "L.T. sinks into his stance before the clothesline — duck it. Don't body-blow him out of his rush; he runs through it.",
   "Reggie's a mountain: three to the body folds the guard, short combos, get out. His punches are slow — don't eat one.",
-  "Moss points at the sky before the bomb. Move on the flash. He showboats long — pop him and bank the star.",
+  "Moss points at the sky before the bomb. Move on the flash. He showboats often. Pop him and bank the star.",
   "Blandino reviews tape — same punch twice and he's seen it. Mix head and body, wait for the flash. Judges start leaning house here, so win rounds big. And son... Dez caught it.",
   "Lott learns your habits fast — alternate hands, never the same punch twice. Coils low? That hook comes under: duck it.",
   "T.O. showboats for a living — gloves not all the way up means trap. Shoulder drops, hook comes low: duck.",
@@ -2739,7 +2786,7 @@ function doPunch(side){
     // higher they rank, the more surely a blocked poke gets countered
     P.hearts = Math.max(0, P.hearts - 1);
     P.combo = 0;
-    O.blockT = blockWindow(); O.blockKind = "head"; O.blockReward = true;
+    O.blockT = blockWindow("head"); O.blockKind = "head"; O.blockReward = true;
     Sound.block();
     var f = oppFacePos();
     impactFx(f.x, f.y, "block");
@@ -2808,7 +2855,7 @@ function doBody(){
     // it is chip damage; the payoff is the head combo after it folds.
     O.guardLeft--; O.guardBlocks = 0;
     if(O.guardLeft > 0){
-      O.t = Math.max(O.t, 0.95);
+      O.t = Math.max(O.t, guardFollowupTime(O.guardLeft));
       landPunch(3.2, false, true);   // chip only — the fold is the payoff
       if(O.state === "guard")
         setBanner(O.guardLeft > 1 ?
@@ -3055,11 +3102,12 @@ function startGuard(force){
   // has taken his turn swinging — no guard-fold-guard loop.
   if(!force && O.guardCooldown > 0) return false;
   O.state = "guard";
-  O.t = O.def.guardTime * rand(0.9, 1.15) + 0.5;   // time to see it and dig in
+  O.t = bodyPause("guard");   // react now or the ribs close
   O.guardLeft = O.def.guardHp;
   O.guardBlocks = 0;
   O.afterCombo = false; O.blockReward = false; O.tauntBait = false;
   P.combo = 0;
+  Sound.bodyOpen();
   if(!O.guardSeen){
     O.guardSeen = true;
     setBanner("HEAD GUARDED — RIBS WIDE OPEN! ▼ BODY BLOW!", "#ffb37b", 1.8);
@@ -3077,19 +3125,20 @@ function startTaunt(forced){
   if(P.state !== "up"){ holdOpponentNeutral(); return; }
   O.tauntCount++;
   O.state = "taunt";
-  // showboats get shorter up the ladder, and the sharp ones are bait:
+  // showboats get shorter every rung, and the sharp ones are bait:
   // gloves not all the way up means he's waiting to slip and counter.
   // The first showboat of a fight and an earned one are always honest.
-  O.t = Math.max(0.62, 1.45 - O.def.diff * 0.58 - (O.def.ramp || 0) * 0.18) *
-        (O.def.tauntTime || 1) * rand(0.9, 1.1);
+  O.t = bodyPause("taunt");
   var baitChance = (forced || O.tauntCount <= 1) ? 0 :
     clamp((reactSkill() - 0.38) * 0.85 + (O.def.baitBonus || 0) +
           (O.def.ramp || 0) * 0.08 +
           Math.max(O.adaptHead, O.adaptBody) * 0.04, 0, 0.70);
   O.tauntBait = Math.random() < baitChance;
   O.afterCombo = false; O.blockReward = false;
-  if(!O.tauntBait)
+  if(!O.tauntBait){
+    Sound.bodyOpen();
     setBanner(O.def.short + " IS SHOWBOATING — POP HIM!", "#ffd34d", 1.2);
+  }
 }
 function resolveStrike(){
   var move = O.move;
@@ -3189,7 +3238,8 @@ function updateOpponent(dt){
           // showboats honestly while he does it, so pop him.
           O.jerryTimeoutUsed = true;
           O.hp = Math.min(O.maxHp, O.hp + Math.round(O.maxHp * 0.10));
-          O.state = "taunt"; O.t = 1.35; O.tauntBait = false;
+          O.state = "taunt"; O.t = bodyPause("taunt"); O.tauntBait = false;
+          Sound.bodyOpen();
           setBanner("JERRY CALLS TIMEOUT — POP HIM WHILE HE HEALS!", "#ffd34d", 1.6, true);
           updateHud();
         } else if(O.sigCooldown <= 0 && startSignature()){
@@ -3212,6 +3262,7 @@ function updateOpponent(dt){
       O.t -= dt;
       if(O.t <= 0){
         // guard drops and he comes out swinging — waiting gets punished
+        Sound.guardClose();
         O.guardCooldown = Math.max(O.guardCooldown, 3.5);
         startWindup(pickMove(), counterScale());
       }
@@ -3234,6 +3285,7 @@ function updateOpponent(dt){
     case "taunt":
       O.t -= dt;
       if(O.t <= 0){
+        if(!O.tauntBait) Sound.guardClose();
         O.tauntBait = false;
         if(!(Math.random() < guardChance() * 0.7 && startGuard())){
           O.state = "idle"; O.t = rand(0.2, 0.5);
@@ -4128,6 +4180,21 @@ function drawOpponent(t){
     });
   }
 
+  // honest showboat: ribs are open for a body blow, and the target
+  // vanishes the instant the pause ends
+  if(G.screen === "fight" && st === "taunt" && !O.tauntBait){
+    var tpulse0 = reducedMotion ? 0.75 : 0.55 + 0.4*Math.sin(t*9);
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,179,123," + tpulse0 + ")";
+    ctx.lineWidth = 6; ctx.setLineDash([14,10]);
+    ctx.beginPath(); ctx.arc(0, -208, 52 + Math.sin(t*9)*4, 0, 6.29); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(255,179,123," + tpulse0 + ")";
+    ctx.font = "700 25px 'Barlow Condensed', sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("▼ BODY OPEN ▼", 0, -208);
+    ctx.restore();
+  }
   // guard: pulsing target on the exposed ribs + cracks once it's been dug into
   if(st === "guard"){
     var pulse2 = reducedMotion ? 0.75 : 0.55 + 0.4*Math.sin(t*9);
@@ -4183,7 +4250,7 @@ function drawOpponent(t){
   }
 
   // he just covered one target: the other flashes, and that shot connects
-  if(O.blockT > 0 && O.blockReward && (st === "idle" || st === "recover")){
+  if(G.screen === "fight" && O.blockT > 0 && O.blockReward && (st === "idle" || st === "recover")){
     var openBody2 = O.blockKind === "head";
     var ty = openBody2 ? -208 : -348;
     var tpulse = reducedMotion ? 0.8 : 0.55 + 0.4*Math.sin(t*11);
@@ -6000,8 +6067,8 @@ var COACH_PLANS = [
     show:"Rare showboat — the counterpunch is your star play.",
     danger:"Slow enough to read, heavy enough to end you. No lazy dodges.",
     win:["<b>Three</b> body blows fold the guard — dig, pop the head, get out.","Only ~3 clean hits per opening. Make them count.","Patience wins: slip, chip, repeat. Don't trade."] },
-  { style:"<b>DEEP THREAT.</b> Glass cannon — one enormous slow bomb, and he showboats long and folds quick.",
-    show:"Showboats <b>long and often</b> — your best star farm so far. Gloves not all the way up? Bait.",
+  { style:"<b>DEEP THREAT.</b> Glass cannon. One enormous slow bomb, and he showboats often and folds quick.",
+    show:"Showboats <b>often</b>. Your best star farm so far. Gloves not all the way up? Bait.",
     danger:"Dodge the bomb on the flash and your dodge <b>dies before it lands</b> — wait, per row above.",
     win:["Let the bomb's bar drain, slip it late, punish.","Pop honest showboats for star charge.","One body blow folds the guard. He folds fast — press him."] },
   { style:"<b>REPLAY REVERSAL.</b> Reviews everything: feints like a replay hold, counters blocks, learns off the tape.",
@@ -6021,7 +6088,7 @@ var COACH_PLANS = [
     danger:"Eat the first combo shot and two more are coming fast, each with its own flash.",
     win:["Slip the <b>first</b> combo shot and the whole thing dies.","Tapping stops, coils low = <b>duck</b> the GOAT Hook.","Three body blows fold the guard now. Dig with purpose."] },
   { style:"<b>FOURTH-QUARTER ELI.</b> Sloppy early, lethal late, gets up stronger than anyone. Finish him cold.",
-    show:"Decent showboat window — check the gloves, then pop.",
+    show:"Short showboat window. Check the gloves, then pop.",
     danger:"Below ~55% he's enraged and his best self. Don't let a hurt Eli hang around.",
     win:["Bank damage <b>early</b> while he's sloppy.","Gloves at his belt = low hook, <b>duck</b>.","Three body blows fold the guard; save the star to finish."] },
   { style:"<b>HAIL MARY ARTIST.</b> Calm, patient, lethal late. Feints, baits, reads repeats — one perfect shot.",
@@ -6141,7 +6208,7 @@ function showCoachAdvice(){
       '<div class="advice-grid">' +
         '<div class="advice-box"><h3>OPENINGS</h3><ul>' +
           "<li>Gloves up = <b>BODY OPEN ×" + guardN + "</b>: " + guardN + " body blow" + (guardN === 1 ? "" : "s") +
-            " fold it (+1♥) → head. Jab guard −1♥, 2× = counter.</li>" +
+            " fold it (+1♥) → head. Window <b>" + bodyPauseFor(idx, "guard").toFixed(2) + "s</b>. Dig now or he covers up. Jab guard −1♥, 2× = counter.</li>" +
           "<li><b>HEAD OPEN</b> flash: jab <b>now</b>. Shelled mid-chest = wait for tell.</li>" +
           "<li><b>Counterpunch</b> last ~" + counterPct + "% of windup = ★; early = blocked. Body interrupt ~" + bodyPct + "%" +
             (sd.armor ? " (armored, tiny)" : "") + ", no ★.</li>" +
