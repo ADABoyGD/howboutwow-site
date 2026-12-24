@@ -30,6 +30,7 @@ if (sitemap) {
   if (sitemap.includes('www.howboutwow.com')) fail('sitemap.xml still uses www.howboutwow.com');
   if (/game\.html/.test(sitemap)) fail('sitemap.xml includes a raw game.html iframe target');
   if (/\/api\//.test(sitemap)) fail('sitemap.xml includes /api/');
+  if (/\/draftcaster\/?/.test(sitemap) || /\/mock-draft\/?/.test(sitemap)) fail('sitemap.xml still lists a DraftCaster route hosted on howboutwow.com');
 }
 
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
@@ -51,10 +52,41 @@ for (const loc of locs) {
   if (!existsSync(file)) fail(`sitemap URL has no built HTML page: ${loc} -> ${file}`);
 }
 
-const requiredHome = ['/', '/watch/', '/news/', '/blog/', '/arcade/', '/draftcaster/', '/mike-irvin-punchout/', '/howbout-runner/', '/howbout20-0/', '/store/', '/howbout-word/', '/jerry-genie/'];
+const requiredHome = ['/', '/watch/', '/news/', '/blog/', '/arcade/', '/mike-irvin-punchout/', '/howbout-runner/', '/howbout20-0/', '/store/', '/howbout-word/', '/jerry-genie/'];
 for (const p of requiredHome) {
   if (!locs.includes(ORIGIN + p) && !(p === '/' && locs.includes(ORIGIN + '/'))) fail(`sitemap missing ${p}`);
 }
+
+const vercel = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8'));
+const draftcasterRedirects = [
+  '/draftcaster',
+  '/draftcaster/',
+  '/draftcaster/:path*',
+  '/mock-draft',
+  '/mock-draft/',
+  '/mock-draft/index.html',
+  '/mock-draft/game.html',
+];
+for (const source of draftcasterRedirects) {
+  const hit = (vercel.redirects || []).find(r => r.source === source);
+  if (!hit) fail(`vercel.json missing 301 redirect for ${source}`);
+  else {
+    if (hit.destination !== 'https://nfldraftcaster.com/') fail(`vercel.json ${source} does not 301 to https://nfldraftcaster.com/`);
+    if (hit.statusCode !== 301 && hit.permanent !== true) fail(`vercel.json ${source} is not a permanent redirect`);
+  }
+}
+
+const draftcasterLinkRe = /<a\b[^>]*href="https:\/\/nfldraftcaster\.com\/[^"]*"[^>]*>/g;
+const assertDraftcasterLinks = (file, html) => {
+  const rel = file.slice(PUB.length) || file;
+  if (/href="\/draftcaster\/?"/.test(html) || /href="\/mock-draft\/?"/.test(html)) fail(`${rel} still links to a howboutwow.com DraftCaster route`);
+  const links = html.match(draftcasterLinkRe) || [];
+  if ((rel === '/index.html' || rel === '/arcade/index.html') && !links.length) fail(`${rel} missing DraftCaster link to https://nfldraftcaster.com/`);
+  for (const tag of links) {
+    if (!/\btarget="_blank"/.test(tag)) fail(`${rel} DraftCaster link missing target="_blank": ${tag}`);
+    if (!/\brel="noopener noreferrer"/.test(tag)) fail(`${rel} DraftCaster link missing rel="noopener noreferrer": ${tag}`);
+  }
+};
 
 const walk = dir => readdirSync(dir).flatMap(name => {
   const f = join(dir, name);
@@ -67,7 +99,6 @@ const iframeTargets = new Set([
   join(PUB, 'howbout-runner/game.html'),
   join(PUB, 'howbout-word/game.html'),
   join(PUB, 'player-genie/game.html'),
-  join(PUB, 'mock-draft/game.html'),
 ]);
 
 const attr = (html, re) => {
@@ -82,6 +113,8 @@ for (const file of htmlFiles) {
     if (!/name="robots" content="noindex, follow"/.test(html)) fail(`${rel} iframe target missing noindex, follow`);
     continue;
   }
+  if (file.includes(`${join(PUB, 'mock-draft')}/`) || file.includes('\\mock-draft\\')) continue;
+  assertDraftcasterLinks(file, html);
   if (file.endsWith('/store/admin/index.html')) {
     if (!/noindex/.test(html)) fail(`${rel} admin page missing noindex`);
     continue;

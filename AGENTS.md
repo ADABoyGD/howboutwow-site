@@ -3,6 +3,8 @@
 This repo is an online merch store. New here? Read `START-HERE.md`. Running it and making merch: `store/OPERATOR.md`.
 How the store is built: `STORE.md`. The site, video wall and daily content: `README.md` and `MUSE.md`.
 
+DraftCaster is maintained solely in `ADABoyGD/nfldraftcaster` and is live at https://nfldraftcaster.com/. howboutwow.com links out in a new tab and 301-redirects `/draftcaster/` and `/mock-draft/` there. Do not host or edit a duplicate DraftCaster game in this repo. Newbair draft stories mixed into the howboutwow.com news feed still use `public/mock-draft/news_hub_feed.json`.
+
 ## News Feed Production Elements (Embedded Tweets and Highlight Videos)
 
 Gavin Dawson standing rule, Dec 21, 2026. Muse and every other agent or contributor working in this repo must follow it.

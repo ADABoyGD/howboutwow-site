@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Headless Chrome sanity check for homepage, Punchout, Runner, and DraftCaster.
+// Headless Chrome sanity check for homepage, Arcade, Punchout, and Runner.
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -88,10 +88,10 @@ function cdp(wsUrl) {
 
 const errors = [];
 const pages = [
-  { path: '/', locked: false },
+  { path: '/', locked: false, draftcaster: true },
+  { path: '/arcade/', locked: false, draftcaster: true },
   { path: '/mike-irvin-punchout/', locked: true },
   { path: '/howbout-runner/', locked: true },
-  { path: '/draftcaster/', locked: false },
 ];
 
 try {
@@ -112,7 +112,12 @@ try {
         scrollHeight: document.documentElement.scrollHeight,
         innerHeight: window.innerHeight,
         title: document.title,
-        h1: document.querySelectorAll('h1').length
+        h1: document.querySelectorAll('h1').length,
+        draftcaster: [...document.querySelectorAll('a[href*="nfldraftcaster.com"], a[href*="draftcaster"], a[href*="mock-draft"]')].map(a => ({
+          href: a.getAttribute('href'),
+          target: a.getAttribute('target'),
+          rel: a.getAttribute('rel')
+        }))
       })`,
       returnByValue: true,
     });
@@ -131,7 +136,18 @@ try {
     if (spec.locked && metrics.scrollHeight > metrics.innerHeight + 1) {
       errors.push(`${spec.path} locked view scrolled: scrollHeight ${metrics.scrollHeight} > innerHeight ${metrics.innerHeight}`);
     }
-    console.log(`${spec.path} title="${metrics.title}" h1=${metrics.h1} scroll=${metrics.scrollHeight}/${metrics.innerHeight} errors=${noisy.length}`);
+    if (spec.draftcaster) {
+      const links = metrics.draftcaster || [];
+      if (!links.length) errors.push(`${spec.path} missing DraftCaster links`);
+      for (const link of links) {
+        if (!/^https:\/\/nfldraftcaster\.com\//.test(link.href || '')) {
+          errors.push(`${spec.path} DraftCaster link is not https://nfldraftcaster.com/: ${link.href}`);
+        }
+        if (link.target !== '_blank') errors.push(`${spec.path} DraftCaster link missing target="_blank": ${link.href}`);
+        if (link.rel !== 'noopener noreferrer') errors.push(`${spec.path} DraftCaster link missing rel="noopener noreferrer": ${link.href}`);
+      }
+    }
+    console.log(`${spec.path} title="${metrics.title}" h1=${metrics.h1} scroll=${metrics.scrollHeight}/${metrics.innerHeight} errors=${noisy.length} draftcaster=${(metrics.draftcaster || []).length}`);
     page.close();
     await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`);
   }
@@ -147,4 +163,4 @@ if (errors.length) {
   for (const e of errors) console.log('ERROR browser:', e);
   process.exit(1);
 }
-console.log('ok    seo browser: homepage, punchout, runner, draftcaster');
+console.log('ok    seo browser: homepage, arcade, punchout, runner');

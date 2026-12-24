@@ -31,6 +31,8 @@ Every day a new episode drops, do all of this in order, without waiting to be as
 
 **8. News Feed Production Elements (Embedded Tweets and Highlight Videos).** Gavin rule Dec 21, 2026. Read the matching section in `AGENTS.md` and `README.md`. All regular stories on the howboutwow.com news feed and all Newbair draft stories should include real, verified embedded X/Twitter posts (`embeds.tweets`) and YouTube highlight videos (`embeds.videos`) whenever relevant public ones exist. Never fabricate tweet URLs or YouTube video IDs. Verify each URL before adding it. Put the same `embeds` object on regular news story frontmatter and on Newbair briefs and blogs. Zero em-dashes (`\u2014`) anywhere in copy. Draft stories mixed into the news feed are attributed to **Newbair**, written words only, with no audio or voice.
 
+**DraftCaster is not hosted in this repo.** It is maintained solely in `ADABoyGD/nfldraftcaster` at https://nfldraftcaster.com/. howboutwow.com links out in a new tab and 301-redirects `/draftcaster/` and `/mock-draft/` there. Do not edit a duplicate DraftCaster game here. Newbair draft stories mixed into the news feed still go in `public/mock-draft/news_hub_feed.json`.
+
 Make it feel like game day every day.
 
 Newbear top moments rule, Gavin Dec 16, 2026: Newbear's Den may also show show highlights of Newbear top moments that are not shorts, cued to verified transcript timestamps, clearly labeled show highlights selected by How Bout Wow Staff. Never credit those clips as Newbear writing. His written timeline remains only posts he personally wrote.

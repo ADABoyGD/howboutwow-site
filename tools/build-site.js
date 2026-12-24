@@ -26,6 +26,9 @@ const fmtDate = d => {
 const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const absUrl = u => !u ? u : /^https?:\/\//.test(u) ? u : site.url.replace(/\/$/, '') + (u.startsWith('/') ? u : '/' + u);
 const ORIGIN = site.url.replace(/\/$/, '');
+const DRAFTCASTER_URL = 'https://nfldraftcaster.com/';
+const DRAFTCASTER_NEWS = 'https://nfldraftcaster.com/#news';
+const DRAFTCASTER_EXT = ' target="_blank" rel="noopener noreferrer"';
 const brandOg = site.og_image ? absUrl(site.og_image) : ORIGIN + '/img/hbw-og.png';
 const localOgPath = u => {
   if (!u) return '';
@@ -278,6 +281,8 @@ const wallJson = `<script type="application/json" id="wall-seed">${JSON.stringif
 
 // ---------- pages ----------
 rmSync(join(OUT, 'blog'), { recursive: true, force: true });
+rmSync(join(OUT, 'draftcaster'), { recursive: true, force: true });
+rmSync(join(OUT, 'mock-draft', 'index.html'), { force: true });
 const ep = posts.filter(p => p.category === 'episode'), news = posts.filter(p => p.category === 'news'), features = posts.filter(p => p.category === 'feature');
 
 // Homepage order Dec 17, 2026 per Gavin: Cowboys Twitter Top 10 above Newbear's Den, keep it there until Newbear starts writing regularly.
@@ -299,7 +304,7 @@ write('index.html', page({
     ],
   },
   body: `
-<section class="band draftcaster-band"><a class="draftcaster-banner" href="/draftcaster/" aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator"><img src="/img/draftcaster-banner.jpg" srcset="/img/draftcaster-banner-800.jpg 800w, /img/draftcaster-banner-1200.jpg 1200w, /img/draftcaster-banner.jpg 1920w" sizes="(max-width:700px) 100vw, 1200px" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1920" height="640" fetchpriority="high"></a></section>
+<section class="band draftcaster-band"><a class="draftcaster-banner" href="${DRAFTCASTER_URL}"${DRAFTCASTER_EXT} aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator"><img src="/img/draftcaster-banner.jpg" srcset="/img/draftcaster-banner-800.jpg 800w, /img/draftcaster-banner-1200.jpg 1200w, /img/draftcaster-banner.jpg 1920w" sizes="(max-width:700px) 100vw, 1200px" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1920" height="640" fetchpriority="high"></a></section>
 <section class="stadium">
   <div class="jumbotron"><div class="bezel"><p class="live"><span></span> Newest episode</p>
     ${latest ? player(latest, { big: true }) : ''}
@@ -317,7 +322,7 @@ write('index.html', page({
     <div class="feed-panel" role="tabpanel" id="panel-draft" aria-labelledby="tab-draft" hidden>
       <ul class="heads feed-scroll" data-news-mix="draft"></ul>
       <p class="feed-status" data-draft-status aria-live="polite">Loading NFL Draft stories.</p>
-      <p><a class="btn" href="/draftcaster/#news">Open News Central</a></p>
+      <p><a class="btn" href="${DRAFTCASTER_NEWS}"${DRAFTCASTER_EXT}>Open News Central</a></p>
     </div>
     <script>
     (function () {
@@ -355,7 +360,7 @@ ${section('cards-band', 'Blog', `<ul class="cards">${ep.slice(0,6).map(postCard)
   <img src="/img/mike-irvin-punchout.webp" alt="Coach Jimmy cartoon art" width="240" height="305" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Mike Irvin's Punchout. Fight thru historic Cowboys villains all the way to the final boss.</strong><span>Play as 88 against 13 Cowboys rivals with Coach Jimmy in your corner, then face Jerry Jones for the title.</span><span class="btn">Play Punchout</span></span>
 </a></section>
-<section class="band game-band"><a class="game-promo" href="/draftcaster/" aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator">
+<section class="band game-band"><a class="game-promo" href="${DRAFTCASTER_URL}"${DRAFTCASTER_EXT} aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator">
   <img class="wide-art" src="/img/draftcaster-card.jpg" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1200" height="500" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">DraftCaster</span><strong>DraftCaster: The Ultimate NFL Draft Simulator. Be the GM.</strong><span>300 prospects, team needs, GM tendencies, trade offers with real chart math and historical comps, grades and shareable results.</span><span class="btn">Start DraftCaster</span></span>
 </a></section>
@@ -446,7 +451,7 @@ write('arcade/index.html', page({
   <img src="/img/jerry-genie.webp" alt="Jerry Genie cartoon art" width="240" height="300" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Think of a Cowboy. Jerry Genie will guess him.</strong><span>Answer a few questions and see if Jerry Genie can name your player from 826 Cowboys starters going back to 1960, or try Deep Cut with all 1,300 Cowboys who ever played a game.</span><span class="btn">Play Jerry Genie</span></span>
 </a></section>
-<section class="band game-band"><a class="game-promo" href="/draftcaster/" aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator">
+<section class="band game-band"><a class="game-promo" href="${DRAFTCASTER_URL}"${DRAFTCASTER_EXT} aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator">
   <img class="wide-art" src="/img/draftcaster-card.jpg" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1200" height="500" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">DraftCaster</span><strong>DraftCaster: The Ultimate NFL Draft Simulator. Be the GM.</strong><span>300 prospects, team needs, GM tendencies, trade offers with real chart math and historical comps, grades and shareable results.</span><span class="btn">Start DraftCaster</span></span>
 </a></section>
@@ -577,25 +582,6 @@ body.howbout-runner main{max-width:none;margin:0;padding:0;height:100dvh}
 }));
 
 
-const draftCasterPage = (path, extra = {}) => page({
-  title: 'DraftCaster: The Ultimate NFL Draft Simulator',
-  path,
-  desc: 'DraftCaster is the free How Bout Wow NFL Draft simulator and consensus big board. 300 prospects, team needs, GM tendencies, real trade charts, historical comps, grades and shareable results.',
-  bodyClass: 'mock-draft',
-  og: '/img/og/draftcaster.png',
-  ogAlt: 'DraftCaster: The Ultimate NFL Draft Simulator',
-  canonical: extra.canonical,
-  robots: extra.robots,
-  schema: extra.schema,
-  extraHead: `<style>.mock-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}body.mock-draft .ribbon,body.mock-draft footer.bottom,body.mock-draft .mock-below{display:none}body.mock-draft .top{padding:2px clamp(10px,2vw,20px)}body.mock-draft .top .brand img{width:44px;height:44px}body.mock-draft .top nav a{padding:4px 8px;font-size:.92rem}body.mock-draft main{max-width:none;margin:0;padding:0}.mock-frame{display:block;width:100%;max-width:100%;height:calc(100dvh + 315px);min-height:0;border:0;background:#071324}@media(max-width:900px){html,body.mock-draft{height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column}body.mock-draft .top{flex:none;padding:2px 8px}body.mock-draft .top .brand img{width:40px;height:40px}body.mock-draft .top nav a{padding:3px 6px;font-size:.82rem}body.mock-draft main{flex:1;min-height:0;height:auto}.mock-frame{width:100%;height:100%;min-height:0}}@media(max-width:768px){html,body.mock-draft{height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column}body.mock-draft .top{flex:none;padding:2px 8px}body.mock-draft .top .brand img{width:40px;height:40px}body.mock-draft main{flex:1;min-height:0;height:auto}.mock-frame{width:100%;height:100%;min-height:0}}</style><script>addEventListener('message',function(e){if(e.origin!==location.origin||!e.data)return;var f=document.querySelector('.mock-frame');if(!f)return;if(e.data.type==='draftcaster-scroll-to'){var y=+e.data.offset;if(y>=0&&y<6000){var top=f.getBoundingClientRect().top+scrollY;scrollTo({top:top+y,behavior:'smooth'});}return;}if(e.data.type!=='draftcaster-workspace-offset')return;var off=+e.data.offset;if(off>0&&off<1200&&innerWidth>900){f.dataset.dcOffset=off;f.style.height=(off+innerHeight)+'px';}});addEventListener('resize',function(){var f=document.querySelector('.mock-frame');if(f&&innerWidth>900&&f.dataset.dcOffset)f.style.height=(+f.dataset.dcOffset+innerHeight)+'px';});(function(){function apply(){var f=document.querySelector('.mock-frame');if(!f)return;var h=location.hash||'';var base='/mock-draft/game.html';var next=base+h;if(f.getAttribute('src')!==next)f.src=next;}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();addEventListener('hashchange',apply);})();</script>`,
-  fine: `© ${new Date().getFullYear()} How Bout Wow. DraftCaster is an unofficial fan tool, not affiliated with or endorsed by the Dallas Cowboys or the NFL.`,
-  body: `<h1 class="mock-sr sr-only">DraftCaster: The Ultimate NFL Draft Simulator</h1>
-<p class="mock-sr sr-only">DraftCaster is a free web app from How Bout Wow. Run a full NFL mock draft with 300 prospects, team needs, GM tendencies, trade offers, grades, and a consensus big board.</p>
-<iframe class="mock-frame" title="DraftCaster: The Ultimate NFL Draft Simulator" src="/mock-draft/game.html" loading="eager"></iframe><div class="mock-below"><a href="/arcade/">Back to Arcade</a><p>DraftCaster projected 2027 order and compensatory picks are projections. Unofficial fan tool.</p></div>`,
-});
-write('draftcaster/index.html', draftCasterPage('/draftcaster/', { schema: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'DraftCaster: The Ultimate NFL Draft Simulator', url: ORIGIN + '/draftcaster/', description: 'Free NFL Draft simulator and consensus big board from How Bout Wow.', applicationCategory: 'GameApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: freeOffer, publisher: publisherLd, image: ORIGIN + '/img/og/draftcaster.png', isAccessibleForFree: true } }));
-write('mock-draft/index.html', draftCasterPage('/mock-draft/', { canonical: ORIGIN + '/draftcaster/', robots: 'noindex, follow' }));
-
 write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet How Bout Wow hosts Gavin Dawson and Newbear Lesniewski, the voices of the Dallas Cowboys podcast.', og: '/img/hbw-og.png', schema: { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'How Bout Wow Talent', url: ORIGIN + '/talent/' }, body: `
 <header class="page-head"><p class="kicker">The Crew</p><h1>Talent</h1></header>
 <section class="band">${site.hosts.map(h => `<article class="bio" id="${h.slug}"><img src="${esc(h.photo)}" alt="${esc(h.name)}" loading="lazy" width="320" height="320">
@@ -682,7 +668,6 @@ const pages = [
   { loc: '/reels/', lastmod: newestDay, changefreq: 'daily', priority: '0.7' },
   { loc: '/shorts/', lastmod: newestDay, changefreq: 'daily', priority: '0.7' },
   { loc: '/arcade/', lastmod: newestDay, changefreq: 'weekly', priority: '0.8' },
-  { loc: '/draftcaster/', lastmod: newestDay, changefreq: 'weekly', priority: '0.9' },
   { loc: '/mike-irvin-punchout/', lastmod: newestDay, changefreq: 'weekly', priority: '0.8' },
   { loc: '/howbout-runner/', lastmod: newestDay, changefreq: 'weekly', priority: '0.8' },
   { loc: '/howbout20-0/', lastmod: newestDay, changefreq: 'weekly', priority: '0.8' },

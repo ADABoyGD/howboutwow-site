@@ -10,6 +10,7 @@ The new home of How Bout Wow: a stadium-style site with the video wall, the blog
 - **Reels.** The best moments from each episode, playing right off the YouTube episode at the right second. Muse can also cut them as clips for the Facebook page and YouTube Shorts.
 - **The store** at `/store`. Four original pieces are listed as coming soon: the How Bout Wow Hoodie, the Their Era Was An Aura Tee, the WOW Cap and the Bring The Wow Crewneck. The full store guide is in `STORE.md`, and `GAVIN-MERCH.md` walks through turning on sales.
 - **Mike Irvin's Punchout** at `/mike-irvin-punchout/`. Play as 88 against a 14-fight Cowboys villain ladder with Coach Jimmy in the corner. The game file, design record, and Muse guardrails are in Section 15.
+- **DraftCaster** lives at [https://nfldraftcaster.com/](https://nfldraftcaster.com/). howboutwow.com links out in a new tab and 301-redirects `/draftcaster/` and `/mock-draft/` there. The simulator is maintained solely in `ADABoyGD/nfldraftcaster`.
 - **Talent, About and Team Up pages**, the newsletter signup in the footer, an RSS feed at `/feed.xml` and a sitemap.
 
 ## The daily content
@@ -38,6 +39,8 @@ Every day a new episode drops, do all of this, in this order, without waiting to
 6. **Post each blog immediately.** Commit both posts, the reels file, and the day's headlines (`content/headlines/YYYY-MM-DD.json`, five headlines for the ribbon board) to `main` the same day. No drafts folder, no waiting for approval. Then open the live site and verify both blog posts and the episode are actually up, and report the live links.
 
 Rules that never bend: only ever cut clips from HowBoutWow's own episodes. Never claim anything is posted until you have seen it live and can show the link. If an upload, a commit, or a deploy fails, say what failed and what you tried, in plain words, and bring the next option. Do not touch the store, merch, money, or account settings unless Gavin or Newbear brings that job to you directly; `STORE.md` and `GAVIN-MERCH.md` cover that side.
+
+**DraftCaster lives in another repo.** Muse and every other contributor: DraftCaster is maintained solely in `ADABoyGD/nfldraftcaster` and is live at https://nfldraftcaster.com/. Do not rebuild, host, or edit a duplicate DraftCaster game in this repo. howboutwow.com links out to https://nfldraftcaster.com/ in a new tab (`target="_blank" rel="noopener noreferrer"`) and 301-redirects `/draftcaster/`, `/mock-draft/`, and the old wrapper routes there. Newbair draft stories mixed into the howboutwow.com news feed still read `public/mock-draft/news_hub_feed.json` in this repo, and those story links open News Central on nfldraftcaster.com.
 
 ## Turning things on
 
@@ -71,9 +74,9 @@ Content lives in `content/`: `site.json` has the hosts, socials, About text and 
 
 This repo is the canonical How Bout Wow home.
 
-- `public/`: the live site, including Draftcaster at `public/mock-draft/`
+- `public/`: the live site. DraftCaster is not hosted here. Old `/draftcaster/` and `/mock-draft/` page routes 301 to https://nfldraftcaster.com/. `public/mock-draft/news_hub_feed.json` still feeds Newbair draft stories into the howboutwow.com news mix.
 - `tools/`: site build, store checks, and local preview
-- `pipelines/draftcaster/`: Draftcaster Python pipeline, board data, and reports
+- `pipelines/draftcaster/`: historical DraftCaster pipeline notes. Live DraftCaster work belongs in `ADABoyGD/nfldraftcaster`.
 - `pipelines/shorts/`: shorts clipping, edit, QA scripts, assets, and playbook
 - `pipelines/howbout20-0/`: howbout20-0 card builder (`build_cards.py`)
 
