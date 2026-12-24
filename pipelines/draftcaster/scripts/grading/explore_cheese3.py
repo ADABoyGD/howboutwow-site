@@ -1,0 +1,15 @@
+import sys, json; sys.path.insert(0,'scripts/grading')
+from calib_lib import *
+from grading_engine import *
+C=load_board('data/consensus_board_2027.json')
+rows, tc, info = calibrate(C)
+G=Grader(rows, json.load(open('data/draft_picks_2027.json')), json.load(open('data/team_needs_2027.json')))
+exec(open('scripts/grading/show_fn.py').read())
+P=lambda o,n,**k: dict(overall=o, player=n, **k)
+show('DAL B- base','DAL',[P(16,'Zereoue Williams'),P(43,'Will Heldt'),P(121,'Ben Roberts'),P(239,'Trell Harris')])
+show('DAL B- base + late cheese','DAL',[P(16,'Zereoue Williams'),P(43,'Will Heldt'),P(121,'Luke Reynolds'),P(239,'Kewan Lacy')])
+show('DAL strong steal','DAL',[P(16,'Chris Cole'),P(43,'Will Heldt'),P(121,'Ben Roberts'),P(239,'Trell Harris')])
+show('PIT base','PIT',[P(22,'Trinidad Chambliss'),P(53,'Jaylen McClain'),P(78,'DJ McKinney'),P(86,'Bray Hubbard'),P(149,'Luke Talich'),P(191,'Collin Dixon'),P(201,'Adon Shuler'),P(222,'Drew Bobo'),P(243,"Jay'Vion Cole")])
+show('PIT base + late cheese','PIT',[P(22,'Trinidad Chambliss'),P(53,'Jaylen McClain'),P(78,'DJ McKinney'),P(86,'Bray Hubbard'),P(149,'Luke Talich'),P(191,'Kewan Lacy'),P(201,'Luke Reynolds'),P(222,"Trey'Dez Green"),P(243,'Carter Smith')])
+show('PIT steal QB at 22','PIT',[P(22,'CJ Carr'),P(53,'Jaylen McClain'),P(78,'DJ McKinney'),P(86,'Bray Hubbard'),P(149,'Luke Talich'),P(191,'Collin Dixon'),P(201,'Adon Shuler'),P(222,'Drew Bobo'),P(243,"Jay'Vion Cole")])
+show('PIT reach RB at 22','PIT',[P(22,'Jadan Baugh'),P(53,'Jaylen McClain'),P(78,'DJ McKinney'),P(86,'Bray Hubbard'),P(149,'Luke Talich'),P(191,'Collin Dixon'),P(201,'Adon Shuler'),P(222,'Drew Bobo'),P(243,"Jay'Vion Cole")])

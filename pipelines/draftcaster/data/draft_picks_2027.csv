@@ -1,0 +1,258 @@
+round,projected_overall,pick_in_round,current_owner_abbr,current_owner,original_owner_abbr,original_owner,is_traded,is_compensatory,compensatory_status,compensatory_type,compensatory_departure,trade_note,jimmy_johnson_value,rich_hill_value
+1,1,1,MIA,Miami Dolphins,MIA,Miami Dolphins,False,False,,,,,3000.0,1000.0
+1,2,2,LAC,Los Angeles Chargers,LAC,Los Angeles Chargers,False,False,,,,,2600.0,717.0
+1,3,3,TEN,Tennessee Titans,TEN,Tennessee Titans,False,False,,,,,2200.0,514.0
+1,4,4,NO,New Orleans Saints,NO,New Orleans Saints,False,False,,,,,1800.0,491.0
+1,5,5,ATL,Atlanta Falcons,ATL,Atlanta Falcons,False,False,,,,,1700.0,468.0
+1,6,6,PHI,Philadelphia Eagles,PHI,Philadelphia Eagles,False,False,,,,,1600.0,446.0
+1,7,7,NYJ,New York Jets,IND,Indianapolis Colts,True,False,,,,Indianapolis traded its 2027 first and 2026 first and WR Adonai Mitchell to the NY Jets for CB Sauce Gardner (Nov 2025).,1500.0,426.0
+1,8,8,BAL,Baltimore Ravens,BAL,Baltimore Ravens,False,False,,,,,1400.0,406.0
+1,9,9,NYJ,New York Jets,NYJ,New York Jets,False,False,,,,,1350.0,387.0
+1,10,10,ARI,Arizona Cardinals,ARI,Arizona Cardinals,False,False,,,,,1300.0,369.0
+1,11,11,HOU,Houston Texans,HOU,Houston Texans,False,False,,,,,1250.0,358.0
+1,12,12,NYJ,New York Jets,DAL,Dallas Cowboys,True,False,,,,"Dallas traded a 2027 first (the earlier of Dallas' own pick or the Green Bay pick Dallas acquired) plus a 2026 second and DT Mazi Smith to the NY Jets for DT Quinnen Williams (Nov 2025). As of Dec 19, 2026 that is Dallas' own pick.",1200.0,347.0
+1,13,13,TB,Tampa Bay Buccaneers,TB,Tampa Bay Buccaneers,False,False,,,,,1150.0,336.0
+1,14,14,LV,Las Vegas Raiders,LV,Las Vegas Raiders,False,False,,,,,1100.0,325.0
+1,15,15,WAS,Washington Commanders,WAS,Washington Commanders,False,False,,,,,1050.0,315.0
+1,16,16,DAL,Dallas Cowboys,GB,Green Bay Packers,True,False,,,,"Green Bay traded its 2027 first, a 2026 first and DT Kenny Clark to Dallas for DE Micah Parsons (Aug 2025). Dallas keeps the later of its own first and this Green Bay first.",1000.0,305.0
+1,17,17,CLE,Cleveland Browns,LAR,Los Angeles Rams,True,False,,,,"LA Rams traded their 2027 first, a 2028 second, a 2029 pick and OLB Jared Verse to Cleveland for DE Myles Garrett (June 2026).",950.0,296.0
+1,18,18,NE,New England Patriots,NE,New England Patriots,False,False,,,,,900.0,287.0
+1,19,19,CAR,Carolina Panthers,CAR,Carolina Panthers,False,False,,,,,875.0,278.0
+1,20,20,NYG,New York Giants,NYG,New York Giants,False,False,,,,,850.0,269.0
+1,21,21,CLE,Cleveland Browns,CLE,Cleveland Browns,False,False,,,,,800.0,261.0
+1,22,22,PIT,Pittsburgh Steelers,PIT,Pittsburgh Steelers,False,False,,,,,780.0,253.0
+1,23,23,SEA,Seattle Seahawks,SEA,Seattle Seahawks,False,False,,,,,760.0,245.0
+1,24,24,KC,Kansas City Chiefs,KC,Kansas City Chiefs,False,False,,,,,740.0,237.0
+1,25,25,CIN,Cincinnati Bengals,CIN,Cincinnati Bengals,False,False,,,,,720.0,230.0
+1,26,26,PHI,Philadelphia Eagles,JAX,Jacksonville Jaguars,True,False,,,,Jacksonville traded its 2027 first and a 2029 second to Philadelphia for DT Jordan Davis (Nov 2026).,700.0,223.0
+1,27,27,DET,Detroit Lions,DET,Detroit Lions,False,False,,,,,680.0,216.0
+1,28,28,MIN,Minnesota Vikings,MIN,Minnesota Vikings,False,False,,,,,660.0,209.0
+1,29,29,DEN,Denver Broncos,DEN,Denver Broncos,False,False,,,,,640.0,203.0
+1,30,30,TEN,Tennessee Titans,CHI,Chicago Bears,True,False,,,,"Chicago traded its 2027 first, 2027 fourth and a 2028 first to Tennessee for DT Jeffery Simmons and a 2028 fifth (Oct 2026).",620.0,196.0
+1,31,31,BUF,Buffalo Bills,BUF,Buffalo Bills,False,False,,,,,600.0,190.0
+1,32,32,SF,San Francisco 49ers,SF,San Francisco 49ers,False,False,,,,,590.0,184.0
+2,33,1,MIA,Miami Dolphins,MIA,Miami Dolphins,False,False,,,,,580.0,180.0
+2,34,2,LAC,Los Angeles Chargers,LAC,Los Angeles Chargers,False,False,,,,,560.0,175.0
+2,35,3,TEN,Tennessee Titans,TEN,Tennessee Titans,False,False,,,,,550.0,170.0
+2,36,4,ATL,Atlanta Falcons,ATL,Atlanta Falcons,False,False,,,,,540.0,166.0
+2,37,5,NO,New Orleans Saints,NO,New Orleans Saints,False,False,,,,,530.0,162.0
+2,38,6,PHI,Philadelphia Eagles,PHI,Philadelphia Eagles,False,False,,,,,520.0,157.0
+2,39,7,BAL,Baltimore Ravens,BAL,Baltimore Ravens,False,False,,,,,510.0,153.0
+2,40,8,NYJ,New York Jets,NYJ,New York Jets,False,False,,,,,500.0,149.0
+2,41,9,ARI,Arizona Cardinals,ARI,Arizona Cardinals,False,False,,,,,490.0,146.0
+2,42,10,IND,Indianapolis Colts,IND,Indianapolis Colts,False,False,,,,,480.0,142.0
+2,43,11,DAL,Dallas Cowboys,DAL,Dallas Cowboys,False,False,,,,,470.0,138.0
+2,44,12,TB,Tampa Bay Buccaneers,TB,Tampa Bay Buccaneers,False,False,,,,,460.0,135.0
+2,45,13,LV,Las Vegas Raiders,LV,Las Vegas Raiders,False,False,,,,,450.0,131.0
+2,46,14,ARI,Arizona Cardinals,HOU,Houston Texans,True,False,,,,Houston traded its 2027 second and a 2027 seventh to Arizona for WR Marvin Harrison Jr. and a 2027 sixth (Oct 2026).,440.0,128.0
+2,47,15,WAS,Washington Commanders,WAS,Washington Commanders,False,False,,,,,430.0,124.0
+2,48,16,LAR,Los Angeles Rams,LAR,Los Angeles Rams,False,False,,,,,420.0,121.0
+2,49,17,NE,New England Patriots,NE,New England Patriots,False,False,,,,,410.0,118.0
+2,50,18,GB,Green Bay Packers,GB,Green Bay Packers,False,False,,,,,400.0,115.0
+2,51,19,CAR,Carolina Panthers,CAR,Carolina Panthers,False,False,,,,,390.0,112.0
+2,52,20,NYG,New York Giants,NYG,New York Giants,False,False,,,,,380.0,109.0
+2,53,21,PIT,Pittsburgh Steelers,PIT,Pittsburgh Steelers,False,False,,,,,370.0,106.0
+2,54,22,CLE,Cleveland Browns,CLE,Cleveland Browns,False,False,,,,,360.0,104.0
+2,55,23,SEA,Seattle Seahawks,SEA,Seattle Seahawks,False,False,,,,,350.0,101.0
+2,56,24,KC,Kansas City Chiefs,KC,Kansas City Chiefs,False,False,,,,,340.0,98.0
+2,57,25,ATL,Atlanta Falcons,JAX,Jacksonville Jaguars,True,False,,,,Jacksonville traded its 2027 second and a 2028 fifth to Atlanta for S Jessie Bates III (Nov 2026).,330.0,96.0
+2,58,26,CIN,Cincinnati Bengals,CIN,Cincinnati Bengals,False,False,,,,,320.0,93.0
+2,59,27,MIN,Minnesota Vikings,MIN,Minnesota Vikings,False,False,,,,,310.0,91.0
+2,60,28,DET,Detroit Lions,DET,Detroit Lions,False,False,,,,,300.0,88.0
+2,61,29,DEN,Denver Broncos,DEN,Denver Broncos,False,False,,,,,292.0,86.0
+2,62,30,CHI,Chicago Bears,CHI,Chicago Bears,False,False,,,,,284.0,84.0
+2,63,31,TEN,Tennessee Titans,BUF,Buffalo Bills,True,False,,,,Buffalo traded its 2027 second to Tennessee for S Amani Hooker and a 2027 fifth (Nov 2026).,276.0,82.0
+2,64,32,SF,San Francisco 49ers,SF,San Francisco 49ers,False,False,,,,,270.0,80.0
+3,65,1,MIA,Miami Dolphins,MIA,Miami Dolphins,False,False,,,,,265.0,78.0
+3,66,2,LAC,Los Angeles Chargers,LAC,Los Angeles Chargers,False,False,,,,,260.0,76.0
+3,67,3,TEN,Tennessee Titans,TEN,Tennessee Titans,False,False,,,,,255.0,75.0
+3,68,4,NO,New Orleans Saints,NO,New Orleans Saints,False,False,,,,,250.0,73.0
+3,69,5,ATL,Atlanta Falcons,ATL,Atlanta Falcons,False,False,,,,,245.0,71.0
+3,70,6,MIN,Minnesota Vikings,PHI,Philadelphia Eagles,True,False,,,,Philadelphia traded its 2027 third and a 2026 third to Minnesota for OLB Jonathan Greenard and a 2026 seventh (Apr 2026).,240.0,70.0
+3,71,7,NYJ,New York Jets,NYJ,New York Jets,False,False,,,,,235.0,68.0
+3,72,8,ARI,Arizona Cardinals,ARI,Arizona Cardinals,False,False,,,,,230.0,67.0
+3,73,9,IND,Indianapolis Colts,IND,Indianapolis Colts,False,False,,,,,225.0,65.0
+3,74,10,BAL,Baltimore Ravens,BAL,Baltimore Ravens,False,False,,,,,220.0,64.0
+3,75,11,TB,Tampa Bay Buccaneers,TB,Tampa Bay Buccaneers,False,False,,,,,215.0,63.0
+3,76,12,LV,Las Vegas Raiders,LV,Las Vegas Raiders,False,False,,,,,210.0,61.0
+3,77,13,HOU,Houston Texans,HOU,Houston Texans,False,False,,,,,205.0,60.0
+3,78,14,PIT,Pittsburgh Steelers,DAL,Dallas Cowboys,True,False,,,,Dallas traded its 2027 third and a 2027 sixth to Pittsburgh for OT Broderick Jones and a 2027 fourth (Aug 2026).,200.0,59.0
+3,79,15,WAS,Washington Commanders,WAS,Washington Commanders,False,False,,,,,195.0,57.0
+3,80,16,NE,New England Patriots,NE,New England Patriots,False,False,,,,,190.0,56.0
+3,81,17,GB,Green Bay Packers,GB,Green Bay Packers,False,False,,,,,185.0,55.0
+3,82,18,KC,Kansas City Chiefs,LAR,Los Angeles Rams,True,False,,,,"LA Rams traded their 2027 third and 2026 first, fifth and sixth to Kansas City for CB Trent McDuffie (Mar 2026).",180.0,54.0
+3,83,19,CAR,Carolina Panthers,CAR,Carolina Panthers,False,False,,,,,175.0,52.0
+3,84,20,NYG,New York Giants,NYG,New York Giants,False,False,,,,,170.0,51.0
+3,85,21,CLE,Cleveland Browns,CLE,Cleveland Browns,False,False,,,,,165.0,50.0
+3,86,22,PIT,Pittsburgh Steelers,PIT,Pittsburgh Steelers,False,False,,,,,160.0,49.0
+3,87,23,IND,Indianapolis Colts,SEA,Seattle Seahawks,True,False,,,,Seattle traded its 2027 third and a 2028 fifth to Indianapolis for G Quenton Nelson (Oct 2026).,155.0,48.0
+3,88,24,KC,Kansas City Chiefs,KC,Kansas City Chiefs,False,False,,,,,150.0,47.0
+3,89,25,CIN,Cincinnati Bengals,CIN,Cincinnati Bengals,False,False,,,,,145.0,46.0
+3,90,26,JAX,Jacksonville Jaguars,JAX,Jacksonville Jaguars,False,False,,,,,140.0,45.0
+3,91,27,DET,Detroit Lions,DET,Detroit Lions,False,False,,,,,136.0,44.0
+3,92,28,LV,Las Vegas Raiders,MIN,Minnesota Vikings,True,False,,,,Minnesota traded its 2027 third to Las Vegas for QB Kirk Cousins (Nov 2026).,132.0,43.0
+3,93,29,DEN,Denver Broncos,DEN,Denver Broncos,False,False,,,,,128.0,42.0
+3,94,30,CHI,Chicago Bears,CHI,Chicago Bears,False,False,,,,,124.0,41.0
+3,95,31,BUF,Buffalo Bills,BUF,Buffalo Bills,False,False,,,,,120.0,40.0
+3,96,32,SF,San Francisco 49ers,SF,San Francisco 49ers,False,False,,,,,116.0,39.0
+3,97,33,PHI,Philadelphia Eagles,PHI,Philadelphia Eagles,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Jaelan Phillips,,112.0,38.0
+3,98,34,CIN,Cincinnati Bengals,CIN,Cincinnati Bengals,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Trey Hendrickson,,108.0,38.0
+3,99,35,SEA,Seattle Seahawks,SEA,Seattle Seahawks,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),"Projected compensatory; Seattle Resolution JC-2A third-rounder per OTC and Field Gulls, second Seattle slot not matched to an OTC award","Nolan Teasley (Resolution JC-2A), per OTC; Tankathon lists two Seattle third-round compensatory picks while OTC lists one",,104.0,37.0
+3,100,36,SEA,Seattle Seahawks,SEA,Seattle Seahawks,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),"Projected compensatory; Seattle Resolution JC-2A third-rounder per OTC and Field Gulls, second Seattle slot not matched to an OTC award","Nolan Teasley (Resolution JC-2A), per OTC; Tankathon lists two Seattle third-round compensatory picks while OTC lists one",,100.0,37.0
+4,101,1,MIA,Miami Dolphins,MIA,Miami Dolphins,False,False,,,,,96.0,36.0
+4,102,2,LAC,Los Angeles Chargers,LAC,Los Angeles Chargers,False,False,,,,,92.0,35.0
+4,103,3,TEN,Tennessee Titans,TEN,Tennessee Titans,False,False,,,,,88.0,35.0
+4,104,4,ATL,Atlanta Falcons,ATL,Atlanta Falcons,False,False,,,,,86.0,34.0
+4,105,5,NO,New Orleans Saints,NO,New Orleans Saints,False,False,,,,,84.0,34.0
+4,106,6,PHI,Philadelphia Eagles,PHI,Philadelphia Eagles,False,False,,,,,82.0,33.0
+4,107,7,ARI,Arizona Cardinals,ARI,Arizona Cardinals,False,False,,,,,80.0,33.0
+4,108,8,IND,Indianapolis Colts,IND,Indianapolis Colts,False,False,,,,,78.0,32.0
+4,109,9,ARI,Arizona Cardinals,BAL,Baltimore Ravens,True,False,,,,Baltimore traded its 2027 fourth and a 2028 seventh to Arizona for QB Jacoby Brissett and a 2027 fifth (Nov 2026).,76.0,32.0
+4,110,10,NYJ,New York Jets,NYJ,New York Jets,False,False,,,,,74.0,31.0
+4,111,11,LV,Las Vegas Raiders,LV,Las Vegas Raiders,False,False,,,,,72.0,31.0
+4,112,12,HOU,Houston Texans,HOU,Houston Texans,False,False,,,,,70.0,30.0
+4,113,13,GB,Green Bay Packers,DAL,Dallas Cowboys,True,False,,,,Dallas traded its 2027 fourth to Green Bay for DE Rashan Gary (Mar 2026).,68.0,29.0
+4,114,14,TB,Tampa Bay Buccaneers,TB,Tampa Bay Buccaneers,False,False,,,,,66.0,29.0
+4,115,15,WAS,Washington Commanders,WAS,Washington Commanders,False,False,,,,,64.0,28.0
+4,116,16,GB,Green Bay Packers,GB,Green Bay Packers,False,False,,,,,62.0,28.0
+4,117,17,LAR,Los Angeles Rams,LAR,Los Angeles Rams,False,False,,,,,60.0,27.0
+4,118,18,NE,New England Patriots,NE,New England Patriots,False,False,,,,,58.0,27.0
+4,119,19,CAR,Carolina Panthers,CAR,Carolina Panthers,False,False,,,,,56.0,26.0
+4,120,20,CLE,Cleveland Browns,NYG,New York Giants,True,False,,,,NY Giants traded their 2027 fourth and 2026 fourth and fifth to Cleveland for a 2026 third (2026 draft trade).,54.0,26.0
+4,121,21,DAL,Dallas Cowboys,PIT,Pittsburgh Steelers,True,False,,,,Pittsburgh traded its 2027 fourth to Dallas with OT Broderick Jones for a 2027 third and a 2027 sixth (Aug 2026).,52.0,25.0
+4,122,22,CLE,Cleveland Browns,CLE,Cleveland Browns,False,False,,,,,50.0,25.0
+4,123,23,CLE,Cleveland Browns,SEA,Seattle Seahawks,True,False,,,,Seattle traded its 2027 fourth to Cleveland for a 2026 fifth (2026 draft trade).,49.0,24.0
+4,124,24,IND,Indianapolis Colts,KC,Kansas City Chiefs,True,False,,,,Kansas City traded its 2027 fourth and fifth to Indianapolis for WR Josh Downs and a 2027 seventh (Nov 2026).,48.0,24.0
+4,125,25,JAX,Jacksonville Jaguars,JAX,Jacksonville Jaguars,False,False,,,,,47.0,23.0
+4,126,26,CIN,Cincinnati Bengals,CIN,Cincinnati Bengals,False,False,,,,,46.0,23.0
+4,127,27,CAR,Carolina Panthers,MIN,Minnesota Vikings,True,False,,,,"Minnesota traded its 2027 fourth and a 2026 fifth to Carolina for WR Adam Thielen, a 2027 fifth and a conditional 2026 pick (Aug 2025).",45.0,22.0
+4,128,28,DET,Detroit Lions,DET,Detroit Lions,False,False,,,,,44.0,22.0
+4,129,29,DEN,Denver Broncos,DEN,Denver Broncos,False,False,,,,,43.0,21.0
+4,130,30,TEN,Tennessee Titans,CHI,Chicago Bears,True,False,,,,Chicago traded its 2027 fourth to Tennessee with its 2027 first and a 2028 first for DT Jeffery Simmons and a 2028 fifth (Oct 2026).,42.0,21.0
+4,131,31,BUF,Buffalo Bills,BUF,Buffalo Bills,False,False,,,,,41.0,20.0
+4,132,32,IND,Indianapolis Colts,SF,San Francisco 49ers,True,False,,,,San Francisco traded its 2027 fourth to Indianapolis for DT DeForest Buckner (Oct 2026).,40.0,20.0
+4,133,33,LAC,Los Angeles Chargers,LAC,Los Angeles Chargers,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Odafe Oweh,,39.5,19.0
+4,134,34,GB,Green Bay Packers,GB,Green Bay Packers,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Malik Willis,,39.0,19.0
+4,135,35,SEA,Seattle Seahawks,SEA,Seattle Seahawks,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Boye Mafe,,38.5,18.0
+4,136,36,DEN,Denver Broncos,DEN,Denver Broncos,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),John Franklin-Myers,,38.0,18.0
+4,137,37,BUF,Buffalo Bills,BUF,Buffalo Bills,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),David Edwards,,37.5,18.0
+5,138,1,MIA,Miami Dolphins,MIA,Miami Dolphins,False,False,,,,,37.0,17.0
+5,139,2,LAC,Los Angeles Chargers,LAC,Los Angeles Chargers,False,False,,,,,36.5,17.0
+5,140,3,BUF,Buffalo Bills,TEN,Tennessee Titans,True,False,,,,Tennessee traded its 2027 fifth to Buffalo for S Amani Hooker and a 2027 second (Nov 2026).,36.0,17.0
+5,141,4,NO,New Orleans Saints,NO,New Orleans Saints,False,False,,,,,35.5,16.0
+5,142,5,CHI,Chicago Bears,ATL,Atlanta Falcons,True,False,,,,Atlanta traded its 2027 fifth and CB Clark Phillips III to Chicago for DT Gervon Dexter (Aug 2026).,35.0,16.0
+5,143,6,PHI,Philadelphia Eagles,PHI,Philadelphia Eagles,False,False,,,,,34.5,15.0
+5,144,7,IND,Indianapolis Colts,IND,Indianapolis Colts,False,False,,,,,34.0,15.0
+5,145,8,PHI,Philadelphia Eagles,BAL,Baltimore Ravens,True,False,,,,Baltimore traded its 2027 fifth and a 2028 second to Philadelphia for C Cam Jurgens and a 2027 seventh (Oct 2026).,33.5,14.0
+5,146,9,NYJ,New York Jets,NYJ,New York Jets,False,False,,,,,33.0,14.0
+5,147,10,BAL,Baltimore Ravens,ARI,Arizona Cardinals,True,False,,,,Arizona traded its 2027 fifth to Baltimore with QB Jacoby Brissett for a 2027 fourth and a 2028 seventh (Nov 2026).,32.6,14.0
+5,148,11,CLE,Cleveland Browns,HOU,Houston Texans,True,False,,,,Houston traded its 2027 fifth and a 2025 fifth to Cleveland for 2025 Day 3 picks (Apr 2025 draft trade).,32.3,13.0
+5,149,12,PIT,Pittsburgh Steelers,DAL,Dallas Cowboys,True,False,,,,Dallas traded its 2027 fifth and a 2026 third to Pittsburgh for WR George Pickens and a 2027 sixth (May 2025).,31.8,13.0
+5,150,13,TB,Tampa Bay Buccaneers,TB,Tampa Bay Buccaneers,False,False,,,,,31.4,13.0
+5,151,14,LV,Las Vegas Raiders,LV,Las Vegas Raiders,False,False,,,,,31.0,12.0
+5,152,15,WAS,Washington Commanders,WAS,Washington Commanders,False,False,,,,,30.6,12.0
+5,153,16,LAR,Los Angeles Rams,LAR,Los Angeles Rams,False,False,,,,,30.2,12.0
+5,154,17,PHI,Philadelphia Eagles,NE,New England Patriots,True,False,,,,New England traded its 2027 fifth and a 2028 first to Philadelphia for WR A.J. Brown (June 2026).,29.8,12.0
+5,155,18,GB,Green Bay Packers,GB,Green Bay Packers,False,False,,,,,29.4,11.0
+5,156,19,MIN,Minnesota Vikings,CAR,Carolina Panthers,True,False,,,,Carolina traded its 2027 fifth to Minnesota with WR Adam Thielen for a 2027 fourth and a 2026 fifth (Aug 2025).,29.0,11.0
+5,157,20,MIN,Minnesota Vikings,NYG,New York Giants,True,False,,,,NY Giants traded their 2027 fifth to Minnesota for QB J.J. McCarthy (Sep 2026).,28.6,11.0
+5,158,21,CLE,Cleveland Browns,CLE,Cleveland Browns,False,False,,,,,28.2,11.0
+5,159,22,MIA,Miami Dolphins,PIT,Pittsburgh Steelers,True,False,,,,"Pittsburgh traded its 2027 fifth and S Minkah Fitzpatrick to Miami for CB Jalen Ramsey, TE Jonnu Smith and a 2027 seventh (Jul 2025).",27.8,10.0
+5,160,23,SEA,Seattle Seahawks,SEA,Seattle Seahawks,False,False,,,,,27.4,10.0
+5,161,24,IND,Indianapolis Colts,KC,Kansas City Chiefs,True,False,,,,Kansas City traded its 2027 fifth to Indianapolis with its 2027 fourth for WR Josh Downs and a 2027 seventh (Nov 2026).,27.0,10.0
+5,162,25,CIN,Cincinnati Bengals,CIN,Cincinnati Bengals,False,False,,,,,26.6,10.0
+5,163,26,JAX,Jacksonville Jaguars,JAX,Jacksonville Jaguars,False,False,,,,,26.2,9.0
+5,164,27,DET,Detroit Lions,DET,Detroit Lions,False,False,,,,,25.8,9.0
+5,165,28,MIN,Minnesota Vikings,MIN,Minnesota Vikings,False,False,,,,,25.4,9.0
+5,166,29,DEN,Denver Broncos,DEN,Denver Broncos,False,False,,,,,25.0,9.0
+5,167,30,NE,New England Patriots,CHI,Chicago Bears,True,False,,,,Chicago traded its 2027 fifth to New England for C Garrett Bradbury (Mar 2026).,24.6,9.0
+5,168,31,BUF,Buffalo Bills,BUF,Buffalo Bills,False,False,,,,,24.2,8.0
+5,169,32,SF,San Francisco 49ers,SF,San Francisco 49ers,False,False,,,,,23.8,8.0
+5,170,33,JAX,Jacksonville Jaguars,JAX,Jacksonville Jaguars,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Devin Lloyd,,23.4,8.0
+5,171,34,NYG,New York Giants,NYG,New York Giants,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Cordale Flott,,23.0,8.0
+5,172,35,IND,Indianapolis Colts,IND,Indianapolis Colts,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Kwity Paye,,22.6,8.0
+5,173,36,GB,Green Bay Packers,GB,Green Bay Packers,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Quay Walker,,22.2,8.0
+5,174,37,BAL,Baltimore Ravens,BAL,Baltimore Ravens,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Isaiah Likely,,21.8,7.0
+5,175,38,GB,Green Bay Packers,GB,Green Bay Packers,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Romeo Doubs,,21.4,7.0
+5,176,39,KC,Kansas City Chiefs,KC,Kansas City Chiefs,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Bryan Cook,,21.0,7.0
+5,177,40,SEA,Seattle Seahawks,SEA,Seattle Seahawks,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Kenneth Walker III,,20.6,7.0
+5,178,41,SEA,Seattle Seahawks,SEA,Seattle Seahawks,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Tariq Woolen,,19.8,7.0
+5,179,42,BAL,Baltimore Ravens,BAL,Baltimore Ravens,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Dre'Mont Jones,,19.4,7.0
+5,180,43,ATL,Atlanta Falcons,ATL,Atlanta Falcons,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Kaden Elliss,,19.0,7.0
+6,181,1,MIA,Miami Dolphins,MIA,Miami Dolphins,False,False,,,,,18.6,7.0
+6,182,2,NO,New Orleans Saints,LAC,Los Angeles Chargers,True,False,,,,LA Chargers traded their 2027 sixth to New Orleans for OT Trevor Penning (Nov 2025).,18.2,7.0
+6,183,3,TEN,Tennessee Titans,TEN,Tennessee Titans,False,False,,,,,17.8,7.0
+6,184,4,KC,Kansas City Chiefs,ATL,Atlanta Falcons,True,False,,,,Atlanta traded its 2027 sixth to Kansas City for OT Wanya Morris and a 2027 seventh (June 2026).,17.4,6.0
+6,185,5,NE,New England Patriots,NO,New Orleans Saints,True,False,,,,New Orleans traded its 2027 sixth to New England for WR Ja'Lynn Polk and a 2028 seventh (Sep 2025).,17.0,6.0
+6,186,6,NYJ,New York Jets,PHI,Philadelphia Eagles,True,False,,,,Philadelphia traded a 2027 sixth (the more favorable of the Eagles and Packers sixths) and WR John Metchie III to the NY Jets for CB Michael Carter II and a 2027 seventh (Oct 2025). Tankathon lists this slot as Philadelphia's original pick.,16.6,6.0
+6,187,7,IND,Indianapolis Colts,BAL,Baltimore Ravens,True,False,,,,"Baltimore traded its 2027 sixth and a 2026 fifth to San Francisco for a 2026 fourth (2026 draft); San Francisco traded a 2027 sixth to Indianapolis for WR Keenan Allen (Nov 2026). Tankathon lists this slot as Baltimore's original pick, now held by Indianapolis.",16.2,6.0
+6,188,8,MIN,Minnesota Vikings,NYJ,New York Jets,True,False,,,,NY Jets traded their 2027 sixth and a 2026 sixth to Minnesota for DT Harrison Phillips and a 2027 seventh (Aug 2025).,15.8,6.0
+6,189,9,HOU,Houston Texans,ARI,Arizona Cardinals,True,False,,,,Arizona traded its 2027 sixth to Houston with WR Marvin Harrison Jr. for a 2027 second and seventh (Oct 2026).,15.4,6.0
+6,190,10,BUF,Buffalo Bills,IND,Indianapolis Colts,True,False,,,,Indianapolis traded its 2027 sixth to Buffalo for C Sedrick Van Pran-Granger and a 2027 seventh (Aug 2026).,15.0,6.0
+6,191,11,PIT,Pittsburgh Steelers,DAL,Dallas Cowboys,True,False,,,,Dallas traded a conditional 2027 sixth and a 2028 second to Pittsburgh for CB Joey Porter Jr. (Oct 2026).,14.6,6.0
+6,192,12,TB,Tampa Bay Buccaneers,TB,Tampa Bay Buccaneers,False,False,,,,,14.2,6.0
+6,193,13,LV,Las Vegas Raiders,LV,Las Vegas Raiders,False,False,,,,,13.8,6.0
+6,194,14,NE,New England Patriots,HOU,Houston Texans,True,False,,,,Houston traded its 2027 sixth to New England for LB Marte Mapu and a 2027 seventh (Apr 2026).,13.4,5.0
+6,195,15,WAS,Washington Commanders,WAS,Washington Commanders,False,False,,,,,13.0,5.0
+6,196,16,NE,New England Patriots,NE,New England Patriots,False,False,,,,,12.6,5.0
+6,197,17,GB,Green Bay Packers,GB,Green Bay Packers,False,False,,,,,12.2,5.0
+6,198,18,LAR,Los Angeles Rams,LAR,Los Angeles Rams,False,False,,,,,11.8,5.0
+6,199,19,CAR,Carolina Panthers,CAR,Carolina Panthers,False,False,,,,,11.4,5.0
+6,200,20,NYG,New York Giants,NYG,New York Giants,False,False,,,,,11.0,5.0
+6,201,21,PIT,Pittsburgh Steelers,PIT,Pittsburgh Steelers,False,False,,,,,10.6,5.0
+6,202,22,HOU,Houston Texans,CLE,Cleveland Browns,True,False,,,,Cleveland traded its 2027 sixth to Houston for T Cam Robinson and a 2027 seventh (Sep 2025).,10.2,5.0
+6,203,23,LAC,Los Angeles Chargers,SEA,Seattle Seahawks,True,False,,,,Seattle traded its 2027 sixth to the LA Chargers for CB Avery Smith (Aug 2026).,9.8,5.0
+6,204,24,LV,Las Vegas Raiders,KC,Kansas City Chiefs,True,False,,,,"The NY Jets traded QB Justin Fields to Kansas City (Mar 2026) in a deal involving 2027 sixth-round picks; Pro Sports Transactions lists the 2027 sixth in that deal as the 49ers pick. The Jets then traded a 2027 sixth (Chiefs pick) to Las Vegas for OL Jordan Meredith and a 2029 seventh (Aug 2026). Tankathon lists this slot as Kansas City's original pick, now held by Las Vegas.",9.4,4.0
+6,205,25,NYG,New York Giants,JAX,Jacksonville Jaguars,True,False,,,,Jacksonville traded its 2027 sixth to the NY Giants for G Daniel Faalele (Aug 2026).,9.0,4.0
+6,206,26,CIN,Cincinnati Bengals,CIN,Cincinnati Bengals,False,False,,,,,8.6,4.0
+6,207,27,NE,New England Patriots,MIN,Minnesota Vikings,True,False,,,,Minnesota traded its 2027 sixth and a 2026 seventh to New England for a 2026 sixth (2026 draft); New England traded a 2027 sixth (Vikings pick) to Minnesota for G Walter Rouse and a 2027 seventh (Aug 2026). Tankathon lists this slot with New England.,8.2,4.0
+6,208,28,DET,Detroit Lions,DET,Detroit Lions,False,False,,,,,7.8,4.0
+6,209,29,DEN,Denver Broncos,DEN,Denver Broncos,False,False,,,,,7.4,4.0
+6,210,30,CHI,Chicago Bears,CHI,Chicago Bears,False,False,,,,,7.0,4.0
+6,211,31,BUF,Buffalo Bills,BUF,Buffalo Bills,False,False,,,,,6.6,4.0
+6,212,32,KC,Kansas City Chiefs,SF,San Francisco 49ers,True,False,,,,San Francisco traded its 2027 sixth to Kansas City for WR Skyy Moore and a 2027 seventh (Aug 2025).,6.2,4.0
+6,213,33,MIN,Minnesota Vikings,MIN,Minnesota Vikings,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Jalen Nailor,,5.8,4.0
+6,214,34,JAX,Jacksonville Jaguars,JAX,Jacksonville Jaguars,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Travis Etienne,,5.4,3.0
+6,215,35,SEA,Seattle Seahawks,SEA,Seattle Seahawks,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Coby Bryant,,5.0,3.0
+6,216,36,GB,Green Bay Packers,GB,Green Bay Packers,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Kingsley Enagbare,,4.6,3.0
+6,217,37,DET,Detroit Lions,DET,Detroit Lions,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Amik Robertson,,4.2,3.0
+6,218,38,BAL,Baltimore Ravens,BAL,Baltimore Ravens,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Charlie Kolar,,3.8,3.0
+6,219,39,JAX,Jacksonville Jaguars,JAX,Jacksonville Jaguars,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Greg Newsome II,,3.0,3.0
+6,220,40,IND,Indianapolis Colts,IND,Indianapolis Colts,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Nick Cross,,2.6,3.0
+6,221,41,ATL,Atlanta Falcons,ATL,Atlanta Falcons,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Tyler Allgeier,,2.3,3.0
+7,222,1,PIT,Pittsburgh Steelers,MIA,Miami Dolphins,True,False,,,,Miami traded its 2027 seventh to Pittsburgh with CB Jalen Ramsey and TE Jonnu Smith for S Minkah Fitzpatrick and a 2027 fifth (Jul 2025).,2.0,3.0
+7,223,2,DET,Detroit Lions,LAC,Los Angeles Chargers,True,False,,,,"LA Chargers traded a conditional 2027 seventh to Houston for T Austin Deculus (Aug 2025); Houston traded a 2027 seventh (Chargers pick if transferred, else Houston's) to Detroit for RB David Montgomery (Mar 2026). Tankathon lists this slot as the Chargers' original pick, now held by Detroit.",1.8,3.0
+7,224,3,TEN,Tennessee Titans,TEN,Tennessee Titans,False,False,,,,,1.6,3.0
+7,225,4,DEN,Denver Broncos,NO,New Orleans Saints,True,False,,,,New Orleans traded its 2027 seventh and a 2026 fourth to Denver for WR Devaughn Vele (Aug 2025).,1.4,3.0
+7,226,5,ATL,Atlanta Falcons,ATL,Atlanta Falcons,False,False,,,,,1.2,3.0
+7,227,6,NE,New England Patriots,PHI,Philadelphia Eagles,True,False,,,,"Philadelphia traded its 2027 seventh and a 2026 fifth to Minnesota for QB Sam Howell (Aug 2025); Minnesota traded a 2027 seventh (Eagles pick) to New England for G Walter Rouse (Aug 2026). Tankathon lists this slot as Philadelphia's original pick, now held by New England.",1.0,3.0
+7,228,7,CAR,Carolina Panthers,NYJ,New York Jets,True,False,,,,"Tankathon lists this slot as the NY Jets' original pick, now held by Carolina. Carolina acquired a 2027 seventh from Philadelphia for QB Andy Dalton (Mar 2026), and Philadelphia had acquired a 2027 seventh from the Jets with CB Michael Carter II (Oct 2025), which appears to be the path, but no checked source states the full chain explicitly.",1.0,3.0
+7,229,8,ARI,Arizona Cardinals,ARI,Arizona Cardinals,False,False,,,,,1.0,3.0
+7,230,9,IND,Indianapolis Colts,IND,Indianapolis Colts,False,False,,,,,1.0,2.0
+7,231,10,BAL,Baltimore Ravens,BAL,Baltimore Ravens,False,False,,,,,1.0,2.0
+7,232,11,TB,Tampa Bay Buccaneers,TB,Tampa Bay Buccaneers,False,False,,,,,1.0,2.0
+7,233,12,BUF,Buffalo Bills,LV,Las Vegas Raiders,True,False,,,,Las Vegas traded its 2027 seventh and a 2026 fourth to Buffalo for a 2026 fourth (Apr 2026).,1.0,2.0
+7,234,13,CLE,Cleveland Browns,HOU,Houston Texans,True,False,,,,Houston traded its 2027 seventh to Cleveland with T Cam Robinson for a 2027 sixth (Sep 2025).,1.0,2.0
+7,235,14,PHI,Philadelphia Eagles,DAL,Dallas Cowboys,True,False,,,,Dallas traded its 2027 seventh and a 2026 first to Philadelphia for a 2026 first and two 2026 fourths (2026 draft trade).,1.0,2.0
+7,236,15,WAS,Washington Commanders,WAS,Washington Commanders,False,False,,,,,1.0,2.0
+7,237,16,GB,Green Bay Packers,GB,Green Bay Packers,False,False,,,,,1.0,2.0
+7,238,17,LAC,Los Angeles Chargers,LAR,Los Angeles Rams,True,False,,,,LA Rams traded their 2027 seventh and CB Tre'Davious White to Baltimore (Nov 2024); Baltimore traded a 2027 seventh (Rams pick) and OLB Odafe Oweh to the LA Chargers (Oct 2025).,1.0,2.0
+7,239,18,DAL,Dallas Cowboys,NE,New England Patriots,True,False,,,,"New England traded its 2027 seventh to Houston for LB Marte Mapu and a 2027 sixth (Apr 2026); Houston traded a 2027 seventh to Dallas for OT Nate Thomas (Aug 30, 2026). Tankathon still lists this slot with Houston.",1.0,2.0
+7,240,19,CAR,Carolina Panthers,CAR,Carolina Panthers,False,False,,,,,1.0,2.0
+7,241,20,MIA,Miami Dolphins,NYG,New York Giants,True,False,,,,NY Giants traded a conditional 2027 seventh and TE Darren Waller to Miami for a 2026 sixth (Jul 2025).,1.0,2.0
+7,242,21,CLE,Cleveland Browns,CLE,Cleveland Browns,False,False,,,,,1.0,2.0
+7,243,22,PIT,Pittsburgh Steelers,PIT,Pittsburgh Steelers,False,False,,,,,1.0,2.0
+7,244,23,SEA,Seattle Seahawks,SEA,Seattle Seahawks,False,False,,,,,1.0,2.0
+7,245,24,SF,San Francisco 49ers,KC,Kansas City Chiefs,True,False,,,,Kansas City traded its 2027 seventh to San Francisco with WR Skyy Moore for a 2027 sixth (Aug 2025).,1.0,2.0
+7,246,25,CIN,Cincinnati Bengals,CIN,Cincinnati Bengals,False,False,,,,,1.0,2.0
+7,247,26,JAX,Jacksonville Jaguars,JAX,Jacksonville Jaguars,False,False,,,,,1.0,2.0
+7,248,27,DET,Detroit Lions,DET,Detroit Lions,False,False,,,,,1.0,2.0
+7,249,28,MIN,Minnesota Vikings,MIN,Minnesota Vikings,False,False,,,,,1.0,2.0
+7,250,29,DEN,Denver Broncos,DEN,Denver Broncos,False,False,,,,,1.0,2.0
+7,251,30,CHI,Chicago Bears,CHI,Chicago Bears,False,False,,,,,1.0,2.0
+7,252,31,KC,Kansas City Chiefs,BUF,Buffalo Bills,True,False,,,,Buffalo traded its 2027 seventh to Indianapolis with C Sedrick Van Pran-Granger for a 2027 sixth (Aug 2026); Indianapolis sent a 2027 seventh (Bills pick) to Kansas City with WR Josh Downs for a 2027 fourth and fifth (Nov 2026).,1.0,1.0
+7,253,32,ARI,Arizona Cardinals,SF,San Francisco 49ers,True,False,,,,San Francisco traded its 2027 seventh to Houston for G Jarrett Patterson (Aug 2026); Houston traded a 2027 seventh (49ers pick) to Arizona with a 2027 second for WR Marvin Harrison Jr. (Oct 2026).,1.0,1.0
+7,254,33,DET,Detroit Lions,DET,Detroit Lions,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Kalif Raymond,,1.0,1.0
+7,255,34,DET,Detroit Lions,DET,Detroit Lions,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Al-Quadin Muhammad,,1.0,1.0
+7,256,35,MIA,Miami Dolphins,MIA,Miami Dolphins,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Larry Borom,,1.0,1.0
+7,257,36,KC,Kansas City Chiefs,KC,Kansas City Chiefs,False,True,projected (OverTheCap projection via Tankathon; not yet awarded by the NFL),Standard compensatory (free agency formula),Joshua Williams,,1.0,1.0

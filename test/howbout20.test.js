@@ -374,7 +374,8 @@ describe('howbout20-0', { concurrency: false }, () => {
 
   it('links HOWBOUT 20-0 from the site nav and ships the data pack without an em dash', () => {
     const src = readFileSync(new URL('../tools/build-site.js', import.meta.url), 'utf8');
-    assert.match(src, /\/howbout20-0\/', 'HOWBOUT 20-0'/);
+    assert.match(src, /href="\/howbout20-0\/"/);
+    assert.match(src, /HOWBOUT 20-0/);
     assert.match(src, /howbout20-0\/index\.html/);
     assert.match(src, /extraHead/);
     assert.match(src, /howbout20\.css\?v=8/);

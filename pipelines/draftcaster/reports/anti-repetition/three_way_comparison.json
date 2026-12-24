@@ -1,0 +1,741 @@
+{
+ "generated": "2026-12-20 (America/Chicago)",
+ "settings": "Round 1, all 32 teams CPU, Chaos 45, Need vs BPA 50, Rich Hill chart, Fast speed, fresh page per sim",
+ "top5_definition": "Primary: top 5 of the blended market board (55% avg mock slot + 45% big board rank), the same yardstick PFSN uses on its own board: Jeremiah Smith, Colin Simmons, Drew Mestemaker, Leonard Moore, Dylan Stewart. Raw big-board top 5 (Jeremiah Smith, Leonard Moore, Colin Simmons, Charlie Becker, Dylan Stewart) also reported as rawBoardTop5InTop5Avg.",
+ "old": {
+  "label": "Old Draftcaster",
+  "sims": 100,
+  "no1": [
+   [
+    "Drew Mestemaker (QB)",
+    82
+   ],
+   [
+    "CJ Carr (QB)",
+    13
+   ],
+   [
+    "Austin Simmons (QB)",
+    4
+   ],
+   [
+    "Darian Mensah (QB)",
+    1
+   ]
+  ],
+  "no1QbPct": 100,
+  "top5InTop5Avg": 3.75,
+  "top5AllLockedPct": 0,
+  "rawBoardTop5InTop5Avg": 2.91,
+  "top5WorstSlotAvg": 9.07,
+  "top5WorstSlotMax": 15,
+  "draftsTop5PastPick9": 34,
+  "draftsTop5PastPick8": 43,
+  "qbAvg": 6.02,
+  "qbRange": [
+   6,
+   7
+  ],
+  "qbDist": {
+   "6": 98,
+   "7": 2
+  },
+  "teamsWith2R1QBs": 92,
+  "posCounts": {
+   "QB": 6.02,
+   "WR": 3.74,
+   "EDGE": 3.95,
+   "OT": 4.97,
+   "CB": 4.0,
+   "DL": 3.59,
+   "LB": 1.36,
+   "S": 0.61,
+   "TE": 0.99,
+   "RB": 0.9,
+   "IOL": 1.87
+  },
+  "reach10PerDraft": 4.67,
+  "reach10VsMarketPerDraft": 2.73,
+  "falls8Top24PerDraft": 4.9,
+  "falls8Top24VsMarketPerDraft": 2.22,
+  "avgAbsDev": 5.95,
+  "avgAbsDevVsMarket": 4.74,
+  "uniqueR1Players": 47,
+  "topTeamPlayerPairs": [
+   [
+    "MIA:Drew Mestemaker",
+    82
+   ],
+   [
+    "LAC:Colin Simmons",
+    69
+   ],
+   [
+    "TEN:Jeremiah Smith",
+    65
+   ],
+   [
+    "NYJ:Austin Simmons",
+    61
+   ],
+   [
+    "NYJ:Darian Mensah",
+    60
+   ],
+   [
+    "DEN:Trey'Dez Green",
+    58
+   ],
+   [
+    "MIN:Jadan Baugh",
+    55
+   ],
+   [
+    "NO:Dylan Stewart",
+    49
+   ]
+  ],
+  "pairsOver50Pct": 7,
+  "pairsOver30Pct": 25,
+  "avgModalPlayerShareBySlot": 0.355,
+  "avgModalPlayerShareSlots6to32": 0.307,
+  "slotsWithSamePlayer70PctPlus": 0,
+  "avgModalPositionShareBySlot": 0.573,
+  "topPickPositionLocks": [
+   "#1 QB 100%",
+   "#2 EDGE 87%",
+   "#29 TE 85%",
+   "#11 OT 83%",
+   "#5 QB 82%",
+   "#19 OT 80%"
+  ],
+  "tradesPerDraft": 3.24,
+  "tradeDist": {
+   "0": 2,
+   "1": 6,
+   "2": 16,
+   "3": 18,
+   "4": 58
+  },
+  "pctAtModeTradeCount": 58,
+  "tradeUpSlotBuckets": {
+   "1-5": 0,
+   "6-10": 196,
+   "11-20": 125,
+   "21-32": 3
+  },
+  "mostRepeatedTrades": [
+   [
+    "NYJ@6",
+    70
+   ],
+   [
+    "NE@14",
+    29
+   ],
+   [
+    "LV@8",
+    27
+   ],
+   [
+    "ARI@8",
+    21
+   ],
+   [
+    "NE@10",
+    21
+   ]
+  ],
+  "maxBuyerAtPickPctOfDrafts": 70,
+  "uniqueBuyerAtPickPairs": 34,
+  "avgJump": 5.1,
+  "tradeUpQbPct": 32.0,
+  "tradeWhy": {
+   "legacy": 324
+  },
+  "copyVariety": {
+   "tradeLines": 324,
+   "distinctTradeCallouts": 39,
+   "note": "Old engine used one fixed trade sentence and one fixed Howard verdict skeleton (single template per slot)."
+  }
+ },
+ "pfsn": {
+  "label": "PFSN",
+  "sims": 100,
+  "no1": [
+   [
+    "Drew Mestemaker (QB)",
+    57
+   ],
+   [
+    "Jeremiah Smith (WR)",
+    32
+   ],
+   [
+    "Dylan Stewart (EDGE)",
+    7
+   ],
+   [
+    "Colin Simmons (EDGE)",
+    4
+   ]
+  ],
+  "no1QbPct": 57,
+  "top5InTop5Avg": 4.16,
+  "top5AllLockedPct": 28,
+  "rawBoardTop5InTop5Avg": 3.32,
+  "top5WorstSlotAvg": 7.54,
+  "top5WorstSlotMax": 20,
+  "draftsTop5PastPick9": 18,
+  "draftsTop5PastPick8": 23,
+  "qbAvg": 4.78,
+  "qbRange": [
+   3,
+   6
+  ],
+  "qbDist": {
+   "3": 3,
+   "4": 29,
+   "5": 55,
+   "6": 13
+  },
+  "teamsWith2R1QBs": 0,
+  "posCounts": {
+   "QB": 4.78,
+   "WR": 5.25,
+   "EDGE": 3.82,
+   "OT": 4.08,
+   "CB": 4.07,
+   "DL": 3.09,
+   "LB": 1.75,
+   "S": 1.72,
+   "TE": 0.88,
+   "RB": 0.76,
+   "IOL": 1.8
+  },
+  "reach10PerDraft": 1.43,
+  "reach10VsMarketPerDraft": null,
+  "falls8Top24PerDraft": 2.16,
+  "avgAbsDev": 3.81,
+  "uniqueR1Players": 47,
+  "topTeamPlayerPairs": [
+   [
+    "MIA:Drew Mestemaker",
+    57
+   ],
+   [
+    "PHI:Jordan Seaton",
+    42
+   ],
+   [
+    "NYJ:CJ Carr",
+    39
+   ],
+   [
+    "TEN:Colin Simmons",
+    37
+   ],
+   [
+    "NO:Colin Simmons",
+    36
+   ],
+   [
+    "NYJ:Will Echoles",
+    36
+   ],
+   [
+    "NYJ:Xavier Gilliam",
+    33
+   ],
+   [
+    "CLE:Darian Mensah",
+    32
+   ]
+  ],
+  "pairsOver50Pct": 1,
+  "pairsOver30Pct": 10,
+  "avgModalPlayerShareBySlot": 0.24,
+  "avgModalPlayerShareSlots6to32": 0.208,
+  "slotsWithSamePlayer70PctPlus": 0,
+  "avgModalPositionShareBySlot": 0.392,
+  "topPickPositionLocks": [
+   "#4 QB 78%",
+   "#24 WR 63%",
+   "#5 EDGE 59%",
+   "#1 QB 57%",
+   "#3 EDGE 56%",
+   "#11 OT 56%"
+  ],
+  "tradesPerDraft": 3.3,
+  "tradeDist": {
+   "0": 2,
+   "1": 13,
+   "2": 21,
+   "3": 22,
+   "4": 15,
+   "5": 15,
+   "6": 10,
+   "7": 2
+  },
+  "tradeUpSlotBuckets": {
+   "1-5": 49,
+   "6-10": 46,
+   "11-20": 103,
+   "21-32": 132
+  },
+  "mostRepeatedTrades": [
+   [
+    "ARI@2",
+    21
+   ],
+   [
+    "CLE@2",
+    17
+   ],
+   [
+    "ARI@8",
+    4
+   ],
+   [
+    "IND@30",
+    4
+   ],
+   [
+    "CLE@4",
+    4
+   ]
+  ],
+  "maxBuyerAtPickPctOfDrafts": 21,
+  "avgJump": 10.2,
+  "tradeUpQbPct": 25,
+  "pctAtModeTradeCount": 22
+ },
+ "new": {
+  "label": "New Draftcaster",
+  "sims": 100,
+  "no1": [
+   [
+    "Drew Mestemaker (QB)",
+    42
+   ],
+   [
+    "Jeremiah Smith (WR)",
+    39
+   ],
+   [
+    "Colin Simmons (EDGE)",
+    18
+   ],
+   [
+    "Leonard Moore (CB)",
+    1
+   ]
+  ],
+  "no1QbPct": 42,
+  "top5InTop5Avg": 4.33,
+  "top5AllLockedPct": 35,
+  "rawBoardTop5InTop5Avg": 3.49,
+  "top5WorstSlotAvg": 6.05,
+  "top5WorstSlotMax": 7,
+  "draftsTop5PastPick9": 0,
+  "draftsTop5PastPick8": 0,
+  "qbAvg": 4.71,
+  "qbRange": [
+   4,
+   6
+  ],
+  "qbDist": {
+   "4": 32,
+   "5": 65,
+   "6": 3
+  },
+  "teamsWith2R1QBs": 0,
+  "posCounts": {
+   "QB": 4.71,
+   "WR": 4.87,
+   "EDGE": 3.91,
+   "OT": 4.67,
+   "CB": 3.96,
+   "DL": 2.92,
+   "LB": 1.44,
+   "S": 1.33,
+   "TE": 1.34,
+   "RB": 0.97,
+   "IOL": 1.88
+  },
+  "reach10PerDraft": 1.76,
+  "reach10VsMarketPerDraft": 0.82,
+  "falls8Top24PerDraft": 2.36,
+  "falls8Top24VsMarketPerDraft": 1.09,
+  "avgAbsDev": 4.17,
+  "avgAbsDevVsMarket": 3.25,
+  "uniqueR1Players": 48,
+  "topTeamPlayerPairs": [
+   [
+    "NO:Leonard Moore",
+    54
+   ],
+   [
+    "NYJ:CJ Carr",
+    52
+   ],
+   [
+    "LAC:Colin Simmons",
+    51
+   ],
+   [
+    "NYJ:Xavier Gilliam",
+    44
+   ],
+   [
+    "NYJ:Chris Cole",
+    44
+   ],
+   [
+    "LAC:Jeremiah Smith",
+    41
+   ],
+   [
+    "MIA:Drew Mestemaker",
+    40
+   ],
+   [
+    "MIA:Jeremiah Smith",
+    39
+   ]
+  ],
+  "pairsOver50Pct": 3,
+  "pairsOver30Pct": 16,
+  "avgModalPlayerShareBySlot": 0.258,
+  "avgModalPlayerShareSlots6to32": 0.228,
+  "slotsWithSamePlayer70PctPlus": 0,
+  "avgModalPositionShareBySlot": 0.374,
+  "topPickPositionLocks": [
+   "#19 OT 64%",
+   "#8 CB 56%",
+   "#4 CB 55%",
+   "#2 EDGE 54%",
+   "#29 TE 54%",
+   "#32 OT 51%"
+  ],
+  "tradesPerDraft": 3.33,
+  "tradeDist": {
+   "0": 2,
+   "1": 4,
+   "2": 22,
+   "3": 28,
+   "4": 26,
+   "5": 14,
+   "6": 1,
+   "7": 3
+  },
+  "pctAtModeTradeCount": 28,
+  "tradeUpSlotBuckets": {
+   "1-5": 14,
+   "6-10": 71,
+   "11-20": 117,
+   "21-32": 131
+  },
+  "mostRepeatedTrades": [
+   [
+    "ARI@6",
+    8
+   ],
+   [
+    "MIN@21",
+    7
+   ],
+   [
+    "MIN@17",
+    6
+   ],
+   [
+    "MIN@22",
+    6
+   ],
+   [
+    "CLE@6",
+    6
+   ]
+  ],
+  "maxBuyerAtPickPctOfDrafts": 8,
+  "uniqueBuyerAtPickPairs": 170,
+  "avgJump": 6.8,
+  "tradeUpQbPct": 37.0,
+  "tradeWhy": {
+   "qb": 184,
+   "blue": 38,
+   "need": 59,
+   "late": 52
+  },
+  "copyVariety": {
+   "tradeBlurbs": 333,
+   "distinctTradeBlurbs": 325,
+   "distinctTradeBlurbTemplates": 123,
+   "verdictProbes": 100,
+   "distinctVerdicts": 98,
+   "distinctVerdictOpeners": 15,
+   "consecutiveDraftsWithIdenticalVerdictOpener": 6
+  }
+ },
+ "pass_criteria": [
+  {
+   "criterion": "Zero teams drafting 2 QBs in Round 1",
+   "old": 92,
+   "new": 0,
+   "pass": true
+  },
+  {
+   "criterion": "#1 overall pick not 100% QB (healthy mix)",
+   "old": "100% QB",
+   "new": "42% QB: Drew Mestemaker (QB) 42, Jeremiah Smith (WR) 39, Colin Simmons (EDGE) 18, Leonard Moore (CB) 1",
+   "pass": true
+  },
+  {
+   "criterion": "Round 1 QB avg 3.5 to 5.0",
+   "old": 6.02,
+   "new": 4.71,
+   "pass": true
+  },
+  {
+   "criterion": "QB never more than ~8 spots ahead of expected slot at Chaos 45",
+   "old": "max 37.0 spots, 159 QB picks over 8",
+   "new": "max 7.7 spots, 0 QB picks over 8",
+   "pass": true
+  },
+  {
+   "criterion": "Top-5 consensus players in picks 1-5 avg >= 4.0",
+   "old": 3.75,
+   "new": 4.33,
+   "pass": true
+  },
+  {
+   "criterion": "All 5 top-5 players in picks 1-5 (% of drafts, meaningful)",
+   "old": "0%",
+   "new": "35%",
+   "pass": true
+  },
+  {
+   "criterion": "Zero top-5 falls past pick 9 (and past 8)",
+   "old": "34 past 9 / 43 past 8, worst #15",
+   "new": "0 past 9 / 0 past 8, worst #7",
+   "pass": true
+  },
+  {
+   "criterion": "Most repeated (buyer, pick) trade <= 20% of drafts",
+   "old": "NYJ@6 70%",
+   "new": "ARI@6 8%",
+   "pass": true
+  },
+  {
+   "criterion": "Trades in all four R1 buckets",
+   "old": {
+    "1-5": 0,
+    "6-10": 196,
+    "11-20": 125,
+    "21-32": 3
+   },
+   "new": {
+    "1-5": 14,
+    "6-10": 71,
+    "11-20": 117,
+    "21-32": 131
+   },
+   "pass": true
+  },
+  {
+   "criterion": "Natural trade count (avg 2.5 to 3.5, no cap pile-up)",
+   "old": "3.24 avg, 58% at 4",
+   "new": "3.33 avg, mode share 28%, range 0-7",
+   "pass": true
+  },
+  {
+   "criterion": "Lower top (team, player) repetition",
+   "old": [
+    "MIA:Drew Mestemaker",
+    82
+   ],
+   "new": [
+    "NO:Leonard Moore",
+    54
+   ],
+   "pass": true
+  },
+  {
+   "criterion": "Healthier pick diversity (modal player share by slot, lower is more varied)",
+   "old": 0.355,
+   "new": 0.258,
+   "pass": true
+  },
+  {
+   "criterion": "Avg pick-to-board deviation lower than Old",
+   "old": 5.95,
+   "new": 4.17,
+   "pass": true
+  },
+  {
+   "criterion": "10+ spot reaches per draft in credible band (Old 4.67, PFSN 1.43)",
+   "old": 4.67,
+   "new": 1.76,
+   "pass": true
+  },
+  {
+   "criterion": "Top-24 falls of 8+ per draft in credible band (Old 4.9, PFSN 2.16)",
+   "old": 4.9,
+   "new": 2.36,
+   "pass": true
+  },
+  {
+   "criterion": "WR count back in board range (board top-32 market: 4 to 5)",
+   "old": 3.74,
+   "new": 4.87,
+   "pass": true
+  },
+  {
+   "criterion": "S count back in board range (board top-32 market: 1, next S at 33-34)",
+   "old": 0.61,
+   "new": 1.33,
+   "pass": true
+  }
+ ],
+ "chaos_calibration_new": {
+  "chaos_10": {
+   "no1": [
+    [
+     "Jeremiah Smith (WR)",
+     50
+    ],
+    [
+     "Drew Mestemaker (QB)",
+     32
+    ],
+    [
+     "Colin Simmons (EDGE)",
+     18
+    ]
+   ],
+   "no1QbPct": 32,
+   "top5InTop5Avg": 5.0,
+   "top5AllLockedPct": 100,
+   "top5WorstSlotMax": 5,
+   "qbAvg": 4.42,
+   "teamsWith2R1QBs": 0,
+   "reach10PerDraft": 0.24,
+   "falls8Top24PerDraft": 1.68,
+   "avgAbsDev": 3.32,
+   "avgModalPlayerShareBySlot": 0.455,
+   "uniqueR1Players": 40,
+   "tradesPerDraft": 2.95,
+   "maxBuyerAtPickPctOfDrafts": 9,
+   "topTeamPlayerPairs": [
+    [
+     "ATL:Dylan Stewart",
+     86
+    ],
+    [
+     "PHI:Jordan Seaton",
+     86
+    ],
+    [
+     "BAL:Ashton Hampton",
+     77
+    ],
+    [
+     "NYJ:CJ Carr",
+     74
+    ],
+    [
+     "NYJ:Chris Cole",
+     67
+    ],
+    [
+     "DAL:Boubacar Traore",
+     63
+    ],
+    [
+     "CAR:Trevor Lauck",
+     55
+    ],
+    [
+     "CLE:Darian Mensah",
+     54
+    ]
+   ]
+  },
+  "chaos_85": {
+   "no1": [
+    [
+     "Drew Mestemaker (QB)",
+     36
+    ],
+    [
+     "Jeremiah Smith (WR)",
+     35
+    ],
+    [
+     "Colin Simmons (EDGE)",
+     20
+    ],
+    [
+     "Dylan Stewart (EDGE)",
+     5
+    ],
+    [
+     "Leonard Moore (CB)",
+     3
+    ],
+    [
+     "CJ Carr (QB)",
+     1
+    ]
+   ],
+   "no1QbPct": 37,
+   "top5InTop5Avg": 3.99,
+   "top5AllLockedPct": 19,
+   "top5WorstSlotMax": 11,
+   "qbAvg": 4.96,
+   "teamsWith2R1QBs": 0,
+   "reach10PerDraft": 3.73,
+   "falls8Top24PerDraft": 3.44,
+   "avgAbsDev": 5.24,
+   "avgModalPlayerShareBySlot": 0.177,
+   "uniqueR1Players": 53,
+   "tradesPerDraft": 3.72,
+   "maxBuyerAtPickPctOfDrafts": 7,
+   "topTeamPlayerPairs": [
+    [
+     "NYJ:CJ Carr",
+     43
+    ],
+    [
+     "LAC:Colin Simmons",
+     38
+    ],
+    [
+     "NYJ:Chris Cole",
+     38
+    ],
+    [
+     "MIA:Jeremiah Smith",
+     35
+    ],
+    [
+     "NO:Leonard Moore",
+     35
+    ],
+    [
+     "LAC:Jeremiah Smith",
+     34
+    ],
+    [
+     "MIA:Drew Mestemaker",
+     32
+    ],
+    [
+     "NYJ:Xavier Gilliam",
+     31
+    ]
+   ]
+  }
+ }
+}

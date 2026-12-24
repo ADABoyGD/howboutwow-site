@@ -67,6 +67,18 @@ npm run check   # store catalog check
 
 Content lives in `content/`: `site.json` has the hosts, socials, About text and sponsor; `videos.json` is a backup video list used only if YouTube can't be reached during a build. The stadium look is `public/css/site.css`, and the page templates are in `tools/build-site.js`.
 
+## Monorepo layout
+
+This repo is the canonical How Bout Wow home.
+
+- `public/`: the live site, including Draftcaster at `public/mock-draft/`
+- `tools/`: site build, store checks, and local preview
+- `pipelines/draftcaster/`: Draftcaster Python pipeline, board data, and reports
+- `pipelines/shorts/`: shorts clipping, edit, QA scripts, assets, and playbook
+- `pipelines/howbout20-0/`: howbout20-0 card builder (`build_cards.py`)
+
+Vercel builds from `public/`. Files under `pipelines/` are source and workflow material, not static site output.
+
 Independent fan show, not affiliated with the Dallas Cowboys or the NFL. All art is original.
 
 ## News Feed Production Elements (Embedded Tweets and Highlight Videos)

@@ -1,0 +1,70 @@
+{
+  "note": "HBW full-episode video ids already cut into shorts. The daily 11 AM HBW shorts routine skips any id listed here.",
+  "processed": [
+    {
+      "video_id": "FlyUZFwkeyU",
+      "url": "https://youtu.be/FlyUZFwkeyU",
+      "title": "Is Jason Witten Ready To Take Brian Schottenheimer’s Job?",
+      "date": "2026-11-30",
+      "status": "shorts posted",
+      "shorts_dir": "/workspace/shorts_1130_video"
+    },
+    {
+      "video_id": "ztxRJW0MaGk",
+      "url": "https://youtu.be/ztxRJW0MaGk",
+      "title": "The truth about where the cowboys are heading into week 13",
+      "date": "2026-12-01",
+      "status": "shorts cut Dec 1 (4 finals in /workspace/shorts_1201/final), upload handled by parent agent",
+      "shorts_dir": "/workspace/shorts_1201/final"
+    },
+    {
+      "video_id": "Uzgs2CzwaGA",
+      "url": "https://youtu.be/Uzgs2CzwaGA",
+      "title": "Cowboys Have Found One Of The Keys To Getting Back to The SB",
+      "date": "2026-12-02",
+      "status": "shorts cut Dec 2 (4 finals in /workspace/shorts_20261202/final), upload handled by parent agent on 2-hour cadence",
+      "shorts_dir": "/workspace/shorts_20261202/final"
+    },
+    {
+      "video_id": "JNWV59Pac7Y",
+      "url": "https://youtu.be/JNWV59Pac7Y",
+      "title": "Jerry Jones' BIG DECISION: What Happens to the Cowboys Now?",
+      "date": "2026-12-08",
+      "status": "shorts cut Dec 8 (4 finals in /workspace/shorts_20261208/final, QA passed), not posted; upload handled by parent agent after Gavin reviews",
+      "shorts_dir": "/workspace/shorts_20261208/final"
+    },
+    {
+      "video_id": "pnIvjle0bSc",
+      "url": "https://youtu.be/pnIvjle0bSc",
+      "title": "What Jerry Jones Risks by Waiting to Fire Schottenheimer",
+      "date": "2026-12-10",
+      "status": "shorts cut Dec 10 (4 finals in /workspace/shorts_20261210/final, QA passed), not posted; awaiting Gavin's approval",
+      "shorts_dir": "/workspace/shorts_20261210/final"
+    },
+    {
+      "video_id": "XoYqPmQSXx0",
+      "url": "https://youtu.be/XoYqPmQSXx0",
+      "title": "Breaking: Cowboys Not Interested In Bill Belichick",
+      "date": "2026-12-11",
+      "status": "shorts cut Dec 11 (2 finals in /workspace/shorts_20261211/final); Gavin approved posting to TikTok, YouTube, Facebook. Buffer: Short 1 posted now (Dec 11 ~2:24 PM CT), Short 2 scheduled 4:30 PM CT Dec 11. Facebook handled separately.",
+      "shorts_dir": "/workspace/shorts_20261211/final",
+      "buffer": {
+        "short1_gavin": {
+          "title": "Why Gavin Wants Kellen Moore Back With Dak",
+          "file": "short1_gavin_kellen_moore_for_dak.mp4",
+          "tiktok_status": "sent 2:24 PM CT Dec 11",
+          "youtube_status": "sent 2:24 PM CT Dec 11",
+          "youtube_video_id": "qR1NRJYoLlI",
+          "youtube_url": "https://www.youtube.com/watch?v=qR1NRJYoLlI",
+          "tiktok_url": "https://tiktok.com/@howboutwowcowboys/video/7718144760443161870"
+        },
+        "short2_newbear": {
+          "title": "Does Anyone in the NFL Still Want Bill Belichick?",
+          "file": "short2_newbear_nobody_wants_belichick.mp4",
+          "tiktok_status": "scheduled 4:30 PM CT Dec 11",
+          "youtube_status": "scheduled 4:30 PM CT Dec 11"
+        }
+      }
+    }
+  ]
+}

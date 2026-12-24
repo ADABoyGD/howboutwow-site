@@ -1,0 +1,144 @@
+[
+ {
+  "num": 1,
+  "slug": "gavin_schotty_youre_fired",
+  "lead": "Gavin",
+  "tags": [
+   "gate4_G_fired"
+  ],
+  "hook": "WE ALL KNOW|YOU'RE FIRED",
+  "pieces": [
+   [
+    308.75,
+    326.79,
+    "gd"
+   ],
+   [
+    327.06,
+    328.53,
+    "gd"
+   ],
+   [
+    330.66,
+    340.08,
+    "sgd"
+   ],
+   [
+    340.08,
+    341.8,
+    "gd"
+   ],
+   [
+    343.27,
+    348.52,
+    "gd"
+   ]
+  ],
+  "text": [
+   "I'm going to Schotty today and I'm saying, look, man, we all know you're fired. You know, we can move on from you officially today, or you can, you know, walk out of here with your chin held up high and allow us to do things like see what Clayton Adams looks like as a play caller.",
+   "There's no way you're saving your job.",
+   "Seeing if he would have a designed offense, that's what we're interested in. You know, you hired the guy, you're getting a ton of people fired that came here to the Cowboys.",
+   "The defensive coaches are already leaving.",
+   "So why not let us evaluate your guy? And if you don't want to let us do that, then we'll just let you go right now."
+  ]
+ },
+ {
+  "num": 2,
+  "slug": "gavin_belichick_team_builder",
+  "lead": "Gavin",
+  "tags": [
+   "gate4_G_bill"
+  ],
+  "hook": "THE CASE FOR|BELICHICK",
+  "pieces": [
+   [
+    952.64,
+    962.5,
+    "gd"
+   ],
+   [
+    964.06,
+    973.2,
+    "sgd"
+   ],
+   [
+    975.45,
+    985.42,
+    "sgd"
+   ],
+   [
+    985.6,
+    996.62,
+    "gd"
+   ]
+  ],
+  "text": [
+   "To me, Bill makes the most sense because he could be that defensive team builder. They rely on coaches. There's nobody in the front office that says, hey guys, I have the plan to build our defense.",
+   "Most coaches just aren't prepared to be GMs and outdraft. You're asking your coach to outdraft the rest of the NFL's front offices, and I think you're seeing the results.",
+   "Mike McCarthy hasn't been. Brian Schottenheimer hasn't been. Mike Zimmer, Dan Quinn, what's his nuts from last year, Eberflus. They're not up to the challenge.",
+   "You know who would be? Bill Belichick. Okay, so that's why I see Belichick as the most probable way of having the Cowboys pull this defense out of the dumpster fire."
+  ]
+ },
+ {
+  "num": 3,
+  "slug": "newbear_stubborn_or_clueless",
+  "lead": "Newbear",
+  "tags": [
+   "gate4_N_reasons"
+  ],
+  "hook": "STUBBORN OR|CLUELESS?",
+  "pieces": [
+   [
+    256.66,
+    263.64,
+    "nb"
+   ],
+   [
+    222.1,
+    240.5,
+    "nb"
+   ],
+   [
+    240.5,
+    256.26,
+    "snb"
+   ]
+  ],
+  "text": [
+   "He's either so stubborn that I'm just gonna do what I do because I'm elite, or he doesn't know what he's doing.",
+   "Like, you build this thing from Schottenheimer's perspective, it's like, here's a question, and he doesn't like it. So he's going to defend his play calling. And the more recent and more troubling one is, we don't do this because we're a big, or we run so much because we're a big play action team.",
+   "They're 20th in play action. Like, all his reasons don't add up. Like, what is the sense? The incongruity between the way he defends what he calls is what really should have the Jones fam worried."
+  ]
+ },
+ {
+  "num": 4,
+  "slug": "newbear_mcdermott_good_enough",
+  "lead": "Newbear",
+  "tags": [
+   "gate4_N_mcd"
+  ],
+  "hook": "IS McDERMOTT|GOOD ENOUGH?",
+  "pieces": [
+   [
+    1299.9,
+    1313.9,
+    "nb"
+   ],
+   [
+    1313.9,
+    1330.85,
+    "snb"
+   ],
+   [
+    1332.76,
+    1347.26,
+    "nb"
+   ]
+  ],
+  "text": [
+   "The dude won 10 games or more and had multiple 13 win seasons from 2019 through 2025. He made it every year, and he won at least one playoff game every year from 2020 to '25. Two years he won two.",
+   "The problem is he couldn't get over the hump. So I think you look at Sean McDermott and you say, is that good enough? Can Dak be the guy, unlike with Josh Allen, with some defensive injury luck, fumble luck, or any of these other things that maybe ran out in those biggest moments?",
+   "Think about Andy Reid in Philly. Could Sean McDermott coming to Dallas have this second act where he actually gets to the place that everyone expected? The expectation in Buffalo was Super Bowl or bust, and unfortunately, he got forced out."
+  ]
+ }
+]
