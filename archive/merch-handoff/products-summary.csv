@@ -1,0 +1,50 @@
+catalog_id,printify_product_id,printify_variant_id,variant_title,base_cost_usd,price_usd,margin_usd,cost_x1.25_usd,margin_flag
+how-bout-wow-tee,6b1f646ae6d0fa6e2e072eeb,18397,Navy / M,11.29,26.99,15.70,14.11,ok
+how-bout-wow-tee,6b1f646ae6d0fa6e2e072eeb,18396,Navy / S,11.29,26.99,15.70,14.11,ok
+how-bout-wow-tee,6b1f646ae6d0fa6e2e072eeb,18399,Navy / XL,11.29,26.99,15.70,14.11,ok
+how-bout-wow-tee,6b1f646ae6d0fa6e2e072eeb,18078,Athletic Heather / L,11.29,26.99,15.70,14.11,ok
+how-bout-wow-tee,6b1f646ae6d0fa6e2e072eeb,18398,Navy / L,11.29,26.99,15.70,14.11,ok
+how-bout-wow-tee,6b1f646ae6d0fa6e2e072eeb,18076,Athletic Heather / S,11.29,26.99,15.70,14.11,ok
+how-bout-wow-tee,6b1f646ae6d0fa6e2e072eeb,18079,Athletic Heather / XL,11.29,26.99,15.70,14.11,ok
+how-bout-wow-tee,6b1f646ae6d0fa6e2e072eeb,18077,Athletic Heather / M,11.29,26.99,15.70,14.11,ok
+how-bout-wow-tee,6b1f646ae6d0fa6e2e072eeb,18080,Athletic Heather / 2XL,13.85,26.99,13.14,17.31,ok
+how-bout-wow-tee,6b1f646ae6d0fa6e2e072eeb,18400,Navy / 2XL,13.85,26.99,13.14,17.31,ok
+how-bout-wow-long-sleeve,6b1f646d3c9a0fc42a0bf2a3,25047,M / Navy,18.43,40.99,22.56,23.04,ok
+how-bout-wow-long-sleeve,6b1f646d3c9a0fc42a0bf2a3,25049,XL / Navy,18.43,40.99,22.56,23.04,ok
+how-bout-wow-long-sleeve,6b1f646d3c9a0fc42a0bf2a3,24992,M / Athletic Heather,18.43,40.99,22.56,23.04,ok
+how-bout-wow-long-sleeve,6b1f646d3c9a0fc42a0bf2a3,25046,L / Navy,18.43,40.99,22.56,23.04,ok
+how-bout-wow-long-sleeve,6b1f646d3c9a0fc42a0bf2a3,24993,S / Athletic Heather,18.43,40.99,22.56,23.04,ok
+how-bout-wow-long-sleeve,6b1f646d3c9a0fc42a0bf2a3,24994,XL / Athletic Heather,18.43,40.99,22.56,23.04,ok
+how-bout-wow-long-sleeve,6b1f646d3c9a0fc42a0bf2a3,25048,S / Navy,18.43,40.99,22.56,23.04,ok
+how-bout-wow-long-sleeve,6b1f646d3c9a0fc42a0bf2a3,24991,L / Athletic Heather,18.43,40.99,22.56,23.04,ok
+how-bout-wow-long-sleeve,6b1f646d3c9a0fc42a0bf2a3,24995,2XL / Athletic Heather,21.25,40.99,19.74,26.56,ok
+how-bout-wow-long-sleeve,6b1f646d3c9a0fc42a0bf2a3,25050,2XL / Navy,21.25,40.99,19.74,26.56,ok
+how-bout-wow-polo,6b1f646ea186780c070a2f10,118273,Navy / S,23.02,47.99,24.97,28.77,ok
+how-bout-wow-polo,6b1f646ea186780c070a2f10,118277,White / S,23.02,47.99,24.97,28.77,ok
+how-bout-wow-polo,6b1f646ea186780c070a2f10,118279,Navy / M,23.02,47.99,24.97,28.77,ok
+how-bout-wow-polo,6b1f646ea186780c070a2f10,118283,White / M,23.02,47.99,24.97,28.77,ok
+how-bout-wow-polo,6b1f646ea186780c070a2f10,118285,Navy / L,23.02,47.99,24.97,28.77,ok
+how-bout-wow-polo,6b1f646ea186780c070a2f10,118289,White / L,23.02,47.99,24.97,28.77,ok
+how-bout-wow-polo,6b1f646ea186780c070a2f10,118291,Navy / XL,23.02,47.99,24.97,28.77,ok
+how-bout-wow-polo,6b1f646ea186780c070a2f10,118295,White / XL,23.02,47.99,24.97,28.77,ok
+how-bout-wow-polo,6b1f646ea186780c070a2f10,118297,Navy / 2XL,24.88,47.99,23.11,31.10,ok
+how-bout-wow-polo,6b1f646ea186780c070a2f10,118301,White / 2XL,24.88,47.99,23.11,31.10,ok
+how-bout-wow-polo,6b1f646ea186780c070a2f10,118320,Cool Grey / S,23.02,47.99,24.97,28.77,ok
+how-bout-wow-polo,6b1f646ea186780c070a2f10,118321,Cool Grey / M,23.02,47.99,24.97,28.77,ok
+how-bout-wow-polo,6b1f646ea186780c070a2f10,118322,Cool Grey / L,23.02,47.99,24.97,28.77,ok
+how-bout-wow-polo,6b1f646ea186780c070a2f10,118323,Cool Grey / XL,23.02,47.99,24.97,28.77,ok
+how-bout-wow-polo,6b1f646ea186780c070a2f10,118324,Cool Grey / 2XL,24.88,47.99,23.11,31.10,ok
+how-bout-wow-hoodie,6b1f6472e6d0fa6e2e072efb,32894,Navy / S,21.58,59.99,38.41,26.98,ok
+how-bout-wow-hoodie,6b1f6472e6d0fa6e2e072efb,32919,Black / M,21.58,59.99,38.41,26.98,ok
+how-bout-wow-hoodie,6b1f6472e6d0fa6e2e072efb,32895,Navy / M,21.58,59.99,38.41,26.98,ok
+how-bout-wow-hoodie,6b1f6472e6d0fa6e2e072efb,32920,Black / L,21.58,59.99,38.41,26.98,ok
+how-bout-wow-hoodie,6b1f6472e6d0fa6e2e072efb,32921,Black / XL,21.58,59.99,38.41,26.98,ok
+how-bout-wow-hoodie,6b1f6472e6d0fa6e2e072efb,32897,Navy / XL,21.58,59.99,38.41,26.98,ok
+how-bout-wow-hoodie,6b1f6472e6d0fa6e2e072efb,32918,Black / S,21.58,59.99,38.41,26.98,ok
+how-bout-wow-hoodie,6b1f6472e6d0fa6e2e072efb,32896,Navy / L,21.58,59.99,38.41,26.98,ok
+how-bout-wow-hoodie,6b1f6472e6d0fa6e2e072efb,32922,Black / 2XL,23.89,59.99,36.10,29.86,ok
+how-bout-wow-hoodie,6b1f6472e6d0fa6e2e072efb,32898,Navy / 2XL,23.89,59.99,36.10,29.86,ok
+how-bout-wow-pint-glass,6b1f64749450a9b2f40f2a52,72174,16oz,10.59,13.99,3.40,13.24,ok
+how-bout-wow-rope-snapback,6b1f64756006e6251c0df431,243069,One size / Navy/ White,15.25,29.99,14.74,19.06,ok
+how-bout-wow-decal,6b1f64779450a9b2f40f2a56,95744,"4"" x 6"" / Kiss-Cut / Satin",2.14,9.99,7.85,2.67,ok
+how-bout-wow-decal,6b1f64779450a9b2f40f2a56,95745,"6"" x 8"" / Kiss-Cut / Satin",4.24,9.99,5.75,5.30,ok
