@@ -712,6 +712,20 @@ body.draft-done #speedSeg{display:flex!important}
  body.phone-draft .phonestatus-line.cpu-trade{color:#ffe9a8}
 }
 </style>
+
+/* Dec 23 2026 Gavin: no brown info box, Restart never cutoff */
+#cpuTradeNote,.setuphelp{display:none!important}
+.clockstrip{flex-wrap:wrap;overflow:visible}
+.clockstrip #pause,.clockstrip #restartBtn,.clockstrip #tradeDownBtn{flex:1 1 170px;min-width:0;max-width:100%;white-space:normal;line-height:1.15;text-align:center}
+@media(max-width:768px){
+ body.phone-draft .phonehead{height:auto;min-height:46px;padding:5px 8px;overflow:visible;gap:6px}
+ body.phone-draft .phonehead img{max-width:72px;height:24px;flex:none}
+ body.phone-draft .phonehead .phoneteam{flex:none}
+ body.phone-draft .phonehead button{flex:none;white-space:nowrap;min-height:36px}
+ body.phone-draft #phoneHeaderRestart{min-width:0;padding:0 12px}
+ body.phone-draft .phonestatus,body.phone-draft .phonestatus.cpu-trade{height:30px;min-height:30px;max-height:30px;background:#071c31}
+ .clockstrip #pause,.clockstrip #restartBtn{flex:1 1 140px}
+}
 </head><body>
 <header class="phonehead" id="phoneHead" aria-label="DraftCaster phone header">
 <img src="/img/draftcaster-card.jpg" alt="DraftCaster" width="1200" height="500">
@@ -777,7 +791,6 @@ body.draft-done #speedSeg{display:flex!important}
 <p class="setuperror" id="setupError" hidden></p>
 <label class="setupchart"><span class="setuplbl">Trade chart</span><select id="chart" aria-label="Trade chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
 <button type="button" id="phoneBackToDraft">Back to draft</button>
-<p class="setuphelp">Pick your team, rounds and speed, then hit Start Draft. 2027 consensus board: 300 skill prospects plus late-round kickers and punters. GM tendencies, real trade charts, historical comps. Updated Dec 23, 2026.</p>
 </section>
 <section class="toolbar" aria-label="Draft toolbar">
 <button type="button" id="settingsBtn" hidden>Draft settings</button>
@@ -788,7 +801,7 @@ body.draft-done #speedSeg{display:flex!important}
 <button type="button" id="tradeRoomBtn">Trade Room</button>
 <button type="button" id="soundBtn">Sound: On</button>
 </section>
-<section class="clockstrip" aria-label="Team needs and draft controls"><div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><div id="cpuTradeNote" class="small" hidden></div><button type="button" id="pause" hidden disabled aria-pressed="false" aria-label="Pause draft">❚❚ PAUSE DRAFT</button><button type="button" id="restartBtn" hidden aria-label="Restart draft">↻ RESTART DRAFT</button><button type="button" id="tradeDownBtn" hidden style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
+<section class="clockstrip" aria-label="Team needs and draft controls"><div id="status" class="clock">Pick your team. Cowboys default. Jerry is waiting.</div><div id="intel" class="small"></div><button type="button" id="pause" hidden disabled aria-pressed="false" aria-label="Pause draft">❚❚ PAUSE DRAFT</button><button type="button" id="restartBtn" hidden aria-label="Restart draft">↻ RESTART DRAFT</button><button type="button" id="tradeDownBtn" hidden style="background:#d3b56b;color:#10283e">Trade-down offers</button></section>
 <section class="draftcomplete roomhidden" id="draftComplete" aria-label="Draft complete"><div class="dcmain"><div><h2>DRAFT COMPLETE</h2><p id="dcSummary">Your class is in. Run it back with a new team, new rounds, or a new board.</p></div><div class="dcgrade"><div><div class="lbl">CLASS GRADE</div><div class="big" id="dcGrade">-</div></div></div></div><div class="howardbox" id="howardBox"><div class="lbl">OUR VERDICT</div><p id="howardVerdictText">Our verdict lands as soon as the last pick is in.</p></div><div class="dcactions"><button type="button" id="viewRecapBtn">View &amp; Download Recap Card (PNG)</button><button type="button" id="copyRecapBtn">Copy Text Recap</button><button type="button" class="restartkeep" id="restartDraftBtn">Restart Draft</button></div></section>
 <nav class="mobiletabs"><a href="#bestPanel">Best Available</a><a href="#takenPanel">Who's Been Taken</a></nav>
 <div class="workspace"><aside class="draftboard" id="takenPanel" aria-label="Live draft board, who has been taken"><h2>LIVE DRAFT BOARD</h2><div class="boardtabs"><button type="button" data-tab="order" class="sel">Draft order</button><button type="button" data-tab="mine">My picks</button><button type="button" data-tab="queue">Queue</button><button type="button" data-tab="depth">Depth chart</button></div><div class="roundtabs" id="roundTabs" aria-label="Draft results by round"><button type="button" data-round="live" class="sel">Live</button><button type="button" data-round="1">R1</button><button type="button" data-round="2">R2</button><button type="button" data-round="3">R3</button><button type="button" data-round="4">R4</button><button type="button" data-round="5">R5</button><button type="button" data-round="6">R6</button><button type="button" data-round="7">R7</button></div><div class="small" id="boardHint">Live draft board. Hit Start Draft and watch every pick light up here before your team is on the clock.</div><div id="draftBoard" class="boardscroll"></div></aside><section class="panel bestpanel" id="bestPanel"><h2>BEST AVAILABLE</h2>
@@ -1363,7 +1376,6 @@ function walkOffer(i,msg){
  state.offers.splice(i,1);
  closeCounterModal();
  renderOfferDesk(false);
- let note=$('cpuTradeNote');if(note){note.hidden=false;note.textContent=msg}
 }
 window.sendCounter=function(){
  let c=state&&state.counter,pick=cur();if(!c||!pick||pick.team!=state.team)return;
@@ -1880,7 +1892,6 @@ function maybeCpuTrade(pick){
   state.cpuTrades.push({round:pick.r,line,blurb,buyer:ch.buyer,seller,target:ch.target.name,why:ch.why,pick:sellerPickNo,fromPick:buyerPickNo,sweeteners:sweet});
   let tr=document.getElementById('tradeRoom');if(tr)tr.innerHTML='<b>CPU-to-CPU trade:</b> '+line+'. '+blurb;
   let statusEl=document.getElementById('status');if(statusEl)statusEl.textContent='CPU trade: '+blurb+' '+D.teams[ch.buyer].name+' is now on the clock at #'+sellerPickNo+'.';
-  let note=document.getElementById('cpuTradeNote');if(note){note.hidden=false;note.textContent='CPU TRADE: '+line+'. '+blurb}
   renderAll();
 }
 // Media layer override player card
@@ -2040,10 +2051,7 @@ function paintStatus(){
     if(next)live='Next '+state.team+' #'+next.o+' · '+n+' pick'+(n===1?'':'s')+' away';
     else if(pick)live=pick.team+' picking #'+pick.o;
   }
-  let trade=state.cpuTrades&&state.cpuTrades.length?state.cpuTrades[state.cpuTrades.length-1]:null;
-  line.innerHTML=lastBit+(live?' | <span class="gold">'+live+'</span>':'')+(trade?' | <span class="gold">CPU TRADE: '+trade.line.replace(/^TRADE:\s*/,'')+'</span>':'');
-  line.classList.toggle('cpu-trade',!!trade);
-  let statusBox=$('phoneStatus');if(statusBox)statusBox.classList.toggle('cpu-trade',!!trade);
+  line.innerHTML=lastBit+(live?' | <span class="gold">'+live+'</span>':'');
   let recent=state.log.slice(-5).reverse();
   tick.innerHTML=recent.length?recent.map(x=>'<span>#'+x.pick+' '+x.team+' '+x.player.name+' '+x.player.position+'</span>').join(''):'<span>No picks yet</span>';
 }
