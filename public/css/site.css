@@ -169,6 +169,7 @@ input:focus, textarea:focus { outline: 2px solid var(--blue); border-color: tran
 .prose h2, .prose h3 { margin: 1.6em 0 .4em; color: #fff; } .prose h3 { font-size: 1.35rem; }
 .prose img, .prose figure { margin: 1.2em 0; border-radius: 10px; }
 .prose blockquote { margin: 1.2em 0; padding: 8px 18px; border-left: 4px solid var(--led); background: rgba(255,211,77,.06); }
+.prose blockquote.twitter-tweet { margin: 0; padding: 0; border: 0; background: none; }
 .prose .credit { color: var(--muted); font-size: .9rem; }
 .share { display: flex; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); margin-top: 30px; }
 
@@ -196,8 +197,8 @@ input:focus, textarea:focus { outline: 2px solid var(--blue); border-color: tran
 .top10-scroll{max-height:420px;overflow-y:auto;overflow-x:hidden;padding:8px 18px;scrollbar-width:thin}
 .top10-list{list-style:none;margin:0;padding:0}
 .top10-list li{padding:12px 0;border-bottom:1px solid var(--line);min-width:0;max-width:100%}
-.top10-list .twitter-tweet{max-width:100%!important;margin:0 auto!important;overflow-wrap:break-word}
-.top10-list iframe{width:100%!important;max-width:100%!important;min-width:0!important}
+.top10-list .twitter-tweet,.top10-list .twitter-tweet-rendered{max-width:100%!important;margin:0 auto!important;overflow-wrap:break-word}
+.top10-list iframe{width:100%!important;max-width:100%!important}
 .top10-list a{color:#fff;text-decoration:none}
 .top10-rank{color:var(--led);font-weight:800;margin-right:8px}
 .top10-meta{color:var(--muted);font-size:.85rem}
@@ -225,6 +226,13 @@ input:focus, textarea:focus { outline: 2px solid var(--blue); border-color: tran
 @media (max-width:400px){.feed-tabs{gap:2px;padding:3px}.feed-tab{letter-spacing:0;padding:8px 2px}}
 .top10-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
 @media(max-width:760px){.top10-list{grid-template-columns:minmax(0,1fr)}.top10-scroll{padding:8px 10px}.top10-head{padding:14px 12px}}
+@media(max-width:700px){
+  .top10-box{border:0;border-radius:0;background:transparent;overflow:visible;margin-left:calc(-1 * clamp(14px, 4vw, 32px));margin-right:calc(-1 * clamp(14px, 4vw, 32px));width:auto;max-width:none}
+  .top10-head{padding:10px 14px;border-bottom:0}
+  .top10-scroll{padding:0;overflow-x:visible;max-height:none}
+  .top10-list li{padding:10px 0}
+  .top10-rank{display:inline-block;padding-left:12px}
+}
 .top10-scroll{max-height:900px}
 
 /* HowBoutHoward: art slots for Howard's page. Real art drops into public/howbouthoward/art/. */
@@ -270,10 +278,12 @@ input:focus, textarea:focus { outline: 2px solid var(--blue); border-color: tran
 .hp-window { width: min(360px, calc(100vw - 32px)); background: var(--night); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(0,0,0,.6); overflow: hidden; }
 @media (max-width: 700px) {
   .howard-dock { right: 10px; bottom: 12px; left: auto; max-width: calc(100vw - 20px); }
-  .hp-open { padding: 10px 12px; font-size: .88rem; letter-spacing: .02em; gap: 6px; }
-  .hp-open .hp-mic { width: 18px; height: 18px; }
+  .hp-open { width: 52px; height: 52px; padding: 0; justify-content: center; gap: 0; }
+  .hp-open span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hp-open .hp-mic { width: 22px; height: 22px; }
   .hp-window { width: min(360px, calc(100vw - 20px)); }
 }
+body.home { padding-bottom: 76px; }
 .hp-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--line); }
 .hp-bar a { color: var(--led); text-decoration: none; font: 600 1rem var(--display); text-transform: uppercase; letter-spacing: .05em; }
 .hp-close { border: 0; background: none; color: var(--silver); font-size: 1.6rem; line-height: 1; cursor: pointer; padding: 0 4px; }

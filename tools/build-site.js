@@ -127,7 +127,7 @@ ${howardFace}
 <form class="hp-type"><label class="sr" for="${id}">Or type to Howard Boutwow</label><input id="${id}" type="text" autocomplete="off" maxlength="500" placeholder="Or type to Howard Boutwow"><button type="submit">Send</button></form>
 </section>` : '';
 const howardDock = HOWARD_ID ? `<div class="howard-dock">
-<button class="hp-open" type="button">${MIC_SVG}<span>Talk to Howard</span></button>
+<button class="hp-open" type="button" aria-label="Talk to Howard">${MIC_SVG}<span>Talk to Howard</span></button>
 <div class="hp-window" hidden role="dialog" aria-label="Howard Boutwow"><div class="hp-bar"><a href="/howbouthoward/">Howard Boutwow</a><button class="hp-close" type="button" aria-label="Close and hang up">&times;</button></div>
 ${howardPanel('hp-dock-input')}
 </div></div>` : '';
