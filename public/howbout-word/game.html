@@ -6,18 +6,22 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#070d1a;color:#fff;font-family:Inter,system-ui,Arial,sans-serif;overscroll-behavior:none}
 body{display:flex;justify-content:center}
-main{width:100%;max-width:520px;height:100dvh;display:flex;flex-direction:column;align-items:center;padding:10px 10px 12px;background:radial-gradient(520px 260px at 50% 0,rgba(59,130,246,.35),transparent),linear-gradient(180deg,#0b1b38,#070d1a)}
+main{width:100%;max-width:520px;height:100dvh;display:flex;flex-direction:column;align-items:center;padding:10px 10px 12px;background:radial-gradient(520px 260px at 50% 0,rgba(59,130,246,.35),transparent),linear-gradient(180deg,#0b1b38,#070d1a);overflow:hidden}
 h1{margin:2px 0 0;font-size:clamp(28px,8vw,42px);letter-spacing:1px;line-height:1;text-align:center}
 h1 span{color:#f5c542}
 .sub{margin:5px 0 8px;color:#c7d2e6;font-size:14px;text-align:center}
 .cat{background:#f5c542;color:#071326;font-weight:800;border-radius:999px;padding:6px 14px;font-size:14px;margin-bottom:10px}
 #board{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(92vw,340px);flex:0 1 auto}
 .row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.tile{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:2px solid #35527f;border-radius:8px;background:rgba(255,255,255,.04);font-size:clamp(24px,7vw,34px);font-weight:900;text-transform:uppercase}
+.row.shake{animation:shake .45s ease}
+.tile{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:2px solid #35527f;border-radius:8px;background:rgba(255,255,255,.04);font-size:clamp(24px,7vw,34px);font-weight:900;text-transform:uppercase;transform-style:preserve-3d}
 .tile.filled{border-color:#8fb3e8}
+.tile.pop{animation:pop .12s ease}
+.tile.flip{animation:flip .5s ease forwards}
 .tile.blue{background:#2563eb;border-color:#2563eb}
 .tile.gold{background:#d9a514;border-color:#d9a514;color:#071326}
 .tile.grey{background:#334155;border-color:#334155;color:#cbd5e1}
+.tile.bounce{animation:bounce .6s ease}
 #msg{min-height:22px;margin:8px 0 2px;font-weight:700;text-align:center;color:#dbeafe}
 #stats{color:#c7d2e6;font-size:13px;margin-bottom:8px;text-align:center}
 #kb{margin-top:auto;width:100%;max-width:500px;display:grid;gap:6px}
@@ -29,7 +33,12 @@ button.key.gold{background:#d9a514;color:#071326}
 button.key.grey{background:#475569;color:#e2e8f0}
 #share{display:none;margin:4px 0 8px;border:0;border-radius:999px;background:#f5c542;color:#071326;font-weight:900;padding:11px 22px;font-size:15px;cursor:pointer}
 .how{color:#94a3b8;font-size:12px;text-align:center;margin-top:7px}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@keyframes bounce{0%,20%{transform:translateY(0)}40%{transform:translateY(-16px)}50%{transform:translateY(4px)}60%{transform:translateY(-8px)}80%,100%{transform:translateY(0)}}
 @media(max-height:700px){.tile{font-size:22px}button.key{height:44px}h1{font-size:28px}.sub{display:none}}
+@media(prefers-reduced-motion:reduce){.tile.pop,.tile.flip,.tile.bounce,.row.shake{animation:none}}
 </style></head>
 <body><main>
 <h1>HOWBOUT <span>WORD</span></h1>
@@ -42,38 +51,22 @@ button.key.grey{background:#475569;color:#e2e8f0}
 <div id="kb" aria-label="Keyboard"></div>
 <div class="how">Blue: right letter, right spot. Gold: right letter, wrong spot. Grey: not in the word. New word every day.</div>
 </main>
+<script src="/howbout-word/engine.js"></script>
 <script>
-const POOL={
-"Player":"IRVIN DIGGS BLAND SMITH JONES BROWN WHITE GREEN ELLIS ALLEN HALEY LILLY BANKS COOKS CLARK BEEBE LEWIS PERRY BAKER ADAMS",
-"Coach":"JIMMY CAMPO SHULA WALSH GIBBS HALAS MCCOY QUINN STRAM MOORE WYCHE NOLAN",
-"Cowboys history":"RINGS TITLE GLORY SHIFT SUPER CATCH HONOR SUGAR PEACH GATOR CHAMP CROWN",
-"Rival":"YOUNG FAVRE OWENS HURTS TERRY BEARS LIONS BILLS COLTS KELCE LAMAR HENRY",
-"Texas":"TEXAS TYLER PLANO ALAMO RODEO PECAN RANCH HORSE STEER BOOTS",
-"Football term":"BLITZ SACKS DOWNS YARDS FIELD DRIVE CLOCK BLOCK SLANT WHEEL ANGLE CROSS COVER PRESS",
-"Game day":"TOWEL CHAIN PYLON BENCH CROWD CHEER GRILL CHAIR MUSIC RADIO"
-};
-const ANSWERS=Object.entries(POOL).flatMap(([cat,words])=>words.split(" ").map(word=>({word,cat})));
-function chicagoDay(){
-  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-  return parts; // YYYY-MM-DD in Chicago
-}
-function dayNumber(key){
-  const [y,m,d]=key.split("-").map(Number);
-  return Math.floor(Date.UTC(y,m-1,d)/86400000);
-}
-const todayKey=chicagoDay();
-const dayNum=dayNumber(todayKey);
-// Deterministic shuffle-step so consecutive days jump around the pool.
-const answer=ANSWERS[((dayNum*37+20)%ANSWERS.length+ANSWERS.length)%ANSWERS.length];
+const HW=globalThis.HowboutWord;
+const todayKey=HW.chicagoDay();
+const dayNum=HW.dayNumber(todayKey);
+const answer=HW.pickAnswer(todayKey);
 document.getElementById("cat").textContent="Today's category: "+answer.cat;
 
 const board=document.getElementById("board"),msg=document.getElementById("msg"),statsEl=document.getElementById("stats"),shareBtn=document.getElementById("share");
-let guesses=[],current="",done=false;
+let guesses=[],current="",done=false,busy=false,dictReady=false,allowed=HW.buildAllowed([]);
 const tiles=[];
+const rows=[];
 for(let r=0;r<6;r++){
   const row=document.createElement("div");row.className="row";tiles.push([]);
   for(let c=0;c<5;c++){const t=document.createElement("div");t.className="tile";row.appendChild(t);tiles[r].push(t);}
-  board.appendChild(row);
+  board.appendChild(row);rows.push(row);
 }
 const keyEls={};
 const kb=document.getElementById("kb");
@@ -88,31 +81,31 @@ function makeKey(label,cls,fn){
   const b=document.createElement("button");b.type="button";b.className="key "+cls;b.textContent=label;
   b.addEventListener("click",fn);return b;
 }
-function score(guess,target){
-  const res=Array(5).fill("grey"),left={};
-  for(let i=0;i<5;i++){
-    if(guess[i]===target[i])res[i]="blue";
-    else left[target[i]]=(left[target[i]]||0)+1;
-  }
-  for(let i=0;i<5;i++){
-    if(res[i]==="blue")continue;
-    if(left[guess[i]]>0){res[i]="gold";left[guess[i]]--;}
-  }
-  return res;
+function paintKeyboard(){
+  const rank={grey:1,gold:2,blue:3},best={};
+  guesses.forEach(g=>{const sc=HW.score(g,answer.word);[...g].forEach((ch,i)=>{if(!best[ch]||rank[sc[i]]>rank[best[ch]])best[ch]=sc[i];});});
+  Object.entries(keyEls).forEach(([ch,el])=>{el.className="key"+(best[ch]?" "+best[ch]:"");});
 }
-function render(){
+function render(opts){
+  const skipRow=opts&&opts.skipRow;
   for(let r=0;r<6;r++){
+    if(r===skipRow)continue;
     const g=r<guesses.length?guesses[r]:(r===guesses.length?current:"");
-    const sc=r<guesses.length?score(guesses[r],answer.word):null;
+    const sc=r<guesses.length?HW.score(guesses[r],answer.word):null;
     for(let c=0;c<5;c++){
       const t=tiles[r][c];
       t.textContent=g[c]||"";
       t.className="tile"+(sc?" "+sc[c]:(g[c]?" filled":""));
     }
   }
-  const rank={grey:1,gold:2,blue:3},best={};
-  guesses.forEach(g=>{const sc=score(g,answer.word);[...g].forEach((ch,i)=>{if(!best[ch]||rank[sc[i]]>rank[best[ch]])best[ch]=sc[i];});});
-  Object.entries(keyEls).forEach(([ch,el])=>{el.className="key"+(best[ch]?" "+best[ch]:"");});
+  paintKeyboard();
+}
+function shakeRow(r){
+  const row=rows[r];
+  row.classList.remove("shake");
+  void row.offsetWidth;
+  row.classList.add("shake");
+  setTimeout(()=>row.classList.remove("shake"),500);
 }
 function loadStats(){
   try{return JSON.parse(localStorage.getItem("howbout-word-stats"))||{played:0,wins:0,streak:0,best:0,lastDay:null,lastWinDay:null};}
@@ -145,31 +138,65 @@ function saveBoard(){
   try{localStorage.setItem("howbout-word-board",JSON.stringify({day:todayKey,guesses,done}));}catch(e){}
 }
 function type(ch){
-  if(done||current.length>=5)return;
-  current+=ch;msg.textContent="";render();
+  if(done||busy||current.length>=5)return;
+  current+=ch;msg.textContent="";
+  const t=tiles[guesses.length][current.length-1];
+  t.textContent=ch;t.className="tile filled pop";
+  setTimeout(()=>{if(t.classList.contains("pop"))t.classList.remove("pop");},140);
 }
 function back(){
-  if(done)return;
+  if(done||busy)return;
   current=current.slice(0,-1);render();
 }
+function revealGuess(guess,sc,won){
+  const r=guesses.length-1;
+  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  busy=true;
+  const step=reduce?0:300;
+  const flipMs=reduce?0:500;
+  for(let c=0;c<5;c++){
+    const t=tiles[r][c];
+    t.textContent=guess[c];
+    t.className="tile filled";
+    setTimeout(()=>{
+      t.classList.add("flip");
+      setTimeout(()=>{
+        t.className="tile "+sc[c];
+      }, flipMs/2);
+    }, c*step);
+  }
+  setTimeout(()=>{
+    paintKeyboard();
+    if(won){
+      tiles[r].forEach((t,i)=>setTimeout(()=>{t.classList.add("bounce");}, reduce?0:i*80));
+    }
+    busy=false;
+    if(won)finish(true);
+    else if(guesses.length>=6)finish(false);
+  }, 4*step+flipMs+(won?(reduce?0:420):0));
+}
 function submit(){
-  if(done)return;
-  if(current.length<5){msg.textContent="Type 5 letters, then hit ENTER.";return;}
-  guesses.push(current);
-  const won=current===answer.word;
+  if(done||busy)return;
+  if(!dictReady){msg.textContent="Loading word list";return;}
+  if(current.length<5){msg.textContent="Not enough letters";shakeRow(guesses.length);return;}
+  if(!HW.isAllowed(current,allowed)){msg.textContent="Not in word list";shakeRow(guesses.length);return;}
+  const guess=current;
+  const won=guess===answer.word;
+  const sc=HW.score(guess,answer.word);
+  guesses.push(guess);
   current="";
-  render();saveBoard();
-  if(won)finish(true);
-  else if(guesses.length>=6)finish(false);
+  saveBoard();
+  revealGuess(guess,sc,won);
 }
 document.addEventListener("keydown",e=>{
-  if(e.key==="Enter")submit();
-  else if(e.key==="Backspace")back();
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==="Enter"){e.preventDefault();submit();}
+  else if(e.key==="Backspace"){e.preventDefault();back();}
   else if(/^[a-zA-Z]$/.test(e.key))type(e.key.toUpperCase());
 });
 shareBtn.addEventListener("click",async()=>{
   const won=guesses.includes(answer.word);
-  const grid=guesses.map(g=>score(g,answer.word).map(s=>s==="blue"?"🟦":s==="gold"?"🟨":"⬛").join("")).join("\n");
+  const grid=guesses.map(g=>HW.score(g,answer.word).map(s=>s==="blue"?"🟦":s==="gold"?"🟨":"⬛").join("")).join("\n");
   const text="HOWBOUT WORD "+todayKey+" ("+answer.cat+") "+(won?guesses.length:"X")+"/6\n"+grid+"\nhttps://howboutwow.com/howbout-word/";
   try{
     if(navigator.share){await navigator.share({text});return;}
@@ -179,18 +206,31 @@ shareBtn.addEventListener("click",async()=>{
     catch(e2){msg.textContent=text;}
   }
 });
-// Restore today's board.
-try{
-  const saved=JSON.parse(localStorage.getItem("howbout-word-board"));
-  if(saved&&saved.day===todayKey&&Array.isArray(saved.guesses)){
-    guesses=saved.guesses.filter(g=>/^[A-Z]{5}$/.test(g)).slice(0,6);
-    if(guesses.includes(answer.word)||guesses.length>=6){
-      done=true;
-      msg.textContent=guesses.includes(answer.word)?("Got it in "+guesses.length+" of 6. New word tomorrow."):("The word was "+answer.word+". New word tomorrow.");
-      shareBtn.style.display="block";
+function restoreBoard(){
+  try{
+    const saved=JSON.parse(localStorage.getItem("howbout-word-board"));
+    if(saved&&saved.day===todayKey&&Array.isArray(saved.guesses)){
+      guesses=saved.guesses.filter(g=>/^[A-Z]{5}$/.test(g)).slice(0,6);
+      if(guesses.includes(answer.word)||guesses.length>=6){
+        done=true;
+        msg.textContent=guesses.includes(answer.word)?("Got it in "+guesses.length+" of 6. New word tomorrow."):("The word was "+answer.word+". New word tomorrow.");
+        shareBtn.style.display="block";
+      }
     }
+  }catch(e){}
+}
+async function loadDictionary(){
+  try{
+    const res=await fetch("/howbout-word/words.txt");
+    if(!res.ok)throw new Error("words");
+    allowed=HW.buildAllowed(HW.parseWords(await res.text()));
+  }catch(e){
+    allowed=HW.buildAllowed([]);
   }
-}catch(e){}
+  dictReady=true;
+}
+restoreBoard();
 render();showStats();
+loadDictionary();
 </script>
 </body></html>
