@@ -79,7 +79,9 @@
   .modes button span{display:block;font-size:13px;font-weight:600;color:#5b6a77;margin-top:3px;line-height:1.35}
   .modes button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
   .modes button.active span{color:#cdd8e4}
+  .arcade-end{margin-top:14px;text-align:left}
 </style>
+<link rel="stylesheet" href="/css/arcade.css">
 </head>
 <body>
 <div class="wrap">
@@ -144,6 +146,7 @@
       <p class="guessname" id="win-name"></p>
       <p class="facts" id="win-facts"></p>
       <p class="center" id="win-stats"></p>
+      <div class="arcade-end" id="arcade-end-win" data-arcade-save-root="compact"></div>
       <button class="btn" id="btn-again-win">Play again</button>
     </section>
 
@@ -160,6 +163,7 @@
     <section id="screen-result" class="hidden">
       <h2 id="result-heading"></h2>
       <div id="result-body"></div>
+      <div class="arcade-end" id="arcade-end-result" data-arcade-save-root="compact"></div>
       <button class="btn" id="btn-again-result">Play again</button>
     </section>
   </main>
@@ -438,6 +442,7 @@ if (typeof document !== "undefined" && document.getElementById("screen-start")){
     $("win-stats").textContent = "Got him in " + state.qCount + " questions" +
       (state.guesses === 1 ? ", on the first guess." :
        ", on guess " + state.guesses + " of " + MAX_GUESSES + ".");
+    reportGenie(true);
   });
 
   $("btn-guess-no").addEventListener("click", function(){
@@ -489,6 +494,7 @@ if (typeof document !== "undefined" && document.getElementById("screen-start")){
       html += "</ul><p class=\"muted small\">If one of those looks wrong to you, Jerry Genie may have the player filed differently than you do. Position, first Dallas decade, and best known jersey number are the usual suspects.</p>";
     }
     $("result-body").innerHTML = html;
+    reportGenie(false);
   }
 
   $("btn-not-listed").addEventListener("click", function(){
@@ -498,8 +504,20 @@ if (typeof document !== "undefined" && document.getElementById("screen-start")){
       "<p>Jerry Genie only knows <strong>" + PLAYERS.length + " Cowboys players</strong> right now, " +
       "from 1960 to today. Your player is not one of them, so Jerry Genie never had a chance.</p>" +
       "<p>Play again and pick a Cowboys starter from the list on the start screen, and see if Jerry Genie can name him.</p>";
+    reportGenie(false);
   });
+  function reportGenie(won){
+    var stats = {played:0,wins:0};
+    try{ stats = JSON.parse(localStorage.getItem("hbw-genie-stats") || "null") || stats; }catch(e){}
+    stats.played = (stats.played || 0) + 1;
+    if(won) stats.wins = (stats.wins || 0) + 1;
+    try{ localStorage.setItem("hbw-genie-stats", JSON.stringify(stats)); }catch(e){}
+    if(window.HBWArcade){
+      HBWArcade.report("genie", { won: !!won, questions: state.qCount, guesses: state.guesses }, "genie-" + Date.now());
+    }
+  }
 }
 </script>
+<script src="/js/arcade.js"></script>
 </body>
 </html>

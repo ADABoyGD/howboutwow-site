@@ -105,6 +105,7 @@ if (root) {
       ${error}
       <div id="hb-view">${view(slate)}</div>`;
     if (nearTop) window.scrollTo(0, 0);
+    if (state.phase === 'result' && window.HBWArcade) window.HBWArcade.mountSave('[data-arcade-save-root]', true);
   }
 
   const DIFFICULTY_LEVELS = [
@@ -252,7 +253,9 @@ if (root) {
         <div class="chip-row">
           <button class="primary" type="button" data-act="share">Share result</button>
           <button class="ghost" type="button" data-act="replay">Run it back</button>
+          <a class="ghost" href="/arcade/leaderboard/">Arcade board</a>
         </div>
+        <div data-arcade-save-root="compact"></div>
         <div class="slot-grid">${slotCards([], graded.roster)}</div>
       </section>`;
   }
@@ -460,6 +463,16 @@ if (root) {
         state.streak = count;
       }
       state.phase = 'result';
+      const gradedSim = body.graded?.sim || body.result || {};
+      if (window.HBWArcade) {
+        window.HBWArcade.report('twenty', {
+          points: Number(gradedSim.points) || 0,
+          wins: Number(gradedSim.wins) || 0,
+          playoffWins: Number(gradedSim.playoffWins) || 0,
+          perfect: Boolean(gradedSim.perfect),
+          champion: Boolean(gradedSim.champion),
+        }, 'twenty-' + Date.now());
+      }
     } catch {
       state.busy = false;
       state.error = 'The server rejected the roster.';

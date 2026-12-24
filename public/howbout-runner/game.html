@@ -47,6 +47,10 @@ canvas{display:block;width:100%;height:100%;touch-action:none;background:#07142e
 #jump{background:#f4f7ff;color:#07142e}
 #slide{background:#1d4ed8;color:#fff}
 .controls button:active,.controls button.held{transform:scale(.98);filter:brightness(1.08)}
+.arcade-end{margin-top:10px;display:grid;gap:8px;min-width:0;max-width:100%}
+.arcade-end .gold,.arcade-board-link{width:100%;min-width:0;text-decoration:none}
+.arcade-board-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid #c9a227;border-radius:12px;color:#f5c542;font-weight:900}
+.card{max-height:min(92%,560px);overflow-x:hidden;overflow-y:auto;min-width:0}
 @media (min-width:900px){
   .hud{padding:8px 14px 8px}
   .controls{padding:10px 14px 12px}
@@ -58,6 +62,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;background:#07142e
   .controls button{min-height:56px}
 }
 </style>
+<link rel="stylesheet" href="/css/arcade.css">
 </head>
 <body>
 <div class="app">
@@ -94,6 +99,10 @@ canvas{display:block;width:100%;height:100%;touch-action:none;background:#07142e
           <div><i>BEST</i><b id="overBest">0</b></div>
         </div>
         <button class="gold" id="btnAgain" type="button">RUN IT BACK ▶</button>
+        <div class="arcade-end" id="arcadeEnd">
+          <a class="gold" href="/arcade/leaderboard/#save" target="_parent">SAVE PROGRESS</a>
+          <a class="arcade-board-link" href="/arcade/leaderboard/" target="_parent">ARCADE BOARD</a>
+        </div>
       </div>
     </div>
   </div>
@@ -102,6 +111,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;background:#07142e
     <button id="slide" type="button">SLIDE</button>
   </div>
 </div>
+<script src="/js/arcade.js"></script>
 <script>
 (() => {
   const canvas = document.getElementById('game');
@@ -717,6 +727,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;background:#07142e
         sfx.hit();
         hud();
         showOver();
+        if (window.HBWArcade) HBWArcade.report('runner', { yards, stars, tds }, 'runner-' + Date.now());
       }
     }
 
@@ -828,6 +839,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;background:#07142e
       localStorage.setItem('howboutRunnerBest', String(best));
       hud();
       showOver();
+      if (window.HBWArcade) HBWArcade.report('runner', { yards, stars, tds }, 'runner-' + Date.now());
     }
   };
 

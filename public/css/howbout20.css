@@ -5,7 +5,7 @@
 .game h1,.game .game-title{margin:0;font-size:clamp(2.2rem,8vw,4rem);line-height:.95;color:#fff;text-shadow:0 4px 24px rgba(59,130,246,.35);font-family:var(--display);font-weight:700}
 .game h2{font-size:clamp(1.5rem,3.4vw,2.2rem);color:#fff}.game h3{color:#fff}
 .game .mode-row,.game .chip-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.game button,.game .choice,.game .chip,.game .primary,.game .ghost,.game .mode-card{font:600 .98rem var(--display);letter-spacing:.04em;text-transform:uppercase;border-radius:12px;border:1px solid rgba(217,226,238,.35);background:linear-gradient(180deg,#173763,var(--navy2));color:#fff;min-height:48px;padding:12px 16px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.game button,.game .choice,.game .chip,.game .primary,.game .ghost,.game a.ghost,.game .mode-card{font:600 .98rem var(--display);letter-spacing:.04em;text-transform:uppercase;border-radius:12px;border:1px solid rgba(217,226,238,.35);background:linear-gradient(180deg,#173763,var(--navy2));color:#fff;min-height:48px;padding:12px 16px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);text-decoration:none;display:inline-flex;align-items:center}
 .game .primary{background:linear-gradient(180deg,#4a93ff,var(--cowboys));border-color:rgba(255,255,255,.35);box-shadow:0 10px 28px rgba(59,130,246,.38)}
 .game .ghost{background:rgba(5,12,24,.45);color:var(--silver)}
 .game button:hover:not(:disabled),.game .choice:hover,.game .mode-card:hover{filter:brightness(1.14);border-color:var(--blue)}

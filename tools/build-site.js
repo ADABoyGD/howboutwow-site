@@ -436,9 +436,14 @@ write('arcade/index.html', page({
   path: '/arcade/',
   desc: 'The How Bout Wow Arcade. Mike Irvin Punchout, HOWBOUT 20-0, Jerry Genie, DraftCaster NFL Draft Simulator, HOWBOUT RUNNER, and HOWBOUT WORD, all in one place.',
   og: '/img/hbw-og.png',
+  extraHead: '<link rel="stylesheet" href="/css/arcade.css"><script src="/js/arcade.js" defer></script>',
   schema: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'How Bout Wow Arcade', url: ORIGIN + '/arcade/', description: 'Free Dallas Cowboys fan games from How Bout Wow.' },
   body: `
 <header class="page-head"><p class="kicker">How Bout Wow Arcade</p><h1>Pick your game.</h1><p>Six games, one tab. Fight thru the villains with Mike Irvin, draft a perfect season, stump Jerry Genie, run DraftCaster, run thru the NFC East, or keep your daily word streak alive.</p></header>
+<section class="band arcade-hub-tools">
+  <p><a class="btn" href="/arcade/leaderboard/">Open the Arcade leaderboard</a></p>
+  <div data-arcade-save-root></div>
+</section>
 <section class="band game-band"><a class="game-promo" href="/mike-irvin-punchout/" aria-label="Play Mike Irvin's Punchout">
   <img src="/img/mike-irvin-punchout.webp" alt="Coach Jimmy cartoon art" width="240" height="305" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Mike Irvin's Punchout. Fight thru historic Cowboys villains all the way to the final boss.</strong><span>Play as 88 against 13 Cowboys rivals with Coach Jimmy in your corner, then face Jerry Jones for the title.</span><span class="btn">Play Punchout</span></span>
@@ -465,6 +470,20 @@ write('arcade/index.html', page({
 </a></section>`,
 }));
 
+write('arcade/leaderboard/index.html', page({
+  title: 'Arcade Leaderboard',
+  path: '/arcade/leaderboard/',
+  desc: 'Shared How Bout Wow Arcade leaderboard for HOWBOUT WORD, HOWBOUT RUNNER, Punchout, HOWBOUT 20-0, and Jerry Genie. Display names only.',
+  og: '/img/hbw-og.png',
+  extraHead: '<link rel="stylesheet" href="/css/arcade.css"><script src="/js/arcade.js" defer></script>',
+  schema: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'How Bout Wow Arcade Leaderboard', url: ORIGIN + '/arcade/leaderboard/', description: 'Overall and per-game Arcade leaderboard. Public boards show display names and scores only.' },
+  body: `
+<header class="page-head"><p class="kicker">How Bout Wow Arcade</p><h1>Arcade leaderboard</h1><p>Overall rating adds every hosted game. Each game is capped at 400 so one title cannot run away with the board. Public rows show display names and scores only.</p></header>
+<section class="band" id="save"><div data-arcade-save-root></div></section>
+<section class="band"><div data-arcade-board></div></section>
+<section class="band"><p><a href="/arcade/">Back to Arcade</a></p></section>`,
+}));
+
 write('howbout20-0/index.html', page({
   title: 'HOWBOUT 20-0 Cowboys Roster Game',
   path: '/howbout20-0/',
@@ -473,13 +492,13 @@ write('howbout20-0/index.html', page({
   og: '/img/og/howbout20.png',
   ogAlt: 'HOWBOUT 20-0 Cowboys roster game',
   icon: '/img/howbout20-logo.png?v=official1',
-  extraHead: '<link rel="stylesheet" href="/css/howbout20.css?v=8">',
+  extraHead: '<link rel="stylesheet" href="/css/howbout20.css?v=8"><link rel="stylesheet" href="/css/arcade.css"><script src="/js/arcade.js" defer></script>',
   schema: videoGameLd({ name: 'HOWBOUT 20-0', description: 'Cowboys-only 20-0 roster game. Draft 8 slots and chase a perfect season.', path: '/howbout20-0/', genre: 'Sports simulation', image: '/img/og/howbout20.png' }),
   fine: `© ${new Date().getFullYear()} How Bout Wow. howbout20-0 is an unofficial fan game, not affiliated with the Dallas Cowboys or the NFL.`,
   body: `<h1 class="sr-only">HOWBOUT 20-0. Draft 8 Cowboys and chase a perfect season.</h1>
 <p class="sr-only">HOWBOUT 20-0 is a free browser game from How Bout Wow. Draft a Cowboys-only roster across 8 slots, simulate the season, and try to finish 20-0.</p>
 <div id="howbout20" class="game" data-cards="/data/howbout20/cards.json"><p class="meta">Loading the 1966 to 2025 card book...</p></div>
-<script type="module" src="/js/howbout20.js?v=17"></script>`,
+<script type="module" src="/js/howbout20.js?v=18"></script>`,
 }));
 
 
@@ -495,7 +514,7 @@ const jerryGeniePage = (path, extra = {}) => write(path.slice(1) + 'index.html',
   schema: extra.schema,
   fine: `© ${new Date().getFullYear()} How Bout Wow. Jerry Genie is an unofficial fan game with original cartoon art, not affiliated with or endorsed by Jerry Jones, the Dallas Cowboys or the NFL.`,
   body: `<header class="page-head"><p class="kicker">Jerry Genie</p><h1>Think of a Cowboy.</h1><p>Answer Jerry Genie and see if he can guess your player from 826 Cowboys starters going back to 1960, or try Deep Cut with every Cowboy who ever played a game.</p></header>
-<section class="band"><iframe title="How Bout Wow Jerry Genie game" src="/player-genie/game.html" style="display:block;width:100%;max-width:640px;height:980px;margin:0 auto;border:0;border-radius:18px;background:#eef1f4" loading="lazy"></iframe></section>`,
+<section class="band"><iframe title="How Bout Wow Jerry Genie game" src="/player-genie/game.html" style="display:block;width:100%;max-width:640px;height:1180px;margin:0 auto;border:0;border-radius:18px;background:#eef1f4" loading="lazy"></iframe></section>`,
 }));
 jerryGeniePage('/jerry-genie/', { schema: videoGameLd({ name: 'Jerry Genie', description: 'Think of a Cowboys player and answer a few questions. Jerry Genie will try to guess him.', path: '/jerry-genie/', genre: 'Trivia', image: '/img/og/jerry-genie.png' }) });
 jerryGeniePage('/player-genie/', { canonical: ORIGIN + '/jerry-genie/', robots: 'noindex, follow' });
@@ -668,6 +687,7 @@ const pages = [
   { loc: '/reels/', lastmod: newestDay, changefreq: 'daily', priority: '0.7' },
   { loc: '/shorts/', lastmod: newestDay, changefreq: 'daily', priority: '0.7' },
   { loc: '/arcade/', lastmod: newestDay, changefreq: 'weekly', priority: '0.8' },
+  { loc: '/arcade/leaderboard/', lastmod: newestDay, changefreq: 'daily', priority: '0.6' },
   { loc: '/mike-irvin-punchout/', lastmod: newestDay, changefreq: 'weekly', priority: '0.8' },
   { loc: '/howbout-runner/', lastmod: newestDay, changefreq: 'weekly', priority: '0.8' },
   { loc: '/howbout20-0/', lastmod: newestDay, changefreq: 'weekly', priority: '0.8' },

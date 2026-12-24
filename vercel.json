@@ -8,6 +8,9 @@
     "api/howbout20-0/*.js": {
       "includeFiles": "data/howbout20/**"
     },
+    "api/arcade/*.js": {
+      "includeFiles": "lib/arcade/**"
+    },
     "api/howbout20-0/admin/*.js": {
       "includeFiles": "data/howbout20/**"
     }

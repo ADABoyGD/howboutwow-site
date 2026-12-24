@@ -535,7 +535,7 @@ describe('howbout20-0', { concurrency: false }, () => {
     assert.match(client, /state\.phase = 'email';/);
     assert.equal(client.includes('Pick ${state.picks.length + 1} of 8'), false);
     const build = readFileSync(new URL('../tools/build-site.js', import.meta.url), 'utf8');
-    assert.match(build, /howbout20\.js\?v=17/);
+    assert.match(build, /howbout20\.js\?v=18/);
   });
 
   it('deals an eligible card for every possible set of open slots', () => {
