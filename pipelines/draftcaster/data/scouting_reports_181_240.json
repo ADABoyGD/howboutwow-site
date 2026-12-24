@@ -1,6 +1,6 @@
 {
   "title": "2027 NFL Draft scouting reports, consensus ranks 181-240",
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-24",
   "timezone": "America/Chicago",
   "count": 60,
   "method": "Stats and measurables from ESPN player data (public ESPN athlete API) and the consensus board, cross-checked against Tankathon where pages exist. Traits synthesized from published public scouting (PFN, NFL Draft Buzz, WalterFootball, Scouting Grade, Draft Countdown, DraftBlaster, Bleacher Report, StickToTheModel, ScoutSZN, MockNFLDraft, Bips List) and written fresh. Declaration and return status checked against the PFN, Scouting Grade, MockPro, Draftanomics and NFL.com trackers, plus Senior Bowl and Shrine Bowl acceptance lists. League-neutral throughout. Links checked live on Dec 19, 2026: direct URLs returned HTTP 200; ESPN player pages and Draft Countdown pages answer automated requests with a 202 bot challenge, so ESPN IDs were confirmed through the ESPN athlete API (all 60 returned the correct player) and Draft Countdown pages were confirmed through the fetcher that retrieved their content.",
@@ -72,7 +72,9 @@
         "https://www.nfldraftbuzz.com/Player/Raleek-Brown-RB-USC",
         "https://www.youtube.com/results?search_query=Raleek+Brown+Texas+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/raleek-brown"
-      ]
+      ],
+      "slug": "raleek-brown",
+      "player_id": "raleek-brown"
     },
     {
       "consensus_rank": 182,
@@ -141,7 +143,9 @@
         "https://www.nfldraftbuzz.com/Player/Antwan-Raymond-RB-Rutgers",
         "https://www.youtube.com/results?search_query=Antwan+Raymond+Rutgers+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/antwan-raymond"
-      ]
+      ],
+      "slug": "antwan-raymond",
+      "player_id": "antwan-raymond"
     },
     {
       "consensus_rank": 183,
@@ -210,7 +214,9 @@
         "https://www.nfldraftbuzz.com/Player/Ben-Murawski-OL-Connecticut",
         "https://www.youtube.com/results?search_query=Ben+Murawski+Michigan+State+football+highlights+2026",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
-      ]
+      ],
+      "slug": "ben-murawski",
+      "player_id": "ben-murawski"
     },
     {
       "consensus_rank": 184,
@@ -279,7 +285,9 @@
         "https://www.nfldraftbuzz.com/Player/TJ-Dottery-LB-OleMiss",
         "https://www.tankathon.com/nfl/players/tj-dottery",
         "https://www.youtube.com/results?search_query=TJ+Dottery+LSU+football+highlights+2026"
-      ]
+      ],
+      "slug": "tj-dottery",
+      "player_id": "tj-dottery"
     },
     {
       "consensus_rank": 185,
@@ -354,7 +362,9 @@
         "https://www.tankathon.com/nfl/players/blake-frazier",
         "https://www.youtube.com/results?search_query=Blake+Frazier+Michigan+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/blake-frazier"
-      ]
+      ],
+      "slug": "blake-frazier",
+      "player_id": "blake-frazier"
     },
     {
       "consensus_rank": 186,
@@ -417,7 +427,9 @@
         "https://www.nfldraftbuzz.com/Player/Dominic-Nichols-DE-Michigan",
         "https://www.tankathon.com/nfl/players/dom-nichols",
         "https://www.youtube.com/results?search_query=Dom+Nichols+Michigan+football+highlights+2026"
-      ]
+      ],
+      "slug": "dom-nichols",
+      "player_id": "dom-nichols"
     },
     {
       "consensus_rank": 187,
@@ -492,7 +504,9 @@
         "https://www.tankathon.com/nfl/players/wendell-gregory",
         "https://www.youtube.com/results?search_query=Wendell+Gregory+Kansas+State+football+highlights+2026",
         "https://scoutinggrade.com/2027-nfl-draft-declaration-tracker"
-      ]
+      ],
+      "slug": "wendell-gregory",
+      "player_id": "wendell-gregory"
     },
     {
       "consensus_rank": 188,
@@ -567,7 +581,9 @@
         "https://www.tankathon.com/nfl/players/braelin-moore",
         "https://www.youtube.com/results?search_query=Braelin+Moore+LSU+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/braelin-moore"
-      ]
+      ],
+      "slug": "braelin-moore",
+      "player_id": "braelin-moore"
     },
     {
       "consensus_rank": 189,
@@ -642,7 +658,9 @@
         "https://www.tankathon.com/nfl/players/anto-saka",
         "https://www.youtube.com/results?search_query=Anto+Saka+Texas+A%26M+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/anto-saka"
-      ]
+      ],
+      "slug": "anto-saka",
+      "player_id": "anto-saka"
     },
     {
       "consensus_rank": 190,
@@ -711,7 +729,9 @@
         "https://www.youtube.com/results?search_query=Tyler+Thompson+Louisville+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/tyler-thompson",
         "https://www.bipslist.com/players/tyler-thompson"
-      ]
+      ],
+      "slug": "tyler-thompson",
+      "player_id": "tyler-thompson"
     },
     {
       "consensus_rank": 191,
@@ -786,7 +806,9 @@
         "https://www.tankathon.com/nfl/players/xavier-chaplin",
         "https://www.youtube.com/results?search_query=Xavier+Chaplin+Florida+State+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/xavier-chaplin"
-      ]
+      ],
+      "slug": "xavier-chaplin",
+      "player_id": "xavier-chaplin"
     },
     {
       "consensus_rank": 192,
@@ -855,19 +877,21 @@
         "https://www.nfldraftbuzz.com/Player/Collin-Dixon-WR-Illinois",
         "https://www.youtube.com/results?search_query=Collin+Dixon+Illinois+football+highlights+2026",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
-      ]
+      ],
+      "slug": "collin-dixon",
+      "player_id": "collin-dixon"
     },
     {
       "consensus_rank": 193,
-      "position_rank": "DT20",
+      "position_rank": "EDGE26",
       "name": "Taylor Wein",
-      "position": "DT",
+      "position": "EDGE",
       "school": "Oklahoma",
       "class_year": "Redshirt junior",
       "draft_status": "No declaration logged",
       "draft_status_note": "Redshirt junior with eligibility remaining; no 2027 declaration or return announcement found on the live declaration trackers checked Dec 19, 2026.",
       "height": "6'4\"",
-      "weight": "276",
+      "weight": "265",
       "projected_range": "Rounds 6-7",
       "avg_big_board": 164.5,
       "big_boards_counted": 2,
@@ -930,7 +954,9 @@
         "https://www.tankathon.com/nfl/players/taylor-wein",
         "https://www.youtube.com/results?search_query=Taylor+Wein+Oklahoma+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/taylor-wein"
-      ]
+      ],
+      "slug": "taylor-wein",
+      "player_id": "taylor-wein"
     },
     {
       "consensus_rank": 194,
@@ -1005,7 +1031,9 @@
         "https://www.tankathon.com/nfl/players/gunner-stockton",
         "https://www.youtube.com/results?search_query=Gunner+Stockton+Georgia+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/gunner-stockton"
-      ]
+      ],
+      "slug": "gunner-stockton",
+      "player_id": "gunner-stockton"
     },
     {
       "consensus_rank": 195,
@@ -1068,7 +1096,9 @@
         "https://www.youtube.com/results?search_query=Alex+McLaughlin+Washington+football+highlights+2026",
         "https://sticktothemodel.com/player/alex-mclaughlin",
         "https://scoutinggrade.com/2027-nfl-draft-declaration-tracker"
-      ]
+      ],
+      "slug": "alex-mclaughlin",
+      "player_id": "alex-mclaughlin"
     },
     {
       "consensus_rank": 196,
@@ -1149,11 +1179,13 @@
         "https://www.youtube.com/results?search_query=Nyck+Harbor+South+Carolina+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/nyck-harbor",
         "https://draftblaster.com/nyck-harbor-scouting-report/"
-      ]
+      ],
+      "slug": "nyck-harbor",
+      "player_id": "nyck-harbor"
     },
     {
       "consensus_rank": 197,
-      "position_rank": "DT21",
+      "position_rank": "DT20",
       "name": "Will Whitson",
       "position": "DT",
       "school": "Mississippi State",
@@ -1218,11 +1250,13 @@
         "https://www.youtube.com/results?search_query=Will+Whitson+Mississippi+State+football+highlights+2026",
         "https://www.draftcountdown.com/2027-nfl-draft/prospect-profile/will-whitson-dl-mississippi-state-2027-nfl-draft-prospect-profile-scouting-report/",
         "https://draftblaster.com/will-whitson-scouting-report/"
-      ]
+      ],
+      "slug": "will-whitson",
+      "player_id": "will-whitson"
     },
     {
       "consensus_rank": 198,
-      "position_rank": "DT22",
+      "position_rank": "DT21",
       "name": "Tomiwa Durojaiye",
       "position": "DT",
       "school": "South Carolina",
@@ -1287,7 +1321,9 @@
         "https://www.nfldraftbuzz.com/Player/Tomiwa-Durojaiye-DL-Kentucky",
         "https://www.youtube.com/results?search_query=Tomiwa+Durojaiye+South+Carolina+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/tomiwa-durojaiye"
-      ]
+      ],
+      "slug": "tomiwa-durojaiye",
+      "player_id": "tomiwa-durojaiye"
     },
     {
       "consensus_rank": 199,
@@ -1362,29 +1398,31 @@
         "https://www.tankathon.com/nfl/players/eli-bowen",
         "https://www.youtube.com/results?search_query=Eli+Bowen+Oklahoma+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/eli-bowen"
-      ]
+      ],
+      "slug": "eli-bowen",
+      "player_id": "eli-bowen"
     },
     {
       "consensus_rank": 200,
-      "position_rank": "IOL14",
+      "position_rank": "OT21",
       "name": "McKale Boley",
-      "position": "IOL",
+      "position": "OT",
       "school": "Virginia",
       "class_year": "Redshirt senior",
       "draft_status": "Senior, draft eligible",
       "draft_status_note": "Accepted 2027 Senior Bowl invitation (seniorbowl.com accepted invites list).",
-      "height": "6'4\"",
-      "weight": "316",
+      "height": "6'5\"",
+      "weight": "329",
       "projected_range": "Rounds 6-7",
       "avg_big_board": 166.0,
       "big_boards_counted": 2,
       "avg_mock": null,
       "mocks_counted": 0,
       "scouting_report": {
-        "broadcast_hook": "Virginia redshirt senior left tackle with light feet for a 330-pound blocker, a four-year blindside starter who may fit best inside at guard.",
+        "broadcast_hook": "Virginia redshirt senior left tackle with light feet for a 329-pound blocker, a four-year blindside starter who may fit best inside at guard.",
         "production": "Five-year player and four-year starter at left tackle for Virginia; returned for 2026 rather than enter the draft (NFL Draft Buzz). WalterFootball says he had a quality 2026 season and showed improvement as a pass protector.",
         "strengths": [
-          "Light feet for a 330-pound tackle, backed by standout short-area testing (NFL Draft Buzz).",
+          "Light feet for a 329-pound tackle, backed by standout short-area testing (NFL Draft Buzz).",
           "Seldom beaten in pass protection, among the class's best at limiting pressure (NFL Draft Buzz).",
           "Clean technique and discipline, drawing just one flag this season, and regarded as very smart (NFL Draft Buzz)."
         ],
@@ -1431,7 +1469,9 @@
         "https://www.nfldraftbuzz.com/Player/McKale-Boley-OL-Virginia",
         "https://www.youtube.com/results?search_query=McKale+Boley+Virginia+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/mckale-boley"
-      ]
+      ],
+      "slug": "mckale-boley",
+      "player_id": "mckale-boley"
     },
     {
       "consensus_rank": 201,
@@ -1500,11 +1540,13 @@
         "https://www.nfldraftbuzz.com/Player/Adon-Shuler-S-NotreDame",
         "https://www.youtube.com/results?search_query=Adon+Shuler+Notre+Dame+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/adon-shuler"
-      ]
+      ],
+      "slug": "adon-shuler",
+      "player_id": "adon-shuler"
     },
     {
       "consensus_rank": 202,
-      "position_rank": "DT23",
+      "position_rank": "DT22",
       "name": "Cody Sigler",
       "position": "DT",
       "school": "Auburn",
@@ -1569,11 +1611,13 @@
         "https://www.nfldraftbuzz.com/Player/Cody-Sigler-DT-ArkansasState",
         "https://www.youtube.com/results?search_query=Cody+Sigler+Auburn+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/cody-sigler"
-      ]
+      ],
+      "slug": "cody-sigler",
+      "player_id": "cody-sigler"
     },
     {
       "consensus_rank": 203,
-      "position_rank": "OT21",
+      "position_rank": "OT22",
       "name": "Ryan Baer",
       "position": "OT",
       "school": "Pitt",
@@ -1632,7 +1676,9 @@
         "https://www.profootballnetwork.com/players/ryan-baer/draft",
         "https://www.nfldraftbuzz.com/Player/Ryan-Baer-OL-Pittsburgh",
         "https://www.youtube.com/results?search_query=Ryan+Baer+Pitt+football+highlights+2026"
-      ]
+      ],
+      "slug": "ryan-baer",
+      "player_id": "ryan-baer"
     },
     {
       "consensus_rank": 204,
@@ -1695,11 +1741,13 @@
         "https://www.profootballnetwork.com/players/rabbit-evans/draft",
         "https://www.nfldraftbuzz.com/Player/Rabbit-Evans-S-Utah",
         "https://www.youtube.com/results?search_query=Rabbit+Evans+Utah+football+highlights+2026"
-      ]
+      ],
+      "slug": "rabbit-evans",
+      "player_id": "rabbit-evans"
     },
     {
       "consensus_rank": 205,
-      "position_rank": "OT22",
+      "position_rank": "OT23",
       "name": "Rahtrel Perry",
       "position": "OT",
       "school": "Maryland",
@@ -1758,7 +1806,9 @@
         "https://www.profootballnetwork.com/players/rahtrel-perry/draft",
         "https://www.youtube.com/results?search_query=Rahtrel+Perry+Maryland+football+highlights+2026",
         "https://draftblaster.com/rahtrel-perry-scouting-report/"
-      ]
+      ],
+      "slug": "rahtrel-perry",
+      "player_id": "rahtrel-perry"
     },
     {
       "consensus_rank": 206,
@@ -1821,11 +1871,13 @@
         "https://www.profootballnetwork.com/players/elliot-washington-ii/draft",
         "https://www.nfldraftbuzz.com/Player/Elliot-WashingtonII-CB-PennState",
         "https://www.youtube.com/results?search_query=Elliot+Washington+II+Clemson+football+highlights+2026"
-      ]
+      ],
+      "slug": "elliot-washington",
+      "player_id": "elliot-washington"
     },
     {
       "consensus_rank": 207,
-      "position_rank": "EDGE26",
+      "position_rank": "EDGE27",
       "name": "J'Mond Tapp",
       "position": "EDGE",
       "school": "Memphis",
@@ -1884,11 +1936,13 @@
         "https://www.profootballnetwork.com/players/jmond-tapp/draft",
         "https://www.nfldraftbuzz.com/Player/JMond-Tapp-DE-Texas",
         "https://www.youtube.com/results?search_query=J%27Mond+Tapp+Memphis+football+highlights+2026"
-      ]
+      ],
+      "slug": "jmond-tapp",
+      "player_id": "jmond-tapp"
     },
     {
       "consensus_rank": 208,
-      "position_rank": "OT23",
+      "position_rank": "OT24",
       "name": "Desmeal Leigh",
       "position": "OT",
       "school": "Youngstown State",
@@ -1959,11 +2013,13 @@
         "https://www.tankathon.com/nfl/players/desmeal-leigh",
         "https://www.youtube.com/results?search_query=Desmeal+Leigh+Youngstown+State+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/desmeal-leigh"
-      ]
+      ],
+      "slug": "desmeal-leigh",
+      "player_id": "desmeal-leigh"
     },
     {
       "consensus_rank": 209,
-      "position_rank": "OT24",
+      "position_rank": "OT25",
       "name": "Joe Cotton",
       "position": "OT",
       "school": "Cincinnati",
@@ -2022,11 +2078,13 @@
         "https://www.profootballnetwork.com/players/joe-cotton/draft",
         "https://www.nfldraftbuzz.com/Player/Joe-Cotton-OL-SouthDakota",
         "https://www.youtube.com/results?search_query=Joe+Cotton+Cincinnati+football+highlights+2026"
-      ]
+      ],
+      "slug": "joe-cotton",
+      "player_id": "joe-cotton"
     },
     {
       "consensus_rank": 210,
-      "position_rank": "DT24",
+      "position_rank": "DT23",
       "name": "Mi'Quise Humphrey-Grace",
       "position": "DT",
       "school": "Kentucky",
@@ -2085,7 +2143,9 @@
         "https://www.profootballnetwork.com/players/miquise-humphrey-grace/draft",
         "https://www.youtube.com/results?search_query=Mi%27Quise+Humphrey-Grace+Kentucky+football+highlights+2026",
         "https://www.draftcountdown.com/2027-nfl-draft/prospect-profile/miquise-humphrey-grace-dl-kentucky-2027-nfl-draft-prospect-profile-scouting-report/"
-      ]
+      ],
+      "slug": "miquise-humphrey-grace",
+      "player_id": "miquise-humphrey-grace"
     },
     {
       "consensus_rank": 211,
@@ -2094,8 +2154,8 @@
       "position": "LB",
       "school": "Nebraska",
       "class_year": "Redshirt junior",
-      "draft_status": "No declaration logged",
-      "draft_status_note": "Redshirt junior; no 2027 declaration or return announcement found on the live declaration trackers checked Dec 19, 2026.",
+      "draft_status": "Declared (Dec 22, 2026)",
+      "draft_status_note": "Nebraska LB Owen Chambliss declared for the 2027 NFL Draft on Dec 22, 2026.",
       "height": "6'3\"",
       "weight": "240",
       "projected_range": "Rounds 6-7",
@@ -2154,7 +2214,9 @@
         "https://www.nfldraftbuzz.com/Player/Owen-Chambliss-LB-Utah",
         "https://www.youtube.com/results?search_query=Owen+Chambliss+Nebraska+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/owen-chambliss"
-      ]
+      ],
+      "slug": "owen-chambliss",
+      "player_id": "owen-chambliss"
     },
     {
       "consensus_rank": 212,
@@ -2223,11 +2285,13 @@
         "https://www.youtube.com/results?search_query=Tayon+Holloway+Louisville+football+highlights+2026",
         "https://scoutszn.com/player/933",
         "https://deepfieldsports.com/player/2027-277-tayon-holloway"
-      ]
+      ],
+      "slug": "tayon-holloway",
+      "player_id": "tayon-holloway"
     },
     {
       "consensus_rank": 213,
-      "position_rank": "IOL15",
+      "position_rank": "IOL14",
       "name": "Makilan Thomas",
       "position": "IOL",
       "school": "Virginia",
@@ -2286,11 +2350,13 @@
         "https://www.profootballnetwork.com/players/makilan-thomas/draft",
         "https://www.nfldraftbuzz.com/Player/Makilan-Thomas-OL-ArkansasState",
         "https://www.youtube.com/results?search_query=Makilan+Thomas+Virginia+football+highlights+2026"
-      ]
+      ],
+      "slug": "makilan-thomas",
+      "player_id": "makilan-thomas"
     },
     {
       "consensus_rank": 214,
-      "position_rank": "DT25",
+      "position_rank": "DT24",
       "name": "Tyrique Tucker",
       "position": "DT",
       "school": "Indiana",
@@ -2355,11 +2421,13 @@
         "https://www.nfldraftbuzz.com/Player/Tyrique-Tucker-DL-JamesMadison",
         "https://www.youtube.com/results?search_query=Tyrique+Tucker+Indiana+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/tyrique-tucker"
-      ]
+      ],
+      "slug": "tyrique-tucker",
+      "player_id": "tyrique-tucker"
     },
     {
       "consensus_rank": 215,
-      "position_rank": "EDGE27",
+      "position_rank": "EDGE28",
       "name": "Langston Hardy",
       "position": "EDGE",
       "school": "Wake Forest",
@@ -2418,7 +2486,9 @@
         "https://www.profootballnetwork.com/players/langston-hardy/draft",
         "https://www.nfldraftbuzz.com/Player/Langston-Hardy-DL-Connecticut",
         "https://www.youtube.com/results?search_query=Langston+Hardy+Wake+Forest+football+highlights+2026"
-      ]
+      ],
+      "slug": "langston-hardy",
+      "player_id": "langston-hardy"
     },
     {
       "consensus_rank": 216,
@@ -2487,7 +2557,9 @@
         "https://www.youtube.com/results?search_query=Ashlynd+Barker+Florida+State+football+highlights+2026",
         "https://www.draftcountdown.com/2027-nfl-draft/prospect-profile/ashlynd-barker-s-florida-state-2027-nfl-draft-prospect-profile-scouting-report/",
         "https://www.si.com/college/fsu/florida-state-seminoles-college-football/fsu-football-veteran-declares-for-2027-nfl-draft-ashlynd-barker"
-      ]
+      ],
+      "slug": "ashlynd-barker",
+      "player_id": "ashlynd-barker"
     },
     {
       "consensus_rank": 217,
@@ -2562,11 +2634,13 @@
         "https://www.youtube.com/results?search_query=Kip+Lewis+Oklahoma+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/kip-lewis",
         "https://draftblaster.com/kip-lewis-scouting-report/"
-      ]
+      ],
+      "slug": "kip-lewis",
+      "player_id": "kip-lewis"
     },
     {
       "consensus_rank": 218,
-      "position_rank": "OT25",
+      "position_rank": "OT26",
       "name": "Jesse Perry",
       "position": "OT",
       "school": "Tennessee",
@@ -2637,7 +2711,9 @@
         "https://www.tankathon.com/nfl/players/jesse-perry",
         "https://www.youtube.com/results?search_query=Jesse+Perry+Tennessee+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/jesse-perry"
-      ]
+      ],
+      "slug": "jesse-perry",
+      "player_id": "jesse-perry"
     },
     {
       "consensus_rank": 219,
@@ -2706,11 +2782,13 @@
         "https://www.youtube.com/results?search_query=Umari+Hatcher+Syracuse+football+highlights+2026",
         "https://www.draftcountdown.com/2027-nfl-draft/prospect-profile/umari-hatcher-wr-syracuse-2027-nfl-draft-prospect-profile-scouting-report/",
         "https://draftblaster.com/umari-hatcher-scouting-report/"
-      ]
+      ],
+      "slug": "umari-hatcher",
+      "player_id": "umari-hatcher"
     },
     {
       "consensus_rank": 220,
-      "position_rank": "OT26",
+      "position_rank": "OT27",
       "name": "Evan Link",
       "position": "OT",
       "school": "Michigan",
@@ -2769,11 +2847,13 @@
         "https://www.profootballnetwork.com/players/evan-link/draft",
         "https://www.nfldraftbuzz.com/Player/Evan-Link-OL-Michigan",
         "https://www.youtube.com/results?search_query=Evan+Link+Michigan+football+highlights+2026"
-      ]
+      ],
+      "slug": "evan-link",
+      "player_id": "evan-link"
     },
     {
       "consensus_rank": 221,
-      "position_rank": "EDGE28",
+      "position_rank": "EDGE29",
       "name": "Marlin Dean",
       "position": "EDGE",
       "school": "UAB",
@@ -2838,7 +2918,9 @@
         "https://www.youtube.com/results?search_query=Marlin+Dean+UAB+football+highlights+2026",
         "https://mocknfldraft.com/player/marlin-dean",
         "https://uabsports.com/sports/football/roster/marlin-dean/12162"
-      ]
+      ],
+      "slug": "marlin-dean",
+      "player_id": "marlin-dean"
     },
     {
       "consensus_rank": 222,
@@ -2901,7 +2983,9 @@
         "https://www.profootballnetwork.com/players/patrick-overmyer/draft",
         "https://www.nfldraftbuzz.com/Player/Patrick-Overmyer-TE-UTSA",
         "https://www.youtube.com/results?search_query=Patrick+Overmyer+Houston+football+highlights+2026"
-      ]
+      ],
+      "slug": "patrick-overmyer",
+      "player_id": "patrick-overmyer"
     },
     {
       "consensus_rank": 223,
@@ -2970,11 +3054,13 @@
         "https://www.nfldraftbuzz.com/Player/Jamal-Roberts-RB-Missouri",
         "https://www.youtube.com/results?search_query=Jamal+Roberts+Missouri+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/jamal-roberts"
-      ]
+      ],
+      "slug": "jamal-roberts",
+      "player_id": "jamal-roberts"
     },
     {
       "consensus_rank": 224,
-      "position_rank": "DT26",
+      "position_rank": "DT25",
       "name": "David Oke",
       "position": "DT",
       "school": "Arkansas",
@@ -3033,7 +3119,9 @@
         "https://www.profootballnetwork.com/players/david-oke/draft",
         "https://www.nfldraftbuzz.com/Player/David-Oke-DL-AbileneChristian",
         "https://www.youtube.com/results?search_query=David+Oke+Arkansas+football+highlights+2026"
-      ]
+      ],
+      "slug": "david-oke",
+      "player_id": "david-oke"
     },
     {
       "consensus_rank": 225,
@@ -3102,11 +3190,13 @@
         "https://www.nfldraftbuzz.com/Player/Keyjuan-Brown-RB-Louisville",
         "https://www.youtube.com/results?search_query=Keyjuan+Brown+Louisville+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/keyjuan-brown"
-      ]
+      ],
+      "slug": "keyjuan-brown",
+      "player_id": "keyjuan-brown"
     },
     {
       "consensus_rank": 226,
-      "position_rank": "DT27",
+      "position_rank": "DT26",
       "name": "Keanu Tanuvasa",
       "position": "DT",
       "school": "BYU",
@@ -3171,11 +3261,13 @@
         "https://www.youtube.com/results?search_query=Keanu+Tanuvasa+BYU+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/keanu-tanuvasa",
         "https://www.draftcountdown.com/2027-nfl-draft/prospect-profile/keanu-tanuvasa-dl-byu-2027-nfl-draft-prospect-profile-scouting-report/"
-      ]
+      ],
+      "slug": "keanu-tanuvasa",
+      "player_id": "keanu-tanuvasa"
     },
     {
       "consensus_rank": 227,
-      "position_rank": "IOL16",
+      "position_rank": "IOL15",
       "name": "Drew Bobo",
       "position": "IOL",
       "school": "Georgia",
@@ -3246,7 +3338,9 @@
         "https://www.youtube.com/results?search_query=Drew+Bobo+Georgia+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/drew-bobo",
         "https://draftblaster.com/drew-bobo-scouting-report/"
-      ]
+      ],
+      "slug": "drew-bobo",
+      "player_id": "drew-bobo"
     },
     {
       "consensus_rank": 228,
@@ -3327,11 +3421,13 @@
         "https://www.draftcountdown.com/2027-nfl-draft/prospect-profile/tre-richardson-wr-louisville-2027-nfl-draft-prospect-profile-scouting-report/",
         "https://bleacherreport.com/articles/25531976-nfl-draft-2027-scouting-report-louisville-wr-tre-richardson",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
-      ]
+      ],
+      "slug": "tre-richardson",
+      "player_id": "tre-richardson"
     },
     {
       "consensus_rank": 229,
-      "position_rank": "IOL17",
+      "position_rank": "IOL16",
       "name": "Sheridan Wilson",
       "position": "IOL",
       "school": "Texas Tech",
@@ -3396,19 +3492,21 @@
         "https://www.nfldraftbuzz.com/Player/Sheridan-Wilson-OL-TexasTech",
         "https://www.youtube.com/results?search_query=Sheridan+Wilson+Texas+Tech+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/sheridan-wilson"
-      ]
+      ],
+      "slug": "sheridan-wilson",
+      "player_id": "sheridan-wilson"
     },
     {
       "consensus_rank": 230,
-      "position_rank": "IOL18",
+      "position_rank": "OT28",
       "name": "Anthony Donkoh",
-      "position": "IOL",
+      "position": "OT",
       "school": "Penn State",
       "class_year": "Redshirt junior",
       "draft_status": "Declared (Dec 16, 2026)",
       "draft_status_note": "Announced his draft entry on Dec 16, 2026 (PFN declarations tracker; Scouting Grade tracker). The board lists him at IOL; NFL Draft Buzz and bowl reports describe him as a right tackle.",
       "height": "6'5\"",
-      "weight": "323",
+      "weight": "334",
       "projected_range": "Rounds 6-7",
       "avg_big_board": 216.5,
       "big_boards_counted": 2,
@@ -3465,11 +3563,13 @@
         "https://www.nfldraftbuzz.com/Player/Anthony-Donkoh-OL-PennState",
         "https://www.youtube.com/results?search_query=Anthony+Donkoh+Penn+State+football+highlights+2026",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
-      ]
+      ],
+      "slug": "anthony-donkoh",
+      "player_id": "anthony-donkoh"
     },
     {
       "consensus_rank": 231,
-      "position_rank": "DT28",
+      "position_rank": "DT27",
       "name": "Mario Landino",
       "position": "DT",
       "school": "Indiana",
@@ -3528,11 +3628,13 @@
         "https://www.profootballnetwork.com/players/mario-landino/draft",
         "https://www.nfldraftbuzz.com/Player/Mario-Landino-DL-Indiana",
         "https://www.youtube.com/results?search_query=Mario+Landino+Indiana+football+highlights+2026"
-      ]
+      ],
+      "slug": "mario-landino",
+      "player_id": "mario-landino"
     },
     {
       "consensus_rank": 232,
-      "position_rank": "DT29",
+      "position_rank": "DT28",
       "name": "Kemari Copeland",
       "position": "DT",
       "school": "Virginia Tech",
@@ -3597,7 +3699,9 @@
         "https://www.nfldraftbuzz.com/Player/Kemari-Copeland-DL-Army",
         "https://www.youtube.com/results?search_query=Kemari+Copeland+Virginia+Tech+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/kemari-copeland"
-      ]
+      ],
+      "slug": "kemari-copeland",
+      "player_id": "kemari-copeland"
     },
     {
       "consensus_rank": 233,
@@ -3660,7 +3764,9 @@
         "https://www.profootballnetwork.com/players/kenny-johnson/draft",
         "https://www.nfldraftbuzz.com/Player/Kenny-Johnson-WR-Pittsburgh",
         "https://www.youtube.com/results?search_query=Kenny+Johnson+Texas+Tech+football+highlights+2026"
-      ]
+      ],
+      "slug": "kenny-johnson",
+      "player_id": "kenny-johnson"
     },
     {
       "consensus_rank": 234,
@@ -3671,7 +3777,7 @@
       "class_year": "Redshirt senior",
       "draft_status": "Senior, draft eligible",
       "draft_status_note": "Accepted 2027 Senior Bowl invitation (seniorbowl.com accepted invites list).",
-      "height": "6'4\"",
+      "height": "6'5\"",
       "weight": "241",
       "projected_range": "Rounds 6-7",
       "avg_big_board": 236.0,
@@ -3729,7 +3835,9 @@
         "https://www.youtube.com/results?search_query=Hunter+Tipton+Memphis+football+highlights+2026",
         "https://www.draftcountdown.com/2027-nfl-draft/prospect-profile/hunter-tipton-te-memphis-2027-nfl-draft-prospect-profile-scouting-report/",
         "https://draftblaster.com/hunter-tipton-scouting-report/"
-      ]
+      ],
+      "slug": "hunter-tipton",
+      "player_id": "hunter-tipton"
     },
     {
       "consensus_rank": 235,
@@ -3792,11 +3900,13 @@
         "https://www.profootballnetwork.com/players/jkoby-williams/draft",
         "https://www.nfldraftbuzz.com/Player/JKoby-Williams-RB-TexasTech",
         "https://www.youtube.com/results?search_query=J%27Koby+Williams+Texas+Tech+football+highlights+2026"
-      ]
+      ],
+      "slug": "jkoby-williams",
+      "player_id": "jkoby-williams"
     },
     {
       "consensus_rank": 236,
-      "position_rank": "EDGE29",
+      "position_rank": "EDGE30",
       "name": "Adam Trick",
       "position": "EDGE",
       "school": "Texas Tech",
@@ -3867,11 +3977,13 @@
         "https://www.tankathon.com/nfl/players/adam-trick",
         "https://www.youtube.com/results?search_query=Adam+Trick+Texas+Tech+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/adam-trick"
-      ]
+      ],
+      "slug": "adam-trick",
+      "player_id": "adam-trick"
     },
     {
       "consensus_rank": 237,
-      "position_rank": "EDGE30",
+      "position_rank": "EDGE31",
       "name": "Toby Anene",
       "position": "EDGE",
       "school": "Colorado",
@@ -3936,7 +4048,9 @@
         "https://www.youtube.com/results?search_query=Toby+Anene+Colorado+football+highlights+2026",
         "https://sticktothemodel.com/player/toby-anene",
         "https://scoutszn.com/player/5192"
-      ]
+      ],
+      "slug": "toby-anene",
+      "player_id": "toby-anene"
     },
     {
       "consensus_rank": 238,
@@ -4017,7 +4131,9 @@
         "https://scoutinggrade.com/2027/players/cam-cook",
         "https://draftblaster.com/cam-cook-scouting-report/",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
-      ]
+      ],
+      "slug": "cam-cook",
+      "player_id": "cam-cook"
     },
     {
       "consensus_rank": 239,
@@ -4086,7 +4202,9 @@
         "https://www.youtube.com/results?search_query=Trell+Harris+Oklahoma+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/trell-harris",
         "https://www.draftcountdown.com/2027-nfl-draft/prospect-profile/trell-harris-wr-oklahoma-2027-nfl-draft-prospect-profile-scouting-report/"
-      ]
+      ],
+      "slug": "trell-harris",
+      "player_id": "trell-harris"
     },
     {
       "consensus_rank": 240,
@@ -4155,7 +4273,9 @@
         "https://www.nfldraftbuzz.com/Player/Cade-Uluave-LB-California",
         "https://www.youtube.com/results?search_query=Cade+Uluave+BYU+football+highlights+2026",
         "https://scoutinggrade.com/2027/players/cade-uluave"
-      ]
+      ],
+      "slug": "cade-uluave",
+      "player_id": "cade-uluave"
     }
   ]
 }

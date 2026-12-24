@@ -1,6 +1,6 @@
 {
   "title": "2027 NFL Draft scouting reports, consensus ranks 23-60",
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-24",
   "timezone": "America/Chicago",
   "count": 38,
   "method": "Stats from Tankathon player pages and ESPN player pages; measurables from the consensus board cross-checked against ESPN. Traits synthesized from PFN and Bleacher Report scouting reports (WalterFootball, AtoZ Sports and DraftBlaster for Brauntae/Tae Johnson), written fresh. Links checked live on Dec 19, 2026.",
@@ -78,7 +78,9 @@
         "https://hawkeyesports.com/news/2026/12/17/lauck-pieper-voted-afca-all-americans-26",
         "https://hawkeyesports.com/news/2026/12/14/buffington-lauck-pieper-earn-ap-all-america-distinction-26",
         "https://www.youtube.com/watch?v=i0pXB8sZpiU"
-      ]
+      ],
+      "slug": "trevor-lauck",
+      "player_id": "trevor-lauck"
     },
     {
       "consensus_rank": 24,
@@ -153,7 +155,9 @@
         "https://www.espn.com/college-football/story/_/id/50818765/mississippi-state-cb-kelley-jones-enter-nfl-draft",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
         "https://www.youtube.com/watch?v=2f-wV3U--Xs"
-      ]
+      ],
+      "slug": "kelley-jones",
+      "player_id": "kelley-jones"
     },
     {
       "consensus_rank": 25,
@@ -232,7 +236,9 @@
         "https://bleacherreport.com/articles/25502050-nfl-draft-2027-scouting-report-georgia-s-kj-bolden",
         "https://georgiadogs.com/sports/football/roster/KJ-Bolden/10541",
         "https://www.youtube.com/watch?v=028jZkh9lsM"
-      ]
+      ],
+      "slug": "kj-bolden",
+      "player_id": "kj-bolden"
     },
     {
       "consensus_rank": 26,
@@ -312,7 +318,9 @@
         "https://hawkeyesports.com/news/2026/12/17/lauck-pieper-voted-afca-all-americans-26",
         "https://www.si.com/college/iowa/football/iowa-football-kade-pieper-unanimous-all-american-trevor-lauck",
         "https://www.youtube.com/watch?v=jjEat-TQnXw"
-      ]
+      ],
+      "slug": "kade-pieper",
+      "player_id": "kade-pieper"
     },
     {
       "consensus_rank": 27,
@@ -332,7 +340,7 @@
       "mocks_counted": 11,
       "scouting_report": {
         "broadcast_hook": "Kentucky's All-American left tackle is a 6-6, 325-pound mauler whose raw power travels, with leverage and penalty discipline still to clean up.",
-        "production": "Started all 12 games at Kentucky in 2026 after stops at LSU (2023) and Tennessee (2024-25) (Tankathon games played). Kentucky lists 35 career games played. Named first-team All-America by Sporting News (Dec 16) and second-team All-American by the Walter Camp Foundation (Dec 11).",
+        "production": "Started all 12 games at Kentucky in 2026 after stops at LSU (2023) and Tennessee (2024-25). Kentucky lists 35 career games played. Named first-team All-America by Sporting News (Dec 16) and second-team All-American by the Walter Camp Foundation (Dec 11).",
         "strengths": [
           "Overwhelming raw power and torque for the position; can bury defenders one-on-one with length and violent extension (PFN).",
           "Eye-catching explosiveness off the ball for his size (PFN).",
@@ -393,7 +401,9 @@
         "https://ukathletics.com/news/2026/12/11/walter-camp-selects-lance-heard-second-team-all-american/",
         "https://ukathletics.com/sports/football/roster/player/lance-heard/",
         "https://www.youtube.com/watch?v=kU3KsORIuiA"
-      ]
+      ],
+      "slug": "lance-heard",
+      "player_id": "lance-heard"
     },
     {
       "consensus_rank": 28,
@@ -473,7 +483,9 @@
         "https://goducks.com/news/2026/12/8/football-johnson-named-big-ten-tight-end-of-the-year",
         "https://www.espn.com/college-football/story/_/id/49920361/oregon-all-american-te-johnson-misses-loss-oklahoma-state",
         "https://www.youtube.com/watch?v=UZ_BW8t8j1Q"
-      ]
+      ],
+      "slug": "jamari-johnson",
+      "player_id": "jamari-johnson"
     },
     {
       "consensus_rank": 29,
@@ -548,7 +560,9 @@
         "https://www.espn.com/college-football/story/_/id/50821305/arizona-state-wide-receiver-reed-harris-enter-nfl-draft",
         "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
         "https://www.youtube.com/watch?v=I-A17Kndl5I"
-      ]
+      ],
+      "slug": "reed-harris",
+      "player_id": "reed-harris"
     },
     {
       "consensus_rank": 30,
@@ -628,7 +642,9 @@
         "https://www.on3.com/teams/alabama-crimson-tide/news/alabama-lb-yhonzae-pierre-to-enter-2027-nfl-draft/",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
         "https://www.youtube.com/watch?v=jUgsnjGvQ5U"
-      ]
+      ],
+      "slug": "yhonzae-pierre",
+      "player_id": "yhonzae-pierre"
     },
     {
       "consensus_rank": 31,
@@ -707,7 +723,9 @@
         "https://bleacherreport.com/articles/25496238-nfl-draft-2027-scouting-report-texas-wr-cam-coleman",
         "https://www.dallasnews.com/sports/texas-longhorns/article/cam-coleman-longhorns-wr-cfp-boise-state-22586061.php",
         "https://www.youtube.com/watch?v=h-V4s9Dp4eo"
-      ]
+      ],
+      "slug": "cam-coleman",
+      "player_id": "cam-coleman"
     },
     {
       "consensus_rank": 32,
@@ -787,7 +805,9 @@
         "https://www.espn.com/college-football/story/_/id/50827420/scouts-split-arch-manning-first-round-nfl-draft-pick",
         "https://www.espn.com/college-football/story/_/id/50832364/manning-toughness-personified-win-boise",
         "https://www.youtube.com/watch?v=-7XE7_o6CKs"
-      ]
+      ],
+      "slug": "arch-manning",
+      "player_id": "arch-manning"
     },
     {
       "consensus_rank": 33,
@@ -869,7 +889,9 @@
         "https://www.si.com/college/texas/football/trevor-goosby-future-with-texas-is-unclear-after-successful-surgery",
         "https://texaslonghorns.com/news/2026/12/16/no-5-footballs-goosby-wins-2026-capital-one-orange-bowl-fwaa-courage-award",
         "https://www.youtube.com/watch?v=_22c-VgmmDo"
-      ]
+      ],
+      "slug": "trevor-goosby",
+      "player_id": "trevor-goosby"
     },
     {
       "consensus_rank": 34,
@@ -949,7 +971,9 @@
         "https://texaslonghorns.com/news/2026/12/11/no-5-footballs-mcdonald-wins-2026-paycom-jim-thorpe-award",
         "https://texaslonghorns.com/news/2026/12/17/no-5-football-trio-earn-unanimous-consensus-all-america-honors",
         "https://www.youtube.com/watch?v=BtE74AefyaM"
-      ]
+      ],
+      "slug": "jelani-mcdonald",
+      "player_id": "jelani-mcdonald"
     },
     {
       "consensus_rank": 35,
@@ -1031,7 +1055,9 @@
         "https://www.espn.com/college-football/story/_/id/47075836/notre-dame-loses-kyngstonn-viliamu-asa-rest-season",
         "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
         "https://www.youtube.com/watch?v=tU4uu9Ea_ow"
-      ]
+      ],
+      "slug": "kyngstonn-viliamu-asa",
+      "player_id": "kyngstonn-viliamu-asa"
     },
     {
       "consensus_rank": 36,
@@ -1105,7 +1131,9 @@
         "https://bleacherreport.com/articles/25532756-nfl-draft-2027-scouting-report-alabama-dl-devan-thompkins",
         "https://rolltide.com/sports/football/roster/devan-thompkins/17536",
         "https://www.youtube.com/watch?v=9vdYjP4dzC8"
-      ]
+      ],
+      "slug": "devan-thompkins",
+      "player_id": "devan-thompkins"
     },
     {
       "consensus_rank": 37,
@@ -1184,7 +1212,9 @@
         "https://bleacherreport.com/articles/25520832-nfl-draft-2027-scouting-report-lsu-wr-jackson-harris",
         "https://lsusports.net/sports/fb/roster/player/jackson-harris",
         "https://www.youtube.com/watch?v=eku9Usi_KFg"
-      ]
+      ],
+      "slug": "jackson-harris",
+      "player_id": "jackson-harris"
     },
     {
       "consensus_rank": 38,
@@ -1264,7 +1294,9 @@
         "https://texastech.com/news/2026/12/17/football-holmes-makes-texas-tech-history-as-eighth-unanimous-all-american",
         "https://texastech.com/news/2026/12/10/football-six-red-raiders-honored-on-ap-all-big-12-teams",
         "https://www.youtube.com/watch?v=f-NARYvreCE"
-      ]
+      ],
+      "slug": "aj-holmes",
+      "player_id": "aj-holmes"
     },
     {
       "consensus_rank": 39,
@@ -1345,7 +1377,9 @@
         "https://www.espn.com/college-football/story/_/id/49870512/notre-dame-s-brauntae-johnson-dl-jason-onye-weeks",
         "https://www.southbendtribune.com/story/sports/college/football/2026/11/16/brauntae-johnson-charles-jagusah-return-to-practice-for-notre-dame-football/92761963007/",
         "https://www.youtube.com/watch?v=JMrtXr6jeT4"
-      ]
+      ],
+      "slug": "brauntae-johnson",
+      "player_id": "brauntae-johnson"
     },
     {
       "consensus_rank": 40,
@@ -1426,7 +1460,9 @@
         "https://www.espn.com/college-football/story/_/id/50006706/david-stone-injured-collision-oklahoma-scout-team-player",
         "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
         "https://www.youtube.com/watch?v=IIPPoP38UP4"
-      ]
+      ],
+      "slug": "david-stone",
+      "player_id": "david-stone"
     },
     {
       "consensus_rank": 41,
@@ -1505,7 +1541,9 @@
         "https://bleacherreport.com/articles/25512303-nfl-draft-2027-scouting-report-lsu-s-ty-benefield",
         "https://lsusports.net/news/2026/12/08/eight-tigers-named-to-all-sec-football-teams",
         "https://www.youtube.com/watch?v=FJWWj0mNwkM"
-      ]
+      ],
+      "slug": "ty-benefield",
+      "player_id": "ty-benefield"
     },
     {
       "consensus_rank": 42,
@@ -1584,7 +1622,9 @@
         "https://bleacherreport.com/articles/25504626-nfl-draft-2027-scouting-report-cal-s-kingston-lopa",
         "https://www.espn.com/college-football/story/_/id/50149755/sources-cal-qb-jaron-keawe-sagapolutele-vs-virginia-tech",
         "https://www.youtube.com/watch?v=a1VuTynnTzI"
-      ]
+      ],
+      "slug": "kingston-lopa",
+      "player_id": "kingston-lopa"
     },
     {
       "consensus_rank": 43,
@@ -1670,7 +1710,9 @@
         "https://apnews.com/article/alabama-colemanwilliams-nfl-draft-8b9dfce23858e1467b6b8ae1faaf3bc9",
         "https://www.espn.com/college-football/story/_/id/50202841/alabama-wr-ryan-coleman-williams-undergoes-knee-surgery",
         "https://www.youtube.com/watch?v=7Vl6UihA8Z8"
-      ]
+      ],
+      "slug": "ryan-coleman-williams",
+      "player_id": "ryan-coleman-williams"
     },
     {
       "consensus_rank": 44,
@@ -1750,7 +1792,9 @@
         "https://www.espn.com/college-football/story/_/id/50455958/rutgers-kj-duff-season-high-ankle-surgery-draft",
         "https://apnews.com/article/kj-duff-rutgers-a819f5456720f5aff397b953bc428aa8",
         "https://www.youtube.com/watch?v=Ynpa1F8qAb0"
-      ]
+      ],
+      "slug": "kj-duff",
+      "player_id": "kj-duff"
     },
     {
       "consensus_rank": 45,
@@ -1830,7 +1874,9 @@
         "https://www.si.com/college/oregon/football/oregon-ducks-six-starters-nfl-draft-decisions-loom-large-jamari-johnson-teitum-tuioti",
         "https://goducks.com/sports/football/roster/a-mauri-washington/18341",
         "https://www.youtube.com/watch?v=vTFReVl0iD0"
-      ]
+      ],
+      "slug": "amauri-washington",
+      "player_id": "amauri-washington"
     },
     {
       "consensus_rank": 46,
@@ -1906,7 +1952,9 @@
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
         "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
         "https://www.youtube.com/watch?v=8YJiJtHpoUo"
-      ]
+      ],
+      "slug": "cayden-green",
+      "player_id": "cayden-green"
     },
     {
       "consensus_rank": 47,
@@ -1986,7 +2034,9 @@
         "https://fightingirish.com/2026-notre-dame-football-award-nominees/anthonie-knapp",
         "https://irishsportsdaily.com/s/27388/notre-dame-veteran-anthonie-knapp-thriving-after-move-to-guard",
         "https://www.youtube.com/watch?v=9FCWtdTxY8Y"
-      ]
+      ],
+      "slug": "anthonie-knapp",
+      "player_id": "anthonie-knapp"
     },
     {
       "consensus_rank": 48,
@@ -2060,7 +2110,9 @@
         "https://bleacherreport.com/articles/25502359-nfl-draft-2027-scouting-report-virginia-tech-te-luke-reynolds",
         "https://www.gobblercountry.com/virginia-tech-football/32948/virginia-tech-football-luke-reynolds-nfl-draft",
         "https://www.youtube.com/watch?v=PYS1o4qBjQU"
-      ]
+      ],
+      "slug": "luke-reynolds",
+      "player_id": "luke-reynolds"
     },
     {
       "consensus_rank": 49,
@@ -2135,7 +2187,9 @@
         "https://www.espn.com/college-football/story/_/id/50783461/usc-lt-paige-potential-1st-round-pick-enter-nfl-draft",
         "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
         "https://www.youtube.com/watch?v=50WVhKs2t-E"
-      ]
+      ],
+      "slug": "elijah-paige",
+      "player_id": "elijah-paige"
     },
     {
       "consensus_rank": 50,
@@ -2211,7 +2265,9 @@
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
         "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
         "https://www.youtube.com/watch?v=t26ftn7d-vM"
-      ]
+      ],
+      "slug": "will-heldt",
+      "player_id": "will-heldt"
     },
     {
       "consensus_rank": 51,
@@ -2292,7 +2348,9 @@
         "https://www.cbssports.com/college-football/news/kewan-lacy-out-for-the-season-due-to-injury-whats-next-for-the-ole-miss-star-rb/",
         "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
         "https://www.youtube.com/watch?v=uPAqD3Kc9Y0"
-      ]
+      ],
+      "slug": "kewan-lacy",
+      "player_id": "kewan-lacy"
     },
     {
       "consensus_rank": 52,
@@ -2366,7 +2424,9 @@
         "https://bleacherreport.com/articles/25534358-nfl-draft-2027-scouting-report-louisville-edge-clev-lubin",
         "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
         "https://www.youtube.com/watch?v=aWzQzp7uxkE"
-      ]
+      ],
+      "slug": "clev-lubin",
+      "player_id": "clev-lubin"
     },
     {
       "consensus_rank": 53,
@@ -2444,7 +2504,9 @@
         "https://www.profootballnetwork.com/players/deuce-alexander/draft",
         "https://bleacherreport.com/articles/25505703-nfl-draft-2027-scouting-report-ole-miss-wr-deuce-alexander",
         "https://www.youtube.com/watch?v=uwzWcf5bOQk"
-      ]
+      ],
+      "slug": "deuce-alexander",
+      "player_id": "deuce-alexander"
     },
     {
       "consensus_rank": 54,
@@ -2518,7 +2580,9 @@
         "https://bleacherreport.com/articles/25513348-nfl-draft-2027-scouting-report-miami-dl-justin-scott",
         "https://miamihurricanes.com/sports/football/roster/player/justin-scott",
         "https://www.youtube.com/watch?v=476OJbudLV8"
-      ]
+      ],
+      "slug": "justin-scott",
+      "player_id": "justin-scott"
     },
     {
       "consensus_rank": 55,
@@ -2598,7 +2662,9 @@
         "https://lsusports.net/news/2026/12/08/eight-tigers-named-to-all-sec-football-teams",
         "https://www.espn.com/college-football/story/_/id/49475144/ole-miss-sues-former-players-princewill-umanmielen-devin-harper-now-lsu-breach-contract",
         "https://www.youtube.com/watch?v=bOdQw7usGl8"
-      ]
+      ],
+      "slug": "princewill-umanmielen",
+      "player_id": "princewill-umanmielen"
     },
     {
       "consensus_rank": 56,
@@ -2672,7 +2738,9 @@
         "https://bleacherreport.com/articles/25504767-nfl-draft-2027-scouting-report-miami-dl-ahmad-moten",
         "https://miamihurricanes.com/sports/football/roster/player/ahmad-moten",
         "https://www.youtube.com/watch?v=QPQ0gbs3ehA"
-      ]
+      ],
+      "slug": "ahmad-moten",
+      "player_id": "ahmad-moten"
     },
     {
       "consensus_rank": 57,
@@ -2752,7 +2820,9 @@
         "https://www.lsuodyssey.com/post/breaking-from-lsuodyssey-com-lsu-retain-key-defender",
         "https://sports.yahoo.com/college-football/articles/four-lsu-tigers-could-picking-032741343.html",
         "https://www.youtube.com/watch?v=Uzl0zHm3NgM"
-      ]
+      ],
+      "slug": "jordan-ross",
+      "player_id": "jordan-ross"
     },
     {
       "consensus_rank": 58,
@@ -2826,7 +2896,9 @@
         "https://bleacherreport.com/articles/25520497-nfl-draft-2027-scouting-report-indiana-iol-carter-smith",
         "https://www.thedailyhoosier.com/trio-of-iu-football-players-make-all-five-primary-2026-all-american-teams/",
         "https://www.youtube.com/watch?v=aJU6pj7B2Io"
-      ]
+      ],
+      "slug": "carter-smith",
+      "player_id": "carter-smith"
     },
     {
       "consensus_rank": 59,
@@ -2900,7 +2972,9 @@
         "https://bleacherreport.com/articles/25504924-nfl-draft-2027-scouting-report-texas-ot-melvin-siani",
         "https://texaslonghorns.com/sports/football/roster/melvin-siani/17013",
         "https://www.youtube.com/watch?v=SvcBqUHf9o8"
-      ]
+      ],
+      "slug": "melvin-siani",
+      "player_id": "melvin-siani"
     },
     {
       "consensus_rank": 60,
@@ -2979,7 +3053,9 @@
         "https://bleacherreport.com/articles/25504754-nfl-draft-2027-scouting-report-oregon-edge-matayo-uiagalelei",
         "https://www.si.com/college/oregon/football/oregon-ducks-edge-matayo-uiagalelei-clarifies-alamo-bowl-nfl-draft-intentions",
         "https://www.youtube.com/watch?v=K4NNFLpeVrM"
-      ]
+      ],
+      "slug": "matayo-uiagalelei",
+      "player_id": "matayo-uiagalelei"
     }
   ]
 }

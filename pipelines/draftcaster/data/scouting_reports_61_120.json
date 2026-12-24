@@ -1,6 +1,6 @@
 {
   "title": "2027 NFL Draft scouting reports, consensus ranks 61-120",
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-24",
   "timezone": "America/Chicago",
   "count": 60,
   "method": "Stats from Tankathon player pages (Texas Tech roster and ESPN for Howard Sampson, who has no Tankathon page); measurables from the consensus board cross-checked against ESPN. Traits synthesized from PFN, Bleacher Report and NFL Draft Buzz scouting reports, written fresh. Declaration status checked against the PFN declarations tracker (updated Dec 18, 2026), the MockPro tracker and December news reports. Links checked live on Dec 19, 2026.",
@@ -84,7 +84,9 @@
         "https://bleacherreport.com/articles/25508464-nfl-draft-2027-scouting-report-ohio-state-s-jaylen-mcclain",
         "https://www.nfldraftbuzz.com/Player/Jaylen-McClain-S-OhioState",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
-      ]
+      ],
+      "slug": "jaylen-mcclain",
+      "player_id": "jaylen-mcclain"
     },
     {
       "consensus_rank": 62,
@@ -165,7 +167,9 @@
         "https://bleacherreport.com/articles/25518987-nfl-draft-2027-scouting-report-south-carolina-cb-vicari-swain",
         "https://www.nfldraftbuzz.com/Player/Vicari-Swain-DB-SouthCarolina",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
-      ]
+      ],
+      "slug": "vicari-swain",
+      "player_id": "vicari-swain"
     },
     {
       "consensus_rank": 63,
@@ -246,7 +250,9 @@
         "https://bleacherreport.com/articles/25507819-nfl-draft-2027-scouting-report-alabama-cb-zabien-brown",
         "https://www.nfldraftbuzz.com/Player/Zabien-Brown-CB-Alabama",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
-      ]
+      ],
+      "slug": "zabien-brown",
+      "player_id": "zabien-brown"
     },
     {
       "consensus_rank": 64,
@@ -322,7 +328,9 @@
         "https://www.nfldraftbuzz.com/Player/Kenyatta-Jackson-DE-OhioState",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
         "https://getmockpro.com/declarations"
-      ]
+      ],
+      "slug": "kenyatta-jackson",
+      "player_id": "kenyatta-jackson"
     },
     {
       "consensus_rank": 65,
@@ -398,7 +406,9 @@
         "https://www.nfldraftbuzz.com/Player/Jayden-Maiava-QB-UNLV",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
         "https://getmockpro.com/declarations"
-      ]
+      ],
+      "slug": "jayden-maiava",
+      "player_id": "jayden-maiava"
     },
     {
       "consensus_rank": 66,
@@ -409,8 +419,8 @@
       "class_year": "Senior",
       "draft_status": "Senior, draft eligible",
       "draft_status_note": "Senior, draft eligible.",
-      "height": "6'1\"",
-      "weight": "235",
+      "height": "6'2\"",
+      "weight": "239",
       "projected_range": "Round 3",
       "avg_big_board": 49.0,
       "big_boards_counted": 9,
@@ -472,7 +482,9 @@
         "https://www.profootballnetwork.com/players/sammy-omosigho/draft",
         "https://bleacherreport.com/articles/25535471-nfl-draft-2027-scouting-report-ucla-lb-sammy-omosigho",
         "https://www.nfldraftbuzz.com/Player/Samuel-Omosigho-LB-Oklahoma"
-      ]
+      ],
+      "slug": "samuel-omosigho",
+      "player_id": "samuel-omosigho"
     },
     {
       "consensus_rank": 67,
@@ -548,7 +560,9 @@
         "https://www.nfldraftbuzz.com/Player/Bear-Alexander-DL-Georgia",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
         "https://getmockpro.com/declarations"
-      ]
+      ],
+      "slug": "bear-alexander",
+      "player_id": "bear-alexander"
     },
     {
       "consensus_rank": 68,
@@ -628,7 +642,9 @@
         "https://www.profootballnetwork.com/players/ryan-wingo/draft",
         "https://bleacherreport.com/articles/25531946-nfl-draft-2027-scouting-report-texas-wr-ryan-wingo",
         "https://www.nfldraftbuzz.com/Player/Ryan-Wingo-WR-Texas"
-      ]
+      ],
+      "slug": "ryan-wingo",
+      "player_id": "ryan-wingo"
     },
     {
       "consensus_rank": 69,
@@ -709,7 +725,9 @@
         "https://www.profootballnetwork.com/players/sebastian-cheeks/draft",
         "https://www.nfldraftbuzz.com/Player/Sebastian-Cheeks-LB-NorthCarolina",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
-      ]
+      ],
+      "slug": "sebastian-cheeks",
+      "player_id": "sebastian-cheeks"
     },
     {
       "consensus_rank": 70,
@@ -789,7 +807,9 @@
         "https://www.profootballnetwork.com/players/sammy-brown/draft",
         "https://bleacherreport.com/articles/25520810-nfl-draft-2027-scouting-report-clemson-lb-sammy-brown",
         "https://www.nfldraftbuzz.com/Player/Sammy-Brown-LB-Clemson"
-      ]
+      ],
+      "slug": "sammy-brown",
+      "player_id": "sammy-brown"
     },
     {
       "consensus_rank": 71,
@@ -863,7 +883,9 @@
         "https://www.profootballnetwork.com/players/austin-siereveld/draft",
         "https://bleacherreport.com/articles/25505207-nfl-draft-2027-scouting-report-ohio-state-iol-austin-siereveld",
         "https://www.nfldraftbuzz.com/Player/Austin-Siereveld-OL-OhioState"
-      ]
+      ],
+      "slug": "austin-siereveld",
+      "player_id": "austin-siereveld"
     },
     {
       "consensus_rank": 72,
@@ -939,7 +961,9 @@
         "https://www.nfldraftbuzz.com/Player/Jalen-Mayo-DB-Houston",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
         "https://getmockpro.com/declarations"
-      ]
+      ],
+      "slug": "jalen-mayo",
+      "player_id": "jalen-mayo"
     },
     {
       "consensus_rank": 73,
@@ -1014,7 +1038,9 @@
         "https://www.profootballnetwork.com/players/junior-sherrill/draft",
         "https://www.nfldraftbuzz.com/Player/Junior-Sherrill-WR-Vanderbilt",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
-      ]
+      ],
+      "slug": "junior-sherrill",
+      "player_id": "junior-sherrill"
     },
     {
       "consensus_rank": 74,
@@ -1088,7 +1114,9 @@
         "https://www.profootballnetwork.com/players/amare-thomas/draft",
         "https://bleacherreport.com/articles/25518889-nfl-draft-2027-scouting-report-houston-wr-amare-thomas",
         "https://www.nfldraftbuzz.com/Player/Amare-Thomas-WR-UAB"
-      ]
+      ],
+      "slug": "amare-thomas",
+      "player_id": "amare-thomas"
     },
     {
       "consensus_rank": 75,
@@ -1156,7 +1184,9 @@
         "https://www.youtube.com/watch?v=aampbCM9jd4",
         "https://www.profootballnetwork.com/players/ify-obidegwu/draft",
         "https://www.nfldraftbuzz.com/Player/Ify-Obidegwu-DB-Oregon"
-      ]
+      ],
+      "slug": "ify-obidegwu",
+      "player_id": "ify-obidegwu"
     },
     {
       "consensus_rank": 76,
@@ -1224,7 +1254,9 @@
         "https://www.youtube.com/watch?v=ApvwavOY6bE",
         "https://www.profootballnetwork.com/players/wyatt-young/draft",
         "https://www.nfldraftbuzz.com/Player/Wyatt-Young-WR-NorthTexas"
-      ]
+      ],
+      "slug": "wyatt-young",
+      "player_id": "wyatt-young"
     },
     {
       "consensus_rank": 77,
@@ -1306,7 +1338,9 @@
         "https://www.nfldraftbuzz.com/Player/Audavion-Collins-CB-MississippiState",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
         "https://getmockpro.com/declarations"
-      ]
+      ],
+      "slug": "audavion-collins",
+      "player_id": "audavion-collins"
     },
     {
       "consensus_rank": 78,
@@ -1315,8 +1349,8 @@
       "position": "IOL",
       "school": "Cincinnati",
       "class_year": "Redshirt junior",
-      "draft_status": "No declaration logged",
-      "draft_status_note": "Declared for the 2027 NFL draft, announced on social media around Dec 18, 2026 (247Sports). The consensus board still lists no declaration logged.",
+      "draft_status": "Declared (around Dec 18, 2026)",
+      "draft_status_note": "Declared for the 2027 NFL Draft, announced on social media around Dec 18, 2026 (247Sports).",
       "height": "6'3\"",
       "weight": "325",
       "projected_range": "Round 3",
@@ -1387,7 +1421,9 @@
         "https://bleacherreport.com/articles/25537707-nfl-draft-2027-scouting-report-cincinnati-iol-evan-tengesdahl",
         "https://www.nfldraftbuzz.com/Player/Evan-Tengesdahl-OL-Cincinnati",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
-      ]
+      ],
+      "slug": "evan-tengesdahl",
+      "player_id": "evan-tengesdahl"
     },
     {
       "consensus_rank": 79,
@@ -1396,8 +1432,8 @@
       "position": "EDGE",
       "school": "Arkansas",
       "class_year": "Senior",
-      "draft_status": "Declared (Dec 10, 2026)",
-      "draft_status_note": "Status conflict: the consensus board lists Declared (Dec 10, 2026), but on Dec 15, 2026 Rhodes posted that he had decided to be in college for another year, without saying where (SI, Best of Arkansas Sports). MockPro lists him as returning to school.",
+      "draft_status": "Status conflict: declared Dec 10, 2026, then posted Dec 15, 2026 that he will be in college another year",
+      "draft_status_note": "Status conflict: declared for the 2027 NFL Draft on Dec 10, 2026, but on Dec 15, 2026 Rhodes posted that he had decided to be in college for another year, without saying where (SI, Best of Arkansas Sports). MockPro lists him as returning to school.",
       "height": "6'5\"",
       "weight": "275",
       "projected_range": "Round 3",
@@ -1469,7 +1505,9 @@
         "https://www.nfldraftbuzz.com/Player/Quincy-RhodesJr-DL-Arkansas",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
         "https://getmockpro.com/declarations"
-      ]
+      ],
+      "slug": "quincy-rhodes",
+      "player_id": "quincy-rhodes"
     },
     {
       "consensus_rank": 80,
@@ -1543,7 +1581,9 @@
         "https://roundtable.io/sports/ncaa/clemson/football/clemson-tigers-receive-massive-update-on-bryant-wesco-jr",
         "https://www.profootballnetwork.com/players/bryant-wesco-jr/draft",
         "https://www.nfldraftbuzz.com/Player/Bryant-WescoJr-WR-Clemson"
-      ]
+      ],
+      "slug": "bryant-wesco",
+      "player_id": "bryant-wesco"
     },
     {
       "consensus_rank": 81,
@@ -1623,7 +1663,9 @@
         "https://www.profootballnetwork.com/players/nate-frazier/draft",
         "https://bleacherreport.com/articles/25531964-nfl-draft-2027-scouting-report-georgia-rb-nate-frazier",
         "https://www.nfldraftbuzz.com/Player/Nate-Frazier-RB-Georgia"
-      ]
+      ],
+      "slug": "nate-frazier",
+      "player_id": "nate-frazier"
     },
     {
       "consensus_rank": 82,
@@ -1697,7 +1739,9 @@
         "https://247sports.com/college/louisville/article/louisville-rb-isaac-brown-undergoes-successful-acl-surgery-sets-date-for-nfl-draft-decision-294597024/",
         "https://www.profootballnetwork.com/players/isaac-brown/draft",
         "https://www.nfldraftbuzz.com/Player/Isaac-Brown-RB-Louisville"
-      ]
+      ],
+      "slug": "isaac-brown",
+      "player_id": "isaac-brown"
     },
     {
       "consensus_rank": 83,
@@ -1771,7 +1815,9 @@
         "https://www.profootballnetwork.com/players/samson-okunlola/draft",
         "https://bleacherreport.com/articles/25505125-nfl-draft-2027-scouting-report-miami-ot-samson-okunlola",
         "https://www.nfldraftbuzz.com/Player/Samson-Okunlola-OL-MiamiFL"
-      ]
+      ],
+      "slug": "samson-okunlola",
+      "player_id": "samson-okunlola"
     },
     {
       "consensus_rank": 84,
@@ -1851,7 +1897,9 @@
         "https://www.profootballnetwork.com/players/rasheem-biles/draft",
         "https://bleacherreport.com/articles/25537795-nfl-draft-2027-scouting-report-texas-lb-rasheem-biles",
         "https://www.nfldraftbuzz.com/Player/Rasheem-Biles-LB-Pittsburgh"
-      ]
+      ],
+      "slug": "rasheem-biles",
+      "player_id": "rasheem-biles"
     },
     {
       "consensus_rank": 85,
@@ -1919,7 +1967,9 @@
         "https://www.youtube.com/watch?v=1ZBZrqgH5ts",
         "https://www.espn.com/college-football/story/_/id/50319546/notre-dame-cb-dj-mckinney-extended-period-ankle-injury",
         "https://www.profootballnetwork.com/players/dj-mckinney/draft"
-      ]
+      ],
+      "slug": "dj-mckinney",
+      "player_id": "dj-mckinney"
     },
     {
       "consensus_rank": 86,
@@ -1994,7 +2044,9 @@
         "https://www.profootballnetwork.com/players/emmanuel-oyebadejo/draft",
         "https://www.nfldraftbuzz.com/Player/Emmanuel-Oyebadejo-DE-JacksonvilleState",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
-      ]
+      ],
+      "slug": "emmanuel-oyebadejo",
+      "player_id": "emmanuel-oyebadejo"
     },
     {
       "consensus_rank": 87,
@@ -2050,7 +2102,9 @@
         "https://www.espn.com/college-football/player/_/id/5294647",
         "https://www.tankathon.com/nfl/players/jett-jefferson",
         "https://www.profootballnetwork.com/players/jett-jefferson/draft"
-      ]
+      ],
+      "slug": "jett-jefferson",
+      "player_id": "jett-jefferson"
     },
     {
       "consensus_rank": 88,
@@ -2118,7 +2172,9 @@
         "https://www.youtube.com/watch?v=mlwl80VPrtc",
         "https://www.profootballnetwork.com/players/john-henry-daley/draft",
         "https://www.nfldraftbuzz.com/Player/JohnHenry-Daley-DE-BYU"
-      ]
+      ],
+      "slug": "john-henry-daley",
+      "player_id": "john-henry-daley"
     },
     {
       "consensus_rank": 89,
@@ -2192,7 +2248,9 @@
         "https://www.profootballnetwork.com/players/jyaire-hill/draft",
         "https://bleacherreport.com/articles/25508139-nfl-draft-2027-scouting-report-michigan-cb-jyaire-hill",
         "https://www.nfldraftbuzz.com/Player/Jyaire-Hill-DB-Michigan"
-      ]
+      ],
+      "slug": "jyaire-hill",
+      "player_id": "jyaire-hill"
     },
     {
       "consensus_rank": 90,
@@ -2260,7 +2318,9 @@
         "https://www.youtube.com/watch?v=6iayvxGpnYo",
         "https://www.profootballnetwork.com/players/jordan-hall/draft",
         "https://www.nfldraftbuzz.com/Player/Jordan-Hall-DL-Georgia"
-      ]
+      ],
+      "slug": "jordan-hall",
+      "player_id": "jordan-hall"
     },
     {
       "consensus_rank": 91,
@@ -2269,8 +2329,8 @@
       "position": "DT",
       "school": "Kentucky",
       "class_year": "Redshirt junior",
-      "draft_status": "No declaration logged",
-      "draft_status_note": "No declaration logged.",
+      "draft_status": "Declared (Dec 22, 2026)",
+      "draft_status_note": "Kentucky DT Tavion Gadson declared for the 2027 NFL Draft on Dec 22, 2026.",
       "height": "6'5\"",
       "weight": "303",
       "projected_range": "Round 3",
@@ -2328,7 +2388,9 @@
         "https://www.youtube.com/watch?v=Af84T97fLNY",
         "https://www.profootballnetwork.com/players/tavion-gadson/draft",
         "https://www.nfldraftbuzz.com/Player/Tavion-Gadson-DL-Kentucky"
-      ]
+      ],
+      "slug": "tavion-gadson",
+      "player_id": "tavion-gadson"
     },
     {
       "consensus_rank": 92,
@@ -2402,7 +2464,9 @@
         "https://heavy.com/sports/college-football/utah-rb-wayshawn-parker-major-decision/",
         "https://www.profootballnetwork.com/players/wayshawn-parker/draft",
         "https://www.nfldraftbuzz.com/Player/Wayshawn-Parker-RB-WashingtonState"
-      ]
+      ],
+      "slug": "wayshawn-parker",
+      "player_id": "wayshawn-parker"
     },
     {
       "consensus_rank": 93,
@@ -2477,7 +2541,9 @@
         "https://www.profootballnetwork.com/players/tony-rojas/draft",
         "https://www.nfldraftbuzz.com/Player/Tony-Rojas-LB-PennState",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
-      ]
+      ],
+      "slug": "tony-rojas",
+      "player_id": "tony-rojas"
     },
     {
       "consensus_rank": 94,
@@ -2551,7 +2617,9 @@
         "https://www.profootballnetwork.com/players/damon-wilson-ii/draft",
         "https://bleacherreport.com/articles/25527055-nfl-draft-2027-scouting-report-miami-edge-damon-wilson-ii",
         "https://www.nfldraftbuzz.com/Player/Damon-WilsonII-LB-Georgia"
-      ]
+      ],
+      "slug": "damon-wilson",
+      "player_id": "damon-wilson"
     },
     {
       "consensus_rank": 95,
@@ -2625,7 +2693,9 @@
         "https://www.profootballnetwork.com/players/earnest-greene-iii/draft",
         "https://bleacherreport.com/articles/25535800-nfl-draft-2027-scouting-report-georgia-iol-earnest-greene-iii",
         "https://www.nfldraftbuzz.com/Player/Earnest-GreeneIII-OL-Georgia"
-      ]
+      ],
+      "slug": "earnest-greene",
+      "player_id": "earnest-greene"
     },
     {
       "consensus_rank": 96,
@@ -2699,7 +2769,9 @@
         "https://www.profootballnetwork.com/players/niki-prongos/draft",
         "https://bleacherreport.com/articles/25520489-nfl-draft-2027-scouting-report-stanford-ot-niki-prongos",
         "https://www.nfldraftbuzz.com/Player/Niki-Prongos-OL-UCLA"
-      ]
+      ],
+      "slug": "niki-prongos",
+      "player_id": "niki-prongos"
     },
     {
       "consensus_rank": 97,
@@ -2779,7 +2851,9 @@
         "https://www.profootballnetwork.com/players/bray-hubbard/draft",
         "https://www.nfldraftbuzz.com/Player/Bray-Hubbard-DB-Alabama",
         "https://www.si.com/college/alabama/football/this-place-has-changed-my-life-what-playing-alabama-meant-bray-hubbard"
-      ]
+      ],
+      "slug": "bray-hubbard",
+      "player_id": "bray-hubbard"
     },
     {
       "consensus_rank": 98,
@@ -2847,7 +2921,9 @@
         "https://www.youtube.com/watch?v=d_32UwS_H-E",
         "https://www.profootballnetwork.com/players/iapani-laloulu/draft",
         "https://www.nfldraftbuzz.com/Player/Iapani-Laloulu-OL-Oregon"
-      ]
+      ],
+      "slug": "iapani-laloulu",
+      "player_id": "iapani-laloulu"
     },
     {
       "consensus_rank": 99,
@@ -2928,7 +3004,9 @@
         "https://bleacherreport.com/articles/25520471-nfl-draft-2027-scouting-report-south-carolina-ot-jacarrius-peak",
         "https://www.nfldraftbuzz.com/Player/Jacarrius-Peak-OL-NCState",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
-      ]
+      ],
+      "slug": "jacarrius-peak",
+      "player_id": "jacarrius-peak"
     },
     {
       "consensus_rank": 100,
@@ -2996,7 +3074,9 @@
         "https://www.youtube.com/watch?v=RHk2yJm4nRc",
         "https://www.profootballnetwork.com/players/kayin-lee/draft",
         "https://www.nfldraftbuzz.com/Player/Kayin-Lee-CB-Auburn"
-      ]
+      ],
+      "slug": "kayin-lee",
+      "player_id": "kayin-lee"
     },
     {
       "consensus_rank": 101,
@@ -3070,7 +3150,9 @@
         "https://uhcougars.com/news/2026/12/11/football-anthony-boswell-wins-rimington-trophy",
         "https://www.profootballnetwork.com/players/anthony-boswell/draft",
         "https://www.nfldraftbuzz.com/Player/Anthony-Boswell-OL-Purdue"
-      ]
+      ],
+      "slug": "anthony-boswell",
+      "player_id": "anthony-boswell"
     },
     {
       "consensus_rank": 102,
@@ -3138,7 +3220,9 @@
         "https://www.youtube.com/watch?v=9xRl7Onm3rk",
         "https://www.profootballnetwork.com/players/zach-lutmer/draft",
         "https://www.nfldraftbuzz.com/Player/Zach-Lutmer-CB-Iowa"
-      ]
+      ],
+      "slug": "zach-lutmer",
+      "player_id": "zach-lutmer"
     },
     {
       "consensus_rank": 103,
@@ -3206,7 +3290,9 @@
         "https://www.youtube.com/watch?v=Drrev3Aexzg",
         "https://www.profootballnetwork.com/players/jamari-sharpe/draft",
         "https://www.nfldraftbuzz.com/Player/Jamari-Sharpe-DB-Indiana"
-      ]
+      ],
+      "slug": "jamari-sharpe",
+      "player_id": "jamari-sharpe"
     },
     {
       "consensus_rank": 104,
@@ -3280,7 +3366,9 @@
         "https://www.wowt.com/2026/11/16/nebraska-cb-marshall-miss-remainder-2026-season/",
         "https://www.profootballnetwork.com/players/andrew-marshall/draft",
         "https://www.nfldraftbuzz.com/Player/Andrew-Marshall-DB-Idaho"
-      ]
+      ],
+      "slug": "andrew-marshall",
+      "player_id": "andrew-marshall"
     },
     {
       "consensus_rank": 105,
@@ -3354,7 +3442,9 @@
         "https://www.espn.com/college-football/story/_/id/50344541/missouri-ahmad-hardy-returns-6-months-being-shot-leg",
         "https://www.profootballnetwork.com/players/ahmad-hardy/draft",
         "https://www.nfldraftbuzz.com/Player/Ahmad-Hardy-RB-ULMonroe"
-      ]
+      ],
+      "slug": "ahmad-hardy",
+      "player_id": "ahmad-hardy"
     },
     {
       "consensus_rank": 106,
@@ -3428,7 +3518,9 @@
         "https://www.on3.com/news/oregon-linebacker-teitum-tuioti-out-for-season-with-knee-injury-that-requires-surgery/",
         "https://www.profootballnetwork.com/players/teitum-tuioti/draft",
         "https://www.nfldraftbuzz.com/Player/Teitum-Tuioti-LB-Oregon"
-      ]
+      ],
+      "slug": "teitum-tuioti",
+      "player_id": "teitum-tuioti"
     },
     {
       "consensus_rank": 107,
@@ -3437,8 +3529,8 @@
       "position": "WR",
       "school": "Texas A&M",
       "class_year": "Junior",
-      "draft_status": "No declaration logged",
-      "draft_status_note": "No declaration logged. A Dec 17 story asked whether an Instagram post of the 2027 schedule hinted at a return, without confirmation (Aggies Wire).",
+      "draft_status": "Entering transfer portal (Dec 22, 2026); not a 2027 declaration",
+      "draft_status_note": "Texas A&M WR Mario Craver is entering the transfer portal (CBS Sports, ESPN, KBTX, Dec 22, 2026). He has eligibility remaining and is not a 2027 declaration.",
       "height": "5'9\"",
       "weight": "180",
       "projected_range": "Rounds 4-5",
@@ -3502,7 +3594,9 @@
         "https://aggieswire.usatoday.com/story/sports/college/aggies/football/2026/12/17/did-texas-aggies-football-star-wr-mario-craver-hint-at-returning-in-2027/93273917007/",
         "https://www.profootballnetwork.com/players/mario-craver/draft",
         "https://www.nfldraftbuzz.com/Player/Mario-Craver-WR-MississippiState"
-      ]
+      ],
+      "slug": "mario-craver",
+      "player_id": "mario-craver"
     },
     {
       "consensus_rank": 108,
@@ -3577,7 +3671,9 @@
         "https://www.profootballnetwork.com/players/jide-abasiri/draft",
         "https://www.nfldraftbuzz.com/Player/Jide-Abasiri-DT-USC",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
-      ]
+      ],
+      "slug": "jide-abasiri",
+      "player_id": "jide-abasiri"
     },
     {
       "consensus_rank": 109,
@@ -3647,7 +3743,9 @@
         "https://www.nfldraftbuzz.com/Player/Howard-Sampson-OL-NorthTexas",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
         "https://getmockpro.com/declarations"
-      ]
+      ],
+      "slug": "howard-sampson",
+      "player_id": "howard-sampson"
     },
     {
       "consensus_rank": 110,
@@ -3721,7 +3819,9 @@
         "https://www.profootballnetwork.com/players/cooper-barkate/draft",
         "https://bleacherreport.com/articles/25531912-nfl-draft-2027-scouting-report-miami-wr-cooper-barkate",
         "https://www.nfldraftbuzz.com/Player/Cooper-Barkate-WR-Harvard"
-      ]
+      ],
+      "slug": "cooper-barkate",
+      "player_id": "cooper-barkate"
     },
     {
       "consensus_rank": 111,
@@ -3795,7 +3895,9 @@
         "https://www.profootballnetwork.com/players/luke-montgomery/draft",
         "https://bleacherreport.com/articles/25537851-nfl-draft-2027-scouting-report-ohio-state-iol-luke-montgomery",
         "https://www.nfldraftbuzz.com/Player/Luke-Montgomery-OL-OhioState"
-      ]
+      ],
+      "slug": "luke-montgomery",
+      "player_id": "luke-montgomery"
     },
     {
       "consensus_rank": 112,
@@ -3865,7 +3967,9 @@
         "https://www.nfldraftbuzz.com/Player/Terrance-Carter-TE-Louisiana",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
         "https://getmockpro.com/declarations"
-      ]
+      ],
+      "slug": "terrance-carter",
+      "player_id": "terrance-carter"
     },
     {
       "consensus_rank": 113,
@@ -3939,7 +4043,9 @@
         "https://www.miamiherald.com/sports/college/acc/university-of-miami/article318596561.html",
         "https://www.profootballnetwork.com/players/oj-frederique-jr/draft",
         "https://www.nfldraftbuzz.com/Player/OJ-FrederiqueJr-DB-Miami"
-      ]
+      ],
+      "slug": "oj-frederique",
+      "player_id": "oj-frederique"
     },
     {
       "consensus_rank": 114,
@@ -4014,7 +4120,9 @@
         "https://www.profootballnetwork.com/players/fred-johnson-5grn/draft",
         "https://www.nfldraftbuzz.com/Player/Fred-Johnson-LB-SouthCarolina",
         "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
-      ]
+      ],
+      "slug": "fred-johnson",
+      "player_id": "fred-johnson"
     },
     {
       "consensus_rank": 115,
@@ -4082,7 +4190,9 @@
         "https://www.youtube.com/watch?v=U8ysoGfau7U",
         "https://www.profootballnetwork.com/players/jordan-faison/draft",
         "https://www.nfldraftbuzz.com/Player/Jordan-Faison-WR-NotreDame"
-      ]
+      ],
+      "slug": "jordan-faison",
+      "player_id": "jordan-faison"
     },
     {
       "consensus_rank": 116,
@@ -4156,7 +4266,9 @@
         "https://byucougarswire.usatoday.com/story/sports/college/cougars/football/2026/12/18/byu-running-back-lj-martin-healthy-for-indiana-game/93288996007/",
         "https://www.profootballnetwork.com/players/lj-martin/draft",
         "https://www.nfldraftbuzz.com/Player/LJ-Martin-RB-BYU"
-      ]
+      ],
+      "slug": "lj-martin",
+      "player_id": "lj-martin"
     },
     {
       "consensus_rank": 117,
@@ -4230,7 +4342,9 @@
         "https://www.profootballnetwork.com/players/brice-pollock/draft",
         "https://bleacherreport.com/articles/25536087-nfl-draft-2027-scouting-report-texas-tech-cb-brice-pollock",
         "https://www.nfldraftbuzz.com/Player/Brice-Pollock-CB-MississippiState"
-      ]
+      ],
+      "slug": "brice-pollock",
+      "player_id": "brice-pollock"
     },
     {
       "consensus_rank": 118,
@@ -4298,7 +4412,9 @@
         "https://www.youtube.com/watch?v=37TbbBssuVk",
         "https://www.profootballnetwork.com/players/willie-rodriguez/draft",
         "https://www.nfldraftbuzz.com/Player/Willie-Rodriguez-TE-Kentucky"
-      ]
+      ],
+      "slug": "willie-rodriguez",
+      "player_id": "willie-rodriguez"
     },
     {
       "consensus_rank": 119,
@@ -4366,7 +4482,9 @@
         "https://www.youtube.com/watch?v=vB0FCvs2zdM",
         "https://www.profootballnetwork.com/players/sahir-west/draft",
         "https://www.nfldraftbuzz.com/Player/Sahir-West-DL-UCLA"
-      ]
+      ],
+      "slug": "sahir-west",
+      "player_id": "sahir-west"
     },
     {
       "consensus_rank": 120,
@@ -4375,8 +4493,8 @@
       "position": "TE",
       "school": "North Carolina",
       "class_year": "Redshirt junior",
-      "draft_status": "No declaration logged",
-      "draft_status_note": "No declaration logged. Stories in December examined his draft decision, and no announcement was found.",
+      "draft_status": "Declared (Dec 22, 2026)",
+      "draft_status_note": "North Carolina TE Jelani Thurman declared for the 2027 NFL Draft on Dec 22, 2026.",
       "height": "6'6\"",
       "weight": "245",
       "projected_range": "Rounds 4-5",
@@ -4440,7 +4558,9 @@
         "https://www.profootballnetwork.com/players/jelani-thurman/draft",
         "https://bleacherreport.com/articles/25508561-nfl-draft-2027-scouting-report-unc-te-jelani-thurman",
         "https://www.nfldraftbuzz.com/Player/Jelani-Thurman-TE-OhioState"
-      ]
+      ],
+      "slug": "jelani-thurman",
+      "player_id": "jelani-thurman"
     }
   ]
 }
