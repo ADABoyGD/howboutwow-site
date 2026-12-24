@@ -319,3 +319,31 @@ input:focus, textarea:focus { outline: 2px solid var(--blue); border-color: tran
   .draftcaster-banner img{width:100%;height:auto;aspect-ratio:1920/640;object-fit:contain}
   .game-promo img.wide-art{width:100%;max-width:100%;height:auto;aspect-ratio:1200/500;object-fit:contain}
 }
+
+/* Sitewide centering/overflow audit Dec 23, 2026: containers centered, no clipped edges */
+.top,.ribbon,.bottom{max-width:100%}
+.top nav{min-width:0}
+.ribbon a{text-align:center;overflow-wrap:break-word}
+.page-head,.post,.contact{width:100%}
+.prose,.prose a,.byline{overflow-wrap:break-word}
+.hero-news .heads{grid-template-columns:minmax(0,1fr)}
+.foot{grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr)}
+.foot>*{min-width:0}
+.signup div{min-width:0}
+.signup input{flex:1 1 auto;min-width:0}
+.signup button{flex:0 0 auto}
+.share{flex-wrap:wrap}
+.bio{grid-template-columns:240px minmax(0,1fr)}
+.about{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.contact .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:860px){.foot{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.bio{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.contact .row{grid-template-columns:minmax(0,1fr)}}
+.howard-stage>*{min-width:0}
+@media(min-width:860px){.howard-stage{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.howard-panel{min-width:0;max-width:100%}
+.hp-type button{flex:0 0 auto}
+.game-promo{grid-template-columns:minmax(170px,240px) minmax(0,1fr)}
+@media(max-width:700px){.game-promo{grid-template-columns:minmax(0,1fr)}}
+.btn{max-width:100%;white-space:normal;text-align:center;overflow-wrap:break-word}

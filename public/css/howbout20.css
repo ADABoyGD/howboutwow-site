@@ -84,3 +84,17 @@
 .game .best-board strong{color:#fff;font-size:1.12rem}
 .game .best-slot{color:var(--gold);font:600 .82rem var(--display);letter-spacing:.09em;text-transform:uppercase}
 @media(max-width:640px){.game .best-board ul{grid-template-columns:1fr}}
+
+/* Sitewide centering/overflow audit Dec 23, 2026 */
+.game,.game-top,.game-brand{min-width:0;max-width:100%}
+.game h1,.game .note,.game .start-copy{overflow-wrap:break-word}
+.game .rule-strip{grid-template-columns:repeat(5,minmax(0,1fr))}
+.game .mode-grid,.game .slot-grid,.game .best-board ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.game .difficulty-scale{grid-template-columns:repeat(4,minmax(0,1fr))}
+.game .player-list{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
+.game .rule-strip>*,.game .mode-grid>*,.game .slot-grid>*,.game .difficulty-scale>*,.game .best-board li{min-width:0;overflow-wrap:break-word}
+.game table{display:block;overflow-x:auto;max-width:100%}
+@media(min-width:860px){.game .board{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}}
+@media(max-width:760px){.game .difficulty-scale{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){.game .mode-grid,.game .rule-strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.game .slot-grid,.game .best-board ul{grid-template-columns:minmax(0,1fr)}.game-brand img{width:72px;height:72px;flex:0 0 auto}}
+@media(max-width:460px){.game .difficulty-scale{grid-template-columns:minmax(0,1fr)}}

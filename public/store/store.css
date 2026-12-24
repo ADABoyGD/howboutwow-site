@@ -103,3 +103,19 @@ body{font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;ba
 .dept-sub{color:#ffd34d;font-family:'Oswald','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.04em}
 .item img{background:#0a1a33;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .stock-out{color:#ffd34d}
+
+/* Sitewide centering/overflow audit Dec 23, 2026 */
+html,body{max-width:100%;overflow-x:clip}
+main{width:100%}
+.site-head{max-width:100%;flex-wrap:wrap}
+.site-head nav{min-width:0}
+.hero h1,.dept h2,.info h1{overflow-wrap:break-word}
+.items{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
+.item,.grid>*{min-width:0;max-width:100%}
+.product{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.product>*{min-width:0}
+select{max-width:100%}
+.size-chart{overflow-x:auto;max-width:100%}
+img,iframe,video{max-width:100%}
+@media(max-width:700px){.product{grid-template-columns:minmax(0,1fr)}main{padding:24px 14px}}
