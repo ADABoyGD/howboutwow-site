@@ -683,8 +683,6 @@ body.draft-done #speedSeg{display:flex!important}
 .statuspill{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:900;letter-spacing:.02em;vertical-align:middle;line-height:1.45;white-space:nowrap}
 .statuspill.pending{background:#9a3412;color:#fff}
 .statuspill.out{background:#334155;color:#fff}
-.setupopt{display:flex;align-items:center;gap:8px;margin-top:10px;color:#dbe7f5;font-size:12px;font-weight:800}
-.setupopt input{width:auto}
 .poschipwrap{position:relative}
 .poschipwrap .chipfade{display:none}
 .rightrail .tradepanel .offer{line-height:1.45;font-size:15px;padding:12px 13px}
@@ -778,9 +776,8 @@ body.draft-done #speedSeg{display:flex!important}
 <div class="setupactions"><button type="button" class="primary" id="startSettings" disabled>Start Draft</button></div>
 <p class="setuperror" id="setupError" hidden></p>
 <label class="setupchart"><span class="setuplbl">Trade chart</span><select id="chart" aria-label="Trade chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
-<label class="setupopt"><input type="checkbox" id="includeOut"> Include returning-to-school and transfer-portal prospects</label>
 <button type="button" id="phoneBackToDraft">Back to draft</button>
-<p class="setuphelp">Pick your team, rounds and speed, then hit Start Draft. 2027 consensus board: 300 skill prospects plus late-round kickers and punters. Returning-to-school and transfer-portal players stay off the board unless you opt in. GM tendencies, real trade charts, historical comps. Updated Dec 23, 2026.</p>
+<p class="setuphelp">Pick your team, rounds and speed, then hit Start Draft. 2027 consensus board: 300 skill prospects plus late-round kickers and punters. GM tendencies, real trade charts, historical comps. Updated Dec 23, 2026.</p>
 </section>
 <section class="toolbar" aria-label="Draft toolbar">
 <button type="button" id="settingsBtn" hidden>Draft settings</button>
@@ -814,7 +811,6 @@ function init(){
  ['q','pos'].forEach(id=>$(id).oninput=renderBoard);
  $('needW').oninput=e=>$('needVal').textContent=e.target.value;$('chaos').oninput=e=>$('chaosVal').textContent=e.target.value;
  let sb=$('start');sb.disabled=false;sb.textContent='Start Draft';sb.onclick=start;let ss=$('startSettings');if(ss){ss.disabled=false;ss.onclick=start}$('pause').onclick=togglePause;$('jump').onclick=()=>run(true);$('proposeBtn').onclick=proposeTradeUp;$('share').onclick=share;
- let inc=$('includeOut');if(inc)inc.onchange=()=>{BOARD_ORDER=null;renderBoard();renderDraftBoard()};
  renderWeeklyPulse();renderBoard();intel();renderDraftBoard();updateSoundBtn();$('tradeRoomBtn').onclick=()=>showRoom('trade');$('soundBtn').onclick=toggleSound;
  bindRecapUi();syncDraftControls();
 }
@@ -840,9 +836,7 @@ function start(){if(!D){let msg='DraftCaster is still loading. One second, then 
  renderAll();run(false);if(window.syncPhoneDraft)syncPhoneDraft();
 }
 function cur(){return state?.picks[state.idx]}
-function isOutOfDraft(p){let s=String(p&&p.draft_status||'').toLowerCase();return s.includes('returning to school')||s.includes('transfer portal')}
-function includeOutPlayers(){let el=$('includeOut');return !!(el&&el.checked)}
-function draftPool(){return (D&&D.prospects||[]).filter(p=>includeOutPlayers()||!isOutOfDraft(p))}
+function draftPool(){return (D&&D.prospects||[]).slice()}
 function avail(){return draftPool().filter(p=>!state?.taken.has(p.consensus_rank))}
 function statusKind(p){
  let s=String(p&&p.draft_status||'').toLowerCase();
@@ -1723,7 +1717,7 @@ function renderBoard(){
  let cards=document.getElementById('boardCards');if(cards)cards.innerHTML=list.map(p=>`<article class="bestcard" data-rank="${p.consensus_rank}"><div class="rank">${p.consensus_rank}</div><div class="main"><span class="name">${escHtml(p.name)}${stockPill(p)}${statusBadge(p)}</span><span class="meta">${p.position} \u00b7 ${escHtml(p.school)}</span></div>${state&&cur()?.team==state.team?`<button type="button" class="draftbtn" onclick="event.stopPropagation();draft(${p.consensus_rank})">Draft</button>`:''}</article>`).join('')||'<p class="small" style="padding:12px">No matching prospects on this filter.</p>';
 }
 let __lastMobile=innerWidth<=768;addEventListener('resize',()=>{let m=innerWidth<=768;if(m!==__lastMobile){__lastMobile=m;if(window.D)renderBoard()}});
-window.draft=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);if(!p||(!includeOutPlayers()&&isOutOfDraft(p)))return;clearTradeOffers();makePick(p,cur(),true);run(false)}
+window.draft=function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);if(!p)return;clearTradeOffers();makePick(p,cur(),true);run(false)}
 let __scoutP=null;function loadScouting(){return __scoutP||(__scoutP=fetch('scouting.json?v=20261220b',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})))}
 window.card=async function(rank){let p=D.prospects.find(x=>x.consensus_rank==rank);if(p.has_scouting&&!p.sr){let s=await loadScouting();p.sr=s[rank]||{}}let sr=p.sr||{};
  let links=(sr.media_links||sr.links||[]).map(l=>typeof l=='string'?`<a href="${l}" target="_blank">${l}</a>`:`<a href="${l.url}" target="_blank">${l.label||l.title||l.url}</a>`).join('<br>');
