@@ -12,8 +12,14 @@ export async function GET() {
   try {
     const v = await fetchChannelVideos(site.youtube.channel_id, { timeoutMs: 5000 });
     if (!v.episodes.length && !v.shorts.length) throw new Error('empty feed');
-    const episodes = v.episodes.length ? v.episodes : fallback.videos;
-    return json({ episodes, shorts: v.shorts, source: v.episodes.length ? 'youtube' : 'youtube-shorts+fallback-episodes', fetched: new Date().toISOString() });
+    // If live feeds are stale or empty, the daily-refreshed fallback wins.
+    const liveTop = v.episodes[0]?.published || '';
+    const fallbackTop = fallback.videos[0]?.published || '';
+    const episodes = fallbackTop > liveTop
+      ? [...new Map([...fallback.videos, ...v.episodes].map(x => [x.id, x])).values()]
+          .sort((a, b) => String(b.published).localeCompare(String(a.published)))
+      : v.episodes;
+    return json({ episodes, shorts: v.shorts, source: episodes === v.episodes ? 'youtube' : 'youtube+fallback-episodes', fetched: new Date().toISOString() });
   } catch (e) {
     return json({ error: 'YouTube feed unavailable right now', episodes: fallback.videos, shorts: [], source: 'fallback' }, 200, 'no-store');
   }
