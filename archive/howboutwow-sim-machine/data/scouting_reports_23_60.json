@@ -1,0 +1,2985 @@
+{
+  "title": "2027 NFL Draft scouting reports, consensus ranks 23-60",
+  "last_updated": "2026-12-19",
+  "timezone": "America/Chicago",
+  "count": 38,
+  "method": "Stats from Tankathon player pages and ESPN player pages; measurables from the consensus board cross-checked against ESPN. Traits synthesized from PFN and Bleacher Report scouting reports (WalterFootball, AtoZ Sports and DraftBlaster for Brauntae/Tae Johnson), written fresh. Links checked live on Dec 19, 2026.",
+  "reports": [
+    {
+      "consensus_rank": 23,
+      "position_rank": "OT3",
+      "name": "Trevor Lauck",
+      "position": "OT",
+      "school": "Iowa",
+      "class_year": "Redshirt junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "",
+      "height": "6'5\"",
+      "weight": "314",
+      "projected_range": "Round 1",
+      "avg_big_board": 21.8,
+      "big_boards_counted": 22,
+      "avg_mock": 19.3,
+      "mocks_counted": 18,
+      "scouting_report": {
+        "broadcast_hook": "Iowa's All-American left tackle is a power blocker with heavy hands and a stout anchor, with guard as a fallback if his range on the edge gets exposed.",
+        "production": "Started all 12 games at left tackle for Iowa in 2026 after starting all 13 in 2025, when he earned third-team All-Big Ten honors on Iowa's Joe Moore Award-winning line (Tankathon games played; PFN). PFN charts a 2025 true dropback pressure rate of 1.9% with no sacks allowed on 291 pass-blocking reps, and 2.8% in 2026. Named an AFCA first-team All-American and a consensus All-American (Iowa Athletics, Dec 17) and an AP All-American (Iowa Athletics, Dec 14).",
+        "strengths": [
+          "Play strength and core strength: absorbs power, stays attached and creates real displacement in the drive phase of the run game (B/R).",
+          "Strong hands with good grip and refit ability, using circle and clamp technique to regain control and engulf rushers once attached (B/R, PFN).",
+          "Stout against power in pass protection, sinking his hips and giving up very little pocket depth against bull rushes (B/R); quick, patient and disciplined in his sets with varied hand usage (PFN)."
+        ],
+        "weaknesses": [
+          "High-side range is the main question at tackle; true edge speed can turn the corner when he has to defend a lot of space (B/R, PFN).",
+          "Pad level: lacks ideal knee bend and can drift tall and upright as reps drag on, which weakens his anchor (PFN); B/R notes he can expose his inside shoulder.",
+          "Still learning to process and pass off more complex stunts, though he has improved (PFN); can get caught leaning when rushers work back across his face (B/R)."
+        ],
+        "scheme_fit": "Zone-scheme left tackle with the power to fit gap and duo runs. Average proportional length and range questions make guard a realistic fallback, but he gets a shot at tackle first (PFN, B/R).",
+        "stock_note": "No declaration logged. All-America honors in December (AFCA, AP). Consensus No. 23, big board avg 21.8 (22/23 boards), R1 mock avg 19.3 (18/19 mocks).",
+        "note": "No declaration logged. All-America honors in December (AFCA, AP). Consensus No. 23, big board avg 21.8 (22/23 boards), R1 mock avg 19.3 (18/19 mocks)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Trevor Lauck",
+          "url": "https://www.espn.com/college-football/player/_/id/4920139/trevor-lauck"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and game log",
+          "url": "https://www.tankathon.com/nfl/players/trevor-lauck"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: 2027 NFL Draft Prospect Profile, OT Trevor Lauck (The Draft Hub)",
+          "url": "https://www.youtube.com/watch?v=i0pXB8sZpiU"
+        },
+        {
+          "type": "news",
+          "label": "Iowa Athletics: Lauck, Pieper voted AFCA All-Americans (Dec 17, 2026)",
+          "url": "https://hawkeyesports.com/news/2026/12/17/lauck-pieper-voted-afca-all-americans-26"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Trevor Lauck",
+          "url": "https://www.profootballnetwork.com/players/trevor-lauck/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Trevor Lauck",
+          "url": "https://bleacherreport.com/articles/25504861-nfl-draft-2027-scouting-report-iowa-ot-trevor-lauck"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/4920139/trevor-lauck",
+        "https://www.tankathon.com/nfl/players/trevor-lauck",
+        "https://www.profootballnetwork.com/players/trevor-lauck/draft",
+        "https://bleacherreport.com/articles/25504861-nfl-draft-2027-scouting-report-iowa-ot-trevor-lauck",
+        "https://hawkeyesports.com/news/2026/12/17/lauck-pieper-voted-afca-all-americans-26",
+        "https://hawkeyesports.com/news/2026/12/14/buffington-lauck-pieper-earn-ap-all-america-distinction-26",
+        "https://www.youtube.com/watch?v=i0pXB8sZpiU"
+      ]
+    },
+    {
+      "consensus_rank": 24,
+      "position_rank": "S1",
+      "name": "KJ Bolden",
+      "position": "S",
+      "school": "Georgia",
+      "class_year": "Junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "",
+      "height": "6'0\"",
+      "weight": "195",
+      "projected_range": "Round 1",
+      "avg_big_board": 26.0,
+      "big_boards_counted": 22,
+      "avg_mock": 23.0,
+      "mocks_counted": 16,
+      "scouting_report": {
+        "broadcast_hook": "Georgia's top-ranked safety is a tone-setting hitter and sure tackler who can play single-high, two-high, robber or nickel.",
+        "production": "2026 (12 games): 48 tackles, 4.0 TFL, 0.5 sacks, 3 passes defensed, 3 interceptions. 2025 (14 games): 76 tackles, 2 interceptions, 5 passes defensed. Career (40 games): 183 tackles, 6 interceptions (Tankathon). Georgia lists him on the 2026 AFCA, AP, FWAA, Sporting News and Walter Camp All-America first teams.",
+        "strengths": [
+          "Physical tone-setter who triggers downhill against the run and finishes tackles at every level (B/R); PFN calls him an angle-disciplined, sure solo tackler despite a leaner frame.",
+          "Reads the quarterback's eyes and ties them to developing routes to jump throws and limit yards after the catch underneath (B/R).",
+          "Alignment flexibility across single-high, two-high, robber and situational nickel, with smooth zone spacing and quick closing burst off his plant-and-drive (PFN)."
+        ],
+        "weaknesses": [
+          "Can lean too hard on the quarterback's eyes and lose developing routes deeper downfield, which opens up big plays (B/R); PFN notes his aggressive trigger can leave him vulnerable to double moves.",
+          "Listed 6-0, 195, and can be outmatched at the catch point by bigger tight ends and receivers (B/R); room to add mass (PFN).",
+          "Inconsistency in 2026: PFN's Safety Impact grade fell from 91.6 in 2025 to 74.9, with more big plays allowed."
+        ],
+        "scheme_fit": "Multiple-safety defenses that move him between deep halves, the robber spot and the box. Day 1 starter traits with the range and tackling to play early on special teams and defense.",
+        "stock_note": "No declaration logged. Consensus No. 24 and S1, big board avg 26.0 (22/23 boards), R1 mock avg 23.0 (16/19 mocks).",
+        "note": "No declaration logged. Consensus No. 24 and S1, big board avg 26.0 (22/23 boards), R1 mock avg 23.0 (16/19 mocks)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: KJ Bolden",
+          "url": "https://www.espn.com/college-football/player/_/id/5079334/kj-bolden"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/kj-bolden"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: KJ Bolden regular season highlights, 2026 (SEC)",
+          "url": "https://www.youtube.com/watch?v=028jZkh9lsM"
+        },
+        {
+          "type": "film",
+          "label": "ESPN clip: KJ Bolden picks off Trinidad Chambliss",
+          "url": "https://www.espn.com/video/clip/_/id/50415593/kj-bolden-picks-trinidad-chambliss-georgia"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: KJ Bolden",
+          "url": "https://www.profootballnetwork.com/players/kj-bolden/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: KJ Bolden",
+          "url": "https://bleacherreport.com/articles/25502050-nfl-draft-2027-scouting-report-georgia-s-kj-bolden"
+        },
+        {
+          "type": "news",
+          "label": "Georgia Athletics roster bio and accolades",
+          "url": "https://georgiadogs.com/sports/football/roster/KJ-Bolden/10541"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5079334/kj-bolden",
+        "https://www.tankathon.com/nfl/players/kj-bolden",
+        "https://www.profootballnetwork.com/players/kj-bolden/draft",
+        "https://bleacherreport.com/articles/25502050-nfl-draft-2027-scouting-report-georgia-s-kj-bolden",
+        "https://georgiadogs.com/sports/football/roster/KJ-Bolden/10541",
+        "https://www.youtube.com/watch?v=028jZkh9lsM"
+      ]
+    },
+    {
+      "consensus_rank": 25,
+      "position_rank": "IOL2",
+      "name": "Kade Pieper",
+      "position": "IOL",
+      "school": "Iowa",
+      "class_year": "Redshirt junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "",
+      "height": "6'3\"",
+      "weight": "298",
+      "projected_range": "Round 1",
+      "avg_big_board": 26.7,
+      "big_boards_counted": 20,
+      "avg_mock": 24.7,
+      "mocks_counted": 12,
+      "scouting_report": {
+        "broadcast_hook": "Iowa's All-American right guard is a rare athlete for the interior who could start at guard or eventually center.",
+        "production": "Started all 12 games in 2026 after starting at right guard in 2025 on Iowa's Joe Moore Award-winning line (Tankathon games played; PFN). PFN charts an elite 2026 OL Impact grade of 90.3 with two pressures, no sacks and a true dropback pressure rate under 1%. Named an AFCA first-team All-American and a consensus All-American (Iowa Athletics, Dec 17) and a unanimous All-American (SI).",
+        "strengths": [
+          "Explosive lower-body power for his size, resetting the line and generating displacement on drive blocks (PFN).",
+          "Movement skills: gets across gaps, pulls across the formation and climbs to the second level without losing speed (PFN).",
+          "Hip and torso flexibility to seal defenders at landmarks and load his base on driving blocks (PFN)."
+        ],
+        "weaknesses": [
+          "Needs more mass plus grip and core strength, though he plays stronger than his listed 298 pounds (PFN).",
+          "If a team moves him to center, he will need time to get comfortable snapping, recalibrate his hands and process stunts from a new alignment (PFN).",
+          "Compact 6-3 frame must fit a team's size thresholds for the interior (PFN)."
+        ],
+        "scheme_fit": "Zone-heavy offenses that use pullers and climbers. Projects as a starting guard with center as a developmental option (PFN).",
+        "stock_note": "No declaration logged. Consensus No. 25 and IOL2, big board avg 26.7 (20/23 boards), R1 mock avg 24.7 (12/19 mocks).",
+        "note": "No declaration logged. Consensus No. 25 and IOL2, big board avg 26.7 (20/23 boards), R1 mock avg 24.7 (12/19 mocks)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Kade Pieper",
+          "url": "https://www.espn.com/college-football/player/_/id/5112633/kade-pieper"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and game log",
+          "url": "https://www.tankathon.com/nfl/players/kade-pieper"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Kade Pieper college football highlights, Iowa guard/center (The NFL Film Room)",
+          "url": "https://www.youtube.com/watch?v=jjEat-TQnXw"
+        },
+        {
+          "type": "news",
+          "label": "Iowa Athletics: Lauck, Pieper voted AFCA All-Americans (Dec 17, 2026)",
+          "url": "https://hawkeyesports.com/news/2026/12/17/lauck-pieper-voted-afca-all-americans-26"
+        },
+        {
+          "type": "news",
+          "label": "SI: Kade Pieper named unanimous All-American",
+          "url": "https://www.si.com/college/iowa/football/iowa-football-kade-pieper-unanimous-all-american-trevor-lauck"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Kade Pieper",
+          "url": "https://www.profootballnetwork.com/players/kade-pieper/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Kade Pieper",
+          "url": "https://bleacherreport.com/articles/25504868-nfl-draft-2027-scouting-report-iowa-iol-kade-pieper"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5112633/kade-pieper",
+        "https://www.tankathon.com/nfl/players/kade-pieper",
+        "https://www.profootballnetwork.com/players/kade-pieper/draft",
+        "https://bleacherreport.com/articles/25504868-nfl-draft-2027-scouting-report-iowa-iol-kade-pieper",
+        "https://hawkeyesports.com/news/2026/12/17/lauck-pieper-voted-afca-all-americans-26",
+        "https://www.si.com/college/iowa/football/iowa-football-kade-pieper-unanimous-all-american-trevor-lauck",
+        "https://www.youtube.com/watch?v=jjEat-TQnXw"
+      ]
+    },
+    {
+      "consensus_rank": 26,
+      "position_rank": "OT4",
+      "name": "Lance Heard",
+      "position": "OT",
+      "school": "Kentucky",
+      "class_year": "Senior",
+      "draft_status": "Senior, draft eligible",
+      "draft_status_note": "",
+      "height": "6'6\"",
+      "weight": "325",
+      "projected_range": "Round 1",
+      "avg_big_board": 30.7,
+      "big_boards_counted": 19,
+      "avg_mock": 29.1,
+      "mocks_counted": 11,
+      "scouting_report": {
+        "broadcast_hook": "Kentucky's All-American left tackle is a 6-6, 325-pound mauler whose raw power travels, with leverage and penalty discipline still to clean up.",
+        "production": "Started all 12 games at Kentucky in 2026 after stops at LSU (2023) and Tennessee (2024-25) (Tankathon games played). Kentucky lists 35 career games played. Named first-team All-America by Sporting News (Dec 16) and second-team All-American by the Walter Camp Foundation (Dec 11).",
+        "strengths": [
+          "Overwhelming raw power and torque for the position; can bury defenders one-on-one with length and violent extension (PFN).",
+          "Eye-catching explosiveness off the ball for his size (PFN).",
+          "Ruthless snatch-and-trap moves in pass protection and assignment-sound run blocking (PFN)."
+        ],
+        "weaknesses": [
+          "Leverage maintenance: can play lopsided with a poor center of gravity and frequent lurching, letting rushers knock him out of sync (PFN).",
+          "Hand precision, hand replacement and recovery footwork need work; he drew 14 penalties in 2025 (PFN).",
+          "Operational floor is lower than his physical tools, so consistency is the swing factor (PFN)."
+        ],
+        "scheme_fit": "Power and gap-scheme offenses that want a people-mover at tackle. Floor is a swing tackle, with starter upside if the leverage and discipline improve (PFN).",
+        "stock_note": "Senior, draft eligible. Consensus No. 26, big board avg 30.7 (19/23 boards), R1 mock avg 29.1 (11/19 mocks).",
+        "note": "Senior, draft eligible. Consensus No. 26, big board avg 30.7 (19/23 boards), R1 mock avg 29.1 (11/19 mocks)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Lance Heard",
+          "url": "https://www.espn.com/college-football/player/_/id/5150410/lance-heard"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and game log",
+          "url": "https://www.tankathon.com/nfl/players/lance-heard"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Lance Heard Is A MAMMOTH! (JWAC Gridiron)",
+          "url": "https://www.youtube.com/watch?v=kU3KsORIuiA"
+        },
+        {
+          "type": "news",
+          "label": "UK Athletics: Lance Heard named first-team All-America by Sporting News (Dec 16, 2026)",
+          "url": "https://ukathletics.com/news/2026/12/16/lance-heard-named-first-team-all-america-by-sporting-news/"
+        },
+        {
+          "type": "news",
+          "label": "UK Athletics roster bio: Lance Heard",
+          "url": "https://ukathletics.com/sports/football/roster/player/lance-heard/"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Lance Heard",
+          "url": "https://www.profootballnetwork.com/players/lance-heard/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Lance Heard",
+          "url": "https://bleacherreport.com/articles/25518718-nfl-draft-2027-scouting-report-kentucky-ot-lance-heard"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5150410/lance-heard",
+        "https://www.tankathon.com/nfl/players/lance-heard",
+        "https://www.profootballnetwork.com/players/lance-heard/draft",
+        "https://bleacherreport.com/articles/25518718-nfl-draft-2027-scouting-report-kentucky-ot-lance-heard",
+        "https://ukathletics.com/news/2026/12/16/lance-heard-named-first-team-all-america-by-sporting-news/",
+        "https://ukathletics.com/news/2026/12/11/walter-camp-selects-lance-heard-second-team-all-american/",
+        "https://ukathletics.com/sports/football/roster/player/lance-heard/",
+        "https://www.youtube.com/watch?v=kU3KsORIuiA"
+      ]
+    },
+    {
+      "consensus_rank": 27,
+      "position_rank": "CB4",
+      "name": "Kelley Jones",
+      "position": "CB",
+      "school": "Mississippi State",
+      "class_year": "Redshirt junior",
+      "draft_status": "Declared (Dec 18, 2026)",
+      "draft_status_note": "",
+      "height": "6'4\"",
+      "weight": "205",
+      "projected_range": "Round 1",
+      "avg_big_board": 30.8,
+      "big_boards_counted": 21,
+      "avg_mock": 22.2,
+      "mocks_counted": 17,
+      "scouting_report": {
+        "production": "2026 (12 games): 45 tackles, 2.5 TFL, 7 passes defensed. 2025 (13 games): 34 tackles, 11 passes defensed, 2 interceptions. Career (39 games): 108 tackles, 19 passes defensed, 2 interceptions (Tankathon). Reid: 36.7% completion rate allowed. PFN lists him around 6-4, 196.",
+        "strengths": [
+          "Length that shrinks throwing windows, with swarming reach at the catch point (PFN, Reid).",
+          "Size-adjusted agility, twitch and fluidity that hold up in both press-man and Cover 2 or Cover 3 zone (PFN).",
+          "Eye discipline and route vision; quarterbacks often looked away from his side in 2026 (PFN)."
+        ],
+        "weaknesses": [
+          "Needs to add strength and mass to his lean frame (Reid).",
+          "Staying square in press and reacting to a receiver's second stem in man coverage need more consistency (PFN).",
+          "Can struggle to separate and replace his hands through the stem, which risks penalties (PFN); wrap-up tackling consistency must improve (Reid)."
+        ],
+        "scheme_fit": "Teams that want long press or zone corners, in the mold of Joey Porter Jr. (PFN).",
+        "note": "Declared Dec 18 (PFN tracker, ESPN). Consensus No. 27 and CB4, big board avg 30.8 (21/23 boards), R1 mock avg 22.2 (17/19 mocks).",
+        "broadcast_hook": "Mississippi State corner with rare 6-4 length who declared on Dec 18 and fits what teams that want long zone corners look for.",
+        "stock_note": "Declared Dec 18 (PFN tracker, ESPN). Consensus No. 27 and CB4, big board avg 30.8 (21/23 boards), R1 mock avg 22.2 (17/19 mocks)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Kelley Jones",
+          "url": "https://www.espn.com/college-football/player/_/id/5076950/kelley-jones"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/kelley-jones"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Kelley Jones college football highlights (The NFL Film Room)",
+          "url": "https://www.youtube.com/watch?v=2f-wV3U--Xs"
+        },
+        {
+          "type": "news",
+          "label": "ESPN: Mississippi State CB Kelley Jones to enter NFL draft (Dec 18, 2026)",
+          "url": "https://www.espn.com/college-football/story/_/id/50818765/mississippi-state-cb-kelley-jones-enter-nfl-draft"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Kelley Jones",
+          "url": "https://www.profootballnetwork.com/players/kelley-jones/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Kelley Jones",
+          "url": "https://bleacherreport.com/articles/25501984-nfl-draft-2027-scouting-report-mississippi-state-cb-kelley-jones"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5076950/kelley-jones",
+        "https://www.tankathon.com/nfl/players/kelley-jones",
+        "https://www.profootballnetwork.com/players/kelley-jones/draft",
+        "https://bleacherreport.com/articles/25501984-nfl-draft-2027-scouting-report-mississippi-state-cb-kelley-jones",
+        "https://www.espn.com/college-football/story/_/id/50818765/mississippi-state-cb-kelley-jones-enter-nfl-draft",
+        "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
+        "https://www.youtube.com/watch?v=2f-wV3U--Xs"
+      ]
+    },
+    {
+      "consensus_rank": 28,
+      "position_rank": "TE2",
+      "name": "Jamari Johnson",
+      "position": "TE",
+      "school": "Oregon",
+      "class_year": "Redshirt junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "Undecided on NFL decision as of Dec 16 (On3); will play Alamo Bowl. No return announced.",
+      "height": "6'5\"",
+      "weight": "255",
+      "projected_range": "Round 1",
+      "avg_big_board": 31.5,
+      "big_boards_counted": 22,
+      "avg_mock": 29.6,
+      "mocks_counted": 7,
+      "scouting_report": {
+        "broadcast_hook": "Oregon's Big Ten Tight End of the Year is a 6-5, 255-pound move piece with seam speed and real in-line blocking value.",
+        "production": "2026 (10 games): 39 catches, 458 yards, 11.7 average, 4 TDs. 2025 at Oregon (15 games): 32 catches, 510 yards, 3 TDs. Career (37 games): 84 catches, 1,126 yards, 8 TDs (Tankathon). Named the 2026 Big Ten Kwalick-Clark Tight End of the Year (Oregon Athletics, Dec 8). Missed time early in 2026 with injuries (ESPN, Sept 12 and 19).",
+        "strengths": [
+          "Gliding long speed and burst for his size, with springy acceleration up the seam (PFN).",
+          "Two-phase value: in-line blocking, pulling in the gap schemes and dislodging defensive ends (PFN).",
+          "Stem IQ and deceptive releases, using upfield presses and head fakes to bait defenders out of position (PFN)."
+        ],
+        "weaknesses": [
+          "Route tree is still developing (PFN).",
+          "Taking on full TE1 volume is the next test after playing behind Kenyon Sadiq in 2025 (PFN).",
+          "Missed games early in 2026 with injuries (ESPN)."
+        ],
+        "scheme_fit": "12-personnel offenses that want a tight end who can block in line and threaten the seam. First-round, impact-starter upside (PFN).",
+        "stock_note": "No declaration logged. On3 (Dec 16) reported he is still mulling his NFL decision and will play in the Alamo Bowl; a Chat Sports video headline claiming he plans to return is not confirmed elsewhere. Consensus No. 28 and TE2, big board avg 31.5 (22/23 boards).",
+        "note": "No declaration logged. On3 (Dec 16) reported he is still mulling his NFL decision and will play in the Alamo Bowl; a Chat Sports video headline claiming he plans to return is not confirmed elsewhere. Consensus No. 28 and TE2, big board avg 31.5 (22/23 boards)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Jamari Johnson",
+          "url": "https://www.espn.com/college-football/player/_/id/4922988/jamari-johnson"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/jamari-johnson"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Jamari Johnson named 2026 B1G Tight End of the Year (Big Ten Football)",
+          "url": "https://www.youtube.com/watch?v=UZ_BW8t8j1Q"
+        },
+        {
+          "type": "news",
+          "label": "Oregon Athletics: Johnson named Big Ten Tight End of the Year (Dec 8, 2026)",
+          "url": "https://goducks.com/news/2026/12/8/football-johnson-named-big-ten-tight-end-of-the-year"
+        },
+        {
+          "type": "news",
+          "label": "On3: Oregon TE Jamari Johnson mulling NFL decision, playing in Alamo Bowl (Dec 16, 2026)",
+          "url": "https://www.on3.com/teams/oregon-ducks/news/oregon-te-jamari-johnson-mulling-nfl-decision-playing-in-alamo-bowl/"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Jamari Johnson",
+          "url": "https://www.profootballnetwork.com/players/jamari-johnson/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Jamari Johnson",
+          "url": "https://bleacherreport.com/articles/25497980-nfl-draft-2027-scouting-report-oregon-te-jamari-johnson"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/4922988/jamari-johnson",
+        "https://www.tankathon.com/nfl/players/jamari-johnson",
+        "https://www.profootballnetwork.com/players/jamari-johnson/draft",
+        "https://bleacherreport.com/articles/25497980-nfl-draft-2027-scouting-report-oregon-te-jamari-johnson",
+        "https://goducks.com/news/2026/12/8/football-johnson-named-big-ten-tight-end-of-the-year",
+        "https://www.espn.com/college-football/story/_/id/49920361/oregon-all-american-te-johnson-misses-loss-oklahoma-state",
+        "https://www.youtube.com/watch?v=UZ_BW8t8j1Q"
+      ]
+    },
+    {
+      "consensus_rank": 29,
+      "position_rank": "WR4",
+      "name": "Reed Harris",
+      "position": "WR",
+      "school": "Arizona State",
+      "class_year": "Redshirt junior",
+      "draft_status": "Declared (Dec 18, 2026)",
+      "draft_status_note": "",
+      "height": "6'5\"",
+      "weight": "220",
+      "projected_range": "Round 1",
+      "avg_big_board": 32.5,
+      "big_boards_counted": 20,
+      "avg_mock": 23.0,
+      "mocks_counted": 13,
+      "scouting_report": {
+        "broadcast_hook": "Arizona State's declared receiver led the Big 12 in catches, yards and touchdowns, a size-speed target who can stretch the field.",
+        "production": "2026 at Arizona State (12 games): 82 catches, 1,332 yards, 16.2 average, 13 TDs. 2025 at Boston College: 39 catches, 673 yards, 5 TDs. 2024 at Boston College: 17 catches, 486 yards, 4 TDs (Tankathon). ESPN: third-leading receiver in the FBS in 2026, led the Big 12 in receiving yards and touchdowns.",
+        "strengths": [
+          "Size-speed combination: accelerates into voids up the seam and outside the numbers, stacks defenders and sustains separation (PFN).",
+          "Release package against press with speed, split and delayed diamond releases plus swipes and rips (PFN).",
+          "Box-out ability, body control and late extension timing at the catch point (PFN)."
+        ],
+        "weaknesses": [
+          "Close to an average yards-after-catch threat without consistent balance through contact (PFN).",
+          "Occasionally lets passes into his frame and widens his hands too far, which can cost catch-point consistency (PFN).",
+          "Usage is still mostly vertical; the route tree has building blocks but is not fully rounded out (PFN)."
+        ],
+        "scheme_fit": "Vertical passing game that wants a big outside receiver to win downfield. Can be a deep catalyst early with impact-starter upside (PFN).",
+        "stock_note": "Declared Dec 18 (ESPN, PFN tracker). Listed as a bowl opt-out on the Covers bowl tracker (Dec 19). Consensus No. 29 and WR4, big board avg 32.5 (20/23 boards), R1 mock avg 23.0 (13/19 mocks).",
+        "note": "Declared Dec 18 (ESPN, PFN tracker). Listed as a bowl opt-out on the Covers bowl tracker (Dec 19). Consensus No. 29 and WR4, big board avg 32.5 (20/23 boards), R1 mock avg 23.0 (13/19 mocks)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Reed Harris",
+          "url": "https://www.espn.com/college-football/player/_/id/5031157/reed-harris"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/reed-harris"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Arizona State WR Reed Harris regular season highlights, 2026 (Big 12 Conference)",
+          "url": "https://www.youtube.com/watch?v=I-A17Kndl5I"
+        },
+        {
+          "type": "news",
+          "label": "ESPN: Arizona State receiver Reed Harris to enter NFL draft (Dec 18, 2026)",
+          "url": "https://www.espn.com/college-football/story/_/id/50821305/arizona-state-wide-receiver-reed-harris-enter-nfl-draft"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Reed Harris",
+          "url": "https://www.profootballnetwork.com/players/reed-harris/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Reed Harris",
+          "url": "https://bleacherreport.com/articles/25513540-nfl-draft-2027-scouting-report-arizona-state-wr-reed-harris"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5031157/reed-harris",
+        "https://www.tankathon.com/nfl/players/reed-harris",
+        "https://www.profootballnetwork.com/players/reed-harris/draft",
+        "https://bleacherreport.com/articles/25513540-nfl-draft-2027-scouting-report-arizona-state-wr-reed-harris",
+        "https://www.espn.com/college-football/story/_/id/50821305/arizona-state-wide-receiver-reed-harris-enter-nfl-draft",
+        "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+        "https://www.youtube.com/watch?v=I-A17Kndl5I"
+      ]
+    },
+    {
+      "consensus_rank": 30,
+      "position_rank": "EDGE4",
+      "name": "Yhonzae Pierre",
+      "position": "EDGE",
+      "school": "Alabama",
+      "class_year": "Redshirt junior",
+      "draft_status": "Declared (Dec 16, 2026)",
+      "draft_status_note": "",
+      "height": "6'4\"",
+      "weight": "251",
+      "projected_range": "Round 1",
+      "avg_big_board": 31.6,
+      "big_boards_counted": 20,
+      "avg_mock": 22.3,
+      "mocks_counted": 6,
+      "scouting_report": {
+        "broadcast_hook": "Alabama's declared edge rusher brings springy short-area burst and rush nuance, best as a wide-alignment rusher in odd or hybrid fronts.",
+        "production": "2026 (12 games): 40 tackles, 9.5 TFL, 6.5 sacks, 4 passes defensed, 1 interception returned for a TD, 1 forced fumble. 2025 (15 games): 52 tackles, 14.5 TFL, 8.0 sacks, 3 forced fumbles (Tankathon). Roll Tide Wire: Alabama's leader in sacks and tackles for loss.",
+        "strengths": [
+          "Explosive, springy short-range athleticism with quick corrective movement and ankle flexion to corner tight around blocks (PFN).",
+          "Sets up rush angles and euro-steps to bait blockers out of position, then wins with sudden upfield burst (PFN).",
+          "Natural leverage and the ability to turn explosiveness into leg drive on bull rushes and long-arms (PFN)."
+        ],
+        "weaknesses": [
+          "Needs to get stronger: combo and duo blocks can move him off the line in run defense, and his finishing hand strength can fail on rips and swims (PFN).",
+          "B/R: not yet a refined pass rusher, often relying on natural gifts instead of setting up moves with his hands; balance issues when linemen get hands on him.",
+          "Size profile is not overwhelming, which may limit him to wide alignments in odd or hybrid fronts (PFN)."
+        ],
+        "scheme_fit": "Odd and hybrid fronts as a wide rusher or weak-side LEO. Impact-starter upside in that role (PFN).",
+        "stock_note": "Declared Dec 16 (PFN tracker, On3). Consensus No. 30 and EDGE4, big board avg 31.6 (20/23 boards), R1 mock avg 22.3 (6/19 mocks).",
+        "note": "Declared Dec 16 (PFN tracker, On3). Consensus No. 30 and EDGE4, big board avg 31.6 (20/23 boards), R1 mock avg 22.3 (6/19 mocks)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Yhonzae Pierre",
+          "url": "https://www.espn.com/college-football/player/_/id/4870970/yhonzae-pierre"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/yhonzae-pierre"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Yhonzae Pierre top Alabama edge rusher 2026 highlights",
+          "url": "https://www.youtube.com/watch?v=jUgsnjGvQ5U"
+        },
+        {
+          "type": "film",
+          "label": "ESPN clip: Yhonzae Pierre returns a pass for an Alabama pick-six",
+          "url": "https://www.espn.com/video/clip/_/id/49837346/yhonzae-pierre-returns-mitch-griffis-pass-alabama-pick-six"
+        },
+        {
+          "type": "news",
+          "label": "On3: Alabama LB Yhonzae Pierre to enter 2027 NFL Draft (Dec 16, 2026)",
+          "url": "https://www.on3.com/teams/alabama-crimson-tide/news/alabama-lb-yhonzae-pierre-to-enter-2027-nfl-draft/"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Yhonzae Pierre",
+          "url": "https://www.profootballnetwork.com/players/yhonzae-pierre/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Yhonzae Pierre",
+          "url": "https://bleacherreport.com/articles/25504810-nfl-draft-2027-scouting-report-alabama-edge-yhonzae-pierre"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/4870970/yhonzae-pierre",
+        "https://www.tankathon.com/nfl/players/yhonzae-pierre",
+        "https://www.profootballnetwork.com/players/yhonzae-pierre/draft",
+        "https://bleacherreport.com/articles/25504810-nfl-draft-2027-scouting-report-alabama-edge-yhonzae-pierre",
+        "https://www.on3.com/teams/alabama-crimson-tide/news/alabama-lb-yhonzae-pierre-to-enter-2027-nfl-draft/",
+        "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
+        "https://www.youtube.com/watch?v=jUgsnjGvQ5U"
+      ]
+    },
+    {
+      "consensus_rank": 31,
+      "position_rank": "WR5",
+      "name": "Cam Coleman",
+      "position": "WR",
+      "school": "Texas",
+      "class_year": "Junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "No declaration logged; Dec 11 report of a possible return is speculation only.",
+      "height": "6'3\"",
+      "weight": "204",
+      "projected_range": "Round 1",
+      "avg_big_board": 34.5,
+      "big_boards_counted": 20,
+      "avg_mock": 25.6,
+      "mocks_counted": 5,
+      "scouting_report": {
+        "broadcast_hook": "Texas wideout and former five-star who wins at the catch point with body control, even though his 2026 target volume dipped after transferring from Auburn.",
+        "production": "2026 at Texas (12 games): 30 catches, 478 yards, 15.9 average, 8 TDs. 2025 at Auburn: 56 catches, 708 yards, 5 TDs. 2024 at Auburn: 37 catches, 598 yards, 8 TDs (Tankathon).",
+        "strengths": [
+          "Catch-point control with box-out ability, late hands and body control on contested throws (PFN).",
+          "Physical against press, using delayed split and diamond releases plus forceful swipes, rips and swims to separate (PFN).",
+          "Manipulates leverage with stem work and throttle control, freezing defenders before regaining stride (PFN)."
+        ],
+        "weaknesses": [
+          "Still refining separation efficiency, with late hip tells and upfield drift at the top of routes (PFN).",
+          "Focus drops can still show up, though his drop rate fell in 2026 (PFN).",
+          "Limited after the catch: PFN charts 1.4 yards after catch per reception in 2026."
+        ],
+        "scheme_fit": "X receiver in offenses that throw 50-50 balls and red-zone fades. Impact-starter projection as a boundary target (PFN).",
+        "stock_note": "No declaration logged. Orangebloods (Dec 11) raised the possibility of a 2027 return, but that is speculation, not an announcement. Texas beat Boise State in the CFP first round on Dec 19. Consensus No. 31 and WR5, big board avg 34.5 (20/23 boards).",
+        "note": "No declaration logged. Orangebloods (Dec 11) raised the possibility of a 2027 return, but that is speculation, not an announcement. Texas beat Boise State in the CFP first round on Dec 19. Consensus No. 31 and WR5, big board avg 34.5 (20/23 boards)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Cam Coleman",
+          "url": "https://www.espn.com/college-football/player/_/id/5079376/cam-coleman"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/cam-coleman"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Cam Coleman Texas WR 2026 highlights",
+          "url": "https://www.youtube.com/watch?v=h-V4s9Dp4eo"
+        },
+        {
+          "type": "film",
+          "label": "ESPN clip: Texas WR Cam Coleman makes a one-handed grab",
+          "url": "https://www.espn.com/video/clip/_/id/49563901/texas-wr-cam-coleman-makes-preposterous-one-handed-grab"
+        },
+        {
+          "type": "news",
+          "label": "Dallas Morning News: Can Cam Coleman become a bigger weapon during Texas' CFP run?",
+          "url": "https://www.dallasnews.com/sports/texas-longhorns/article/cam-coleman-longhorns-wr-cfp-boise-state-22586061.php"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Cam Coleman",
+          "url": "https://www.profootballnetwork.com/players/cam-coleman/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Cam Coleman",
+          "url": "https://bleacherreport.com/articles/25496238-nfl-draft-2027-scouting-report-texas-wr-cam-coleman"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5079376/cam-coleman",
+        "https://www.tankathon.com/nfl/players/cam-coleman",
+        "https://www.profootballnetwork.com/players/cam-coleman/draft",
+        "https://bleacherreport.com/articles/25496238-nfl-draft-2027-scouting-report-texas-wr-cam-coleman",
+        "https://www.dallasnews.com/sports/texas-longhorns/article/cam-coleman-longhorns-wr-cfp-boise-state-22586061.php",
+        "https://www.youtube.com/watch?v=h-V4s9Dp4eo"
+      ]
+    },
+    {
+      "consensus_rank": 32,
+      "position_rank": "QB6",
+      "name": "Arch Manning",
+      "position": "QB",
+      "school": "Texas",
+      "class_year": "Redshirt junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "",
+      "height": "6'4\"",
+      "weight": "222",
+      "projected_range": "Round 1",
+      "avg_big_board": 30.2,
+      "big_boards_counted": 18,
+      "avg_mock": 17.6,
+      "mocks_counted": 8,
+      "scouting_report": {
+        "production": "2026 (13 games): 246 of 384 (64.1%), 2,822 yards, 23 TDs, 12 INTs; 109 carries for 219 yards and 5 TDs. 2025 (13 games): 248 of 404 (61.4%), 3,163 yards, 26 TDs, 7 INTs; 92 carries for 399 yards and 10 TDs (Tankathon). Texas beat Boise State in the CFP first round on Dec 19 (ESPN).",
+        "strengths": [
+          "Prototypical size and frame with arm strength for intermediate and deep throws (Reid).",
+          "Creative thrower with arm talent and platform freedom, plus glimpses of pre-snap shell identification (PFN).",
+          "Tough, poised pocket manager willing to stand in and deliver under pressure (PFN); above-average mobility (Reid)."
+        ],
+        "weaknesses": [
+          "Inconsistent pre-snap and post-snap processing in 2026, with slow progression speed and a slow internal clock (PFN); holds the ball on full-field reads (Reid).",
+          "Mechanical volatility in his base and release point leads to scattershot ball placement (PFN, Reid).",
+          "Turnovers: 12 interceptions in 2026 (Tankathon)."
+        ],
+        "scheme_fit": "Tools-based quarterback with development left; best suited for offenses willing to develop his pocket timing around his arm talent and athleticism.",
+        "note": "No declaration logged. ESPN (Dec 19): scouts split on Manning as a first-round pick if he leaves Texas. Faller from the preseason No. 1 pick favorite to No. 32 on the consensus board. Consensus big board avg 30.2 (18/23 boards), R1 mock avg 17.6 (8/19 mocks).",
+        "broadcast_hook": "Texas quarterback with the size, arm and toughness teams want, but his 2026 processing and ball placement kept scouts split on a first-round grade.",
+        "stock_note": "No declaration logged. ESPN (Dec 19): scouts split on Manning as a first-round pick if he leaves Texas. Faller from the preseason No. 1 pick favorite to No. 32 on the consensus board. Consensus big board avg 30.2 (18/23 boards), R1 mock avg 17.6 (8/19 mocks)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Arch Manning",
+          "url": "https://www.espn.com/college-football/player/_/id/4870906/arch-manning"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/arch-manning"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Arch Manning highlights, Texas vs. Arkansas, 2026 (SEC)",
+          "url": "https://www.youtube.com/watch?v=-7XE7_o6CKs"
+        },
+        {
+          "type": "news",
+          "label": "ESPN: Scouts split on Arch Manning as first-round NFL draft pick (Dec 19, 2026)",
+          "url": "https://www.espn.com/college-football/story/_/id/50827420/scouts-split-arch-manning-first-round-nfl-draft-pick"
+        },
+        {
+          "type": "news",
+          "label": "ESPN: Sarkisian says Manning's toughness personified in win over Boise (Dec 19, 2026)",
+          "url": "https://www.espn.com/college-football/story/_/id/50832364/manning-toughness-personified-win-boise"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Arch Manning",
+          "url": "https://www.profootballnetwork.com/players/arch-manning/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Arch Manning",
+          "url": "https://bleacherreport.com/articles/25496184-nfl-draft-2027-scouting-report-texas-qb-arch-manning"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/4870906/arch-manning",
+        "https://www.tankathon.com/nfl/players/arch-manning",
+        "https://www.profootballnetwork.com/players/arch-manning/draft",
+        "https://bleacherreport.com/articles/25496184-nfl-draft-2027-scouting-report-texas-qb-arch-manning",
+        "https://www.espn.com/college-football/story/_/id/50827420/scouts-split-arch-manning-first-round-nfl-draft-pick",
+        "https://www.espn.com/college-football/story/_/id/50832364/manning-toughness-personified-win-boise",
+        "https://www.youtube.com/watch?v=-7XE7_o6CKs"
+      ]
+    },
+    {
+      "consensus_rank": 33,
+      "position_rank": "OT5",
+      "name": "Trevor Goosby",
+      "position": "OT",
+      "school": "Texas",
+      "class_year": "Redshirt junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "",
+      "height": "6'7\"",
+      "weight": "325",
+      "projected_range": "Round 2",
+      "avg_big_board": 37.2,
+      "big_boards_counted": 19,
+      "avg_mock": 25.5,
+      "mocks_counted": 6,
+      "scouting_report": {
+        "broadcast_hook": "Texas left tackle with a long 6-7 frame and springy linear athleticism, working back from a season-ending patellar tendon tear.",
+        "production": "Played 7 games for Texas in 2026 before a season-ending knee injury (Tankathon games played; ESPN, Oct 25). Started on the blindside in 2025 and earned first-team All-SEC honors (PFN). Won the 2026 Capital One Orange Bowl-FWAA Courage Award (Texas Athletics, Dec 16).",
+        "strengths": [
+          "Explosive, springy linear athleticism that helps in both phases (PFN).",
+          "Gets depth on his kick and uses range to latch onto rushers, anchoring with his midsection and lower body (PFN).",
+          "Rangy puller and second-level climber, and a flexible reach blocker who uses length and torque to finish (PFN)."
+        ],
+        "weaknesses": [
+          "Adapting and replacing his hands when rushers change the picture mid-rep needs work (PFN).",
+          "Tendency to grab against rushers who win leverage makes him penalty prone at times (PFN).",
+          "Balance and hip stiffness showed up at times in 2026, and he can struggle to keep defenders inside his frame (PFN)."
+        ],
+        "scheme_fit": "Left or right tackle with two-phase reliability. Medical checks will matter: season-ending knee injury in October 2026, plus open-heart surgery in high school (PFN, ESPN).",
+        "stock_note": "No declaration logged. Season-ending knee injury reported Oct 25; SI, citing ESPN, described a torn patellar tendon repaired in a successful surgery on Oct 27. SI also reported his future with Texas is unclear. Listed injured (out) on the Covers bowl tracker. Consensus No. 33 and OT5, big board avg 37.2 (19/23 boards).",
+        "note": "No declaration logged. Season-ending knee injury reported Oct 25; SI, citing ESPN, described a torn patellar tendon repaired in a successful surgery on Oct 27. SI also reported his future with Texas is unclear. Listed injured (out) on the Covers bowl tracker. Consensus No. 33 and OT5, big board avg 37.2 (19/23 boards)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Trevor Goosby",
+          "url": "https://www.espn.com/college-football/player/_/id/4918430/trevor-goosby"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and game log",
+          "url": "https://www.tankathon.com/nfl/players/trevor-goosby"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Trevor Goosby college football highlights, Texas left tackle (The NFL Film Room)",
+          "url": "https://www.youtube.com/watch?v=_22c-VgmmDo"
+        },
+        {
+          "type": "news",
+          "label": "ESPN: Sources say Texas LT Trevor Goosby has successful knee surgery (Oct 28, 2026)",
+          "url": "https://www.espn.com/college-football/story/_/id/50307620/sources-texas-lt-trevor-goosby-successful-knee-surgery"
+        },
+        {
+          "type": "news",
+          "label": "Texas Athletics: Goosby wins 2026 Orange Bowl-FWAA Courage Award (Dec 16, 2026)",
+          "url": "https://texaslonghorns.com/news/2026/12/16/no-5-footballs-goosby-wins-2026-capital-one-orange-bowl-fwaa-courage-award"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Trevor Goosby",
+          "url": "https://www.profootballnetwork.com/players/trevor-goosby/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Trevor Goosby",
+          "url": "https://bleacherreport.com/articles/25504245-nfl-draft-2027-scouting-report-texas-ot-trevor-goosby"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/4918430/trevor-goosby",
+        "https://www.tankathon.com/nfl/players/trevor-goosby",
+        "https://www.profootballnetwork.com/players/trevor-goosby/draft",
+        "https://bleacherreport.com/articles/25504245-nfl-draft-2027-scouting-report-texas-ot-trevor-goosby",
+        "https://www.espn.com/college-football/story/_/id/50307620/sources-texas-lt-trevor-goosby-successful-knee-surgery",
+        "https://www.espn.com/college-football/story/_/id/50280834/sources-texas-trevor-goosby-season-ending-knee-injury",
+        "https://www.si.com/college/texas/football/trevor-goosby-future-with-texas-is-unclear-after-successful-surgery",
+        "https://texaslonghorns.com/news/2026/12/16/no-5-footballs-goosby-wins-2026-capital-one-orange-bowl-fwaa-courage-award",
+        "https://www.youtube.com/watch?v=_22c-VgmmDo"
+      ]
+    },
+    {
+      "consensus_rank": 34,
+      "position_rank": "S2",
+      "name": "Jelani McDonald",
+      "position": "S",
+      "school": "Texas",
+      "class_year": "Senior",
+      "draft_status": "Senior, draft eligible",
+      "draft_status_note": "",
+      "height": "6'2\"",
+      "weight": "201",
+      "projected_range": "Round 2",
+      "avg_big_board": 37.7,
+      "big_boards_counted": 18,
+      "avg_mock": 25.0,
+      "mocks_counted": 6,
+      "scouting_report": {
+        "broadcast_hook": "Texas senior safety and Jim Thorpe Award winner who piles up tackles and interceptions and can line up all over the secondary.",
+        "production": "2026 (13 games): 95 tackles, 4.0 TFL, 5 interceptions, 4 passes defensed, 1 interception return TD, 1 fumble recovery. 2025 (13 games): 80 tackles, 3 interceptions (Tankathon). Won the 2026 Paycom Jim Thorpe Award (Texas Athletics, Dec 11) and earned consensus All-America honors (Texas Athletics, Dec 17).",
+        "strengths": [
+          "Elite long-strider acceleration and half-field range (PFN).",
+          "Rapid processing and route recognition across single-high, two-high, robber and nickel roles (PFN).",
+          "Point-of-contact physicality and reliable tackling; PFN charts a 4.5% missed tackle rate in 2025."
+        ],
+        "weaknesses": [
+          "Fluidity is good, not great, and sharper transitions can tie him up (PFN).",
+          "Plant-and-drive footwork can be inefficient at times (PFN).",
+          "Best in single-high and split-field roles; less natural in some of the other alignments he can play (PFN)."
+        ],
+        "scheme_fit": "Split-safety and single-high defenses that want a versatile, physical safety.",
+        "stock_note": "Senior, draft eligible. Consensus No. 34 and S2, big board avg 37.7 (18/23 boards), R1 mock avg 25.0 (6/19 mocks).",
+        "note": "Senior, draft eligible. Consensus No. 34 and S2, big board avg 37.7 (18/23 boards), R1 mock avg 25.0 (6/19 mocks)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Jelani McDonald",
+          "url": "https://www.espn.com/college-football/player/_/id/4922989/jelani-mcdonald"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/jelani-mcdonald"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Jelani McDonald pick six off the tip drill, Texas vs. Arkansas (SEC)",
+          "url": "https://www.youtube.com/watch?v=BtE74AefyaM"
+        },
+        {
+          "type": "news",
+          "label": "Texas Athletics: McDonald wins 2026 Paycom Jim Thorpe Award (Dec 11, 2026)",
+          "url": "https://texaslonghorns.com/news/2026/12/11/no-5-footballs-mcdonald-wins-2026-paycom-jim-thorpe-award"
+        },
+        {
+          "type": "news",
+          "label": "Texas Athletics: trio earn unanimous, consensus All-America honors (Dec 17, 2026)",
+          "url": "https://texaslonghorns.com/news/2026/12/17/no-5-football-trio-earn-unanimous-consensus-all-america-honors"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Jelani McDonald",
+          "url": "https://www.profootballnetwork.com/players/jelani-mcdonald/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Jelani McDonald",
+          "url": "https://bleacherreport.com/articles/25513692-nfl-draft-2027-scouting-report-texas-s-jelani-mcdonald"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/4922989/jelani-mcdonald",
+        "https://www.tankathon.com/nfl/players/jelani-mcdonald",
+        "https://www.profootballnetwork.com/players/jelani-mcdonald/draft",
+        "https://bleacherreport.com/articles/25513692-nfl-draft-2027-scouting-report-texas-s-jelani-mcdonald",
+        "https://texaslonghorns.com/news/2026/12/11/no-5-footballs-mcdonald-wins-2026-paycom-jim-thorpe-award",
+        "https://texaslonghorns.com/news/2026/12/17/no-5-football-trio-earn-unanimous-consensus-all-america-honors",
+        "https://www.youtube.com/watch?v=BtE74AefyaM"
+      ]
+    },
+    {
+      "consensus_rank": 35,
+      "position_rank": "LB2",
+      "name": "Kyngstonn Viliamu-Asa",
+      "position": "LB",
+      "school": "Notre Dame",
+      "class_year": "Junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "",
+      "height": "6'3\"",
+      "weight": "230",
+      "projected_range": "Round 1",
+      "avg_big_board": 34.9,
+      "big_boards_counted": 20,
+      "avg_mock": 23.9,
+      "mocks_counted": 15,
+      "scouting_report": {
+        "broadcast_hook": "Notre Dame linebacker with rare downhill explosiveness and real pass-rush juice, with medical questions after two ACL tears in the same knee.",
+        "production": "2026 (8 games): 33 tackles, 3.5 TFL, 1.0 sack, 1 interception, 1 fumble recovery. 2025 (11 games): 48 tackles, 7.5 TFL, 3.0 sacks, 1 interception (Tankathon). Returned in 2026 from a torn ACL suffered in November 2025 (UHND, Sept 2026; ESPN).",
+        "strengths": [
+          "Elite on-attack explosiveness and range coming downhill into gaps (PFN).",
+          "Takes on blockers with force, meeting pullers to compress gaps and attacking the hole (PFN).",
+          "Pass-rush nuance with power and arc speed, using stutter-steps to set up rushers (PFN)."
+        ],
+        "weaknesses": [
+          "Medical history: the 2025 ACL tear was his second in the same knee (PFN), and he has an injured left knee again late in 2026 (AP, Nov 23).",
+          "Post-snap processing can run hot and cold, and he can be manipulated by route combinations in coverage (PFN).",
+          "Needs to add mass before the NFL (PFN)."
+        ],
+        "scheme_fit": "Attacking SAM or box linebacker who can rush the passer. Valuable rotational piece right away with impact-starter upside (PFN).",
+        "stock_note": "No declaration logged. AP (Nov 23) reported an injured left knee; Covers bowl tracker (Dec 19) lists him injured and not playing since Week 12. Consensus No. 35 and LB2, big board avg 34.9 (20/23 boards), R1 mock avg 23.9 (15/19 mocks).",
+        "note": "No declaration logged. AP (Nov 23) reported an injured left knee; Covers bowl tracker (Dec 19) lists him injured and not playing since Week 12. Consensus No. 35 and LB2, big board avg 34.9 (20/23 boards), R1 mock avg 23.9 (15/19 mocks)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Kyngstonn Viliamu-Asa",
+          "url": "https://www.espn.com/college-football/player/_/id/5079748/kyngstonn-viliamu-asa"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/kyngstonn-viliamu-asa"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Notre Dame LB Kyngstonn Viliamu-Asa highlights",
+          "url": "https://www.youtube.com/watch?v=tU4uu9Ea_ow"
+        },
+        {
+          "type": "news",
+          "label": "AP: Notre Dame loses key defensive player for rest of season (Nov 23, 2026)",
+          "url": "https://apnews.com/article/notre-dame-fighitng-irish-injuries-3bb8ec6ba92c4a63729c4f4de0438b15"
+        },
+        {
+          "type": "news",
+          "label": "UHND: Notre Dame star LB Kyngstonn Viliamu-Asa returns, makes an immediate impact (Sept 2026)",
+          "url": "https://www.uhnd.com/football/2026/09/12/notre-dame-star-lb-kyngstonn-viliamu-asa-returns-makes-an-immediate-impact/"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Kyngstonn Viliamu-Asa",
+          "url": "https://www.profootballnetwork.com/players/kyngstonn-viliamu-asa/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Kyngstonn Viliamu-Asa",
+          "url": "https://bleacherreport.com/articles/25521191-nfl-draft-2027-scouting-report-notre-dame-lb-kynstonn-viliamu-asa"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5079748/kyngstonn-viliamu-asa",
+        "https://www.tankathon.com/nfl/players/kyngstonn-viliamu-asa",
+        "https://www.profootballnetwork.com/players/kyngstonn-viliamu-asa/draft",
+        "https://bleacherreport.com/articles/25521191-nfl-draft-2027-scouting-report-notre-dame-lb-kynstonn-viliamu-asa",
+        "https://apnews.com/article/notre-dame-fighitng-irish-injuries-3bb8ec6ba92c4a63729c4f4de0438b15",
+        "https://www.uhnd.com/football/2026/09/12/notre-dame-star-lb-kyngstonn-viliamu-asa-returns-makes-an-immediate-impact/",
+        "https://www.espn.com/college-football/story/_/id/47075836/notre-dame-loses-kyngstonn-viliamu-asa-rest-season",
+        "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+        "https://www.youtube.com/watch?v=tU4uu9Ea_ow"
+      ]
+    },
+    {
+      "consensus_rank": 36,
+      "position_rank": "DT3",
+      "name": "Devan Thompkins",
+      "position": "DT",
+      "school": "Alabama",
+      "class_year": "Redshirt senior",
+      "draft_status": "Senior, draft eligible",
+      "draft_status_note": "",
+      "height": "6'5\"",
+      "weight": "300",
+      "projected_range": "Round 2",
+      "avg_big_board": 42.9,
+      "big_boards_counted": 19,
+      "avg_mock": 28.0,
+      "mocks_counted": 4,
+      "scouting_report": {
+        "broadcast_hook": "Alabama's USC transfer is a 6-5, 300-pound flex lineman who sets a hard edge and can rush from inside or outside.",
+        "production": "2026 at Alabama (12 games): 34 tackles, 6.5 TFL, 5.0 sacks, 1 forced fumble. 2025 at USC (12 games): 31 tackles, 6.5 TFL, 3.0 sacks (Tankathon). Alabama lists him as a fifth-year player, 6-5, 300.",
+        "strengths": [
+          "Run defense foundation: sets a hard edge with violent extension, stacks and sheds, and chases from the backside (PFN).",
+          "Alignment versatility from 3-tech to 7-tech and wide-9 as an edge or bandit (PFN).",
+          "Pass-rush variety: rips up the arc against slower tackles, swims, arm-overs and spins inside, plus a bull rush that collapses the pocket (PFN)."
+        ],
+        "weaknesses": [
+          "Pass-rush precision and upper-lower sync can be hit or miss, and hip flexibility limits how quickly he counters (PFN).",
+          "Lighter, leaner frame can be displaced by combo blocks and double teams between the 0 and 3 techniques (PFN).",
+          "Position projection is unsettled between defensive tackle and edge (PFN)."
+        ],
+        "scheme_fit": "Odd and hybrid fronts that move him across the line. Immediate rotational defender with starter upside as a hybrid-front end (PFN).",
+        "stock_note": "Senior, draft eligible. Consensus No. 36 and DT3, big board avg 42.9 (19/23 boards), R1 mock avg 28.0 (4/19 mocks).",
+        "note": "Senior, draft eligible. Consensus No. 36 and DT3, big board avg 42.9 (19/23 boards), R1 mock avg 28.0 (4/19 mocks)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Devan Thompkins",
+          "url": "https://www.espn.com/college-football/player/_/id/4905925/devan-thompkins"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/devan-thompkins"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Devan Thompkins defensive end highlights",
+          "url": "https://www.youtube.com/watch?v=9vdYjP4dzC8"
+        },
+        {
+          "type": "news",
+          "label": "Alabama Athletics roster bio: Devan Thompkins",
+          "url": "https://rolltide.com/sports/football/roster/devan-thompkins/17536"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Devan Thompkins",
+          "url": "https://www.profootballnetwork.com/players/devan-thompkins/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Devan Thompkins",
+          "url": "https://bleacherreport.com/articles/25532756-nfl-draft-2027-scouting-report-alabama-dl-devan-thompkins"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/4905925/devan-thompkins",
+        "https://www.tankathon.com/nfl/players/devan-thompkins",
+        "https://www.profootballnetwork.com/players/devan-thompkins/draft",
+        "https://bleacherreport.com/articles/25532756-nfl-draft-2027-scouting-report-alabama-dl-devan-thompkins",
+        "https://rolltide.com/sports/football/roster/devan-thompkins/17536",
+        "https://www.youtube.com/watch?v=9vdYjP4dzC8"
+      ]
+    },
+    {
+      "consensus_rank": 37,
+      "position_rank": "WR6",
+      "name": "Jackson Harris",
+      "position": "WR",
+      "school": "LSU",
+      "class_year": "Redshirt junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "",
+      "height": "6'2\"",
+      "weight": "205",
+      "projected_range": "Round 1",
+      "avg_big_board": 30.9,
+      "big_boards_counted": 16,
+      "avg_mock": 21.6,
+      "mocks_counted": 15,
+      "scouting_report": {
+        "broadcast_hook": "LSU receiver and Mel Kiper stock riser who turned Hawaii production into SEC numbers, a three-level mover with yards-after-catch juice.",
+        "production": "2026 at LSU (12 games): 61 catches, 925 yards, 15.2 average, 9 TDs. 2025 at Hawaii (11 games): 49 catches, 963 yards, 19.7 average, 12 TDs, leading the Mountain West in touchdowns (Tankathon; PFN). LSU lists him as a 2025 first-team All-Mountain West selection.",
+        "strengths": [
+          "Yards after catch: PFN charts more than 8.0 yards after catch per reception.",
+          "Intermediate route work with good deceleration on hitches and curls and tight angles on sharper breaks (PFN).",
+          "Release tools against press, using delayed split and diamond releases with swipes and rips (PFN)."
+        ],
+        "weaknesses": [
+          "Drops: PFN cites a 7.5% drop rate that needs to come down.",
+          "Can drift upfield at the stem or tip off breaks, and release footwork against press can improve (PFN).",
+          "Occasional lapses tracking the ball vertically and losing composure through contact; close to an average blocker (PFN)."
+        ],
+        "scheme_fit": "Movement Z receiver and potential high-end WR2 with short, intermediate and vertical usage (PFN).",
+        "stock_note": "No declaration logged. Board note: Kiper lists him among the biggest stock risers since August. Consensus No. 37 and WR6, big board avg 30.9 (16/23 boards), R1 mock avg 21.6 (15/19 mocks).",
+        "note": "No declaration logged. Board note: Kiper lists him among the biggest stock risers since August. Consensus No. 37 and WR6, big board avg 30.9 (16/23 boards), R1 mock avg 21.6 (15/19 mocks)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Jackson Harris",
+          "url": "https://www.espn.com/college-football/player/_/id/5114311/jackson-harris"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/jackson-harris"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Jackson Harris LSU wide receiver 2026 highlights",
+          "url": "https://www.youtube.com/watch?v=eku9Usi_KFg"
+        },
+        {
+          "type": "film",
+          "label": "ESPN clip: Sam Leavitt fires a dart to Jackson Harris for an LSU TD",
+          "url": "https://www.espn.com/video/clip/_/id/50485479/sam-leavitt-fires-dart-jackson-harris-lsu-td"
+        },
+        {
+          "type": "news",
+          "label": "LSU Athletics roster bio: Jackson Harris",
+          "url": "https://lsusports.net/sports/fb/roster/player/jackson-harris"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Jackson Harris",
+          "url": "https://www.profootballnetwork.com/players/jackson-harris/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Jackson Harris",
+          "url": "https://bleacherreport.com/articles/25520832-nfl-draft-2027-scouting-report-lsu-wr-jackson-harris"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5114311/jackson-harris",
+        "https://www.tankathon.com/nfl/players/jackson-harris",
+        "https://www.profootballnetwork.com/players/jackson-harris/draft",
+        "https://bleacherreport.com/articles/25520832-nfl-draft-2027-scouting-report-lsu-wr-jackson-harris",
+        "https://lsusports.net/sports/fb/roster/player/jackson-harris",
+        "https://www.youtube.com/watch?v=eku9Usi_KFg"
+      ]
+    },
+    {
+      "consensus_rank": 38,
+      "position_rank": "DT4",
+      "name": "A.J. Holmes Jr",
+      "position": "DT",
+      "school": "Texas Tech",
+      "class_year": "Redshirt senior",
+      "draft_status": "Senior, draft eligible",
+      "draft_status_note": "",
+      "height": "6'3\"",
+      "weight": "300",
+      "projected_range": "Round 2",
+      "avg_big_board": 42.1,
+      "big_boards_counted": 19,
+      "avg_mock": 23.9,
+      "mocks_counted": 11,
+      "scouting_report": {
+        "broadcast_hook": "Texas Tech's unanimous All-American and Big 12 Defensive Player of the Year led interior linemen in pressures with elite first-step quickness.",
+        "production": "2026 (13 games): 46 tackles, 14.0 TFL, 12.0 sacks, 1 forced fumble. 2025 (14 games): 38 tackles, 9.0 TFL, 4.5 sacks (Tankathon). AP Big 12 Defensive Player of the Year (Texas Tech Athletics, Dec 10) and the eighth unanimous All-American in Texas Tech history (Texas Tech Athletics, Dec 17). PFN: led all DTs with 54 pressures through the regular season.",
+        "strengths": [
+          "Hyper-elite first-step explosion and gap-penetrating speed, blowing up plays before they develop (PFN).",
+          "Deep rush plan: bull rush with leg churn, rips and swims off power, chop and club combos, and inside spins (PFN).",
+          "Head-smart run defender who can stack in isolation and split combo blocks (PFN)."
+        ],
+        "weaknesses": [
+          "Play strength is good, not great; persistent double teams can wash him off the line (PFN).",
+          "Over-aggression can make him overrun options and lose gap or contain discipline (PFN).",
+          "Size is not a calling card at about 6-2 to 6-3, and PFN notes he will turn 24 during his rookie season."
+        ],
+        "scheme_fit": "Even-front defensive tackle or odd-front end, best at 3-tech, with alignment range from 2i to situational 7-tech (PFN).",
+        "stock_note": "Senior, draft eligible. Consensus No. 38 and DT4, big board avg 42.1 (19/23 boards), R1 mock avg 23.9 (11/19 mocks).",
+        "note": "Senior, draft eligible. Consensus No. 38 and DT4, big board avg 42.1 (19/23 boards), R1 mock avg 23.9 (11/19 mocks)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: A.J. Holmes Jr.",
+          "url": "https://www.espn.com/college-football/player/_/id/4702828/aj-holmes-jr"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/a-j-holmes-jr"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: A.J. Holmes Jr. 2026 regular season highlights (RedRaiderPlayback)",
+          "url": "https://www.youtube.com/watch?v=f-NARYvreCE"
+        },
+        {
+          "type": "news",
+          "label": "Texas Tech Athletics: Holmes makes history as eighth unanimous All-American (Dec 17, 2026)",
+          "url": "https://texastech.com/news/2026/12/17/football-holmes-makes-texas-tech-history-as-eighth-unanimous-all-american"
+        },
+        {
+          "type": "news",
+          "label": "Texas Tech Athletics: Six Red Raiders honored on AP All-Big 12 teams (Dec 10, 2026)",
+          "url": "https://texastech.com/news/2026/12/10/football-six-red-raiders-honored-on-ap-all-big-12-teams"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: A.J. Holmes Jr.",
+          "url": "https://www.profootballnetwork.com/players/aj-holmes-jr/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: A.J. Holmes Jr.",
+          "url": "https://bleacherreport.com/articles/25531987-nfl-draft-2027-scouting-report-texas-tech-dl-aj-holmes-jr"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/4702828/aj-holmes-jr",
+        "https://www.tankathon.com/nfl/players/a-j-holmes-jr",
+        "https://www.profootballnetwork.com/players/aj-holmes-jr/draft",
+        "https://bleacherreport.com/articles/25531987-nfl-draft-2027-scouting-report-texas-tech-dl-aj-holmes-jr",
+        "https://texastech.com/news/2026/12/17/football-holmes-makes-texas-tech-history-as-eighth-unanimous-all-american",
+        "https://texastech.com/news/2026/12/10/football-six-red-raiders-honored-on-ap-all-big-12-teams",
+        "https://www.youtube.com/watch?v=f-NARYvreCE"
+      ]
+    },
+    {
+      "consensus_rank": 39,
+      "position_rank": "S3",
+      "name": "Brauntae Johnson",
+      "position": "S",
+      "school": "Notre Dame",
+      "class_year": "Redshirt sophomore",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "No declaration logged; redshirt sophomore, no return or declaration announced.",
+      "height": "6'2\"",
+      "weight": "200",
+      "projected_range": "Round 2",
+      "avg_big_board": 41.1,
+      "big_boards_counted": 18,
+      "avg_mock": 28.5,
+      "mocks_counted": 2,
+      "scouting_report": {
+        "broadcast_hook": "Notre Dame safety, listed as Brauntae or Tae Johnson, is a long, rangy ballhawk whose 2026 season was mostly lost to a foot injury.",
+        "production": "2026 (2 games): 5 tackles, 1 pass defensed. 2025 (10 games): 48 tackles, 4 interceptions, 3 passes defensed, 1 interception return TD (Tankathon). Injured in the 2026 season opener (ESPN, Sept 7-8); returned to practice in mid-November (South Bend Tribune, Nov 16).",
+        "strengths": [
+          "Outstanding blend of length and range, with a wide receiver background that shows up in tracking the ball and creating turnovers (AtoZ Sports).",
+          "Excellent deep-zone instincts as a single-high safety, reading the quarterback's eyes to jump routes (WalterFootball).",
+          "Can play man coverage on tight ends and slot receivers and is a willing open-field tackler (WalterFootball)."
+        ],
+        "weaknesses": [
+          "Needs to add bulk to a high-cut frame for tackling at the next level (AtoZ Sports, WalterFootball).",
+          "Pursuit angles in the run game can be hit or miss (AtoZ Sports).",
+          "Can get caught peeking into the backfield and needs more consistent coverage discipline (AtoZ Sports); very limited 2026 tape because of the foot injury."
+        ],
+        "scheme_fit": "Interchangeable free or strong safety, best in deep zone (WalterFootball).",
+        "stock_note": "No declaration logged. Redshirt sophomore with eligibility left. Foot injury limited him to 2 games in 2026 (Tankathon, ESPN). Consensus No. 39 and S3, big board avg 41.1 (18/23 boards).",
+        "note": "No declaration logged. Redshirt sophomore with eligibility left. Foot injury limited him to 2 games in 2026 (Tankathon, ESPN). Consensus No. 39 and S3, big board avg 41.1 (18/23 boards)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Brauntae Johnson",
+          "url": "https://www.espn.com/college-football/player/_/id/5218506/brauntae-johnson"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats (listed as Tae Johnson)",
+          "url": "https://www.tankathon.com/nfl/players/tae-johnson"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Tae Johnson 2025 Notre Dame highlights",
+          "url": "https://www.youtube.com/watch?v=JMrtXr6jeT4"
+        },
+        {
+          "type": "film",
+          "label": "ESPN clip: Notre Dame's Tae Johnson gets a pick-six (2025)",
+          "url": "https://www.espn.com/video/clip?id=46975948"
+        },
+        {
+          "type": "news",
+          "label": "ESPN: Notre Dame S Brauntae Johnson, DL Jason Onye out a few weeks (Sept 8, 2026)",
+          "url": "https://www.espn.com/college-football/story/_/id/49870512/notre-dame-s-brauntae-johnson-dl-jason-onye-weeks"
+        },
+        {
+          "type": "scouting",
+          "label": "WalterFootball scouting report: Tae Johnson",
+          "url": "https://walterfootball.com/scoutingreports2027tjohnson.php"
+        },
+        {
+          "type": "scouting",
+          "label": "AtoZ Sports scouting report: Notre Dame safety Tae Johnson",
+          "url": "https://atozsports.com/nfl-draft/2027-nfl-draft-scouting-report-tae-johnson-notre-dame-football/"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5218506/brauntae-johnson",
+        "https://www.tankathon.com/nfl/players/tae-johnson",
+        "https://walterfootball.com/scoutingreports2027tjohnson.php",
+        "https://atozsports.com/nfl-draft/2027-nfl-draft-scouting-report-tae-johnson-notre-dame-football/",
+        "https://draftblaster.com/brauntae-johnson-scouting-report/",
+        "https://www.espn.com/college-football/story/_/id/49870512/notre-dame-s-brauntae-johnson-dl-jason-onye-weeks",
+        "https://www.southbendtribune.com/story/sports/college/football/2026/11/16/brauntae-johnson-charles-jagusah-return-to-practice-for-notre-dame-football/92761963007/",
+        "https://www.youtube.com/watch?v=JMrtXr6jeT4"
+      ]
+    },
+    {
+      "consensus_rank": 40,
+      "position_rank": "DT5",
+      "name": "David Stone",
+      "position": "DT",
+      "school": "Oklahoma",
+      "class_year": "Junior",
+      "draft_status": "Declared (Dec 17, 2026)",
+      "draft_status_note": "",
+      "height": "6'3\"",
+      "weight": "315",
+      "projected_range": "Round 2",
+      "avg_big_board": 42.5,
+      "big_boards_counted": 20,
+      "avg_mock": 23.0,
+      "mocks_counted": 4,
+      "scouting_report": {
+        "broadcast_hook": "Oklahoma's declared defensive tackle is a 315-pound traits bet with rare first-step explosion, even with technique still catching up.",
+        "production": "2026 (12 games): 46 tackles, 8.0 TFL, 5.5 sacks. 2025 (13 games): 42 tackles, 8.0 TFL, 1.5 sacks (Tankathon). Slow start in 2026 while playing through an early-season injury (PFN); ESPN reported a scout-team collision injury on Sept 22 and his return vs. Georgia on Sept 26.",
+        "strengths": [
+          "Lab-built mix of natural leverage, compact mass and power, magnified by elite first-step explosiveness (PFN).",
+          "Pocket pusher with a devastating bull rush, and line-resetting power against the run (PFN).",
+          "Alignment range from 0-tech to 3-tech and 4i, with nearly 35-inch arms for extension (PFN; B/R citing 247Sports)."
+        ],
+        "weaknesses": [
+          "Technique is a work in progress: slow to get his hands up and plays with high pad level at times (B/R), though PFN says pad level improved in 2026.",
+          "Doesn't rush with a plan and rarely counters when the first move fails (B/R, PFN).",
+          "Gap integrity: can vacate his gap before the back commits, and overruns plays in the backfield (B/R)."
+        ],
+        "scheme_fit": "Even-front nose or 3-technique with alignment-diverse power. Blue-chip upside if he grows as an independent pass rusher (PFN); B/R calls a first-round pick a gamble on traits.",
+        "stock_note": "Declared Dec 17 (PFN tracker, SI). Listed as a bowl opt-out on the Covers bowl tracker. Consensus No. 40 and DT5, big board avg 42.5 (20/23 boards), R1 mock avg 23.0 (4/19 mocks).",
+        "note": "Declared Dec 17 (PFN tracker, SI). Listed as a bowl opt-out on the Covers bowl tracker. Consensus No. 40 and DT5, big board avg 42.5 (20/23 boards), R1 mock avg 23.0 (4/19 mocks)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: David Stone",
+          "url": "https://www.espn.com/college-football/player/_/id/5079711/david-stone"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/david-stone"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: David Stone college football highlights, Oklahoma defensive tackle (The NFL Film Room)",
+          "url": "https://www.youtube.com/watch?v=IIPPoP38UP4"
+        },
+        {
+          "type": "news",
+          "label": "SI: Oklahoma DT David Stone declares for the NFL Draft (Dec 17, 2026)",
+          "url": "https://www.si.com/college/oklahoma/football/oklahoma-dt-david-stone-will-head-to-the-nfl-draft-per-report-01m99kenngtz"
+        },
+        {
+          "type": "news",
+          "label": "ESPN: David Stone injured in collision with Oklahoma scout team player (Sept 22, 2026)",
+          "url": "https://www.espn.com/college-football/story/_/id/50006706/david-stone-injured-collision-oklahoma-scout-team-player"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: David Stone",
+          "url": "https://www.profootballnetwork.com/players/david-stone/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: David Stone",
+          "url": "https://bleacherreport.com/articles/25504784-nfl-draft-2027-scouting-report-oklahoma-dl-david-stone"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5079711/david-stone",
+        "https://www.tankathon.com/nfl/players/david-stone",
+        "https://www.profootballnetwork.com/players/david-stone/draft",
+        "https://bleacherreport.com/articles/25504784-nfl-draft-2027-scouting-report-oklahoma-dl-david-stone",
+        "https://www.si.com/college/oklahoma/football/oklahoma-dt-david-stone-will-head-to-the-nfl-draft-per-report-01m99kenngtz",
+        "https://www.espn.com/college-football/story/_/id/50006706/david-stone-injured-collision-oklahoma-scout-team-player",
+        "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+        "https://www.youtube.com/watch?v=IIPPoP38UP4"
+      ]
+    },
+    {
+      "consensus_rank": 41,
+      "position_rank": "S4",
+      "name": "Ty Benefield",
+      "position": "S",
+      "school": "LSU",
+      "class_year": "Senior",
+      "draft_status": "Senior, draft eligible",
+      "draft_status_note": "",
+      "height": "6'3\"",
+      "weight": "216",
+      "projected_range": "Round 2",
+      "avg_big_board": 40.1,
+      "big_boards_counted": 18,
+      "avg_mock": 24.8,
+      "mocks_counted": 4,
+      "scouting_report": {
+        "broadcast_hook": "LSU senior safety and first-team All-SEC pick is a big, physical chess piece who blitzes, covers tight ends and hits downhill.",
+        "production": "2026 at LSU (12 games): 67 tackles, 6.0 TFL, 5.0 sacks, 5 passes defensed, 3 interceptions, 1 forced fumble, 1 fumble recovery. 2025 at Boise State (14 games): 107 tackles, 2 interceptions (Tankathon). Named first-team All-SEC by the league coaches (LSU Athletics, Dec 8). PFN: allowed a 48.6% catch rate and 32.2 passer rating on 35 targets.",
+        "strengths": [
+          "Explosive, twitched-up and fluid for his size, with half-field range and short-area quickness over route breaks (PFN).",
+          "Role versatility: split-field safety, big nickel, box defender, blitzer and QB spy (PFN).",
+          "Downhill trigger against runs and screens, filling lanes with authority (B/R)."
+        ],
+        "weaknesses": [
+          "Overaggressive style leads to poor angles, and he misses too many tackles for a big hitter (B/R).",
+          "Eye discipline in space and matching the quarterback's eyes to routes need work (B/R).",
+          "Range on the back end is not elite, and misdirection can pull him off course (PFN)."
+        ],
+        "scheme_fit": "Split-field and box safety roles, with big-nickel flexibility (PFN).",
+        "stock_note": "Senior, draft eligible. Consensus No. 41 and S4, big board avg 40.1 (18/23 boards), R1 mock avg 24.8 (4/19 mocks). Listed 216 pounds on the board; ESPN and Tankathon list 208.",
+        "note": "Senior, draft eligible. Consensus No. 41 and S4, big board avg 40.1 (18/23 boards), R1 mock avg 24.8 (4/19 mocks). Listed 216 pounds on the board; ESPN and Tankathon list 208."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Ty Benefield",
+          "url": "https://www.espn.com/college-football/player/_/id/5117455/ty-benefield"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/ty-benefield"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Ty Benefield highlights",
+          "url": "https://www.youtube.com/watch?v=FJWWj0mNwkM"
+        },
+        {
+          "type": "film",
+          "label": "ESPN clip: Ty Benefield picks off Texas",
+          "url": "https://www.espn.com/video/clip/_/id/50486604/ty-benefield-picks-texas-longhorns"
+        },
+        {
+          "type": "news",
+          "label": "LSU Athletics: Eight Tigers named to All-SEC football teams (Dec 8, 2026)",
+          "url": "https://lsusports.net/news/2026/12/08/eight-tigers-named-to-all-sec-football-teams"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Ty Benefield",
+          "url": "https://www.profootballnetwork.com/players/ty-benefield/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Ty Benefield",
+          "url": "https://bleacherreport.com/articles/25512303-nfl-draft-2027-scouting-report-lsu-s-ty-benefield"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5117455/ty-benefield",
+        "https://www.tankathon.com/nfl/players/ty-benefield",
+        "https://www.profootballnetwork.com/players/ty-benefield/draft",
+        "https://bleacherreport.com/articles/25512303-nfl-draft-2027-scouting-report-lsu-s-ty-benefield",
+        "https://lsusports.net/news/2026/12/08/eight-tigers-named-to-all-sec-football-teams",
+        "https://www.youtube.com/watch?v=FJWWj0mNwkM"
+      ]
+    },
+    {
+      "consensus_rank": 42,
+      "position_rank": "S5",
+      "name": "Kingston Lopa",
+      "position": "S",
+      "school": "California",
+      "class_year": "Redshirt sophomore",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "No declaration logged; redshirt sophomore, no return or declaration announced.",
+      "height": "6'5\"",
+      "weight": "210",
+      "projected_range": "Round 2",
+      "avg_big_board": 46.2,
+      "big_boards_counted": 15,
+      "avg_mock": 18.0,
+      "mocks_counted": 1,
+      "scouting_report": {
+        "broadcast_hook": "Cal's 6-5 safety is a ballhawk with rare size who reads the quarterback and drives on throws, with tackling consistency as the main fix.",
+        "production": "2026 at California (11 games): 58 tackles, 2.0 TFL, 5 passes defensed, 5 interceptions, 1 interception return TD, 1 fumble recovery. 2025 at Oregon (13 games): 12 tackles, 1.0 sack (Tankathon). Missed the Virginia Tech game in October (ESPN, Oct 10).",
+        "strengths": [
+          "Natural feel for space and ability to mirror the quarterback's eyes, taking away routes and the ball (B/R).",
+          "Instant acceleration and long-strider range coming downhill and laterally, closing in front of receivers to create turnovers (PFN).",
+          "Spatial manager in two-high and robber zones who positions himself well between route combinations (PFN)."
+        ],
+        "weaknesses": [
+          "Overly aggressive, which leads to missed tackles and big plays behind them; tackling form is a work in progress (B/R, PFN).",
+          "Initial pursuit angles vary between too wide and too narrow (PFN).",
+          "Most of his turnovers come driving downhill on the ball; in trail or with his back to the ball, eye discipline and ball tracking are less consistent (PFN). True deep range is a question (B/R)."
+        ],
+        "scheme_fit": "Cover 3 and two-high defenses where he can fill from depth and take away the middle (B/R).",
+        "stock_note": "No declaration logged. Redshirt sophomore with eligibility left. Consensus No. 42 and S5, big board avg 46.2 (15/23 boards).",
+        "note": "No declaration logged. Redshirt sophomore with eligibility left. Consensus No. 42 and S5, big board avg 46.2 (15/23 boards)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Kingston Lopa",
+          "url": "https://www.espn.com/college-football/player/_/id/5087950/kingston-lopa"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/kingston-lopa"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Kingston Lopa 2026 regular season highlights (ACC Digital Network)",
+          "url": "https://www.youtube.com/watch?v=a1VuTynnTzI"
+        },
+        {
+          "type": "film",
+          "label": "ESPN clip: Kingston Lopa comes up with an interception",
+          "url": "https://www.espn.com/video/clip/_/id/49982783/kingston-lopa-comes-interception"
+        },
+        {
+          "type": "news",
+          "label": "ESPN: Cal's Sagapolutele, Kingston Lopa out vs. Virginia Tech (Oct 10, 2026)",
+          "url": "https://www.espn.com/college-football/story/_/id/50149755/sources-cal-qb-jaron-keawe-sagapolutele-vs-virginia-tech"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Kingston Lopa",
+          "url": "https://www.profootballnetwork.com/players/kingston-lopa/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Kingston Lopa",
+          "url": "https://bleacherreport.com/articles/25504626-nfl-draft-2027-scouting-report-cal-s-kingston-lopa"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5087950/kingston-lopa",
+        "https://www.tankathon.com/nfl/players/kingston-lopa",
+        "https://www.profootballnetwork.com/players/kingston-lopa/draft",
+        "https://bleacherreport.com/articles/25504626-nfl-draft-2027-scouting-report-cal-s-kingston-lopa",
+        "https://www.espn.com/college-football/story/_/id/50149755/sources-cal-qb-jaron-keawe-sagapolutele-vs-virginia-tech",
+        "https://www.youtube.com/watch?v=a1VuTynnTzI"
+      ]
+    },
+    {
+      "consensus_rank": 43,
+      "position_rank": "WR7",
+      "name": "Ryan Coleman-Williams",
+      "position": "WR",
+      "school": "Alabama",
+      "class_year": "Junior",
+      "draft_status": "Declared (Dec 7, 2026)",
+      "draft_status_note": "",
+      "height": "6'0\"",
+      "weight": "184",
+      "projected_range": "Round 2",
+      "avg_big_board": 43.2,
+      "big_boards_counted": 13,
+      "avg_mock": 23.5,
+      "mocks_counted": 2,
+      "scouting_report": {
+        "broadcast_hook": "Alabama's declared receiver is an explosive separator and yards-after-catch threat whose hands and slight frame are the swing factors.",
+        "production": "2026 (10 games): 38 catches, 564 yards, 14.8 average, 5 TDs. 2025 (14 games): 49 catches, 689 yards, 4 TDs. 2024 (13 games): 48 catches, 865 yards, 8 TDs (Tankathon). Underwent knee surgery in October 2026 and missed time (ESPN, Oct 17).",
+        "strengths": [
+          "Dangerous after the catch with outstanding speed and acceleration, plus open-field elusiveness (B/R).",
+          "Deceptive route salesman who makes routes look alike until the break, separating with tempo, patience and suddenness (B/R).",
+          "Recognizes coverages and defensive back leverage after the snap and finds soft spots against zone (B/R)."
+        ],
+        "weaknesses": [
+          "Drops remain a major issue (PFN); B/R says he must stay grounded through the catch instead of jumping for it.",
+          "Slender 6-0, 184 frame raises questions about playing through contact (B/R, PFN).",
+          "Physical corners can press and reroute him at the line and mid-route, and limited arm length hurts at the catch point (B/R)."
+        ],
+        "scheme_fit": "Three-level receiver in offenses that scheme touches and use motion. B/R compares his style to Chris Olave.",
+        "stock_note": "Declared for the 2027 draft (AP, Dec 14; PFN tracker lists Dec 7). Consensus No. 43 and WR7, big board avg 43.2 (13/23 boards).",
+        "note": "Declared for the 2027 draft (AP, Dec 14; PFN tracker lists Dec 7). Consensus No. 43 and WR7, big board avg 43.2 (13/23 boards)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Ryan Coleman-Williams",
+          "url": "https://www.espn.com/college-football/player/_/id/5141711/ryan-coleman-williams"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats (listed as Ryan Williams)",
+          "url": "https://www.tankathon.com/nfl/players/ryan-williams"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Ryan Coleman-Williams 2026 highlights",
+          "url": "https://www.youtube.com/watch?v=7Vl6UihA8Z8"
+        },
+        {
+          "type": "film",
+          "label": "ESPN clip: Ryan Coleman-Williams' best TDs at Alabama",
+          "url": "https://www.espn.com/video/clip/_/id/50782791/ryan-coleman-williams-best-tds-alabama"
+        },
+        {
+          "type": "news",
+          "label": "ESPN: Alabama WR Ryan Coleman-Williams declares for 2027 NFL draft",
+          "url": "https://www.espn.com/college-football/story/_/id/50782146/alabama-ryan-coleman-williams-declares-2027-nfl-draft"
+        },
+        {
+          "type": "news",
+          "label": "ESPN: Alabama WR Ryan Coleman-Williams undergoes knee surgery (Oct 17, 2026)",
+          "url": "https://www.espn.com/college-football/story/_/id/50202841/alabama-wr-ryan-coleman-williams-undergoes-knee-surgery"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Ryan Coleman-Williams",
+          "url": "https://www.profootballnetwork.com/players/ryan-coleman-williams/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Ryan Coleman-Williams",
+          "url": "https://bleacherreport.com/articles/25496253-nfl-draft-2027-scouting-report-alabama-wr-ryan-coleman-williams"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5141711/ryan-coleman-williams",
+        "https://www.tankathon.com/nfl/players/ryan-williams",
+        "https://www.profootballnetwork.com/players/ryan-coleman-williams/draft",
+        "https://bleacherreport.com/articles/25496253-nfl-draft-2027-scouting-report-alabama-wr-ryan-coleman-williams",
+        "https://www.espn.com/college-football/story/_/id/50782146/alabama-ryan-coleman-williams-declares-2027-nfl-draft",
+        "https://apnews.com/article/alabama-colemanwilliams-nfl-draft-8b9dfce23858e1467b6b8ae1faaf3bc9",
+        "https://www.espn.com/college-football/story/_/id/50202841/alabama-wr-ryan-coleman-williams-undergoes-knee-surgery",
+        "https://www.youtube.com/watch?v=7Vl6UihA8Z8"
+      ]
+    },
+    {
+      "consensus_rank": 44,
+      "position_rank": "WR8",
+      "name": "KJ Duff",
+      "position": "WR",
+      "school": "Rutgers",
+      "class_year": "Junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "",
+      "height": "6'6\"",
+      "weight": "225",
+      "projected_range": "Round 2",
+      "avg_big_board": 45.0,
+      "big_boards_counted": 19,
+      "avg_mock": 29.0,
+      "mocks_counted": 3,
+      "scouting_report": {
+        "broadcast_hook": "Rutgers' 6-6 receiver is a matchup problem at the catch point who turns contested throws into wins, though he is coming off ankle surgery.",
+        "production": "2026 (8 games): 45 catches, 774 yards, 17.2 average, 9 TDs. 2025 (12 games): 60 catches, 1,084 yards, 7 TDs, second-team All-Big Ten (Tankathon; PFN). PFN charts a 1.3% drop rate and more than 3.6 yards per route run in 2026.",
+        "strengths": [
+          "Elite size, frame and catch radius, boxing out smaller defenders at the catch point (B/R).",
+          "Dominant contested-catch player with body control on the boundary (B/R, PFN).",
+          "Wins with strength after the catch and is a good run blocker who uses his size on defensive backs (B/R)."
+        ],
+        "weaknesses": [
+          "Not a burner; lacks an explosive get-off to threaten vertically off the line (B/R, PFN).",
+          "Release package against press man is not nuanced, and handsy corners can reroute him (B/R).",
+          "Route tree is somewhat rudimentary, and he is not a dynamic yards-after-catch threat (PFN)."
+        ],
+        "scheme_fit": "Boundary receiver and red-zone, catch-point specialist. B/R compares his style to Kenny Golladay.",
+        "stock_note": "No declaration logged. Out for the season after surgery to repair a high ankle sprain; expected to resume football activities in early January (AP, citing ESPN, Nov 11). Consensus No. 44 and WR8, big board avg 45.0 (19/23 boards).",
+        "note": "No declaration logged. Out for the season after surgery to repair a high ankle sprain; expected to resume football activities in early January (AP, citing ESPN, Nov 11). Consensus No. 44 and WR8, big board avg 45.0 (19/23 boards)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: KJ Duff",
+          "url": "https://www.espn.com/college-football/player/_/id/5084771/kj-duff"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/kj-duff"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Every catch from Rutgers WR KJ Duff for the 2026 season",
+          "url": "https://www.youtube.com/watch?v=Ynpa1F8qAb0"
+        },
+        {
+          "type": "film",
+          "label": "ESPN clip: KJ Duff makes a one-handed TD grab for Rutgers",
+          "url": "https://www.espn.com/video/clip/_/id/50202164/kj-duff-makes-preposterous-one-handed-td-grab-rutgers"
+        },
+        {
+          "type": "news",
+          "label": "ESPN: Sources say Rutgers star KJ Duff out for season after ankle surgery (Nov 11, 2026)",
+          "url": "https://www.espn.com/college-football/story/_/id/50455958/rutgers-kj-duff-season-high-ankle-surgery-draft"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: KJ Duff",
+          "url": "https://www.profootballnetwork.com/players/kj-duff/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: KJ Duff",
+          "url": "https://bleacherreport.com/articles/25513528-nfl-draft-2027-scouting-report-rutgers-wr-kj-duff"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5084771/kj-duff",
+        "https://www.tankathon.com/nfl/players/kj-duff",
+        "https://www.profootballnetwork.com/players/kj-duff/draft",
+        "https://bleacherreport.com/articles/25513528-nfl-draft-2027-scouting-report-rutgers-wr-kj-duff",
+        "https://www.espn.com/college-football/story/_/id/50455958/rutgers-kj-duff-season-high-ankle-surgery-draft",
+        "https://apnews.com/article/kj-duff-rutgers-a819f5456720f5aff397b953bc428aa8",
+        "https://www.youtube.com/watch?v=Ynpa1F8qAb0"
+      ]
+    },
+    {
+      "consensus_rank": 45,
+      "position_rank": "DT6",
+      "name": "A'Mauri Washington",
+      "position": "DT",
+      "school": "Oregon",
+      "class_year": "Senior",
+      "draft_status": "Senior, draft eligible",
+      "draft_status_note": "",
+      "height": "6'3\"",
+      "weight": "325",
+      "projected_range": "Round 2",
+      "avg_big_board": 43.9,
+      "big_boards_counted": 17,
+      "avg_mock": 30.0,
+      "mocks_counted": 2,
+      "scouting_report": {
+        "broadcast_hook": "Oregon senior defensive tackle is a rare athlete at 325 pounds who resets the line and shoots gaps, with pass-rush craft still raw.",
+        "production": "2026 (12 games): 36 tackles, 3.0 TFL, 0 sacks, 7 passes defensed. 2025 (15 games): 33 tackles, 4.5 TFL, 1.5 sacks, 8 passes defensed (Tankathon). Returned to Oregon for 2026 after weighing the 2026 draft (ESPN, On3, Jan 12, 2026).",
+        "strengths": [
+          "Burst off the line rare at his size, used to reset the contact point and shoot gaps (PFN).",
+          "Point-of-attack strength to control one-on-one blocks, stand up linemen and hold his gap (B/R).",
+          "Alignment versatility from 4i to shade nose, plus quickness to cross a blocker's face into the adjacent gap (B/R)."
+        ],
+        "weaknesses": [
+          "High pad level lets combo blocks and double teams push him out of his gap (B/R).",
+          "Block recognition against the run is lacking, getting reached or scooped (B/R).",
+          "Hand use as a pass rusher is late and inconsistent, with no go-to move or counters yet (B/R, PFN)."
+        ],
+        "scheme_fit": "One-gapping, alignment-versatile nose or 1-tech with impact-starter upside (PFN).",
+        "stock_note": "Senior, draft eligible. SI (Dec 19) noted a slow start for Oregon's defensive line before Washington showed Day 1 ceiling. Consensus No. 45 and DT6, big board avg 43.9 (17/23 boards). Board lists 6-3, 325; B/R lists 6-6.",
+        "note": "Senior, draft eligible. SI (Dec 19) noted a slow start for Oregon's defensive line before Washington showed Day 1 ceiling. Consensus No. 45 and DT6, big board avg 43.9 (17/23 boards). Board lists 6-3, 325; B/R lists 6-6."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: A'Mauri Washington",
+          "url": "https://www.espn.com/college-football/player/_/id/4899488/amauri-washington"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/a-mauri-washington"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: A'Mauri Washington 2025 season cut up (Ice-Cold Cut-Ups)",
+          "url": "https://www.youtube.com/watch?v=vTFReVl0iD0"
+        },
+        {
+          "type": "news",
+          "label": "SI: Six Oregon starters whose NFL draft decisions loom large (Dec 19, 2026)",
+          "url": "https://www.si.com/college/oregon/football/oregon-ducks-six-starters-nfl-draft-decisions-loom-large-jamari-johnson-teitum-tuioti"
+        },
+        {
+          "type": "news",
+          "label": "Oregon Athletics roster bio: A'Mauri Washington",
+          "url": "https://goducks.com/sports/football/roster/a-mauri-washington/18341"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: A'Mauri Washington",
+          "url": "https://www.profootballnetwork.com/players/amauri-washington/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: A'Mauri Washington",
+          "url": "https://bleacherreport.com/articles/25504793-nfl-draft-2027-scouting-report-oregon-dl-amauri-washington"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/4899488/amauri-washington",
+        "https://www.tankathon.com/nfl/players/a-mauri-washington",
+        "https://www.profootballnetwork.com/players/amauri-washington/draft",
+        "https://bleacherreport.com/articles/25504793-nfl-draft-2027-scouting-report-oregon-dl-amauri-washington",
+        "https://www.si.com/college/oregon/football/oregon-ducks-six-starters-nfl-draft-decisions-loom-large-jamari-johnson-teitum-tuioti",
+        "https://goducks.com/sports/football/roster/a-mauri-washington/18341",
+        "https://www.youtube.com/watch?v=vTFReVl0iD0"
+      ]
+    },
+    {
+      "consensus_rank": 46,
+      "position_rank": "OT6",
+      "name": "Cayden Green",
+      "position": "OT",
+      "school": "Missouri",
+      "class_year": "Senior",
+      "draft_status": "Declared (Dec 15, 2026)",
+      "draft_status_note": "",
+      "height": "6'5\"",
+      "weight": "324",
+      "projected_range": "Round 2",
+      "avg_big_board": 37.8,
+      "big_boards_counted": 16,
+      "avg_mock": 31.0,
+      "mocks_counted": 1,
+      "scouting_report": {
+        "broadcast_hook": "Missouri's declared left tackle is a broad, powerful blocker with elite length whose best long-term home may be guard.",
+        "production": "Played 11 games for Missouri in 2026 (Tankathon). Moved to left tackle before 2025 and earned first-team All-SEC honors, allowing a 2.4% true dropback pressure rate (PFN, B/R).",
+        "strengths": [
+          "Broad, stout frame with very good play strength and elite proportional length, absorbing force once square (B/R, PFN).",
+          "Sturdy anchor that can recover after an initial surge, grinding down speed-to-power (B/R).",
+          "Knockback power and grip strength that displace defenders on kickouts and angle-drive blocks (B/R, PFN)."
+        ],
+        "weaknesses": [
+          "Lateral quickness and high-side range are adequate, and his feet can stick after the initial kick, letting speed rushers reach the corner (B/R).",
+          "Limited knee bend and average leverage, with pad level rising late in reps (PFN).",
+          "Body control and hip flexibility: opens his hips early or overextends when his first strike misses (B/R, PFN)."
+        ],
+        "scheme_fit": "Power, inside zone and duo schemes. Tackle experience gives swing value, but guard is likely his best long-term fit (B/R, PFN).",
+        "stock_note": "Declared for the 2027 draft (SI, citing CBS Sports' Matt Zenitz, Dec 15; PFN tracker). Listed as a bowl opt-out on the Covers bowl tracker. Consensus No. 46 and OT6, big board avg 37.8 (16/23 boards).",
+        "note": "Declared for the 2027 draft (SI, citing CBS Sports' Matt Zenitz, Dec 15; PFN tracker). Listed as a bowl opt-out on the Covers bowl tracker. Consensus No. 46 and OT6, big board avg 37.8 (16/23 boards)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Cayden Green",
+          "url": "https://www.espn.com/college-football/player/_/id/4870727/cayden-green"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and game log",
+          "url": "https://www.tankathon.com/nfl/players/cayden-green"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Cayden Green college football highlights (The NFL Film Room)",
+          "url": "https://www.youtube.com/watch?v=8YJiJtHpoUo"
+        },
+        {
+          "type": "news",
+          "label": "SI: Mizzou OT Cayden Green to declare for 2027 NFL Draft (Dec 15, 2026)",
+          "url": "https://www.si.com/college/missouri/football/mizzou-ot-cayden-green-to-declare-for-2027-nfl-draft-per-report"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Cayden Green",
+          "url": "https://www.profootballnetwork.com/players/cayden-green/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Cayden Green",
+          "url": "https://bleacherreport.com/articles/25520481-nfl-draft-2027-scouting-report-missouri-ot-cayden-green"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/4870727/cayden-green",
+        "https://www.tankathon.com/nfl/players/cayden-green",
+        "https://www.profootballnetwork.com/players/cayden-green/draft",
+        "https://bleacherreport.com/articles/25520481-nfl-draft-2027-scouting-report-missouri-ot-cayden-green",
+        "https://www.si.com/college/missouri/football/mizzou-ot-cayden-green-to-declare-for-2027-nfl-draft-per-report",
+        "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
+        "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+        "https://www.youtube.com/watch?v=8YJiJtHpoUo"
+      ]
+    },
+    {
+      "consensus_rank": 47,
+      "position_rank": "IOL3",
+      "name": "Anthonie Knapp",
+      "position": "IOL",
+      "school": "Notre Dame",
+      "class_year": "Junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "",
+      "height": "6'5\"",
+      "weight": "305",
+      "projected_range": "Round 2",
+      "avg_big_board": 44.1,
+      "big_boards_counted": 15,
+      "avg_mock": 24.7,
+      "mocks_counted": 3,
+      "scouting_report": {
+        "broadcast_hook": "Notre Dame's All-American moved from left tackle to guard in 2026 and brings heavy hands, a sturdy anchor and better movement than his power profile suggests.",
+        "production": "Started all 12 games in 2026 (Tankathon). Started at left tackle as a true freshman in 2024 and again in 2025, when PFN charted one sack allowed and a 2.9% true dropback pressure rate. Notre Dame lists him as a 2026 AFCA first-team All-American.",
+        "strengths": [
+          "High-end play strength with heavy hands and a strong lower half to absorb force and create displacement (B/R).",
+          "Patient and powerful in pass protection, using tight fits, strong hand placement and a sturdy anchor (B/R).",
+          "Better mover than expected, with lateral footwork on zone tracks, backside cutoffs and range to climb to linebackers (B/R)."
+        ],
+        "weaknesses": [
+          "Can set too far outside in pass protection, letting quick cross-face moves trap his inside hand (B/R).",
+          "Lacks high-end hand and core strength, with middling length capping his raw power (PFN).",
+          "Strike timing and placement need work, and balance can slip on pulls or through traffic (PFN, B/R)."
+        ],
+        "scheme_fit": "Starting NFL guard with first-round traits (B/R); cerebral, angle-sound blocker with scheme-diverse starter upside (PFN).",
+        "stock_note": "No declaration logged. Junior. Consensus No. 47 and IOL3, big board avg 44.1 (15/23 boards), R1 mock avg 24.7 (3/19 mocks). PFN lists 6-4; board and Notre Dame list 6-5, 305.",
+        "note": "No declaration logged. Junior. Consensus No. 47 and IOL3, big board avg 44.1 (15/23 boards), R1 mock avg 24.7 (3/19 mocks). PFN lists 6-4; board and Notre Dame list 6-5, 305."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Anthonie Knapp",
+          "url": "https://www.espn.com/college-football/player/_/id/5139001/anthonie-knapp"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and game log",
+          "url": "https://www.tankathon.com/nfl/players/anthonie-knapp"
+        },
+        {
+          "type": "film",
+          "label": "YouTube: Why Notre Dame OL Anthonie Knapp is going to thrive at guard (film study)",
+          "url": "https://www.youtube.com/watch?v=9FCWtdTxY8Y"
+        },
+        {
+          "type": "news",
+          "label": "Notre Dame Athletics: Anthonie Knapp award nominees and honors",
+          "url": "https://fightingirish.com/2026-notre-dame-football-award-nominees/anthonie-knapp"
+        },
+        {
+          "type": "news",
+          "label": "Irish Sports Daily: Notre Dame veteran Anthonie Knapp thriving after move to guard",
+          "url": "https://irishsportsdaily.com/s/27388/notre-dame-veteran-anthonie-knapp-thriving-after-move-to-guard"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Anthonie Knapp",
+          "url": "https://www.profootballnetwork.com/players/anthonie-knapp/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Anthonie Knapp",
+          "url": "https://bleacherreport.com/articles/25505346-nfl-draft-2027-scouting-report-notre-dame-iol-anthonie-knapp"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5139001/anthonie-knapp",
+        "https://www.tankathon.com/nfl/players/anthonie-knapp",
+        "https://www.profootballnetwork.com/players/anthonie-knapp/draft",
+        "https://bleacherreport.com/articles/25505346-nfl-draft-2027-scouting-report-notre-dame-iol-anthonie-knapp",
+        "https://fightingirish.com/2026-notre-dame-football-award-nominees/anthonie-knapp",
+        "https://irishsportsdaily.com/s/27388/notre-dame-veteran-anthonie-knapp-thriving-after-move-to-guard",
+        "https://www.youtube.com/watch?v=9FCWtdTxY8Y"
+      ]
+    },
+    {
+      "consensus_rank": 48,
+      "position_rank": "TE3",
+      "name": "Luke Reynolds",
+      "position": "TE",
+      "school": "Virginia Tech",
+      "class_year": "Junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "",
+      "height": "6'4\"",
+      "weight": "250",
+      "projected_range": "Round 2",
+      "avg_big_board": 48.8,
+      "big_boards_counted": 17,
+      "avg_mock": 32.0,
+      "mocks_counted": 1,
+      "scouting_report": {
+        "broadcast_hook": "Virginia Tech's Mackey Award-winning tight end broke out with reliable hands, ball tracking and yards-after-catch quickness.",
+        "production": "2026 at Virginia Tech (12 games): 75 catches, 718 yards, 9.6 average, 7 TDs. 2025 at Penn State (13 games): 26 catches, 257 yards. 2024 at Penn State: 9 catches, 111 yards, 1 TD (Tankathon). Named the John Mackey Award winner as college football's best tight end (Gobbler Country, Dec 17).",
+        "strengths": [
+          "Reliable hands at every level, paired with strong ball tracking (B/R).",
+          "Feel for space and quick movements that make defenders miss after the catch (B/R); explosive long-strider burst and fluid hips (PFN).",
+          "Alignment versatility as a receiver to create one-on-one matchups (B/R)."
+        ],
+        "weaknesses": [
+          "Hand usage in his route stem against physical man coverage needs work (B/R).",
+          "In-line blocking: point-of-attack angles and timing need improvement, and he lacks strength and balance to hold leverage late (B/R, PFN).",
+          "Route tree is still developing; PFN's preseason view said much of his evaluation was projection, and he must find zone soft spots faster (B/R)."
+        ],
+        "scheme_fit": "Move tight end in 12 personnel who can work from the slot. B/R compares him to Mark Andrews.",
+        "stock_note": "No declaration logged. Gobbler Country (Dec 17) reported he will explore his NFL future; no formal declaration found. Consensus No. 48 and TE3, big board avg 48.8 (17/23 boards).",
+        "note": "No declaration logged. Gobbler Country (Dec 17) reported he will explore his NFL future; no formal declaration found. Consensus No. 48 and TE3, big board avg 48.8 (17/23 boards)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Luke Reynolds",
+          "url": "https://www.espn.com/college-football/player/_/id/5138451/luke-reynolds"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/luke-reynolds"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Luke Reynolds 2026 regular season highlights (ACC Digital Network)",
+          "url": "https://www.youtube.com/watch?v=PYS1o4qBjQU"
+        },
+        {
+          "type": "news",
+          "label": "Gobbler Country: Luke Reynolds makes future intentions clear (Dec 17, 2026)",
+          "url": "https://www.gobblercountry.com/virginia-tech-football/32948/virginia-tech-football-luke-reynolds-nfl-draft"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Luke Reynolds",
+          "url": "https://www.profootballnetwork.com/players/luke-reynolds/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Luke Reynolds",
+          "url": "https://bleacherreport.com/articles/25502359-nfl-draft-2027-scouting-report-virginia-tech-te-luke-reynolds"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5138451/luke-reynolds",
+        "https://www.tankathon.com/nfl/players/luke-reynolds",
+        "https://www.profootballnetwork.com/players/luke-reynolds/draft",
+        "https://bleacherreport.com/articles/25502359-nfl-draft-2027-scouting-report-virginia-tech-te-luke-reynolds",
+        "https://www.gobblercountry.com/virginia-tech-football/32948/virginia-tech-football-luke-reynolds-nfl-draft",
+        "https://www.youtube.com/watch?v=PYS1o4qBjQU"
+      ]
+    },
+    {
+      "consensus_rank": 49,
+      "position_rank": "OT7",
+      "name": "Elijah Paige",
+      "position": "OT",
+      "school": "USC",
+      "class_year": "Redshirt junior",
+      "draft_status": "Declared (Dec 14, 2026)",
+      "draft_status_note": "",
+      "height": "6'7\"",
+      "weight": "315",
+      "projected_range": "Round 2",
+      "avg_big_board": 49.6,
+      "big_boards_counted": 15,
+      "avg_mock": 28.0,
+      "mocks_counted": 6,
+      "scouting_report": {
+        "broadcast_hook": "USC's declared left tackle is a 6-7, 315-pound blindside blocker with smooth sets and a stout anchor, coming off his best season.",
+        "production": "Played 11 games for USC in 2026 (Tankathon). PFN charts a career-high 2026 OL Impact grade of 94.9, fourth among college tackles, with no sacks allowed and a 2.4% true dropback pressure rate. Missed part of 2025 with a knee injury that required surgery (PFN).",
+        "strengths": [
+          "Smooth lateral-to-vertical pass sets with little wasted motion, keeping balance and leverage (B/R).",
+          "Wide-set frame, core and anchor strength make him hard to uproot, halting bull rushes (B/R, PFN).",
+          "Run game force on doubles, with combo timing and second-level anticipation (B/R)."
+        ],
+        "weaknesses": [
+          "Drive-phase sustain: feet can stop or lag behind his upper body, leading to overextension and late sheds (B/R).",
+          "Can lose balance against inside counters or push-pull moves when his weight gets too far forward (B/R, PFN).",
+          "Short-area quickness and recovery athleticism are not elite, and hand replacement against counters can be late (PFN)."
+        ],
+        "scheme_fit": "Inside zone and duo-heavy offenses. Quality starter potential at left tackle (PFN); B/R projects a rookie starter with above-average upside on the blindside.",
+        "stock_note": "Declared Dec 14 (ESPN, PFN tracker). Opted out of the Las Vegas Bowl vs. Ole Miss (Covers bowl tracker). Consensus No. 49 and OT7, big board avg 49.6 (15/23 boards), R1 mock avg 28.0 (6/19 mocks).",
+        "note": "Declared Dec 14 (ESPN, PFN tracker). Opted out of the Las Vegas Bowl vs. Ole Miss (Covers bowl tracker). Consensus No. 49 and OT7, big board avg 49.6 (15/23 boards), R1 mock avg 28.0 (6/19 mocks)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Elijah Paige",
+          "url": "https://www.espn.com/college-football/player/_/id/4918438/elijah-paige"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and game log",
+          "url": "https://www.tankathon.com/nfl/players/elijah-paige"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Trojans in the Trenches, Elijah Paige (USC Athletics)",
+          "url": "https://www.youtube.com/watch?v=50WVhKs2t-E"
+        },
+        {
+          "type": "news",
+          "label": "ESPN: USC LT Elijah Paige, a potential 1st-round pick, declares for NFL draft (Dec 14, 2026)",
+          "url": "https://www.espn.com/college-football/story/_/id/50783461/usc-lt-paige-potential-1st-round-pick-enter-nfl-draft"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Elijah Paige",
+          "url": "https://www.profootballnetwork.com/players/elijah-paige/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Elijah Paige",
+          "url": "https://bleacherreport.com/articles/25518705-nfl-draft-2027-scouting-report-usc-ot-elijah-paige"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/4918438/elijah-paige",
+        "https://www.tankathon.com/nfl/players/elijah-paige",
+        "https://www.profootballnetwork.com/players/elijah-paige/draft",
+        "https://bleacherreport.com/articles/25518705-nfl-draft-2027-scouting-report-usc-ot-elijah-paige",
+        "https://www.espn.com/college-football/story/_/id/50783461/usc-lt-paige-potential-1st-round-pick-enter-nfl-draft",
+        "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+        "https://www.youtube.com/watch?v=50WVhKs2t-E"
+      ]
+    },
+    {
+      "consensus_rank": 50,
+      "position_rank": "EDGE5",
+      "name": "Will Heldt",
+      "position": "EDGE",
+      "school": "Clemson",
+      "class_year": "Senior",
+      "draft_status": "Declared (Dec 14, 2026)",
+      "draft_status_note": "",
+      "height": "6'6\"",
+      "weight": "260",
+      "projected_range": "Round 2",
+      "avg_big_board": 46.8,
+      "big_boards_counted": 14,
+      "avg_mock": 29.3,
+      "mocks_counted": 3,
+      "scouting_report": {
+        "broadcast_hook": "Clemson's declared edge led the ACC in tackles for loss, a long 6-6 defender who wins with length, power and an inside spin.",
+        "production": "2026 (12 games): 45 tackles, 15.5 TFL, 7.0 sacks, 3 passes defensed. 2025 (13 games): 46 tackles, 15.5 TFL, 7.5 sacks (Tankathon). Led the ACC with 15.5 TFL in 2026; 42.0 career TFL and 19.5 career sacks (ESPN's Pete Thamel, via Clemson Wire/TigerNet search result).",
+        "strengths": [
+          "Ideal size and frame with length, and quick to get his hands up in both phases (B/R).",
+          "Power as a rusher to push the pocket with a long-arm, plus a nasty inside spin as a counter (B/R).",
+          "Sets the edge against tight ends and wins across their faces in the run game (B/R)."
+        ],
+        "weaknesses": [
+          "Plays tall and struggles to get leverage and manage pad level (PFN).",
+          "Lower-body strength is light for his size, and he can be moved off the ball in the run game (PFN); B/R notes trouble disengaging from tackles and anchoring against combo blocks.",
+          "Lower-body stiffness limits bend around the corner (B/R)."
+        ],
+        "scheme_fit": "Odd or hybrid fronts as a big edge who sets the edge and pushes the pocket (PFN, B/R).",
+        "stock_note": "Declared Dec 14 (PFN tracker, TigerNet). Listed as a bowl opt-out on the Covers bowl tracker. Consensus No. 50 and EDGE5, big board avg 46.8 (14/23 boards), R1 mock avg 29.3 (3/19 mocks).",
+        "note": "Declared Dec 14 (PFN tracker, TigerNet). Listed as a bowl opt-out on the Covers bowl tracker. Consensus No. 50 and EDGE5, big board avg 46.8 (14/23 boards), R1 mock avg 29.3 (3/19 mocks)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Will Heldt",
+          "url": "https://www.espn.com/college-football/player/_/id/5077977/will-heldt"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/will-heldt"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Clemson edge Will Heldt regular season highlights, 2026 (ACC Digital Network)",
+          "url": "https://www.youtube.com/watch?v=t26ftn7d-vM"
+        },
+        {
+          "type": "news",
+          "label": "TigerNet: Clemson standout defender Will Heldt declaring for NFL draft",
+          "url": "https://www.tigernet.com/clemson-football/news/clemson-standout-defender-will-heldt-declaring-for-nfl-draft-50364"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Will Heldt",
+          "url": "https://www.profootballnetwork.com/players/will-heldt/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Will Heldt",
+          "url": "https://bleacherreport.com/articles/25504804-nfl-draft-2027-scouting-report-clemson-edge-will-heldt"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5077977/will-heldt",
+        "https://www.tankathon.com/nfl/players/will-heldt",
+        "https://www.profootballnetwork.com/players/will-heldt/draft",
+        "https://bleacherreport.com/articles/25504804-nfl-draft-2027-scouting-report-clemson-edge-will-heldt",
+        "https://www.tigernet.com/clemson-football/news/clemson-standout-defender-will-heldt-declaring-for-nfl-draft-50364",
+        "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
+        "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+        "https://www.youtube.com/watch?v=t26ftn7d-vM"
+      ]
+    },
+    {
+      "consensus_rank": 51,
+      "position_rank": "RB2",
+      "name": "Kewan Lacy",
+      "position": "RB",
+      "school": "Ole Miss",
+      "class_year": "Junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "No declaration logged; possible 2027 return discussed after shoulder injury, not announced.",
+      "height": "5'11\"",
+      "weight": "205",
+      "projected_range": "Round 2",
+      "avg_big_board": 49.6,
+      "big_boards_counted": 14,
+      "avg_mock": null,
+      "mocks_counted": 0,
+      "scouting_report": {
+        "broadcast_hook": "Ole Miss running back who ran for 1,567 yards and 24 touchdowns in 2025, but a shoulder injury ended an injury-filled 2026 after six games.",
+        "production": "2026 (6 games): 78 carries, 388 yards, 5.0 average, 5 TDs; 10 catches for 33 yards. 2025 (15 games): 306 carries, 1,567 yards, 5.1 average, 24 TDs; 29 catches for 177 yards (Tankathon).",
+        "strengths": [
+          "Natural, instinctive press-and-go runner who reads gap movement and picks efficient paths (PFN).",
+          "Short-area quickness and jump cuts to beat alley defenders and work from inside to outside the tackle box (B/R).",
+          "Long-striding burst and true seam-stretching speed at the second level (PFN, B/R)."
+        ],
+        "weaknesses": [
+          "Durability: 2026 was littered with injuries, including a dislocated shoulder (B/R, ESPN).",
+          "Limited contact resistance, balance and driving power at the end of runs (PFN).",
+          "Receiving and pass protection profile is thin so far; PFN calls him an average pass protector at best."
+        ],
+        "scheme_fit": "Gap and zone runner who creates on his own. Impact-starter upside if healthy, but needs to grow as a three-down back (PFN).",
+        "stock_note": "No declaration logged. Out for the rest of the season after a shoulder injury (ESPN, Nov 12); CBS Sports weighed whether a return to college in 2027 makes sense, but no return has been announced. Consensus No. 51 and RB2, big board avg 49.6 (14/23 boards).",
+        "note": "No declaration logged. Out for the rest of the season after a shoulder injury (ESPN, Nov 12); CBS Sports weighed whether a return to college in 2027 makes sense, but no return has been announced. Consensus No. 51 and RB2, big board avg 49.6 (14/23 boards)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Kewan Lacy",
+          "url": "https://www.espn.com/college-football/player/_/id/5086388/kewan-lacy"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/kewan-lacy"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Kewan Lacy top plays, 2025-26 (B/R CFB)",
+          "url": "https://www.youtube.com/watch?v=uPAqD3Kc9Y0"
+        },
+        {
+          "type": "news",
+          "label": "ESPN: Sources say Ole Miss RB Kewan Lacy to miss rest of season (Nov 12, 2026)",
+          "url": "https://www.espn.com/college-football/story/_/id/50463373/sources-ole-miss-rb-kewan-lacy-miss-rest-season"
+        },
+        {
+          "type": "news",
+          "label": "CBS Sports: Kewan Lacy out for season, what's next for the Ole Miss RB?",
+          "url": "https://www.cbssports.com/college-football/news/kewan-lacy-out-for-the-season-due-to-injury-whats-next-for-the-ole-miss-star-rb/"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Kewan Lacy",
+          "url": "https://www.profootballnetwork.com/players/kewan-lacy/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Kewan Lacy",
+          "url": "https://bleacherreport.com/articles/25496354-nfl-draft-2027-scouting-report-ole-miss-rb-kewan-lacy"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5086388/kewan-lacy",
+        "https://www.tankathon.com/nfl/players/kewan-lacy",
+        "https://www.profootballnetwork.com/players/kewan-lacy/draft",
+        "https://bleacherreport.com/articles/25496354-nfl-draft-2027-scouting-report-ole-miss-rb-kewan-lacy",
+        "https://www.espn.com/college-football/story/_/id/50463373/sources-ole-miss-rb-kewan-lacy-miss-rest-season",
+        "https://www.cbssports.com/college-football/news/kewan-lacy-out-for-the-season-due-to-injury-whats-next-for-the-ole-miss-star-rb/",
+        "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+        "https://www.youtube.com/watch?v=uPAqD3Kc9Y0"
+      ]
+    },
+    {
+      "consensus_rank": 52,
+      "position_rank": "EDGE6",
+      "name": "Clev Lubin",
+      "position": "EDGE",
+      "school": "Louisville",
+      "class_year": "Redshirt senior",
+      "draft_status": "Senior, draft eligible",
+      "draft_status_note": "",
+      "height": "6'3\"",
+      "weight": "260",
+      "projected_range": "Round 2",
+      "avg_big_board": 53.0,
+      "big_boards_counted": 16,
+      "avg_mock": null,
+      "mocks_counted": 0,
+      "scouting_report": {
+        "broadcast_hook": "Louisville senior edge rusher is a hand technician with a deep bag of moves and 10 sacks in 2026, projecting as a designated pass rusher.",
+        "production": "2026 (12 games): 58 tackles, 11.5 TFL, 10.0 sacks, 2 forced fumbles. 2025 (13 games): 61 tackles, 13.5 TFL, 8.5 sacks, 3 forced fumbles (Tankathon). Covers lists 47 pressures in 2026.",
+        "strengths": [
+          "Elite pass-rush technician who stacks rips off power, combines euro-steps with swims and chops, and baits blockers with feints (PFN).",
+          "Active hands with good timing, knocking down tackles' hands to start moves and working them after contact (B/R).",
+          "Burst, bend and closing speed to win around the edge and chase down plays from the backside (B/R)."
+        ],
+        "weaknesses": [
+          "Lacks the anchor and sand to consistently set the edge against offensive tackles (B/R).",
+          "Wide hand placement when taking on blocks exposes his chest, and he can get stuck on blocks (B/R).",
+          "Older rookie after a prep school year; 2026 is his fifth college season (B/R). Shorter arms for the position (B/R)."
+        ],
+        "scheme_fit": "Designated pass rusher in a rotation, similar to Nick Herbig or Donovan Ezeiruaku (B/R).",
+        "stock_note": "Senior, draft eligible. Opted out of the Gator Bowl vs. Auburn for the NFL draft (Covers bowl tracker, Dec 19). Consensus No. 52 and EDGE6, big board avg 53.0 (16/23 boards).",
+        "note": "Senior, draft eligible. Opted out of the Gator Bowl vs. Auburn for the NFL draft (Covers bowl tracker, Dec 19). Consensus No. 52 and EDGE6, big board avg 53.0 (16/23 boards)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Clev Lubin",
+          "url": "https://www.espn.com/college-football/player/_/id/5082149/clev-lubin"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/clev-lubin"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Clev Lubin 2026 regular season highlights (ACC Digital Network)",
+          "url": "https://www.youtube.com/watch?v=aWzQzp7uxkE"
+        },
+        {
+          "type": "news",
+          "label": "Covers: College Bowl Opt-Out Tracker 2026-27 (lists Lubin opt-out)",
+          "url": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Clev Lubin",
+          "url": "https://www.profootballnetwork.com/players/clev-lubin/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Clev Lubin",
+          "url": "https://bleacherreport.com/articles/25534358-nfl-draft-2027-scouting-report-louisville-edge-clev-lubin"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5082149/clev-lubin",
+        "https://www.tankathon.com/nfl/players/clev-lubin",
+        "https://www.profootballnetwork.com/players/clev-lubin/draft",
+        "https://bleacherreport.com/articles/25534358-nfl-draft-2027-scouting-report-louisville-edge-clev-lubin",
+        "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+        "https://www.youtube.com/watch?v=aWzQzp7uxkE"
+      ]
+    },
+    {
+      "consensus_rank": 53,
+      "position_rank": "WR9",
+      "name": "Deuce Alexander",
+      "position": "WR",
+      "school": "Ole Miss",
+      "class_year": "Redshirt junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "",
+      "height": "6'0\"",
+      "weight": "180",
+      "projected_range": "Round 2",
+      "avg_big_board": 53.7,
+      "big_boards_counted": 14,
+      "avg_mock": null,
+      "mocks_counted": 0,
+      "scouting_report": {
+        "broadcast_hook": "Ole Miss receiver is a vertical speed threat with real route nuance, but drops and a lean 180-pound frame cap his consistency.",
+        "production": "2026 (12 games): 62 catches, 854 yards, 13.8 average, 7 TDs; 7 carries for 45 yards. 2025 (15 games): 44 catches, 684 yards, 2 TDs (Tankathon). Hot start through five games in 2026 before cooling off (PFN).",
+        "strengths": [
+          "Elite burst off the line and top-end speed to stack defenders vertically (B/R, PFN).",
+          "Stop-start ability and tempo manipulation to freeze defenders on double moves (B/R).",
+          "Beats press with split and diamond releases and adjusts route depth to the coverage shell (B/R, PFN)."
+        ],
+        "weaknesses": [
+          "Drops: PFN charts an 8.5% drop rate in 2026, including focus drops on open throws.",
+          "Lean frame limits contested catches, catch radius and run blocking (B/R, PFN).",
+          "Working back to the quarterback on curls and comebacks needs work (B/R)."
+        ],
+        "scheme_fit": "Vertical receiver who can also separate underneath. B/R compares his speed to Jameson Williams.",
+        "stock_note": "No declaration logged. Said in November he plans to play in a bowl game (Heavy, Nov 23). Consensus No. 53 and WR9, big board avg 53.7 (14/23 boards).",
+        "note": "No declaration logged. Said in November he plans to play in a bowl game (Heavy, Nov 23). Consensus No. 53 and WR9, big board avg 53.7 (14/23 boards)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Deuce Alexander",
+          "url": "https://www.espn.com/college-football/player/_/id/5152158/deuce-alexander"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/deuce-alexander"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Deuce Alexander 2026 highlights",
+          "url": "https://www.youtube.com/watch?v=uwzWcf5bOQk"
+        },
+        {
+          "type": "film",
+          "label": "ESPN clip: Deuce Alexander turns on the jets for a 62-yard Ole Miss TD",
+          "url": "https://www.espn.com/video/clip/_/id/49854815/deuce-alexander-turns-jets-62-yard-ole-miss-td"
+        },
+        {
+          "type": "news",
+          "label": "Heavy: Ole Miss WR Deuce Alexander makes decision on future (Nov 23, 2026)",
+          "url": "https://heavy.com/sports/college-football/ole-miss-mississippi-rebels/ole-miss-wr-deuce-alexander-makes-decision-future/"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Deuce Alexander",
+          "url": "https://www.profootballnetwork.com/players/deuce-alexander/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Deuce Alexander",
+          "url": "https://bleacherreport.com/articles/25505703-nfl-draft-2027-scouting-report-ole-miss-wr-deuce-alexander"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5152158/deuce-alexander",
+        "https://www.tankathon.com/nfl/players/deuce-alexander",
+        "https://www.profootballnetwork.com/players/deuce-alexander/draft",
+        "https://bleacherreport.com/articles/25505703-nfl-draft-2027-scouting-report-ole-miss-wr-deuce-alexander",
+        "https://www.youtube.com/watch?v=uwzWcf5bOQk"
+      ]
+    },
+    {
+      "consensus_rank": 54,
+      "position_rank": "DT7",
+      "name": "Justin Scott",
+      "position": "DT",
+      "school": "Miami (FL)",
+      "class_year": "Junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "No declaration logged; PFN notes he could return in 2027, no decision announced.",
+      "height": "6'4\"",
+      "weight": "303",
+      "projected_range": "Round 2",
+      "avg_big_board": 55.0,
+      "big_boards_counted": 12,
+      "avg_mock": null,
+      "mocks_counted": 0,
+      "scouting_report": {
+        "broadcast_hook": "Miami's five-star defensive tackle is a stout run defender with violent hands, but his pass rush has not developed in 2026.",
+        "production": "2026 (13 games): 36 tackles, 3.0 TFL, 0.5 sacks, 2 fumble recoveries. 2025 (15 games): 26 tackles, 6.5 TFL, 1.0 sack (Tankathon).",
+        "strengths": [
+          "Violent hands and upper-body strength to knock back and stand up blockers against the run (B/R).",
+          "Wide base and anchor against base blocks, with extension from length and strength to shed (B/R).",
+          "Elite hand usage, extension placement and gap discipline in run defense, able to two-gap and recover against combos (PFN)."
+        ],
+        "weaknesses": [
+          "Minimal pass-rush production, with two career sacks as of Oct 19 (B/R), and a 3% pressure rate in 2026 (PFN).",
+          "Late hands and lower-body stiffness limit finesse wins as a rusher (B/R).",
+          "Trouble sinking his hips against down blocks and doubles, and gets reached laterally (B/R); PFN notes he was moved more easily by doubles in 2026."
+        ],
+        "scheme_fit": "Run-stuffing defensive tackle in even or hybrid fronts, from shade nose to 3-tech (B/R, PFN). Early rotational piece or lower-tier starter short term (PFN).",
+        "stock_note": "No declaration logged. Junior; PFN notes he could return to school in 2027 to build his stock, but no decision has been announced. Consensus No. 54 and DT7, big board avg 55.0 (12/23 boards).",
+        "note": "No declaration logged. Junior; PFN notes he could return to school in 2027 to build his stock, but no decision has been announced. Consensus No. 54 and DT7, big board avg 55.0 (12/23 boards)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Justin Scott",
+          "url": "https://www.espn.com/college-football/player/_/id/5079678/justin-scott"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/justin-scott"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Justin Scott college football highlights, Miami defensive tackle (The NFL Film Room)",
+          "url": "https://www.youtube.com/watch?v=476OJbudLV8"
+        },
+        {
+          "type": "news",
+          "label": "Miami Athletics roster bio: Justin Scott",
+          "url": "https://miamihurricanes.com/sports/football/roster/player/justin-scott"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Justin Scott",
+          "url": "https://www.profootballnetwork.com/players/justin-scott/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Justin Scott",
+          "url": "https://bleacherreport.com/articles/25513348-nfl-draft-2027-scouting-report-miami-dl-justin-scott"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5079678/justin-scott",
+        "https://www.tankathon.com/nfl/players/justin-scott",
+        "https://www.profootballnetwork.com/players/justin-scott/draft",
+        "https://bleacherreport.com/articles/25513348-nfl-draft-2027-scouting-report-miami-dl-justin-scott",
+        "https://miamihurricanes.com/sports/football/roster/player/justin-scott",
+        "https://www.youtube.com/watch?v=476OJbudLV8"
+      ]
+    },
+    {
+      "consensus_rank": 55,
+      "position_rank": "EDGE7",
+      "name": "Princewill Umanmielen",
+      "position": "EDGE",
+      "school": "LSU",
+      "class_year": "Senior",
+      "draft_status": "Senior, draft eligible",
+      "draft_status_note": "",
+      "height": "6'4\"",
+      "weight": "256",
+      "projected_range": "Round 2",
+      "avg_big_board": 50.4,
+      "big_boards_counted": 15,
+      "avg_mock": null,
+      "mocks_counted": 0,
+      "scouting_report": {
+        "broadcast_hook": "LSU senior edge and first-team All-SEC pick is an explosive speed rusher with 9.5 sacks, best as a passing-down weapon until he adds play strength.",
+        "production": "2026 at LSU (12 games): 46 tackles, 14.0 TFL, 9.5 sacks. 2025 at Ole Miss (15 games): 44 tackles, 13.0 TFL, 9.0 sacks, 1 interception (Tankathon). Named first-team All-SEC by the league coaches (LSU Athletics, Dec 8) and Walter Camp second-team All-American.",
+        "strengths": [
+          "Hyper-elite explosiveness, pursuit speed and lateral range off the snap (PFN).",
+          "Sets up moves by stemming inside or outside and using hesitation, with solid cross-chops and arm-overs (B/R).",
+          "Flexible lower body to bend at the top of the rush, and improved hip flexibility in 2026 (B/R, PFN)."
+        ],
+        "weaknesses": [
+          "Lacks the sand and mass to set the edge against NFL-caliber tackles (B/R).",
+          "Upper-body strength limits extension on blocks (B/R).",
+          "Can be late with his hands as a rusher and can get pinned inside on reach blocks (B/R)."
+        ],
+        "scheme_fit": "Hybrid fronts and wide alignments as a dynamic passing-down rusher, with three-down upside if he adds strength (PFN, B/R).",
+        "stock_note": "Senior, draft eligible. Named in an Ole Miss breach-of-contract lawsuit tied to his transfer (ESPN, July and Sept 2026). Consensus No. 55 and EDGE7, big board avg 50.4 (15/23 boards). ESPN lists 244 pounds; board lists 256.",
+        "note": "Senior, draft eligible. Named in an Ole Miss breach-of-contract lawsuit tied to his transfer (ESPN, July and Sept 2026). Consensus No. 55 and EDGE7, big board avg 50.4 (15/23 boards). ESPN lists 244 pounds; board lists 256."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Princewill Umanmielen",
+          "url": "https://www.espn.com/college-football/player/_/id/4917971/princewill-umanmielen"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/princewill-umanmielen"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Princewill Umanmielen defensive end highlights",
+          "url": "https://www.youtube.com/watch?v=bOdQw7usGl8"
+        },
+        {
+          "type": "news",
+          "label": "LSU Athletics: Eight Tigers named to All-SEC football teams (Dec 8, 2026)",
+          "url": "https://lsusports.net/news/2026/12/08/eight-tigers-named-to-all-sec-football-teams"
+        },
+        {
+          "type": "news",
+          "label": "ESPN: Ole Miss sues LSU's Umanmielen, Harper for breach of contract (July 29, 2026)",
+          "url": "https://www.espn.com/college-football/story/_/id/49475144/ole-miss-sues-former-players-princewill-umanmielen-devin-harper-now-lsu-breach-contract"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Princewill Umanmielen",
+          "url": "https://www.profootballnetwork.com/players/princewill-umanmielen/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Princewill Umanmielen",
+          "url": "https://bleacherreport.com/articles/25511880-nfl-draft-2027-scouting-report-lsu-edge-princewill-umanmielen"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/4917971/princewill-umanmielen",
+        "https://www.tankathon.com/nfl/players/princewill-umanmielen",
+        "https://www.profootballnetwork.com/players/princewill-umanmielen/draft",
+        "https://bleacherreport.com/articles/25511880-nfl-draft-2027-scouting-report-lsu-edge-princewill-umanmielen",
+        "https://lsusports.net/news/2026/12/08/eight-tigers-named-to-all-sec-football-teams",
+        "https://www.espn.com/college-football/story/_/id/49475144/ole-miss-sues-former-players-princewill-umanmielen-devin-harper-now-lsu-breach-contract",
+        "https://www.youtube.com/watch?v=bOdQw7usGl8"
+      ]
+    },
+    {
+      "consensus_rank": 56,
+      "position_rank": "DT8",
+      "name": "Ahmad Moten Sr.",
+      "position": "DT",
+      "school": "Miami (FL)",
+      "class_year": "Redshirt senior",
+      "draft_status": "Senior, draft eligible",
+      "draft_status_note": "",
+      "height": "6'3\"",
+      "weight": "300",
+      "projected_range": "Round 2",
+      "avg_big_board": 49.4,
+      "big_boards_counted": 13,
+      "avg_mock": null,
+      "mocks_counted": 0,
+      "scouting_report": {
+        "broadcast_hook": "Miami senior defensive tackle is a quick gap shooter and interior rusher whose 2026 production dipped from his 2025 breakout.",
+        "production": "2026 (12 games): 19 tackles, 5.0 TFL, 1.5 sacks, 1 forced fumble. 2025 (14 games): 31 tackles, 9.0 TFL, 4.5 sacks, second-team All-ACC (Tankathon; B/R).",
+        "strengths": [
+          "Quick off the ball with acceleration to shoot gaps and penetrate (B/R, PFN).",
+          "Interior rush moves: hand swipe, swim and arm-overs, with decent hand usage after contact (B/R, PFN).",
+          "Agility to work edges, beat linemen across their faces and loop on line games (B/R)."
+        ],
+        "weaknesses": [
+          "Inconsistent pad level hurts his bull rush and his ability to take on combo blocks (B/R).",
+          "Appears to have shorter arms, limiting extension and letting linemen land the first punch (B/R).",
+          "Struggles to sink his hips and anchor, getting washed upfield or caved in by double teams (B/R)."
+        ],
+        "scheme_fit": "Hybrid-front gap penetrator. PFN compares him to David Onyemata.",
+        "stock_note": "Senior, draft eligible. B/R says his stock took a hit with a disappointing 2026. Consensus No. 56 and DT8, big board avg 49.4 (13/23 boards).",
+        "note": "Senior, draft eligible. B/R says his stock took a hit with a disappointing 2026. Consensus No. 56 and DT8, big board avg 49.4 (13/23 boards)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Ahmad Moten Sr.",
+          "url": "https://www.espn.com/college-football/player/_/id/4916996/ahmad-moten-sr"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/ahmad-moten-sr"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Miami IDL Ahmad Moten Sr., 2026 ACC returning attractions (ACC Digital Network)",
+          "url": "https://www.youtube.com/watch?v=QPQ0gbs3ehA"
+        },
+        {
+          "type": "news",
+          "label": "Miami Athletics roster bio: Ahmad Moten Sr.",
+          "url": "https://miamihurricanes.com/sports/football/roster/player/ahmad-moten"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Ahmad Moten Sr.",
+          "url": "https://www.profootballnetwork.com/players/ahmad-moten/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Ahmad Moten",
+          "url": "https://bleacherreport.com/articles/25504767-nfl-draft-2027-scouting-report-miami-dl-ahmad-moten"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/4916996/ahmad-moten-sr",
+        "https://www.tankathon.com/nfl/players/ahmad-moten-sr",
+        "https://www.profootballnetwork.com/players/ahmad-moten/draft",
+        "https://bleacherreport.com/articles/25504767-nfl-draft-2027-scouting-report-miami-dl-ahmad-moten",
+        "https://miamihurricanes.com/sports/football/roster/player/ahmad-moten",
+        "https://www.youtube.com/watch?v=QPQ0gbs3ehA"
+      ]
+    },
+    {
+      "consensus_rank": 57,
+      "position_rank": "EDGE8",
+      "name": "Jordan Ross",
+      "position": "EDGE",
+      "school": "LSU",
+      "class_year": "Junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "No declaration or return confirmed. Fan-site report (LSU Odyssey, about Dec 15) says he will return for 2027; not corroborated, and a Dec 16 Yahoo/Roundtable piece predicted he declares.",
+      "height": "6'5\"",
+      "weight": "254",
+      "projected_range": "Round 2",
+      "avg_big_board": 52.7,
+      "big_boards_counted": 10,
+      "avg_mock": 27.2,
+      "mocks_counted": 4,
+      "scouting_report": {
+        "broadcast_hook": "LSU junior edge is a speed-and-bend rusher with a pick-six and 6 sacks in his breakout season, with run defense the open question.",
+        "production": "2026 at LSU (12 games): 39 tackles, 11.0 TFL, 6.0 sacks, 8 passes defensed, 1 interception returned for a TD, 1 forced fumble. 2025 at Tennessee (11 games): 23 tackles, 3.5 TFL, 1.5 sacks (Tankathon). PFN lists 39 pressures.",
+        "strengths": [
+          "Explosive first step that wins angles instantly, with elite bend to roll his hips and flatten at the apex (PFN).",
+          "Active hands with cross-chop and swipe moves, plus speed-to-power (B/R).",
+          "Gets his hands up to bat passes and can spot drop in coverage (B/R, PFN)."
+        ],
+        "weaknesses": [
+          "Upper-body strength to extend and shed blocks from tackles is lacking (B/R).",
+          "Anchor and edge-setting against stronger blockers and combo blocks are inconsistent (PFN).",
+          "Needs a fuller rush plan with counters and an inside move (B/R)."
+        ],
+        "scheme_fit": "Stand-up rusher in odd and hybrid fronts. Pass-rush specialist with impact-starter upside if he adds mass (PFN).",
+        "stock_note": "No declaration logged. A fan site, LSU Odyssey (about Dec 15), reported he finished contract talks to return for 2027; that is not corroborated by the PFN declarations tracker, and a Yahoo/Roundtable Sports piece (Dec 16) predicted he declares. Treat as unconfirmed. Consensus No. 57 and EDGE8, big board avg 52.7 (10/23 boards), R1 mock avg 27.2 (4/19 mocks). ESPN lists 246 pounds; board lists 254.",
+        "note": "No declaration logged. A fan site, LSU Odyssey (about Dec 15), reported he finished contract talks to return for 2027; that is not corroborated by the PFN declarations tracker, and a Yahoo/Roundtable Sports piece (Dec 16) predicted he declares. Treat as unconfirmed. Consensus No. 57 and EDGE8, big board avg 52.7 (10/23 boards), R1 mock avg 27.2 (4/19 mocks). ESPN lists 246 pounds; board lists 254."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Jordan Ross",
+          "url": "https://www.espn.com/college-football/player/_/id/5112647/jordan-ross"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/jordan-ross"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Jordan Ross returns INT for TD, LSU vs. Clemson (SEC)",
+          "url": "https://www.youtube.com/watch?v=Uzl0zHm3NgM"
+        },
+        {
+          "type": "news",
+          "label": "LSU Odyssey: report claiming Jordan Ross will return to LSU (unconfirmed)",
+          "url": "https://www.lsuodyssey.com/post/breaking-from-lsuodyssey-com-lsu-retain-key-defender"
+        },
+        {
+          "type": "news",
+          "label": "Yahoo Sports: Four LSU Tigers who could be picking between NFL draft and return",
+          "url": "https://sports.yahoo.com/college-football/articles/four-lsu-tigers-could-picking-032741343.html"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Jordan Ross",
+          "url": "https://www.profootballnetwork.com/players/jordan-ross/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Jordan Ross",
+          "url": "https://bleacherreport.com/articles/25535054-nfl-draft-2027-scouting-report-lsu-edge-jordan-ross"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5112647/jordan-ross",
+        "https://www.tankathon.com/nfl/players/jordan-ross",
+        "https://www.profootballnetwork.com/players/jordan-ross/draft",
+        "https://bleacherreport.com/articles/25535054-nfl-draft-2027-scouting-report-lsu-edge-jordan-ross",
+        "https://www.lsuodyssey.com/post/breaking-from-lsuodyssey-com-lsu-retain-key-defender",
+        "https://sports.yahoo.com/college-football/articles/four-lsu-tigers-could-picking-032741343.html",
+        "https://www.youtube.com/watch?v=Uzl0zHm3NgM"
+      ]
+    },
+    {
+      "consensus_rank": 58,
+      "position_rank": "OT8",
+      "name": "Carter Smith",
+      "position": "OT",
+      "school": "Indiana",
+      "class_year": "Redshirt senior",
+      "draft_status": "Senior, draft eligible",
+      "draft_status_note": "",
+      "height": "6'5\"",
+      "weight": "310",
+      "projected_range": "Round 2",
+      "avg_big_board": 54.6,
+      "big_boards_counted": 14,
+      "avg_mock": null,
+      "mocks_counted": 0,
+      "scouting_report": {
+        "broadcast_hook": "Indiana's repeat All-American left tackle wins with leverage, timing and processing, with guard or center a possible NFL home.",
+        "production": "Started all 14 games in 2026 (Tankathon). PFN: no sacks allowed and a 2% pressure rate in 2025, with five pressures and one sack allowed through eight games in 2026. Named to all five primary 2026 All-America teams (Daily Hoosier, Dec 17).",
+        "strengths": [
+          "Consistently good leverage and strike timing, landing inside hands early to disrupt rushers (B/R).",
+          "Processes movement quickly, with good eyes on stunts, games and delayed pressure (B/R, PFN).",
+          "Closes space with jump sets and sustains with competitive toughness and refits (B/R)."
+        ],
+        "weaknesses": [
+          "Average arm length reduces his margin against long-arm power (B/R).",
+          "High-side range is adequate, and wide alignments can shorten the corner on him (B/R).",
+          "Play strength is functional, not overwhelming, against bigger bodies (B/R)."
+        ],
+        "scheme_fit": "Guard or center projection, with center potentially the cleanest long-term fit (B/R). PFN compares him to Peter Skoronski.",
+        "stock_note": "Senior, draft eligible. Consensus No. 58 and OT8, big board avg 54.6 (14/23 boards).",
+        "note": "Senior, draft eligible. Consensus No. 58 and OT8, big board avg 54.6 (14/23 boards)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Carter Smith",
+          "url": "https://www.espn.com/college-football/player/_/id/4819239/carter-smith"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and game log",
+          "url": "https://www.tankathon.com/nfl/players/carter-smith"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Carter Smith 2025 season cut-up (Ice-Cold Cut-Ups)",
+          "url": "https://www.youtube.com/watch?v=aJU6pj7B2Io"
+        },
+        {
+          "type": "news",
+          "label": "Daily Hoosier: Trio of IU players make all five primary 2026 All-American teams (Dec 17, 2026)",
+          "url": "https://www.thedailyhoosier.com/trio-of-iu-football-players-make-all-five-primary-2026-all-american-teams/"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Carter Smith",
+          "url": "https://www.profootballnetwork.com/players/carter-smith/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Carter Smith",
+          "url": "https://bleacherreport.com/articles/25520497-nfl-draft-2027-scouting-report-indiana-iol-carter-smith"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/4819239/carter-smith",
+        "https://www.tankathon.com/nfl/players/carter-smith",
+        "https://www.profootballnetwork.com/players/carter-smith/draft",
+        "https://bleacherreport.com/articles/25520497-nfl-draft-2027-scouting-report-indiana-iol-carter-smith",
+        "https://www.thedailyhoosier.com/trio-of-iu-football-players-make-all-five-primary-2026-all-american-teams/",
+        "https://www.youtube.com/watch?v=aJU6pj7B2Io"
+      ]
+    },
+    {
+      "consensus_rank": 59,
+      "position_rank": "OT9",
+      "name": "Melvin Siani",
+      "position": "OT",
+      "school": "Texas",
+      "class_year": "Redshirt junior",
+      "draft_status": "No declaration logged",
+      "draft_status_note": "",
+      "height": "6'6\"",
+      "weight": "317",
+      "projected_range": "Round 2",
+      "avg_big_board": 58.3,
+      "big_boards_counted": 9,
+      "avg_mock": null,
+      "mocks_counted": 0,
+      "scouting_report": {
+        "broadcast_hook": "Texas right tackle is a long, explosive athlete with strong grip strength, still smoothing out his pass-set footwork.",
+        "production": "Started all 13 games for Texas in 2026 after starting all 13 at Wake Forest in 2025 (Tankathon games played; B/R). Moved from right tackle to left tackle on the Texas depth chart after Goosby's injury (247Sports). PFN charts 12 pressures, four sacks and six penalties in 2026.",
+        "strengths": [
+          "Inside hand position and double-under fits to get under rushers, with grip strength to stay attached (B/R).",
+          "Functional anchor once his base is set, absorbing speed-to-power (B/R).",
+          "Elite explosiveness and range, with power from leg drive and rotational torque (PFN)."
+        ],
+        "weaknesses": [
+          "Set mechanics are inconsistent against wide alignments, with flat departures and crossover steps that shorten the corner (B/R, PFN).",
+          "Late transition into his anchor against power (B/R).",
+          "Forward lean and late feet cause overextension and occasional holding in the run game (B/R); upright pad level drift (PFN)."
+        ],
+        "scheme_fit": "Developmental tackle on either side, with swing-tackle value now and starter upside if footwork improves (PFN).",
+        "stock_note": "Senior, draft eligible per the board (Texas lists him as a senior). Consensus No. 59 and OT9, big board avg 58.3 (9/23 boards) across 9 boards.",
+        "note": "Senior, draft eligible per the board (Texas lists him as a senior). Consensus No. 59 and OT9, big board avg 58.3 (9/23 boards) across 9 boards."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Melvin Siani",
+          "url": "https://www.espn.com/college-football/player/_/id/5121994/melvin-siani"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and game log",
+          "url": "https://www.tankathon.com/nfl/players/melvin-siani"
+        },
+        {
+          "type": "film",
+          "label": "YouTube: Melvin Siani, Texas (Draft Professor)",
+          "url": "https://www.youtube.com/watch?v=SvcBqUHf9o8"
+        },
+        {
+          "type": "news",
+          "label": "Texas Athletics roster bio: Melvin Siani",
+          "url": "https://texaslonghorns.com/sports/football/roster/melvin-siani/17013"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Melvin Siani",
+          "url": "https://www.profootballnetwork.com/players/melvin-siani/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Melvin Siani",
+          "url": "https://bleacherreport.com/articles/25504924-nfl-draft-2027-scouting-report-texas-ot-melvin-siani"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/5121994/melvin-siani",
+        "https://www.tankathon.com/nfl/players/melvin-siani",
+        "https://www.profootballnetwork.com/players/melvin-siani/draft",
+        "https://bleacherreport.com/articles/25504924-nfl-draft-2027-scouting-report-texas-ot-melvin-siani",
+        "https://texaslonghorns.com/sports/football/roster/melvin-siani/17013",
+        "https://www.youtube.com/watch?v=SvcBqUHf9o8"
+      ]
+    },
+    {
+      "consensus_rank": 60,
+      "position_rank": "EDGE9",
+      "name": "Matayo Uiagalelei",
+      "position": "EDGE",
+      "school": "Oregon",
+      "class_year": "Senior",
+      "draft_status": "Senior, draft eligible",
+      "draft_status_note": "Senior, draft eligible; confirmed intention to enter the 2027 NFL Draft (247Sports Dec 16, SI Dec 17) and will play Alamo Bowl.",
+      "height": "6'5\"",
+      "weight": "265",
+      "projected_range": "Round 2",
+      "avg_big_board": 49.7,
+      "big_boards_counted": 13,
+      "avg_mock": 24.5,
+      "mocks_counted": 2,
+      "scouting_report": {
+        "broadcast_hook": "Oregon senior edge is a plug-and-play defender with 10.5 sacks in 2026 who sets the edge, rushes and drops into coverage.",
+        "production": "2026 (12 games): 47 tackles, 11.5 TFL, 10.5 sacks, 1 pass defensed, 2 interceptions, 1 fumble recovery. 2024 (14 games): 38 tackles, 12.5 TFL, 10.5 sacks. Career: 137 tackles, 35.0 TFL, 29.0 sacks (Tankathon).",
+        "strengths": [
+          "Size, length and strength to get extension, set the edge against tackles and dominate tight ends (B/R).",
+          "Pass-rush arsenal: long-arm to push the pocket, working tackles' hands, and a cross-chop (B/R).",
+          "Comfortable dropping into coverage with ball skills, including two interceptions in 2026 (B/R, Tankathon)."
+        ],
+        "weaknesses": [
+          "Lacks burst off the line to threaten tackles with speed around the edge (B/R).",
+          "Lower-body stiffness limits bend and tight corners at the top of the rush (B/R, PFN).",
+          "Run fits: can give up positioning and try to close with the man, opening lanes (B/R); conditioning can fade late (B/R)."
+        ],
+        "scheme_fit": "Versatile edge in multiple fronts, a complementary rusher and strong run defender. B/R compares him to Kwity Paye or Keion White.",
+        "stock_note": "Senior, draft eligible. Confirmed his intention to enter the 2027 NFL Draft and will play in the Alamo Bowl (247Sports, Dec 16; SI, Dec 17). Consensus No. 60 and EDGE9, big board avg 49.7 (13/23 boards), R1 mock avg 24.5 (2/19 mocks, thin sample).",
+        "note": "Senior, draft eligible. Confirmed his intention to enter the 2027 NFL Draft and will play in the Alamo Bowl (247Sports, Dec 16; SI, Dec 17). Consensus No. 60 and EDGE9, big board avg 49.7 (13/23 boards), R1 mock avg 24.5 (2/19 mocks, thin sample)."
+      },
+      "media_links": [
+        {
+          "type": "stats",
+          "label": "ESPN player page: Matayo Uiagalelei",
+          "url": "https://www.espn.com/college-football/player/_/id/4871052/matayo-uiagalelei"
+        },
+        {
+          "type": "stats",
+          "label": "Tankathon player page and stats",
+          "url": "https://www.tankathon.com/nfl/players/matayo-uiagalelei"
+        },
+        {
+          "type": "highlights",
+          "label": "YouTube: Matayo Uiagalelei Oregon 2026 highlights",
+          "url": "https://www.youtube.com/watch?v=K4NNFLpeVrM"
+        },
+        {
+          "type": "film",
+          "label": "ESPN clip: Oregon gets field position after Matayo Uiagalelei's INT",
+          "url": "https://www.espn.com/video/clip/_/id/49916710/oregon-gets-great-field-position-matayo-uiagalelei-int"
+        },
+        {
+          "type": "news",
+          "label": "SI: Oregon EDGE Matayo Uiagalelei clarifies Alamo Bowl, NFL draft intentions (Dec 17, 2026)",
+          "url": "https://www.si.com/college/oregon/football/oregon-ducks-edge-matayo-uiagalelei-clarifies-alamo-bowl-nfl-draft-intentions"
+        },
+        {
+          "type": "scouting",
+          "label": "PFN scouting report: Matayo Uiagalelei",
+          "url": "https://www.profootballnetwork.com/players/matayo-uiagalelei/draft"
+        },
+        {
+          "type": "scouting",
+          "label": "Bleacher Report scouting report: Matayo Uiagalelei",
+          "url": "https://bleacherreport.com/articles/25504754-nfl-draft-2027-scouting-report-oregon-edge-matayo-uiagalelei"
+        }
+      ],
+      "sources": [
+        "https://www.espn.com/college-football/player/_/id/4871052/matayo-uiagalelei",
+        "https://www.tankathon.com/nfl/players/matayo-uiagalelei",
+        "https://www.profootballnetwork.com/players/matayo-uiagalelei/draft",
+        "https://bleacherreport.com/articles/25504754-nfl-draft-2027-scouting-report-oregon-edge-matayo-uiagalelei",
+        "https://www.si.com/college/oregon/football/oregon-ducks-edge-matayo-uiagalelei-clarifies-alamo-bowl-nfl-draft-intentions",
+        "https://www.youtube.com/watch?v=K4NNFLpeVrM"
+      ]
+    }
+  ]
+}

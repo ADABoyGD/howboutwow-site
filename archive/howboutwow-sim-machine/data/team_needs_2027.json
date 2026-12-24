@@ -1,0 +1,6459 @@
+{
+  "last_updated": "2026-12-19",
+  "phase": "Pre-Free Agency (Late Regular Season / CFP)",
+  "position_codes": [
+    "QB",
+    "RB",
+    "WR",
+    "TE",
+    "OT",
+    "IOL",
+    "EDGE",
+    "DT",
+    "LB",
+    "CB",
+    "S"
+  ],
+  "method": [
+    "Four verified team-needs sources were reconciled for each of the 32 teams.",
+    "Ordered sources (NFL.com Chad Reuter top five, PFM three needs, MDDB must-address list) use each source's top three positions, scored 3 points for #1, 2 for #2, 1 for #3.",
+    "Drafttek lists needs by tier, not rank: a position in its High starter need tier gets 2 points, Medium starter need gets 1 point.",
+    "Consensus top 3 per team: highest total points, ties broken by number of sources listing the position in a top three or high tier, then best single-source rank.",
+    "Position mapping to board codes: Edge/OLB to EDGE; DT/DL/DL3T/DL5T/NT to DT; ILB to LB; OG/OC/interior OL to IOL; nickel CB (CBN) to CB; slot WR (WRS) to WR; safety to S.",
+    "current_pick is the team's first Round 1 slot in the Tankathon projected 2027 draft order on Dec 19, 2026; extra Round 1 picks from trades are in current_pick_note.",
+    "ESPN (Schatz, Reid, NFL Nation, Dec 10) is listed as context only because it names one to three needs per team without consistent ranking and uses broad labels such as defensive back."
+  ],
+  "sources": [
+    {
+      "id": "nflcom_reuter",
+      "outlet": "NFL.com",
+      "author": "Chad Reuter",
+      "date": "2026-12-15",
+      "type": "draft order and top five needs for every team (entering Week 15)",
+      "url": "https://www.nfl.com/news/2027-nfl-draft-order-biggest-needs-for-every-team",
+      "used_in_consensus": true
+    },
+    {
+      "id": "pfm",
+      "outlet": "Pro Football Mania (PFM)",
+      "author": "PFM",
+      "date": "2026-12-11",
+      "type": "three ranked draft needs per team",
+      "url": "https://profootballmania.com/nfl-draft/team-needs/",
+      "used_in_consensus": true
+    },
+    {
+      "id": "mddb",
+      "outlet": "NFL Mock Draft Database",
+      "author": "MDDB (compiled from mock draft data)",
+      "date": "2026-12-19",
+      "type": "must-address needs per team, ranked by how often analysts mock each position to the team",
+      "url": "https://www.nflmockdraftdatabase.com/team-needs-2027",
+      "used_in_consensus": true
+    },
+    {
+      "id": "drafttek",
+      "outlet": "Drafttek",
+      "author": "Drafttek staff",
+      "date": "2026-12-19",
+      "type": "team needs by tier (High starter need, Medium starter need, etc.) for all 32 team pages",
+      "url": "https://www.drafttek.com/2027-NFL-Draft-Team-Pages/Cowboys-Draft-Page.asp",
+      "used_in_consensus": true
+    },
+    {
+      "id": "tankathon_order",
+      "outlet": "Tankathon",
+      "author": "Tankathon staff",
+      "date": "2026-12-19",
+      "type": "projected 2027 Round 1 draft order (mock draft page, draft order updated after every game)",
+      "url": "https://www.tankathon.com/nfl/mock_draft",
+      "used_in_consensus": false
+    },
+    {
+      "id": "espn_schatz",
+      "outlet": "ESPN",
+      "author": "Aaron Schatz, Jordan Reid, NFL Nation",
+      "date": "2026-12-10",
+      "type": "early offseason needs for free agency and draft (context only)",
+      "url": "https://www.espn.com/nfl/story/_/id/50726494/2027-nfl-offseason-needs-free-agency-draft-prospects",
+      "used_in_consensus": false
+    }
+  ],
+  "teams": [
+    {
+      "team": "Miami Dolphins",
+      "abbr": "MIA",
+      "current_pick": 1,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "QB",
+          "score": 11,
+          "sources_listing": 4,
+          "note": "NFL.com #1; PFM #1; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "EDGE",
+          "score": 8,
+          "sources_listing": 4,
+          "note": "NFL.com #2; PFM #2; MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "WR",
+          "score": 4,
+          "sources_listing": 3,
+          "note": "PFM #3; MDDB #3; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "QB",
+          "EDGE",
+          "OT"
+        ],
+        "pfm": [
+          "QB",
+          "EDGE",
+          "WR"
+        ],
+        "mddb_must_address": [
+          "QB",
+          "EDGE",
+          "WR"
+        ],
+        "drafttek_high_starter_need": [
+          "QB",
+          "WR",
+          "IOL",
+          "EDGE",
+          "S"
+        ],
+        "drafttek_medium_starter_need": [
+          "OT",
+          "TE",
+          "DT",
+          "CB"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "QB",
+          "EDGE",
+          "OT",
+          "CB",
+          "S"
+        ],
+        "pfm_top3": [
+          {
+            "position": "QB",
+            "priority": "High Priority"
+          },
+          {
+            "position": "EDGE",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "WR",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "QB",
+          "EDGE",
+          "WR",
+          "OT"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "QB",
+            "WR",
+            "OG",
+            "EDGE",
+            "SFTY"
+          ],
+          "Medium starter need": [
+            "WRS",
+            "OT",
+            "TE",
+            "DL3T",
+            "DL5T",
+            "CB",
+            "CBN"
+          ],
+          "High mid-round fill": [
+            "RB",
+            "OC"
+          ],
+          "Depth fill": [
+            "NT",
+            "OLB",
+            "ILB"
+          ],
+          "Late-round fill": [],
+          "Minimal need": []
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "QB",
+          "weight": 100,
+          "raw_score": 1.0,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: QB",
+          "source_detail": "NFL.com #1; PFM #1 (High Priority); MDDB #1; Drafttek QB: High starter need"
+        },
+        {
+          "rank": 2,
+          "position": "EDGE",
+          "weight": 82,
+          "raw_score": 0.8233,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #2; PFM #2 (Moderate Priority); MDDB #2; Drafttek EDGE: High starter need; Drafttek OLB: Depth fill"
+        },
+        {
+          "rank": 3,
+          "position": "WR",
+          "weight": 47,
+          "raw_score": 0.4667,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "PFM #3 (Secondary Need); MDDB #3; Drafttek WR: High starter need; Drafttek WRS: Medium starter need"
+        },
+        {
+          "rank": 4,
+          "position": "OT",
+          "weight": 43,
+          "raw_score": 0.43,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "NFL.com #3; MDDB #4; Drafttek OT: Medium starter need"
+        },
+        {
+          "rank": 5,
+          "position": "S",
+          "weight": 36,
+          "raw_score": 0.36,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: SFTY",
+          "source_detail": "NFL.com #5; Drafttek SFTY: High starter need"
+        },
+        {
+          "rank": 6,
+          "position": "CB",
+          "weight": 32,
+          "raw_score": 0.32,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #4; Drafttek CB: Medium starter need; Drafttek CBN: Medium starter need"
+        }
+      ]
+    },
+    {
+      "team": "Los Angeles Chargers",
+      "abbr": "LAC",
+      "current_pick": 2,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "EDGE",
+          "score": 9,
+          "sources_listing": 4,
+          "note": "NFL.com #2; PFM #1; MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "WR",
+          "score": 7,
+          "sources_listing": 2,
+          "note": "NFL.com #1; MDDB #1; Drafttek medium starter need"
+        },
+        {
+          "rank": 3,
+          "position": "IOL",
+          "score": 4,
+          "sources_listing": 3,
+          "note": "NFL.com #3; MDDB #3; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "WR",
+          "EDGE",
+          "IOL"
+        ],
+        "pfm": [
+          "EDGE",
+          "DT",
+          "CB"
+        ],
+        "mddb_must_address": [
+          "WR",
+          "EDGE",
+          "IOL"
+        ],
+        "drafttek_high_starter_need": [
+          "OT",
+          "IOL",
+          "EDGE"
+        ],
+        "drafttek_medium_starter_need": [
+          "WR",
+          "DT",
+          "LB"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "WR",
+          "EDGE",
+          "IOL",
+          "DT",
+          "CB"
+        ],
+        "pfm_top3": [
+          {
+            "position": "EDGE",
+            "priority": "High Priority"
+          },
+          {
+            "position": "DT",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "CB",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "WR",
+          "EDGE",
+          "IOL",
+          "CB"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "OT",
+            "OG",
+            "EDGE"
+          ],
+          "Medium starter need": [
+            "WR",
+            "OC",
+            "DL3T",
+            "OLB",
+            "ILB"
+          ],
+          "High mid-round fill": [
+            "TE",
+            "NT",
+            "CB"
+          ],
+          "Depth fill": [
+            "RB",
+            "WRS",
+            "DL5T",
+            "SFTY",
+            "CBN"
+          ],
+          "Late-round fill": [],
+          "Minimal need": [
+            "QB"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "EDGE",
+          "weight": 100,
+          "raw_score": 0.89,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #2; PFM #1 (High Priority); MDDB #2; Drafttek EDGE: High starter need; Drafttek OLB: Medium starter need"
+        },
+        {
+          "rank": 2,
+          "position": "WR",
+          "weight": 79,
+          "raw_score": 0.7,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "NFL.com #1; MDDB #1; Drafttek WR: Medium starter need; Drafttek WRS: Depth fill"
+        },
+        {
+          "rank": 3,
+          "position": "IOL",
+          "weight": 65,
+          "raw_score": 0.58,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "NFL.com #3; MDDB #3; Drafttek OG: High starter need; Drafttek OC: Medium starter need"
+        },
+        {
+          "rank": 4,
+          "position": "DT",
+          "weight": 51,
+          "raw_score": 0.4533,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: DL3T, NT, DL5T",
+          "source_detail": "NFL.com #4; PFM #2 (Moderate Priority); Drafttek DL3T: Medium starter need; Drafttek NT: High mid-round fill; Drafttek DL5T: Depth fill"
+        },
+        {
+          "rank": 5,
+          "position": "OT",
+          "weight": 34,
+          "raw_score": 0.3,
+          "tier": "Depth",
+          "sources_listing": 1,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "Drafttek OT: High starter need"
+        },
+        {
+          "rank": 6,
+          "position": "CB",
+          "weight": 31,
+          "raw_score": 0.2767,
+          "tier": "Depth",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #5; PFM #3 (Secondary Need); MDDB #4; Drafttek CB: High mid-round fill; Drafttek CBN: Depth fill"
+        }
+      ]
+    },
+    {
+      "team": "Tennessee Titans",
+      "abbr": "TEN",
+      "current_pick": 3,
+      "current_pick_note": "Round 1 picks: 3, 30",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "WR",
+          "score": 7,
+          "sources_listing": 3,
+          "note": "PFM #1; MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "DT",
+          "score": 6,
+          "sources_listing": 4,
+          "note": "NFL.com #2; PFM #3; MDDB #3; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "EDGE",
+          "score": 4,
+          "sources_listing": 1,
+          "note": "MDDB #1; Drafttek medium starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "OT",
+          "DT",
+          "RB"
+        ],
+        "pfm": [
+          "WR",
+          "IOL",
+          "DT"
+        ],
+        "mddb_must_address": [
+          "EDGE",
+          "WR",
+          "DT"
+        ],
+        "drafttek_high_starter_need": [
+          "WR",
+          "DT",
+          "S",
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "RB",
+          "IOL",
+          "EDGE"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "OT",
+          "DT",
+          "RB",
+          "EDGE",
+          "S"
+        ],
+        "pfm_top3": [
+          {
+            "position": "WR",
+            "priority": "High Priority"
+          },
+          {
+            "position": "IOL",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "DT",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "EDGE",
+          "WR",
+          "DT",
+          "OT"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "WR",
+            "DL3T",
+            "SFTY",
+            "CB"
+          ],
+          "Medium starter need": [
+            "RB",
+            "OG",
+            "EDGE"
+          ],
+          "High mid-round fill": [
+            "WRS",
+            "OT",
+            "OC",
+            "TE",
+            "NT",
+            "OLB"
+          ],
+          "Depth fill": [
+            "DL5T",
+            "ILB",
+            "CBN"
+          ],
+          "Late-round fill": [],
+          "Minimal need": [
+            "QB"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "DT",
+          "weight": 100,
+          "raw_score": 0.7067,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: DL3T, NT, DL5T",
+          "source_detail": "NFL.com #2; PFM #3 (Secondary Need); MDDB #3; Drafttek DL3T: High starter need; Drafttek NT: High mid-round fill; Drafttek DL5T: Depth fill"
+        },
+        {
+          "rank": 2,
+          "position": "WR",
+          "weight": 92,
+          "raw_score": 0.65,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "PFM #1 (High Priority); MDDB #2; Drafttek WR: High starter need; Drafttek WRS: High mid-round fill"
+        },
+        {
+          "rank": 3,
+          "position": "EDGE",
+          "weight": 74,
+          "raw_score": 0.52,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #4; MDDB #1; Drafttek EDGE: Medium starter need; Drafttek OLB: High mid-round fill"
+        },
+        {
+          "rank": 4,
+          "position": "OT",
+          "weight": 64,
+          "raw_score": 0.45,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "NFL.com #1; MDDB #4; Drafttek OT: High mid-round fill"
+        },
+        {
+          "rank": 5,
+          "position": "RB",
+          "weight": 54,
+          "raw_score": 0.38,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: RB",
+          "source_detail": "NFL.com #3; Drafttek RB: Medium starter need"
+        },
+        {
+          "rank": 6,
+          "position": "S",
+          "weight": 51,
+          "raw_score": 0.36,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: SFTY",
+          "source_detail": "NFL.com #5; Drafttek SFTY: High starter need"
+        }
+      ]
+    },
+    {
+      "team": "New Orleans Saints",
+      "abbr": "NO",
+      "current_pick": 4,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "DT",
+          "score": 5,
+          "sources_listing": 2,
+          "note": "NFL.com #1; MDDB #3; Drafttek medium starter need"
+        },
+        {
+          "rank": 2,
+          "position": "CB",
+          "score": 5,
+          "sources_listing": 2,
+          "note": "MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "EDGE",
+          "score": 5,
+          "sources_listing": 2,
+          "note": "PFM #2; MDDB #2; Drafttek medium starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "DT",
+          "S",
+          "RB"
+        ],
+        "pfm": [
+          "IOL",
+          "EDGE",
+          "QB"
+        ],
+        "mddb_must_address": [
+          "CB",
+          "EDGE",
+          "DT"
+        ],
+        "drafttek_high_starter_need": [
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "OT",
+          "IOL",
+          "DT",
+          "EDGE",
+          "LB",
+          "S"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "DT",
+          "S",
+          "RB",
+          "EDGE",
+          "CB"
+        ],
+        "pfm_top3": [
+          {
+            "position": "IOL",
+            "priority": "High Priority"
+          },
+          {
+            "position": "EDGE",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "QB",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "CB",
+          "EDGE",
+          "DT",
+          "S"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "CB"
+          ],
+          "Medium starter need": [
+            "OT",
+            "OG",
+            "NT",
+            "DL3T",
+            "EDGE",
+            "ILB",
+            "SFTY"
+          ],
+          "High mid-round fill": [
+            "RB",
+            "CBN"
+          ],
+          "Depth fill": [
+            "QB",
+            "WR",
+            "TE",
+            "OLB"
+          ],
+          "Late-round fill": [
+            "WRS",
+            "OC",
+            "DL5T"
+          ],
+          "Minimal need": []
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "EDGE",
+          "weight": 100,
+          "raw_score": 0.6033,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #4; PFM #2 (Moderate Priority); MDDB #2; Drafttek EDGE: Medium starter need; Drafttek OLB: Depth fill"
+        },
+        {
+          "rank": 2,
+          "position": "DT",
+          "weight": 99,
+          "raw_score": 0.6,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: NT, DL3T, DL5T",
+          "source_detail": "NFL.com #1; MDDB #3; Drafttek NT: Medium starter need; Drafttek DL3T: Medium starter need; Drafttek DL5T: Late-round fill"
+        },
+        {
+          "rank": 3,
+          "position": "CB",
+          "weight": 93,
+          "raw_score": 0.56,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #5; MDDB #1; Drafttek CB: High starter need; Drafttek CBN: High mid-round fill"
+        },
+        {
+          "rank": 4,
+          "position": "S",
+          "weight": 81,
+          "raw_score": 0.49,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: SFTY",
+          "source_detail": "NFL.com #2; MDDB #4; Drafttek SFTY: Medium starter need"
+        },
+        {
+          "rank": 5,
+          "position": "IOL",
+          "weight": 66,
+          "raw_score": 0.4,
+          "tier": "High",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "PFM #1 (High Priority); Drafttek OG: Medium starter need; Drafttek OC: Late-round fill"
+        },
+        {
+          "rank": 6,
+          "position": "RB",
+          "weight": 46,
+          "raw_score": 0.28,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: RB",
+          "source_detail": "NFL.com #3; Drafttek RB: High mid-round fill"
+        }
+      ]
+    },
+    {
+      "team": "Atlanta Falcons",
+      "abbr": "ATL",
+      "current_pick": 5,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "OT",
+          "score": 10,
+          "sources_listing": 4,
+          "note": "NFL.com #1; PFM #1; MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "QB",
+          "score": 7,
+          "sources_listing": 3,
+          "note": "NFL.com #2; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "IOL",
+          "score": 4,
+          "sources_listing": 3,
+          "note": "NFL.com #3; PFM #3; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "OT",
+          "QB",
+          "IOL"
+        ],
+        "pfm": [
+          "OT",
+          "CB",
+          "IOL"
+        ],
+        "mddb_must_address": [
+          "QB",
+          "OT",
+          "WR"
+        ],
+        "drafttek_high_starter_need": [
+          "QB",
+          "OT",
+          "IOL",
+          "EDGE"
+        ],
+        "drafttek_medium_starter_need": [
+          "WR",
+          "S",
+          "CB"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "OT",
+          "QB",
+          "IOL",
+          "S",
+          "TE"
+        ],
+        "pfm_top3": [
+          {
+            "position": "OT",
+            "priority": "High Priority"
+          },
+          {
+            "position": "CB",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "IOL",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "QB",
+          "OT",
+          "WR",
+          "S"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "QB",
+            "OT",
+            "OC",
+            "EDGE"
+          ],
+          "Medium starter need": [
+            "WR",
+            "SFTY",
+            "CB"
+          ],
+          "High mid-round fill": [
+            "WRS",
+            "ILB",
+            "CBN"
+          ],
+          "Depth fill": [
+            "OG",
+            "TE",
+            "NT",
+            "DL3T"
+          ],
+          "Late-round fill": [
+            "DL5T",
+            "OLB"
+          ],
+          "Minimal need": [
+            "RB"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "OT",
+          "weight": 100,
+          "raw_score": 0.95,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "NFL.com #1; PFM #1 (High Priority); MDDB #2; Drafttek OT: High starter need"
+        },
+        {
+          "rank": 2,
+          "position": "QB",
+          "weight": 78,
+          "raw_score": 0.74,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: QB",
+          "source_detail": "NFL.com #2; MDDB #1; Drafttek QB: High starter need"
+        },
+        {
+          "rank": 3,
+          "position": "IOL",
+          "weight": 58,
+          "raw_score": 0.5467,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: OC, OG",
+          "source_detail": "NFL.com #3; PFM #3 (Secondary Need); Drafttek OC: High starter need; Drafttek OG: Depth fill"
+        },
+        {
+          "rank": 4,
+          "position": "S",
+          "weight": 39,
+          "raw_score": 0.37,
+          "tier": "Depth",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: SFTY",
+          "source_detail": "NFL.com #4; MDDB #4; Drafttek SFTY: Medium starter need"
+        },
+        {
+          "rank": 5,
+          "position": "CB",
+          "weight": 35,
+          "raw_score": 0.3333,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "PFM #2 (Moderate Priority); Drafttek CB: Medium starter need; Drafttek CBN: High mid-round fill"
+        },
+        {
+          "rank": 6,
+          "position": "WR",
+          "weight": 32,
+          "raw_score": 0.3,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "MDDB #3; Drafttek WR: Medium starter need; Drafttek WRS: High mid-round fill"
+        }
+      ]
+    },
+    {
+      "team": "Philadelphia Eagles",
+      "abbr": "PHI",
+      "current_pick": 6,
+      "current_pick_note": "Round 1 picks: 6, 26",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "OT",
+          "score": 9,
+          "sources_listing": 3,
+          "note": "NFL.com #1; PFM #1; MDDB #1"
+        },
+        {
+          "rank": 2,
+          "position": "DT",
+          "score": 3,
+          "sources_listing": 2,
+          "note": "NFL.com #3; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "EDGE",
+          "score": 3,
+          "sources_listing": 1,
+          "note": "MDDB #2; Drafttek medium starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "OT",
+          "QB",
+          "DT"
+        ],
+        "pfm": [
+          "OT",
+          "TE",
+          "S"
+        ],
+        "mddb_must_address": [
+          "OT",
+          "EDGE",
+          "IOL"
+        ],
+        "drafttek_high_starter_need": [
+          "DT",
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "WR",
+          "IOL",
+          "EDGE",
+          "S"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "OT",
+          "QB",
+          "DT",
+          "CB",
+          "IOL"
+        ],
+        "pfm_top3": [
+          {
+            "position": "OT",
+            "priority": "High Priority"
+          },
+          {
+            "position": "TE",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "S",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "OT",
+          "EDGE",
+          "IOL",
+          "DT"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "NT",
+            "CB"
+          ],
+          "Medium starter need": [
+            "WR",
+            "OG",
+            "EDGE",
+            "SFTY"
+          ],
+          "High mid-round fill": [
+            "QB",
+            "RB",
+            "WRS",
+            "OC",
+            "TE",
+            "DL3T",
+            "CBN"
+          ],
+          "Depth fill": [
+            "OT",
+            "DL5T",
+            "ILB"
+          ],
+          "Late-round fill": [
+            "OLB"
+          ],
+          "Minimal need": []
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "OT",
+          "weight": 100,
+          "raw_score": 0.75,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "NFL.com #1; PFM #1 (High Priority); MDDB #1; Drafttek OT: Depth fill"
+        },
+        {
+          "rank": 2,
+          "position": "DT",
+          "weight": 71,
+          "raw_score": 0.53,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: NT, DL3T, DL5T",
+          "source_detail": "NFL.com #3; MDDB #4; Drafttek NT: High starter need; Drafttek DL3T: High mid-round fill; Drafttek DL5T: Depth fill"
+        },
+        {
+          "rank": 3,
+          "position": "CB",
+          "weight": 56,
+          "raw_score": 0.42,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #4; Drafttek CB: High starter need; Drafttek CBN: High mid-round fill"
+        },
+        {
+          "rank": 4,
+          "position": "IOL",
+          "weight": 48,
+          "raw_score": 0.36,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "NFL.com #5; MDDB #3; Drafttek OG: Medium starter need; Drafttek OC: High mid-round fill"
+        },
+        {
+          "rank": 5,
+          "position": "EDGE",
+          "weight": 47,
+          "raw_score": 0.35,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "MDDB #2; Drafttek EDGE: Medium starter need; Drafttek OLB: Late-round fill"
+        },
+        {
+          "rank": 6,
+          "position": "QB",
+          "weight": 45,
+          "raw_score": 0.34,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: QB",
+          "source_detail": "NFL.com #2; Drafttek QB: High mid-round fill"
+        }
+      ]
+    },
+    {
+      "team": "New York Jets",
+      "abbr": "NYJ",
+      "current_pick": 7,
+      "current_pick_note": "Round 1 picks: 7, 9, 12",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "QB",
+          "score": 11,
+          "sources_listing": 4,
+          "note": "NFL.com #1; PFM #1; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "CB",
+          "score": 6,
+          "sources_listing": 3,
+          "note": "PFM #2; MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "DT",
+          "score": 5,
+          "sources_listing": 3,
+          "note": "NFL.com #2; MDDB #3; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "QB",
+          "DT",
+          "IOL"
+        ],
+        "pfm": [
+          "QB",
+          "CB",
+          "EDGE"
+        ],
+        "mddb_must_address": [
+          "QB",
+          "CB",
+          "DT"
+        ],
+        "drafttek_high_starter_need": [
+          "QB",
+          "DT",
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "LB"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "QB",
+          "DT",
+          "IOL",
+          "LB",
+          "WR"
+        ],
+        "pfm_top3": [
+          {
+            "position": "QB",
+            "priority": "High Priority"
+          },
+          {
+            "position": "CB",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "EDGE",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "QB",
+          "CB",
+          "DT",
+          "LB"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "QB",
+            "DL3T",
+            "CB"
+          ],
+          "Medium starter need": [
+            "ILB"
+          ],
+          "High mid-round fill": [
+            "SFTY"
+          ],
+          "Depth fill": [
+            "WR",
+            "OT",
+            "OG",
+            "DL5T",
+            "EDGE",
+            "CBN"
+          ],
+          "Late-round fill": [
+            "WRS",
+            "OC",
+            "OLB"
+          ],
+          "Minimal need": [
+            "RB",
+            "TE",
+            "NT"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "QB",
+          "weight": 100,
+          "raw_score": 1.0,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: QB",
+          "source_detail": "NFL.com #1; PFM #1 (High Priority); MDDB #1; Drafttek QB: High starter need"
+        },
+        {
+          "rank": 2,
+          "position": "DT",
+          "weight": 64,
+          "raw_score": 0.64,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: DL3T, DL5T",
+          "source_detail": "NFL.com #2; MDDB #3; Drafttek DL3T: High starter need; Drafttek DL5T: Depth fill"
+        },
+        {
+          "rank": 3,
+          "position": "CB",
+          "weight": 58,
+          "raw_score": 0.5833,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "PFM #2 (Moderate Priority); MDDB #2; Drafttek CB: High starter need; Drafttek CBN: Depth fill"
+        },
+        {
+          "rank": 4,
+          "position": "LB",
+          "weight": 37,
+          "raw_score": 0.37,
+          "tier": "Depth",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: ILB",
+          "source_detail": "NFL.com #4; MDDB #4; Drafttek ILB: Medium starter need"
+        },
+        {
+          "rank": 5,
+          "position": "IOL",
+          "weight": 23,
+          "raw_score": 0.23,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "NFL.com #3; Drafttek OG: Depth fill; Drafttek OC: Late-round fill"
+        },
+        {
+          "rank": 6,
+          "position": "EDGE",
+          "weight": 12,
+          "raw_score": 0.1167,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "PFM #3 (Secondary Need); Drafttek EDGE: Depth fill; Drafttek OLB: Late-round fill"
+        }
+      ]
+    },
+    {
+      "team": "Baltimore Ravens",
+      "abbr": "BAL",
+      "current_pick": 8,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "CB",
+          "score": 7,
+          "sources_listing": 3,
+          "note": "NFL.com #1; MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "DT",
+          "score": 4,
+          "sources_listing": 2,
+          "note": "NFL.com #2; MDDB #3; Drafttek medium starter need"
+        },
+        {
+          "rank": 3,
+          "position": "OT",
+          "score": 4,
+          "sources_listing": 1,
+          "note": "MDDB #1; Drafttek medium starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "CB",
+          "DT",
+          "RB"
+        ],
+        "pfm": [
+          "EDGE",
+          "S",
+          "IOL"
+        ],
+        "mddb_must_address": [
+          "OT",
+          "CB",
+          "DT"
+        ],
+        "drafttek_high_starter_need": [
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "RB",
+          "WR",
+          "OT",
+          "IOL",
+          "DT",
+          "EDGE",
+          "LB"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "CB",
+          "DT",
+          "RB",
+          "OT",
+          "EDGE"
+        ],
+        "pfm_top3": [
+          {
+            "position": "EDGE",
+            "priority": "High Priority"
+          },
+          {
+            "position": "S",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "IOL",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "OT",
+          "CB",
+          "DT",
+          "EDGE"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "CB"
+          ],
+          "Medium starter need": [
+            "RB",
+            "WR",
+            "OT",
+            "OG",
+            "NT",
+            "DL3T",
+            "DL5T",
+            "EDGE",
+            "OLB",
+            "ILB",
+            "CBN"
+          ],
+          "High mid-round fill": [
+            "TE"
+          ],
+          "Depth fill": [
+            "WRS"
+          ],
+          "Late-round fill": [
+            "QB",
+            "OC",
+            "SFTY"
+          ],
+          "Minimal need": []
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "CB",
+          "weight": 100,
+          "raw_score": 0.75,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #1; MDDB #2; Drafttek CB: High starter need; Drafttek CBN: Medium starter need"
+        },
+        {
+          "rank": 2,
+          "position": "DT",
+          "weight": 72,
+          "raw_score": 0.54,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: NT, DL3T, DL5T",
+          "source_detail": "NFL.com #2; MDDB #3; Drafttek NT: Medium starter need; Drafttek DL3T: Medium starter need; Drafttek DL5T: Medium starter need"
+        },
+        {
+          "rank": 3,
+          "position": "OT",
+          "weight": 69,
+          "raw_score": 0.52,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "NFL.com #4; MDDB #1; Drafttek OT: Medium starter need"
+        },
+        {
+          "rank": 4,
+          "position": "EDGE",
+          "weight": 68,
+          "raw_score": 0.51,
+          "tier": "High",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #5; PFM #1 (High Priority); MDDB #4; Drafttek EDGE: Medium starter need; Drafttek OLB: Medium starter need"
+        },
+        {
+          "rank": 5,
+          "position": "RB",
+          "weight": 51,
+          "raw_score": 0.38,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: RB",
+          "source_detail": "NFL.com #3; Drafttek RB: Medium starter need"
+        },
+        {
+          "rank": 6,
+          "position": "IOL",
+          "weight": 36,
+          "raw_score": 0.2667,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "PFM #3 (Secondary Need); Drafttek OG: Medium starter need; Drafttek OC: Late-round fill"
+        }
+      ]
+    },
+    {
+      "team": "Arizona Cardinals",
+      "abbr": "ARI",
+      "current_pick": 10,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "QB",
+          "score": 9,
+          "sources_listing": 4,
+          "note": "NFL.com #3; PFM #1; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "WR",
+          "score": 8,
+          "sources_listing": 4,
+          "note": "NFL.com #1; PFM #3; MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "EDGE",
+          "score": 5,
+          "sources_listing": 3,
+          "note": "NFL.com #2; MDDB #3; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "WR",
+          "EDGE",
+          "QB"
+        ],
+        "pfm": [
+          "QB",
+          "OT",
+          "WR"
+        ],
+        "mddb_must_address": [
+          "QB",
+          "WR",
+          "EDGE"
+        ],
+        "drafttek_high_starter_need": [
+          "QB",
+          "WR",
+          "EDGE"
+        ],
+        "drafttek_medium_starter_need": [
+          "OT",
+          "CB"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "WR",
+          "EDGE",
+          "QB",
+          "OT",
+          "CB"
+        ],
+        "pfm_top3": [
+          {
+            "position": "QB",
+            "priority": "High Priority"
+          },
+          {
+            "position": "OT",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "WR",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "QB",
+          "WR",
+          "EDGE",
+          "OT"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "QB",
+            "WR",
+            "EDGE"
+          ],
+          "Medium starter need": [
+            "OT",
+            "CB",
+            "CBN"
+          ],
+          "High mid-round fill": [
+            "WRS",
+            "OG",
+            "ILB",
+            "SFTY"
+          ],
+          "Depth fill": [
+            "OC",
+            "DL5T",
+            "OLB"
+          ],
+          "Late-round fill": [
+            "RB",
+            "TE",
+            "NT",
+            "DL3T"
+          ],
+          "Minimal need": []
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "QB",
+          "weight": 100,
+          "raw_score": 0.88,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: QB",
+          "source_detail": "NFL.com #3; PFM #1 (High Priority); MDDB #1; Drafttek QB: High starter need"
+        },
+        {
+          "rank": 2,
+          "position": "WR",
+          "weight": 93,
+          "raw_score": 0.8167,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "NFL.com #1; PFM #3 (Secondary Need); MDDB #2; Drafttek WR: High starter need; Drafttek WRS: High mid-round fill"
+        },
+        {
+          "rank": 3,
+          "position": "EDGE",
+          "weight": 73,
+          "raw_score": 0.64,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #2; MDDB #3; Drafttek EDGE: High starter need; Drafttek OLB: Depth fill"
+        },
+        {
+          "rank": 4,
+          "position": "OT",
+          "weight": 57,
+          "raw_score": 0.5033,
+          "tier": "Moderate",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "NFL.com #4; PFM #2 (Moderate Priority); MDDB #4; Drafttek OT: Medium starter need"
+        },
+        {
+          "rank": 5,
+          "position": "CB",
+          "weight": 30,
+          "raw_score": 0.26,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #5; Drafttek CB: Medium starter need; Drafttek CBN: Medium starter need"
+        },
+        {
+          "rank": 6,
+          "position": "IOL",
+          "weight": 11,
+          "raw_score": 0.1,
+          "tier": "Depth",
+          "sources_listing": 1,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "Drafttek OG: High mid-round fill; Drafttek OC: Depth fill"
+        }
+      ]
+    },
+    {
+      "team": "Houston Texans",
+      "abbr": "HOU",
+      "current_pick": 11,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "OT",
+          "score": 11,
+          "sources_listing": 4,
+          "note": "NFL.com #1; PFM #1; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "RB",
+          "score": 5,
+          "sources_listing": 2,
+          "note": "NFL.com #2; MDDB #2; Drafttek medium starter need"
+        },
+        {
+          "rank": 3,
+          "position": "DT",
+          "score": 4,
+          "sources_listing": 3,
+          "note": "NFL.com #3; PFM #3; MDDB #3; Drafttek medium starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "OT",
+          "RB",
+          "DT"
+        ],
+        "pfm": [
+          "OT",
+          "IOL",
+          "DT"
+        ],
+        "mddb_must_address": [
+          "OT",
+          "RB",
+          "DT"
+        ],
+        "drafttek_high_starter_need": [
+          "OT",
+          "IOL"
+        ],
+        "drafttek_medium_starter_need": [
+          "RB",
+          "DT",
+          "EDGE",
+          "S"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "OT",
+          "RB",
+          "DT",
+          "IOL",
+          "EDGE"
+        ],
+        "pfm_top3": [
+          {
+            "position": "OT",
+            "priority": "High Priority"
+          },
+          {
+            "position": "IOL",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "DT",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "OT",
+          "RB",
+          "DT",
+          "IOL"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "OT",
+            "OC"
+          ],
+          "Medium starter need": [
+            "RB",
+            "DL3T",
+            "OLB",
+            "SFTY"
+          ],
+          "High mid-round fill": [],
+          "Depth fill": [
+            "WRS",
+            "OG",
+            "EDGE",
+            "ILB",
+            "CB"
+          ],
+          "Late-round fill": [
+            "QB",
+            "WR",
+            "NT",
+            "DL5T",
+            "CBN"
+          ],
+          "Minimal need": [
+            "TE"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "OT",
+          "weight": 100,
+          "raw_score": 1.0,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "NFL.com #1; PFM #1 (High Priority); MDDB #1; Drafttek OT: High starter need"
+        },
+        {
+          "rank": 2,
+          "position": "IOL",
+          "weight": 60,
+          "raw_score": 0.6033,
+          "tier": "High",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: OC, OG",
+          "source_detail": "NFL.com #4; PFM #2 (Moderate Priority); MDDB #4; Drafttek OC: High starter need; Drafttek OG: Depth fill"
+        },
+        {
+          "rank": 3,
+          "position": "RB",
+          "weight": 59,
+          "raw_score": 0.59,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: RB",
+          "source_detail": "NFL.com #2; MDDB #2; Drafttek RB: Medium starter need"
+        },
+        {
+          "rank": 4,
+          "position": "DT",
+          "weight": 55,
+          "raw_score": 0.5467,
+          "tier": "Moderate",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: DL3T, NT, DL5T",
+          "source_detail": "NFL.com #3; PFM #3 (Secondary Need); MDDB #3; Drafttek DL3T: Medium starter need; Drafttek NT: Late-round fill; Drafttek DL5T: Late-round fill"
+        },
+        {
+          "rank": 5,
+          "position": "EDGE",
+          "weight": 26,
+          "raw_score": 0.26,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: OLB, EDGE",
+          "source_detail": "NFL.com #5; Drafttek OLB: Medium starter need; Drafttek EDGE: Depth fill"
+        },
+        {
+          "rank": 6,
+          "position": "S",
+          "weight": 20,
+          "raw_score": 0.2,
+          "tier": "Depth",
+          "sources_listing": 1,
+          "role_note": "Drafttek role labels: SFTY",
+          "source_detail": "Drafttek SFTY: Medium starter need"
+        }
+      ]
+    },
+    {
+      "team": "Tampa Bay Buccaneers",
+      "abbr": "TB",
+      "current_pick": 13,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "DT",
+          "score": 7,
+          "sources_listing": 4,
+          "note": "NFL.com #2; PFM #2; MDDB #3; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "WR",
+          "score": 6,
+          "sources_listing": 2,
+          "note": "NFL.com #1; MDDB #1"
+        },
+        {
+          "rank": 3,
+          "position": "IOL",
+          "score": 3,
+          "sources_listing": 2,
+          "note": "NFL.com #3; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "WR",
+          "DT",
+          "IOL"
+        ],
+        "pfm": [
+          "QB",
+          "DT",
+          "LB"
+        ],
+        "mddb_must_address": [
+          "WR",
+          "EDGE",
+          "DT"
+        ],
+        "drafttek_high_starter_need": [
+          "IOL",
+          "DT"
+        ],
+        "drafttek_medium_starter_need": [
+          "RB",
+          "EDGE"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "WR",
+          "DT",
+          "IOL",
+          "EDGE",
+          "TE"
+        ],
+        "pfm_top3": [
+          {
+            "position": "QB",
+            "priority": "High Priority"
+          },
+          {
+            "position": "DT",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "LB",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "WR",
+          "EDGE",
+          "DT",
+          "LB"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "OG",
+            "DL5T"
+          ],
+          "Medium starter need": [
+            "RB",
+            "DL3T",
+            "EDGE",
+            "OLB"
+          ],
+          "High mid-round fill": [
+            "QB",
+            "WR",
+            "NT",
+            "CB"
+          ],
+          "Depth fill": [
+            "WRS",
+            "OT",
+            "OC",
+            "TE",
+            "ILB",
+            "SFTY",
+            "CBN"
+          ],
+          "Late-round fill": [],
+          "Minimal need": []
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "DT",
+          "weight": 100,
+          "raw_score": 0.7733,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: DL5T, DL3T, NT",
+          "source_detail": "NFL.com #2; PFM #2 (Moderate Priority); MDDB #3; Drafttek DL5T: High starter need; Drafttek DL3T: Medium starter need; Drafttek NT: High mid-round fill"
+        },
+        {
+          "rank": 2,
+          "position": "WR",
+          "weight": 78,
+          "raw_score": 0.6,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "NFL.com #1; MDDB #1; Drafttek WR: High mid-round fill; Drafttek WRS: Depth fill"
+        },
+        {
+          "rank": 3,
+          "position": "IOL",
+          "weight": 62,
+          "raw_score": 0.48,
+          "tier": "High",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "NFL.com #3; Drafttek OG: High starter need; Drafttek OC: Depth fill"
+        },
+        {
+          "rank": 4,
+          "position": "EDGE",
+          "weight": 61,
+          "raw_score": 0.47,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #4; MDDB #2; Drafttek EDGE: Medium starter need; Drafttek OLB: Medium starter need"
+        },
+        {
+          "rank": 5,
+          "position": "QB",
+          "weight": 39,
+          "raw_score": 0.3,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: QB",
+          "source_detail": "PFM #1 (High Priority); Drafttek QB: High mid-round fill"
+        },
+        {
+          "rank": 6,
+          "position": "RB",
+          "weight": 26,
+          "raw_score": 0.2,
+          "tier": "Depth",
+          "sources_listing": 1,
+          "role_note": "Drafttek role labels: RB",
+          "source_detail": "Drafttek RB: Medium starter need"
+        }
+      ]
+    },
+    {
+      "team": "Las Vegas Raiders",
+      "abbr": "LV",
+      "current_pick": 14,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "WR",
+          "score": 10,
+          "sources_listing": 4,
+          "note": "NFL.com #1; PFM #2; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "DT",
+          "score": 5,
+          "sources_listing": 2,
+          "note": "NFL.com #2; MDDB #2; Drafttek medium starter need"
+        },
+        {
+          "rank": 3,
+          "position": "CB",
+          "score": 4,
+          "sources_listing": 3,
+          "note": "NFL.com #3; PFM #3; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "WR",
+          "DT",
+          "CB"
+        ],
+        "pfm": [
+          "QB",
+          "WR",
+          "CB"
+        ],
+        "mddb_must_address": [
+          "WR",
+          "DT",
+          "OT"
+        ],
+        "drafttek_high_starter_need": [
+          "WR",
+          "OT",
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "DT",
+          "EDGE"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "WR",
+          "DT",
+          "CB",
+          "IOL",
+          "EDGE"
+        ],
+        "pfm_top3": [
+          {
+            "position": "QB",
+            "priority": "High Priority"
+          },
+          {
+            "position": "WR",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "CB",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "WR",
+          "DT",
+          "OT",
+          "CB"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "WR",
+            "OT",
+            "CB"
+          ],
+          "Medium starter need": [
+            "NT",
+            "EDGE"
+          ],
+          "High mid-round fill": [
+            "RB",
+            "DL3T",
+            "OLB",
+            "ILB",
+            "SFTY",
+            "CBN"
+          ],
+          "Depth fill": [
+            "OG",
+            "DL5T"
+          ],
+          "Late-round fill": [
+            "WRS"
+          ],
+          "Minimal need": [
+            "QB",
+            "OC",
+            "TE"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "WR",
+          "weight": 100,
+          "raw_score": 0.9333,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "NFL.com #1; PFM #2 (Moderate Priority); MDDB #1; Drafttek WR: High starter need; Drafttek WRS: Late-round fill"
+        },
+        {
+          "rank": 2,
+          "position": "CB",
+          "weight": 64,
+          "raw_score": 0.5967,
+          "tier": "High",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #3; PFM #3 (Secondary Need); MDDB #4; Drafttek CB: High starter need; Drafttek CBN: High mid-round fill"
+        },
+        {
+          "rank": 3,
+          "position": "DT",
+          "weight": 63,
+          "raw_score": 0.59,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: NT, DL3T, DL5T",
+          "source_detail": "NFL.com #2; MDDB #2; Drafttek NT: Medium starter need; Drafttek DL3T: High mid-round fill; Drafttek DL5T: Depth fill"
+        },
+        {
+          "rank": 4,
+          "position": "OT",
+          "weight": 43,
+          "raw_score": 0.4,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "MDDB #3; Drafttek OT: High starter need"
+        },
+        {
+          "rank": 5,
+          "position": "EDGE",
+          "weight": 28,
+          "raw_score": 0.26,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #5; Drafttek EDGE: Medium starter need; Drafttek OLB: High mid-round fill"
+        },
+        {
+          "rank": 6,
+          "position": "QB",
+          "weight": 21,
+          "raw_score": 0.2,
+          "tier": "Depth",
+          "sources_listing": 1,
+          "role_note": "",
+          "source_detail": "PFM #1 (High Priority)"
+        }
+      ]
+    },
+    {
+      "team": "Washington Commanders",
+      "abbr": "WAS",
+      "current_pick": 15,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "CB",
+          "score": 9,
+          "sources_listing": 4,
+          "note": "NFL.com #3; PFM #1; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "WR",
+          "score": 7,
+          "sources_listing": 3,
+          "note": "NFL.com #1; MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "EDGE",
+          "score": 6,
+          "sources_listing": 4,
+          "note": "NFL.com #2; PFM #3; MDDB #3; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "WR",
+          "EDGE",
+          "CB"
+        ],
+        "pfm": [
+          "CB",
+          "IOL",
+          "EDGE"
+        ],
+        "mddb_must_address": [
+          "CB",
+          "WR",
+          "EDGE"
+        ],
+        "drafttek_high_starter_need": [
+          "RB",
+          "WR",
+          "EDGE",
+          "S",
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "IOL",
+          "DT",
+          "LB"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "WR",
+          "EDGE",
+          "CB",
+          "DT",
+          "IOL"
+        ],
+        "pfm_top3": [
+          {
+            "position": "CB",
+            "priority": "High Priority"
+          },
+          {
+            "position": "IOL",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "EDGE",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "CB",
+          "WR",
+          "EDGE",
+          "IOL"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "RB",
+            "WR",
+            "EDGE",
+            "SFTY",
+            "CB"
+          ],
+          "Medium starter need": [
+            "OG",
+            "OC",
+            "NT",
+            "DL3T",
+            "ILB"
+          ],
+          "High mid-round fill": [
+            "OT"
+          ],
+          "Depth fill": [
+            "WRS",
+            "TE",
+            "DL5T",
+            "OLB",
+            "CBN"
+          ],
+          "Late-round fill": [],
+          "Minimal need": [
+            "QB"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "CB",
+          "weight": 100,
+          "raw_score": 0.88,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #3; PFM #1 (High Priority); MDDB #1; Drafttek CB: High starter need; Drafttek CBN: Depth fill"
+        },
+        {
+          "rank": 2,
+          "position": "WR",
+          "weight": 85,
+          "raw_score": 0.75,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "NFL.com #1; MDDB #2; Drafttek WR: High starter need; Drafttek WRS: Depth fill"
+        },
+        {
+          "rank": 3,
+          "position": "EDGE",
+          "weight": 80,
+          "raw_score": 0.7067,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #2; PFM #3 (Secondary Need); MDDB #3; Drafttek EDGE: High starter need; Drafttek OLB: Depth fill"
+        },
+        {
+          "rank": 4,
+          "position": "IOL",
+          "weight": 50,
+          "raw_score": 0.4433,
+          "tier": "Moderate",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "NFL.com #5; PFM #2 (Moderate Priority); MDDB #4; Drafttek OG: Medium starter need; Drafttek OC: Medium starter need"
+        },
+        {
+          "rank": 5,
+          "position": "DT",
+          "weight": 36,
+          "raw_score": 0.32,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: NT, DL3T, DL5T",
+          "source_detail": "NFL.com #4; Drafttek NT: Medium starter need; Drafttek DL3T: Medium starter need; Drafttek DL5T: Depth fill"
+        },
+        {
+          "rank": 6,
+          "position": "RB",
+          "weight": 34,
+          "raw_score": 0.3,
+          "tier": "Depth",
+          "sources_listing": 1,
+          "role_note": "Drafttek role labels: RB",
+          "source_detail": "Drafttek RB: High starter need"
+        }
+      ]
+    },
+    {
+      "team": "Dallas Cowboys",
+      "abbr": "DAL",
+      "current_pick": 16,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "CB",
+          "score": 7,
+          "sources_listing": 3,
+          "note": "NFL.com #2; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "LB",
+          "score": 6,
+          "sources_listing": 3,
+          "note": "PFM #2; MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "EDGE",
+          "score": 5,
+          "sources_listing": 2,
+          "note": "PFM #1; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "WR",
+          "CB",
+          "DT"
+        ],
+        "pfm": [
+          "EDGE",
+          "LB",
+          "RB"
+        ],
+        "mddb_must_address": [
+          "CB",
+          "LB",
+          "DT"
+        ],
+        "drafttek_high_starter_need": [
+          "OT",
+          "EDGE",
+          "LB",
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "WR",
+          "IOL",
+          "DT",
+          "S"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "WR",
+          "CB",
+          "DT",
+          "S",
+          "EDGE"
+        ],
+        "pfm_top3": [
+          {
+            "position": "EDGE",
+            "priority": "High Priority"
+          },
+          {
+            "position": "LB",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "RB",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "CB",
+          "LB",
+          "DT",
+          "EDGE"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "OT",
+            "EDGE",
+            "ILB",
+            "CB",
+            "CBN"
+          ],
+          "Medium starter need": [
+            "WR",
+            "OC",
+            "NT",
+            "DL5T",
+            "SFTY"
+          ],
+          "High mid-round fill": [
+            "RB",
+            "TE"
+          ],
+          "Depth fill": [
+            "OG"
+          ],
+          "Late-round fill": [
+            "QB",
+            "WRS",
+            "DL3T",
+            "OLB"
+          ],
+          "Minimal need": []
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "CB",
+          "weight": 100,
+          "raw_score": 0.74,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #2; MDDB #1; Drafttek CB: High starter need; Drafttek CBN: High starter need"
+        },
+        {
+          "rank": 2,
+          "position": "EDGE",
+          "weight": 82,
+          "raw_score": 0.61,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #5; PFM #1 (High Priority); MDDB #4; Drafttek EDGE: High starter need; Drafttek OLB: Late-round fill"
+        },
+        {
+          "rank": 3,
+          "position": "LB",
+          "weight": 79,
+          "raw_score": 0.5833,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: ILB",
+          "source_detail": "PFM #2 (Moderate Priority); MDDB #2; Drafttek ILB: High starter need"
+        },
+        {
+          "rank": 4,
+          "position": "WR",
+          "weight": 68,
+          "raw_score": 0.5,
+          "tier": "High",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "NFL.com #1; Drafttek WR: Medium starter need; Drafttek WRS: Late-round fill"
+        },
+        {
+          "rank": 5,
+          "position": "DT",
+          "weight": 65,
+          "raw_score": 0.48,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: NT, DL5T, DL3T",
+          "source_detail": "NFL.com #3; MDDB #3; Drafttek NT: Medium starter need; Drafttek DL5T: Medium starter need; Drafttek DL3T: Late-round fill"
+        },
+        {
+          "rank": 6,
+          "position": "S",
+          "weight": 43,
+          "raw_score": 0.32,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: SFTY",
+          "source_detail": "NFL.com #4; Drafttek SFTY: Medium starter need"
+        }
+      ]
+    },
+    {
+      "team": "Cleveland Browns",
+      "abbr": "CLE",
+      "current_pick": 17,
+      "current_pick_note": "Round 1 picks: 17, 21",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "QB",
+          "score": 8,
+          "sources_listing": 3,
+          "note": "NFL.com #1; PFM #1; MDDB #2"
+        },
+        {
+          "rank": 2,
+          "position": "EDGE",
+          "score": 7,
+          "sources_listing": 3,
+          "note": "NFL.com #2; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "OT",
+          "score": 3,
+          "sources_listing": 2,
+          "note": "NFL.com #3; PFM #3; Drafttek medium starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "QB",
+          "EDGE",
+          "OT"
+        ],
+        "pfm": [
+          "QB",
+          "WR",
+          "OT"
+        ],
+        "mddb_must_address": [
+          "EDGE",
+          "QB",
+          "CB"
+        ],
+        "drafttek_high_starter_need": [
+          "EDGE",
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "WR",
+          "OT",
+          "IOL",
+          "DT"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "QB",
+          "EDGE",
+          "OT",
+          "S",
+          "TE"
+        ],
+        "pfm_top3": [
+          {
+            "position": "QB",
+            "priority": "High Priority"
+          },
+          {
+            "position": "WR",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "OT",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "EDGE",
+          "QB",
+          "CB",
+          "OT"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "EDGE",
+            "CB",
+            "CBN"
+          ],
+          "Medium starter need": [
+            "WR",
+            "OT",
+            "OG",
+            "NT"
+          ],
+          "High mid-round fill": [
+            "QB",
+            "TE",
+            "OLB"
+          ],
+          "Depth fill": [],
+          "Late-round fill": [
+            "RB",
+            "WRS",
+            "OC",
+            "DL3T",
+            "ILB",
+            "SFTY"
+          ],
+          "Minimal need": [
+            "DL5T"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "QB",
+          "weight": 100,
+          "raw_score": 0.75,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: QB",
+          "source_detail": "NFL.com #1; PFM #1 (High Priority); MDDB #2; Drafttek QB: High mid-round fill"
+        },
+        {
+          "rank": 2,
+          "position": "EDGE",
+          "weight": 99,
+          "raw_score": 0.74,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #2; MDDB #1; Drafttek EDGE: High starter need; Drafttek OLB: High mid-round fill"
+        },
+        {
+          "rank": 3,
+          "position": "OT",
+          "weight": 66,
+          "raw_score": 0.4967,
+          "tier": "High",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "NFL.com #3; PFM #3 (Secondary Need); MDDB #4; Drafttek OT: Medium starter need"
+        },
+        {
+          "rank": 4,
+          "position": "CB",
+          "weight": 53,
+          "raw_score": 0.4,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "MDDB #3; Drafttek CB: High starter need; Drafttek CBN: High starter need"
+        },
+        {
+          "rank": 5,
+          "position": "WR",
+          "weight": 44,
+          "raw_score": 0.3333,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "PFM #2 (Moderate Priority); Drafttek WR: Medium starter need; Drafttek WRS: Late-round fill"
+        },
+        {
+          "rank": 6,
+          "position": "IOL",
+          "weight": 27,
+          "raw_score": 0.2,
+          "tier": "Depth",
+          "sources_listing": 1,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "Drafttek OG: Medium starter need; Drafttek OC: Late-round fill"
+        }
+      ]
+    },
+    {
+      "team": "New England Patriots",
+      "abbr": "NE",
+      "current_pick": 18,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "S",
+          "score": 6,
+          "sources_listing": 3,
+          "note": "NFL.com #2; MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "WR",
+          "score": 5,
+          "sources_listing": 2,
+          "note": "NFL.com #3; MDDB #1; Drafttek medium starter need"
+        },
+        {
+          "rank": 3,
+          "position": "IOL",
+          "score": 5,
+          "sources_listing": 2,
+          "note": "PFM #1; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "LB",
+          "S",
+          "WR"
+        ],
+        "pfm": [
+          "IOL",
+          "OT",
+          "EDGE"
+        ],
+        "mddb_must_address": [
+          "WR",
+          "S",
+          "DT"
+        ],
+        "drafttek_high_starter_need": [
+          "IOL",
+          "EDGE",
+          "S"
+        ],
+        "drafttek_medium_starter_need": [
+          "WR",
+          "OT",
+          "DT",
+          "LB"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "LB",
+          "S",
+          "WR",
+          "IOL",
+          "RB"
+        ],
+        "pfm_top3": [
+          {
+            "position": "IOL",
+            "priority": "High Priority"
+          },
+          {
+            "position": "OT",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "EDGE",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "WR",
+          "S",
+          "DT",
+          "LB"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "OG",
+            "EDGE",
+            "SFTY"
+          ],
+          "Medium starter need": [
+            "WR",
+            "WRS",
+            "OT",
+            "NT",
+            "DL5T",
+            "ILB"
+          ],
+          "High mid-round fill": [
+            "RB",
+            "TE",
+            "CB"
+          ],
+          "Depth fill": [
+            "OLB"
+          ],
+          "Late-round fill": [
+            "OC",
+            "CBN"
+          ],
+          "Minimal need": [
+            "QB",
+            "DL3T"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "S",
+          "weight": 100,
+          "raw_score": 0.69,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: SFTY",
+          "source_detail": "NFL.com #2; MDDB #2; Drafttek SFTY: High starter need"
+        },
+        {
+          "rank": 2,
+          "position": "IOL",
+          "weight": 90,
+          "raw_score": 0.62,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "NFL.com #4; PFM #1 (High Priority); Drafttek OG: High starter need; Drafttek OC: Late-round fill"
+        },
+        {
+          "rank": 3,
+          "position": "WR",
+          "weight": 84,
+          "raw_score": 0.58,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "NFL.com #3; MDDB #1; Drafttek WR: Medium starter need; Drafttek WRS: Medium starter need"
+        },
+        {
+          "rank": 4,
+          "position": "LB",
+          "weight": 80,
+          "raw_score": 0.55,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: ILB",
+          "source_detail": "NFL.com #1; MDDB #4; Drafttek ILB: Medium starter need"
+        },
+        {
+          "rank": 5,
+          "position": "EDGE",
+          "weight": 53,
+          "raw_score": 0.3667,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "PFM #3 (Secondary Need); Drafttek EDGE: High starter need; Drafttek OLB: Depth fill"
+        },
+        {
+          "rank": 6,
+          "position": "OT",
+          "weight": 48,
+          "raw_score": 0.3333,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "PFM #2 (Moderate Priority); Drafttek OT: Medium starter need"
+        }
+      ]
+    },
+    {
+      "team": "Carolina Panthers",
+      "abbr": "CAR",
+      "current_pick": 19,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "OT",
+          "score": 11,
+          "sources_listing": 4,
+          "note": "NFL.com #1; PFM #1; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "CB",
+          "score": 6,
+          "sources_listing": 3,
+          "note": "PFM #2; MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "TE",
+          "score": 3,
+          "sources_listing": 2,
+          "note": "NFL.com #2; MDDB #3"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "OT",
+          "TE",
+          "EDGE"
+        ],
+        "pfm": [
+          "OT",
+          "CB",
+          "EDGE"
+        ],
+        "mddb_must_address": [
+          "OT",
+          "CB",
+          "TE"
+        ],
+        "drafttek_high_starter_need": [
+          "OT",
+          "IOL",
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "DT",
+          "EDGE",
+          "LB"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "OT",
+          "TE",
+          "EDGE",
+          "IOL",
+          "LB"
+        ],
+        "pfm_top3": [
+          {
+            "position": "OT",
+            "priority": "High Priority"
+          },
+          {
+            "position": "CB",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "EDGE",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "OT",
+          "CB",
+          "TE",
+          "IOL"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "OT",
+            "OC",
+            "CB"
+          ],
+          "Medium starter need": [
+            "OG",
+            "DL3T",
+            "EDGE",
+            "ILB"
+          ],
+          "High mid-round fill": [
+            "WR",
+            "WRS"
+          ],
+          "Depth fill": [
+            "RB",
+            "TE",
+            "DL5T",
+            "SFTY",
+            "CBN"
+          ],
+          "Late-round fill": [
+            "QB",
+            "NT",
+            "OLB"
+          ],
+          "Minimal need": []
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "OT",
+          "weight": 100,
+          "raw_score": 1.0,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "NFL.com #1; PFM #1 (High Priority); MDDB #1; Drafttek OT: High starter need"
+        },
+        {
+          "rank": 2,
+          "position": "CB",
+          "weight": 58,
+          "raw_score": 0.5833,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "PFM #2 (Moderate Priority); MDDB #2; Drafttek CB: High starter need; Drafttek CBN: Depth fill"
+        },
+        {
+          "rank": 3,
+          "position": "IOL",
+          "weight": 47,
+          "raw_score": 0.47,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: OC, OG",
+          "source_detail": "NFL.com #4; MDDB #4; Drafttek OC: High starter need; Drafttek OG: Medium starter need"
+        },
+        {
+          "rank": 4,
+          "position": "EDGE",
+          "weight": 45,
+          "raw_score": 0.4467,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #3; PFM #3 (Secondary Need); Drafttek EDGE: Medium starter need; Drafttek OLB: Late-round fill"
+        },
+        {
+          "rank": 5,
+          "position": "TE",
+          "weight": 39,
+          "raw_score": 0.39,
+          "tier": "Depth",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: TE",
+          "source_detail": "NFL.com #2; MDDB #3; Drafttek TE: Depth fill"
+        },
+        {
+          "rank": 6,
+          "position": "LB",
+          "weight": 26,
+          "raw_score": 0.26,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: ILB",
+          "source_detail": "NFL.com #5; Drafttek ILB: Medium starter need"
+        }
+      ]
+    },
+    {
+      "team": "New York Giants",
+      "abbr": "NYG",
+      "current_pick": 20,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "DT",
+          "score": 9,
+          "sources_listing": 4,
+          "note": "NFL.com #1; PFM #3; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "IOL",
+          "score": 4,
+          "sources_listing": 2,
+          "note": "PFM #2; MDDB #2"
+        },
+        {
+          "rank": 3,
+          "position": "CB",
+          "score": 4,
+          "sources_listing": 2,
+          "note": "NFL.com #2; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "DT",
+          "CB",
+          "WR"
+        ],
+        "pfm": [
+          "QB",
+          "IOL",
+          "DT"
+        ],
+        "mddb_must_address": [
+          "DT",
+          "IOL",
+          "RB"
+        ],
+        "drafttek_high_starter_need": [
+          "DT",
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "WR"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "DT",
+          "CB",
+          "WR",
+          "IOL",
+          "RB"
+        ],
+        "pfm_top3": [
+          {
+            "position": "QB",
+            "priority": "High Priority"
+          },
+          {
+            "position": "IOL",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "DT",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "DT",
+          "IOL",
+          "RB",
+          "WR"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "DL3T",
+            "CB"
+          ],
+          "Medium starter need": [
+            "WR"
+          ],
+          "High mid-round fill": [
+            "RB",
+            "OG",
+            "NT",
+            "ILB"
+          ],
+          "Depth fill": [
+            "OT",
+            "OC",
+            "TE",
+            "DL5T",
+            "EDGE",
+            "SFTY",
+            "CBN"
+          ],
+          "Late-round fill": [
+            "WRS",
+            "OLB"
+          ],
+          "Minimal need": [
+            "QB"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "DT",
+          "weight": 100,
+          "raw_score": 0.8667,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: DL3T, NT, DL5T",
+          "source_detail": "NFL.com #1; PFM #3 (Secondary Need); MDDB #1; Drafttek DL3T: High starter need; Drafttek NT: High mid-round fill; Drafttek DL5T: Depth fill"
+        },
+        {
+          "rank": 2,
+          "position": "CB",
+          "weight": 62,
+          "raw_score": 0.54,
+          "tier": "High",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #2; Drafttek CB: High starter need; Drafttek CBN: Depth fill"
+        },
+        {
+          "rank": 3,
+          "position": "IOL",
+          "weight": 58,
+          "raw_score": 0.5033,
+          "tier": "Moderate",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "NFL.com #4; PFM #2 (Moderate Priority); MDDB #2; Drafttek OG: High mid-round fill; Drafttek OC: Depth fill"
+        },
+        {
+          "rank": 4,
+          "position": "WR",
+          "weight": 50,
+          "raw_score": 0.43,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "NFL.com #3; MDDB #4; Drafttek WR: Medium starter need; Drafttek WRS: Late-round fill"
+        },
+        {
+          "rank": 5,
+          "position": "RB",
+          "weight": 30,
+          "raw_score": 0.26,
+          "tier": "Depth",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: RB",
+          "source_detail": "NFL.com #5; MDDB #3; Drafttek RB: High mid-round fill"
+        },
+        {
+          "rank": 6,
+          "position": "QB",
+          "weight": 23,
+          "raw_score": 0.2,
+          "tier": "Depth",
+          "sources_listing": 1,
+          "role_note": "",
+          "source_detail": "PFM #1 (High Priority)"
+        }
+      ]
+    },
+    {
+      "team": "Pittsburgh Steelers",
+      "abbr": "PIT",
+      "current_pick": 22,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "QB",
+          "score": 11,
+          "sources_listing": 4,
+          "note": "NFL.com #1; PFM #1; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "CB",
+          "score": 5,
+          "sources_listing": 3,
+          "note": "NFL.com #3; PFM #2; MDDB #3; Drafttek medium starter need"
+        },
+        {
+          "rank": 3,
+          "position": "S",
+          "score": 4,
+          "sources_listing": 2,
+          "note": "NFL.com #2; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "QB",
+          "S",
+          "CB"
+        ],
+        "pfm": [
+          "QB",
+          "CB",
+          "OT"
+        ],
+        "mddb_must_address": [
+          "QB",
+          "WR",
+          "CB"
+        ],
+        "drafttek_high_starter_need": [
+          "QB",
+          "IOL",
+          "S"
+        ],
+        "drafttek_medium_starter_need": [
+          "WR",
+          "CB"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "QB",
+          "S",
+          "CB",
+          "WR",
+          "DT"
+        ],
+        "pfm_top3": [
+          {
+            "position": "QB",
+            "priority": "High Priority"
+          },
+          {
+            "position": "CB",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "OT",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "QB",
+          "WR",
+          "CB",
+          "S"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "QB",
+            "OG",
+            "SFTY"
+          ],
+          "Medium starter need": [
+            "WR",
+            "CB"
+          ],
+          "High mid-round fill": [
+            "RB",
+            "OC",
+            "TE",
+            "DL3T",
+            "CBN"
+          ],
+          "Depth fill": [
+            "OT",
+            "NT",
+            "DL5T",
+            "EDGE",
+            "ILB"
+          ],
+          "Late-round fill": [
+            "WRS",
+            "OLB"
+          ],
+          "Minimal need": []
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "QB",
+          "weight": 100,
+          "raw_score": 1.0,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: QB",
+          "source_detail": "NFL.com #1; PFM #1 (High Priority); MDDB #1; Drafttek QB: High starter need"
+        },
+        {
+          "rank": 2,
+          "position": "CB",
+          "weight": 61,
+          "raw_score": 0.6133,
+          "tier": "High",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #3; PFM #2 (Moderate Priority); MDDB #3; Drafttek CB: Medium starter need; Drafttek CBN: High mid-round fill"
+        },
+        {
+          "rank": 3,
+          "position": "S",
+          "weight": 59,
+          "raw_score": 0.59,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: SFTY",
+          "source_detail": "NFL.com #2; MDDB #4; Drafttek SFTY: High starter need"
+        },
+        {
+          "rank": 4,
+          "position": "WR",
+          "weight": 47,
+          "raw_score": 0.47,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "NFL.com #4; MDDB #2; Drafttek WR: Medium starter need; Drafttek WRS: Late-round fill"
+        },
+        {
+          "rank": 5,
+          "position": "IOL",
+          "weight": 30,
+          "raw_score": 0.3,
+          "tier": "Depth",
+          "sources_listing": 1,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "Drafttek OG: High starter need; Drafttek OC: High mid-round fill"
+        },
+        {
+          "rank": 6,
+          "position": "DT",
+          "weight": 16,
+          "raw_score": 0.16,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: DL3T, NT, DL5T",
+          "source_detail": "NFL.com #5; Drafttek DL3T: High mid-round fill; Drafttek NT: Depth fill; Drafttek DL5T: Depth fill"
+        }
+      ]
+    },
+    {
+      "team": "Seattle Seahawks",
+      "abbr": "SEA",
+      "current_pick": 23,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "EDGE",
+          "score": 10,
+          "sources_listing": 4,
+          "note": "NFL.com #1; PFM #1; MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "IOL",
+          "score": 7,
+          "sources_listing": 4,
+          "note": "NFL.com #2; PFM #2; MDDB #3; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "WR",
+          "score": 5,
+          "sources_listing": 2,
+          "note": "NFL.com #3; MDDB #1; Drafttek medium starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "EDGE",
+          "IOL",
+          "WR"
+        ],
+        "pfm": [
+          "EDGE",
+          "IOL",
+          "OT"
+        ],
+        "mddb_must_address": [
+          "WR",
+          "EDGE",
+          "IOL"
+        ],
+        "drafttek_high_starter_need": [
+          "QB",
+          "IOL",
+          "EDGE",
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "WR",
+          "OT",
+          "S"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "EDGE",
+          "IOL",
+          "WR",
+          "CB",
+          "OT"
+        ],
+        "pfm_top3": [
+          {
+            "position": "EDGE",
+            "priority": "High Priority"
+          },
+          {
+            "position": "IOL",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "OT",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "WR",
+          "EDGE",
+          "IOL",
+          "DT"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "QB",
+            "OG",
+            "EDGE",
+            "CB"
+          ],
+          "Medium starter need": [
+            "WR",
+            "OT",
+            "SFTY"
+          ],
+          "High mid-round fill": [
+            "RB",
+            "TE"
+          ],
+          "Depth fill": [
+            "OC",
+            "NT",
+            "DL3T",
+            "DL5T",
+            "OLB",
+            "ILB"
+          ],
+          "Late-round fill": [
+            "WRS",
+            "CBN"
+          ],
+          "Minimal need": []
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "EDGE",
+          "weight": 100,
+          "raw_score": 0.95,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #1; PFM #1 (High Priority); MDDB #2; Drafttek EDGE: High starter need; Drafttek OLB: Depth fill"
+        },
+        {
+          "rank": 2,
+          "position": "IOL",
+          "weight": 81,
+          "raw_score": 0.7733,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "NFL.com #2; PFM #2 (Moderate Priority); MDDB #3; Drafttek OG: High starter need; Drafttek OC: Depth fill"
+        },
+        {
+          "rank": 3,
+          "position": "WR",
+          "weight": 61,
+          "raw_score": 0.58,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "NFL.com #3; MDDB #1; Drafttek WR: Medium starter need; Drafttek WRS: Late-round fill"
+        },
+        {
+          "rank": 4,
+          "position": "CB",
+          "weight": 44,
+          "raw_score": 0.42,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #4; Drafttek CB: High starter need; Drafttek CBN: Late-round fill"
+        },
+        {
+          "rank": 5,
+          "position": "OT",
+          "weight": 34,
+          "raw_score": 0.3267,
+          "tier": "Depth",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "NFL.com #5; PFM #3 (Secondary Need); Drafttek OT: Medium starter need"
+        },
+        {
+          "rank": 6,
+          "position": "QB",
+          "weight": 32,
+          "raw_score": 0.3,
+          "tier": "Depth",
+          "sources_listing": 1,
+          "role_note": "Drafttek role labels: QB",
+          "source_detail": "Drafttek QB: High starter need"
+        }
+      ]
+    },
+    {
+      "team": "Kansas City Chiefs",
+      "abbr": "KC",
+      "current_pick": 24,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "OT",
+          "score": 8,
+          "sources_listing": 4,
+          "note": "NFL.com #2; PFM #2; MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "WR",
+          "score": 7,
+          "sources_listing": 2,
+          "note": "NFL.com #1; MDDB #1; Drafttek medium starter need"
+        },
+        {
+          "rank": 3,
+          "position": "TE",
+          "score": 6,
+          "sources_listing": 3,
+          "note": "NFL.com #3; PFM #1; MDDB #3; Drafttek medium starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "WR",
+          "OT",
+          "TE"
+        ],
+        "pfm": [
+          "TE",
+          "OT",
+          "EDGE"
+        ],
+        "mddb_must_address": [
+          "WR",
+          "OT",
+          "TE"
+        ],
+        "drafttek_high_starter_need": [
+          "OT",
+          "EDGE",
+          "S"
+        ],
+        "drafttek_medium_starter_need": [
+          "WR",
+          "IOL",
+          "TE",
+          "DT",
+          "CB"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "WR",
+          "OT",
+          "TE",
+          "LB",
+          "EDGE"
+        ],
+        "pfm_top3": [
+          {
+            "position": "TE",
+            "priority": "High Priority"
+          },
+          {
+            "position": "OT",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "EDGE",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "WR",
+          "OT",
+          "TE",
+          "S"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "OT",
+            "EDGE",
+            "SFTY"
+          ],
+          "Medium starter need": [
+            "WR",
+            "OG",
+            "TE",
+            "NT",
+            "OLB",
+            "CBN"
+          ],
+          "High mid-round fill": [],
+          "Depth fill": [
+            "WRS",
+            "DL3T",
+            "ILB",
+            "CB"
+          ],
+          "Late-round fill": [
+            "RB",
+            "OC",
+            "DL5T"
+          ],
+          "Minimal need": [
+            "QB"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "OT",
+          "weight": 100,
+          "raw_score": 0.8233,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "NFL.com #2; PFM #2 (Moderate Priority); MDDB #2; Drafttek OT: High starter need"
+        },
+        {
+          "rank": 2,
+          "position": "WR",
+          "weight": 85,
+          "raw_score": 0.7,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "NFL.com #1; MDDB #1; Drafttek WR: Medium starter need; Drafttek WRS: Depth fill"
+        },
+        {
+          "rank": 3,
+          "position": "TE",
+          "weight": 83,
+          "raw_score": 0.68,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: TE",
+          "source_detail": "NFL.com #3; PFM #1 (High Priority); MDDB #3; Drafttek TE: Medium starter need"
+        },
+        {
+          "rank": 4,
+          "position": "EDGE",
+          "weight": 52,
+          "raw_score": 0.4267,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #5; PFM #3 (Secondary Need); Drafttek EDGE: High starter need; Drafttek OLB: Medium starter need"
+        },
+        {
+          "rank": 5,
+          "position": "S",
+          "weight": 43,
+          "raw_score": 0.35,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: SFTY",
+          "source_detail": "MDDB #4; Drafttek SFTY: High starter need"
+        },
+        {
+          "rank": 6,
+          "position": "IOL",
+          "weight": 24,
+          "raw_score": 0.2,
+          "tier": "Depth",
+          "sources_listing": 1,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "Drafttek OG: Medium starter need; Drafttek OC: Late-round fill"
+        }
+      ]
+    },
+    {
+      "team": "Cincinnati Bengals",
+      "abbr": "CIN",
+      "current_pick": 25,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "CB",
+          "score": 6,
+          "sources_listing": 3,
+          "note": "NFL.com #1; MDDB #3; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "EDGE",
+          "score": 5,
+          "sources_listing": 2,
+          "note": "PFM #1; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "S",
+          "score": 5,
+          "sources_listing": 2,
+          "note": "NFL.com #2; MDDB #2; Drafttek medium starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "CB",
+          "S",
+          "RB"
+        ],
+        "pfm": [
+          "EDGE",
+          "DT",
+          "LB"
+        ],
+        "mddb_must_address": [
+          "RB",
+          "S",
+          "CB"
+        ],
+        "drafttek_high_starter_need": [
+          "IOL",
+          "EDGE",
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "S"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "CB",
+          "S",
+          "RB",
+          "LB",
+          "IOL"
+        ],
+        "pfm_top3": [
+          {
+            "position": "EDGE",
+            "priority": "High Priority"
+          },
+          {
+            "position": "DT",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "LB",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "RB",
+          "S",
+          "CB",
+          "LB"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "OG",
+            "OLB",
+            "CB"
+          ],
+          "Medium starter need": [
+            "EDGE",
+            "SFTY"
+          ],
+          "High mid-round fill": [
+            "RB",
+            "DL3T",
+            "ILB"
+          ],
+          "Depth fill": [
+            "WR",
+            "WRS",
+            "OT",
+            "OC",
+            "TE",
+            "CBN"
+          ],
+          "Late-round fill": [
+            "NT",
+            "DL5T"
+          ],
+          "Minimal need": [
+            "QB"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "CB",
+          "weight": 100,
+          "raw_score": 0.7,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #1; MDDB #3; Drafttek CB: High starter need; Drafttek CBN: Depth fill"
+        },
+        {
+          "rank": 2,
+          "position": "S",
+          "weight": 84,
+          "raw_score": 0.59,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: SFTY",
+          "source_detail": "NFL.com #2; MDDB #2; Drafttek SFTY: Medium starter need"
+        },
+        {
+          "rank": 3,
+          "position": "EDGE",
+          "weight": 71,
+          "raw_score": 0.5,
+          "tier": "High",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: OLB, EDGE",
+          "source_detail": "PFM #1 (High Priority); Drafttek OLB: High starter need; Drafttek EDGE: Medium starter need"
+        },
+        {
+          "rank": 4,
+          "position": "RB",
+          "weight": 69,
+          "raw_score": 0.48,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: RB",
+          "source_detail": "NFL.com #3; MDDB #1; Drafttek RB: High mid-round fill"
+        },
+        {
+          "rank": 5,
+          "position": "IOL",
+          "weight": 51,
+          "raw_score": 0.36,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "NFL.com #5; Drafttek OG: High starter need; Drafttek OC: Depth fill"
+        },
+        {
+          "rank": 6,
+          "position": "LB",
+          "weight": 48,
+          "raw_score": 0.3367,
+          "tier": "Moderate",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: ILB",
+          "source_detail": "NFL.com #4; PFM #3 (Secondary Need); MDDB #4; Drafttek ILB: High mid-round fill"
+        }
+      ]
+    },
+    {
+      "team": "Detroit Lions",
+      "abbr": "DET",
+      "current_pick": 27,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "CB",
+          "score": 11,
+          "sources_listing": 4,
+          "note": "NFL.com #1; PFM #1; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "EDGE",
+          "score": 5,
+          "sources_listing": 3,
+          "note": "NFL.com #3; PFM #2; MDDB #3; Drafttek medium starter need"
+        },
+        {
+          "rank": 3,
+          "position": "LB",
+          "score": 4,
+          "sources_listing": 2,
+          "note": "MDDB #2; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "CB",
+          "S",
+          "EDGE"
+        ],
+        "pfm": [
+          "CB",
+          "EDGE",
+          "OT"
+        ],
+        "mddb_must_address": [
+          "CB",
+          "LB",
+          "EDGE"
+        ],
+        "drafttek_high_starter_need": [
+          "LB",
+          "S",
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "IOL",
+          "EDGE"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "CB",
+          "S",
+          "EDGE",
+          "IOL",
+          "LB"
+        ],
+        "pfm_top3": [
+          {
+            "position": "CB",
+            "priority": "High Priority"
+          },
+          {
+            "position": "EDGE",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "OT",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "CB",
+          "LB",
+          "EDGE",
+          "S"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "ILB",
+            "SFTY",
+            "CB"
+          ],
+          "Medium starter need": [
+            "OG",
+            "EDGE",
+            "OLB"
+          ],
+          "High mid-round fill": [
+            "DL3T"
+          ],
+          "Depth fill": [
+            "WR",
+            "WRS",
+            "OC",
+            "TE",
+            "NT",
+            "DL5T",
+            "CBN"
+          ],
+          "Late-round fill": [
+            "RB",
+            "OT"
+          ],
+          "Minimal need": [
+            "QB"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "CB",
+          "weight": 100,
+          "raw_score": 1.0,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #1; PFM #1 (High Priority); MDDB #1; Drafttek CB: High starter need; Drafttek CBN: Depth fill"
+        },
+        {
+          "rank": 2,
+          "position": "EDGE",
+          "weight": 61,
+          "raw_score": 0.6133,
+          "tier": "High",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #3; PFM #2 (Moderate Priority); MDDB #3; Drafttek EDGE: Medium starter need; Drafttek OLB: Medium starter need"
+        },
+        {
+          "rank": 3,
+          "position": "S",
+          "weight": 59,
+          "raw_score": 0.59,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: SFTY",
+          "source_detail": "NFL.com #2; MDDB #4; Drafttek SFTY: High starter need"
+        },
+        {
+          "rank": 4,
+          "position": "LB",
+          "weight": 51,
+          "raw_score": 0.51,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: ILB",
+          "source_detail": "NFL.com #5; MDDB #2; Drafttek ILB: High starter need"
+        },
+        {
+          "rank": 5,
+          "position": "IOL",
+          "weight": 32,
+          "raw_score": 0.32,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "NFL.com #4; Drafttek OG: Medium starter need; Drafttek OC: Depth fill"
+        },
+        {
+          "rank": 6,
+          "position": "DT",
+          "weight": 10,
+          "raw_score": 0.1,
+          "tier": "Depth",
+          "sources_listing": 1,
+          "role_note": "Drafttek role labels: DL3T, NT, DL5T",
+          "source_detail": "Drafttek DL3T: High mid-round fill; Drafttek NT: Depth fill; Drafttek DL5T: Depth fill"
+        }
+      ]
+    },
+    {
+      "team": "Minnesota Vikings",
+      "abbr": "MIN",
+      "current_pick": 28,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "QB",
+          "score": 8,
+          "sources_listing": 3,
+          "note": "NFL.com #1; PFM #2; MDDB #1"
+        },
+        {
+          "rank": 2,
+          "position": "RB",
+          "score": 4,
+          "sources_listing": 2,
+          "note": "MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "DT",
+          "score": 4,
+          "sources_listing": 1,
+          "note": "PFM #1; Drafttek medium starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "QB",
+          "S",
+          "TE"
+        ],
+        "pfm": [
+          "DT",
+          "QB",
+          "CB"
+        ],
+        "mddb_must_address": [
+          "QB",
+          "RB",
+          "S"
+        ],
+        "drafttek_high_starter_need": [
+          "RB",
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "IOL",
+          "DT",
+          "EDGE"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "QB",
+          "S",
+          "TE",
+          "RB",
+          "EDGE"
+        ],
+        "pfm_top3": [
+          {
+            "position": "DT",
+            "priority": "High Priority"
+          },
+          {
+            "position": "QB",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "CB",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "QB",
+          "RB",
+          "S",
+          "TE"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "RB",
+            "CB"
+          ],
+          "Medium starter need": [
+            "OC",
+            "NT",
+            "EDGE"
+          ],
+          "High mid-round fill": [
+            "QB",
+            "OT",
+            "OG",
+            "DL3T",
+            "DL5T",
+            "ILB",
+            "CBN"
+          ],
+          "Depth fill": [
+            "SFTY"
+          ],
+          "Late-round fill": [
+            "WR",
+            "WRS",
+            "TE",
+            "OLB"
+          ],
+          "Minimal need": []
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "QB",
+          "weight": 100,
+          "raw_score": 0.7333,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: QB",
+          "source_detail": "NFL.com #1; PFM #2 (Moderate Priority); MDDB #1; Drafttek QB: High mid-round fill"
+        },
+        {
+          "rank": 2,
+          "position": "RB",
+          "weight": 78,
+          "raw_score": 0.57,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: RB",
+          "source_detail": "NFL.com #4; MDDB #2; Drafttek RB: High starter need"
+        },
+        {
+          "rank": 3,
+          "position": "DT",
+          "weight": 55,
+          "raw_score": 0.4,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: NT, DL3T, DL5T",
+          "source_detail": "PFM #1 (High Priority); Drafttek NT: Medium starter need; Drafttek DL3T: High mid-round fill; Drafttek DL5T: High mid-round fill"
+        },
+        {
+          "rank": 4,
+          "position": "S",
+          "weight": 53,
+          "raw_score": 0.39,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: SFTY",
+          "source_detail": "NFL.com #2; MDDB #3; Drafttek SFTY: Depth fill"
+        },
+        {
+          "rank": 5,
+          "position": "CB",
+          "weight": 50,
+          "raw_score": 0.3667,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "PFM #3 (Secondary Need); Drafttek CB: High starter need; Drafttek CBN: High mid-round fill"
+        },
+        {
+          "rank": 6,
+          "position": "EDGE",
+          "weight": 35,
+          "raw_score": 0.26,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #5; Drafttek EDGE: Medium starter need; Drafttek OLB: Late-round fill"
+        }
+      ]
+    },
+    {
+      "team": "Denver Broncos",
+      "abbr": "DEN",
+      "current_pick": 29,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "TE",
+          "score": 9,
+          "sources_listing": 4,
+          "note": "NFL.com #1; PFM #3; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "LB",
+          "score": 5,
+          "sources_listing": 3,
+          "note": "NFL.com #3; PFM #2; MDDB #3; Drafttek medium starter need"
+        },
+        {
+          "rank": 3,
+          "position": "DT",
+          "score": 4,
+          "sources_listing": 1,
+          "note": "PFM #1; Drafttek medium starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "TE",
+          "S",
+          "LB"
+        ],
+        "pfm": [
+          "DT",
+          "LB",
+          "TE"
+        ],
+        "mddb_must_address": [
+          "TE",
+          "OT",
+          "LB"
+        ],
+        "drafttek_high_starter_need": [
+          "WR",
+          "IOL",
+          "TE",
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "RB",
+          "OT",
+          "DT",
+          "LB",
+          "S"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "TE",
+          "S",
+          "LB",
+          "WR",
+          "IOL"
+        ],
+        "pfm_top3": [
+          {
+            "position": "DT",
+            "priority": "High Priority"
+          },
+          {
+            "position": "LB",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "TE",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "TE",
+          "OT",
+          "LB",
+          "WR"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "WR",
+            "OG",
+            "TE",
+            "CB"
+          ],
+          "Medium starter need": [
+            "RB",
+            "OT",
+            "DL5T",
+            "ILB",
+            "SFTY"
+          ],
+          "High mid-round fill": [
+            "NT",
+            "OLB"
+          ],
+          "Depth fill": [
+            "EDGE"
+          ],
+          "Late-round fill": [
+            "QB",
+            "WRS",
+            "OC",
+            "CBN"
+          ],
+          "Minimal need": [
+            "DL3T"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "TE",
+          "weight": 100,
+          "raw_score": 0.8667,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: TE",
+          "source_detail": "NFL.com #1; PFM #3 (Secondary Need); MDDB #1; Drafttek TE: High starter need"
+        },
+        {
+          "rank": 2,
+          "position": "LB",
+          "weight": 71,
+          "raw_score": 0.6133,
+          "tier": "High",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: ILB",
+          "source_detail": "NFL.com #3; PFM #2 (Moderate Priority); MDDB #3; Drafttek ILB: Medium starter need"
+        },
+        {
+          "rank": 3,
+          "position": "WR",
+          "weight": 54,
+          "raw_score": 0.47,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "NFL.com #4; MDDB #4; Drafttek WR: High starter need; Drafttek WRS: Late-round fill"
+        },
+        {
+          "rank": 4,
+          "position": "S",
+          "weight": 51,
+          "raw_score": 0.44,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: SFTY",
+          "source_detail": "NFL.com #2; Drafttek SFTY: Medium starter need"
+        },
+        {
+          "rank": 5,
+          "position": "DT",
+          "weight": 46,
+          "raw_score": 0.4,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: DL5T, NT",
+          "source_detail": "PFM #1 (High Priority); Drafttek DL5T: Medium starter need; Drafttek NT: High mid-round fill"
+        },
+        {
+          "rank": 6,
+          "position": "IOL",
+          "weight": 42,
+          "raw_score": 0.36,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "NFL.com #5; Drafttek OG: High starter need; Drafttek OC: Late-round fill"
+        }
+      ]
+    },
+    {
+      "team": "Buffalo Bills",
+      "abbr": "BUF",
+      "current_pick": 31,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "CB",
+          "score": 6,
+          "sources_listing": 3,
+          "note": "NFL.com #3; PFM #1; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "LB",
+          "score": 5,
+          "sources_listing": 3,
+          "note": "NFL.com #2; MDDB #3; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "WR",
+          "score": 5,
+          "sources_listing": 2,
+          "note": "MDDB #1; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "IOL",
+          "LB",
+          "CB"
+        ],
+        "pfm": [
+          "CB",
+          "DT",
+          "EDGE"
+        ],
+        "mddb_must_address": [
+          "WR",
+          "S",
+          "LB"
+        ],
+        "drafttek_high_starter_need": [
+          "WR",
+          "OT",
+          "DT",
+          "EDGE",
+          "LB",
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "IOL"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "IOL",
+          "LB",
+          "CB",
+          "DT",
+          "WR"
+        ],
+        "pfm_top3": [
+          {
+            "position": "CB",
+            "priority": "High Priority"
+          },
+          {
+            "position": "DT",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "EDGE",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "WR",
+          "S",
+          "LB",
+          "IOL"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "WR",
+            "OT",
+            "NT",
+            "EDGE",
+            "ILB",
+            "CB"
+          ],
+          "Medium starter need": [
+            "OG",
+            "DL5T"
+          ],
+          "High mid-round fill": [],
+          "Depth fill": [
+            "RB",
+            "WRS",
+            "OC",
+            "TE",
+            "DL3T",
+            "OLB",
+            "SFTY",
+            "CBN"
+          ],
+          "Late-round fill": [],
+          "Minimal need": [
+            "QB"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "CB",
+          "weight": 100,
+          "raw_score": 0.68,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #3; PFM #1 (High Priority); Drafttek CB: High starter need; Drafttek CBN: Depth fill"
+        },
+        {
+          "rank": 2,
+          "position": "LB",
+          "weight": 94,
+          "raw_score": 0.64,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: ILB",
+          "source_detail": "NFL.com #2; MDDB #3; Drafttek ILB: High starter need"
+        },
+        {
+          "rank": 3,
+          "position": "WR",
+          "weight": 82,
+          "raw_score": 0.56,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "NFL.com #5; MDDB #1; Drafttek WR: High starter need; Drafttek WRS: Depth fill"
+        },
+        {
+          "rank": 4,
+          "position": "DT",
+          "weight": 81,
+          "raw_score": 0.5533,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: NT, DL5T, DL3T",
+          "source_detail": "NFL.com #4; PFM #2 (Moderate Priority); Drafttek NT: High starter need; Drafttek DL5T: Medium starter need; Drafttek DL3T: Depth fill"
+        },
+        {
+          "rank": 5,
+          "position": "IOL",
+          "weight": 81,
+          "raw_score": 0.55,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "NFL.com #1; MDDB #4; Drafttek OG: Medium starter need; Drafttek OC: Depth fill"
+        },
+        {
+          "rank": 6,
+          "position": "EDGE",
+          "weight": 54,
+          "raw_score": 0.3667,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "PFM #3 (Secondary Need); Drafttek EDGE: High starter need; Drafttek OLB: Depth fill"
+        }
+      ]
+    },
+    {
+      "team": "San Francisco 49ers",
+      "abbr": "SF",
+      "current_pick": 32,
+      "current_pick_note": "",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "OT",
+          "score": 8,
+          "sources_listing": 3,
+          "note": "NFL.com #2; PFM #1; MDDB #1"
+        },
+        {
+          "rank": 2,
+          "position": "IOL",
+          "score": 5,
+          "sources_listing": 2,
+          "note": "NFL.com #1; PFM #3; Drafttek medium starter need"
+        },
+        {
+          "rank": 3,
+          "position": "EDGE",
+          "score": 4,
+          "sources_listing": 3,
+          "note": "NFL.com #3; MDDB #3; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "IOL",
+          "OT",
+          "EDGE"
+        ],
+        "pfm": [
+          "OT",
+          "CB",
+          "IOL"
+        ],
+        "mddb_must_address": [
+          "OT",
+          "WR",
+          "EDGE"
+        ],
+        "drafttek_high_starter_need": [
+          "EDGE"
+        ],
+        "drafttek_medium_starter_need": [
+          "IOL"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "IOL",
+          "OT",
+          "EDGE",
+          "WR",
+          "DT"
+        ],
+        "pfm_top3": [
+          {
+            "position": "OT",
+            "priority": "High Priority"
+          },
+          {
+            "position": "CB",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "IOL",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "OT",
+          "WR",
+          "EDGE",
+          "S"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "EDGE"
+          ],
+          "Medium starter need": [
+            "OG",
+            "OC"
+          ],
+          "High mid-round fill": [
+            "RB",
+            "OT",
+            "TE",
+            "DL3T",
+            "DL5T",
+            "ILB",
+            "SFTY"
+          ],
+          "Depth fill": [
+            "WR",
+            "WRS",
+            "CB"
+          ],
+          "Late-round fill": [
+            "QB",
+            "NT",
+            "OLB",
+            "CBN"
+          ],
+          "Minimal need": []
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "OT",
+          "weight": 100,
+          "raw_score": 0.74,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "NFL.com #2; PFM #1 (High Priority); MDDB #1; Drafttek OT: High mid-round fill"
+        },
+        {
+          "rank": 2,
+          "position": "EDGE",
+          "weight": 78,
+          "raw_score": 0.58,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #3; MDDB #3; Drafttek EDGE: High starter need; Drafttek OLB: Late-round fill"
+        },
+        {
+          "rank": 3,
+          "position": "IOL",
+          "weight": 77,
+          "raw_score": 0.5667,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "NFL.com #1; PFM #3 (Secondary Need); Drafttek OG: Medium starter need; Drafttek OC: Medium starter need"
+        },
+        {
+          "rank": 4,
+          "position": "WR",
+          "weight": 43,
+          "raw_score": 0.32,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "NFL.com #4; MDDB #2; Drafttek WR: Depth fill; Drafttek WRS: Depth fill"
+        },
+        {
+          "rank": 5,
+          "position": "CB",
+          "weight": 25,
+          "raw_score": 0.1833,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "PFM #2 (Moderate Priority); Drafttek CB: Depth fill; Drafttek CBN: Late-round fill"
+        },
+        {
+          "rank": 6,
+          "position": "DT",
+          "weight": 22,
+          "raw_score": 0.16,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: DL3T, DL5T, NT",
+          "source_detail": "NFL.com #5; Drafttek DL3T: High mid-round fill; Drafttek DL5T: High mid-round fill; Drafttek NT: Late-round fill"
+        }
+      ]
+    },
+    {
+      "team": "Chicago Bears",
+      "abbr": "CHI",
+      "current_pick": null,
+      "current_pick_note": "No Round 1 pick in current Tankathon order",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "EDGE",
+          "score": 9,
+          "sources_listing": 3,
+          "note": "NFL.com #2; PFM #1; MDDB #1; Drafttek medium starter need"
+        },
+        {
+          "rank": 2,
+          "position": "CB",
+          "score": 6,
+          "sources_listing": 3,
+          "note": "NFL.com #1; MDDB #3; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "OT",
+          "score": 3,
+          "sources_listing": 2,
+          "note": "NFL.com #3; PFM #2"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "CB",
+          "EDGE",
+          "OT"
+        ],
+        "pfm": [
+          "EDGE",
+          "OT",
+          "IOL"
+        ],
+        "mddb_must_address": [
+          "EDGE",
+          "DT",
+          "CB"
+        ],
+        "drafttek_high_starter_need": [
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "IOL",
+          "DT",
+          "EDGE",
+          "LB"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "CB",
+          "EDGE",
+          "OT",
+          "WR",
+          "DT"
+        ],
+        "pfm_top3": [
+          {
+            "position": "EDGE",
+            "priority": "High Priority"
+          },
+          {
+            "position": "OT",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "IOL",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "EDGE",
+          "DT",
+          "CB",
+          "OT"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "CB"
+          ],
+          "Medium starter need": [
+            "OG",
+            "OC",
+            "DL5T",
+            "EDGE",
+            "OLB",
+            "ILB"
+          ],
+          "High mid-round fill": [
+            "RB"
+          ],
+          "Depth fill": [
+            "WR",
+            "WRS",
+            "OT",
+            "NT",
+            "DL3T",
+            "SFTY",
+            "CBN"
+          ],
+          "Late-round fill": [],
+          "Minimal need": [
+            "QB",
+            "TE"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "EDGE",
+          "weight": 100,
+          "raw_score": 0.84,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #2; PFM #1 (High Priority); MDDB #1; Drafttek EDGE: Medium starter need; Drafttek OLB: Medium starter need"
+        },
+        {
+          "rank": 2,
+          "position": "CB",
+          "weight": 83,
+          "raw_score": 0.7,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #1; MDDB #3; Drafttek CB: High starter need; Drafttek CBN: Depth fill"
+        },
+        {
+          "rank": 3,
+          "position": "OT",
+          "weight": 49,
+          "raw_score": 0.4133,
+          "tier": "Moderate",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "NFL.com #3; PFM #2 (Moderate Priority); MDDB #4; Drafttek OT: Depth fill"
+        },
+        {
+          "rank": 4,
+          "position": "DT",
+          "weight": 49,
+          "raw_score": 0.41,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: DL5T, NT, DL3T",
+          "source_detail": "NFL.com #5; MDDB #2; Drafttek DL5T: Medium starter need; Drafttek NT: Depth fill; Drafttek DL3T: Depth fill"
+        },
+        {
+          "rank": 5,
+          "position": "IOL",
+          "weight": 32,
+          "raw_score": 0.2667,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "PFM #3 (Secondary Need); Drafttek OG: Medium starter need; Drafttek OC: Medium starter need"
+        },
+        {
+          "rank": 6,
+          "position": "LB",
+          "weight": 24,
+          "raw_score": 0.2,
+          "tier": "Depth",
+          "sources_listing": 1,
+          "role_note": "Drafttek role labels: ILB",
+          "source_detail": "Drafttek ILB: Medium starter need"
+        }
+      ]
+    },
+    {
+      "team": "Green Bay Packers",
+      "abbr": "GB",
+      "current_pick": null,
+      "current_pick_note": "No Round 1 pick in current Tankathon order",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "CB",
+          "score": 7,
+          "sources_listing": 4,
+          "note": "NFL.com #3; PFM #2; MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "IOL",
+          "score": 7,
+          "sources_listing": 2,
+          "note": "NFL.com #1; MDDB #1; Drafttek medium starter need"
+        },
+        {
+          "rank": 3,
+          "position": "OT",
+          "score": 5,
+          "sources_listing": 3,
+          "note": "NFL.com #2; PFM #3; MDDB #3; Drafttek medium starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "IOL",
+          "OT",
+          "CB"
+        ],
+        "pfm": [
+          "DT",
+          "CB",
+          "OT"
+        ],
+        "mddb_must_address": [
+          "IOL",
+          "CB",
+          "OT"
+        ],
+        "drafttek_high_starter_need": [
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "RB",
+          "OT",
+          "IOL",
+          "DT"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "IOL",
+          "OT",
+          "CB",
+          "EDGE",
+          "RB"
+        ],
+        "pfm_top3": [
+          {
+            "position": "DT",
+            "priority": "High Priority"
+          },
+          {
+            "position": "CB",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "OT",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "IOL",
+          "CB",
+          "OT",
+          "DT"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "CB"
+          ],
+          "Medium starter need": [
+            "RB",
+            "OT",
+            "OG",
+            "NT",
+            "DL3T"
+          ],
+          "High mid-round fill": [
+            "WRS",
+            "TE",
+            "OLB",
+            "ILB"
+          ],
+          "Depth fill": [
+            "WR",
+            "DL5T",
+            "EDGE"
+          ],
+          "Late-round fill": [
+            "QB",
+            "OC",
+            "SFTY",
+            "CBN"
+          ],
+          "Minimal need": []
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "CB",
+          "weight": 100,
+          "raw_score": 0.7633,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "NFL.com #3; PFM #2 (Moderate Priority); MDDB #2; Drafttek CB: High starter need; Drafttek CBN: Late-round fill"
+        },
+        {
+          "rank": 2,
+          "position": "IOL",
+          "weight": 92,
+          "raw_score": 0.7,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "NFL.com #1; MDDB #1; Drafttek OG: Medium starter need; Drafttek OC: Late-round fill"
+        },
+        {
+          "rank": 3,
+          "position": "OT",
+          "weight": 79,
+          "raw_score": 0.6067,
+          "tier": "High",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "NFL.com #2; PFM #3 (Secondary Need); MDDB #3; Drafttek OT: Medium starter need"
+        },
+        {
+          "rank": 4,
+          "position": "DT",
+          "weight": 59,
+          "raw_score": 0.45,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: NT, DL3T, DL5T",
+          "source_detail": "PFM #1 (High Priority); MDDB #4; Drafttek NT: Medium starter need; Drafttek DL3T: Medium starter need; Drafttek DL5T: Depth fill"
+        },
+        {
+          "rank": 5,
+          "position": "RB",
+          "weight": 34,
+          "raw_score": 0.26,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: RB",
+          "source_detail": "NFL.com #5; Drafttek RB: Medium starter need"
+        },
+        {
+          "rank": 6,
+          "position": "EDGE",
+          "weight": 29,
+          "raw_score": 0.22,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: OLB, EDGE",
+          "source_detail": "NFL.com #4; Drafttek OLB: High mid-round fill; Drafttek EDGE: Depth fill"
+        }
+      ]
+    },
+    {
+      "team": "Indianapolis Colts",
+      "abbr": "IND",
+      "current_pick": null,
+      "current_pick_note": "No Round 1 pick in current Tankathon order",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "QB",
+          "score": 11,
+          "sources_listing": 4,
+          "note": "NFL.com #1; PFM #1; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "WR",
+          "score": 7,
+          "sources_listing": 4,
+          "note": "NFL.com #3; PFM #2; MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "DT",
+          "score": 5,
+          "sources_listing": 3,
+          "note": "NFL.com #2; PFM #3; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "QB",
+          "DT",
+          "WR"
+        ],
+        "pfm": [
+          "QB",
+          "WR",
+          "DT"
+        ],
+        "mddb_must_address": [
+          "QB",
+          "WR",
+          "EDGE"
+        ],
+        "drafttek_high_starter_need": [
+          "QB",
+          "WR",
+          "IOL",
+          "DT",
+          "EDGE",
+          "CB"
+        ],
+        "drafttek_medium_starter_need": [
+          "OT",
+          "S"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "QB",
+          "DT",
+          "WR",
+          "EDGE",
+          "IOL"
+        ],
+        "pfm_top3": [
+          {
+            "position": "QB",
+            "priority": "High Priority"
+          },
+          {
+            "position": "WR",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "DT",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "QB",
+          "WR",
+          "EDGE",
+          "DT"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "QB",
+            "WR",
+            "WRS",
+            "OG",
+            "NT",
+            "DL3T",
+            "DL5T",
+            "EDGE",
+            "CBN"
+          ],
+          "Medium starter need": [
+            "OT",
+            "OLB",
+            "SFTY"
+          ],
+          "High mid-round fill": [],
+          "Depth fill": [
+            "RB",
+            "OC",
+            "TE",
+            "ILB",
+            "CB"
+          ],
+          "Late-round fill": [],
+          "Minimal need": []
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "QB",
+          "weight": 100,
+          "raw_score": 1.0,
+          "tier": "Critical",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: QB",
+          "source_detail": "NFL.com #1; PFM #1 (High Priority); MDDB #1; Drafttek QB: High starter need"
+        },
+        {
+          "rank": 2,
+          "position": "WR",
+          "weight": 76,
+          "raw_score": 0.7633,
+          "tier": "High",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "NFL.com #3; PFM #2 (Moderate Priority); MDDB #2; Drafttek WR: High starter need; Drafttek WRS: High starter need"
+        },
+        {
+          "rank": 3,
+          "position": "DT",
+          "weight": 66,
+          "raw_score": 0.6567,
+          "tier": "High",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: NT, DL3T, DL5T",
+          "source_detail": "NFL.com #2; PFM #3 (Secondary Need); MDDB #4; Drafttek NT: High starter need; Drafttek DL3T: High starter need; Drafttek DL5T: High starter need"
+        },
+        {
+          "rank": 4,
+          "position": "EDGE",
+          "weight": 52,
+          "raw_score": 0.52,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: EDGE, OLB",
+          "source_detail": "NFL.com #4; MDDB #3; Drafttek EDGE: High starter need; Drafttek OLB: Medium starter need"
+        },
+        {
+          "rank": 5,
+          "position": "IOL",
+          "weight": 36,
+          "raw_score": 0.36,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "NFL.com #5; Drafttek OG: High starter need; Drafttek OC: Depth fill"
+        },
+        {
+          "rank": 6,
+          "position": "CB",
+          "weight": 30,
+          "raw_score": 0.3,
+          "tier": "Depth",
+          "sources_listing": 1,
+          "role_note": "Drafttek role labels: CBN, CB",
+          "source_detail": "Drafttek CBN: High starter need; Drafttek CB: Depth fill"
+        }
+      ]
+    },
+    {
+      "team": "Jacksonville Jaguars",
+      "abbr": "JAX",
+      "current_pick": null,
+      "current_pick_note": "No Round 1 pick in current Tankathon order",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "OT",
+          "score": 8,
+          "sources_listing": 3,
+          "note": "PFM #1; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "RB",
+          "score": 5,
+          "sources_listing": 2,
+          "note": "NFL.com #1; MDDB #2"
+        },
+        {
+          "rank": 3,
+          "position": "DT",
+          "score": 4,
+          "sources_listing": 2,
+          "note": "NFL.com #2; Drafttek high starter need"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "RB",
+          "DT",
+          "IOL"
+        ],
+        "pfm": [
+          "OT",
+          "CB",
+          "S"
+        ],
+        "mddb_must_address": [
+          "OT",
+          "RB",
+          "S"
+        ],
+        "drafttek_high_starter_need": [
+          "OT",
+          "DT",
+          "LB"
+        ],
+        "drafttek_medium_starter_need": [
+          "WR",
+          "CB"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "RB",
+          "DT",
+          "IOL",
+          "S",
+          "WR"
+        ],
+        "pfm_top3": [
+          {
+            "position": "OT",
+            "priority": "High Priority"
+          },
+          {
+            "position": "CB",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "S",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "OT",
+          "RB",
+          "S",
+          "LB"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "OT",
+            "DL3T",
+            "ILB"
+          ],
+          "Medium starter need": [
+            "WR",
+            "CB"
+          ],
+          "High mid-round fill": [
+            "OC",
+            "NT",
+            "OLB"
+          ],
+          "Depth fill": [
+            "RB",
+            "TE",
+            "SFTY"
+          ],
+          "Late-round fill": [
+            "WRS",
+            "OG",
+            "DL5T",
+            "EDGE",
+            "CBN"
+          ],
+          "Minimal need": [
+            "QB"
+          ]
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "OT",
+          "weight": 100,
+          "raw_score": 0.7,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "PFM #1 (High Priority); MDDB #1; Drafttek OT: High starter need"
+        },
+        {
+          "rank": 2,
+          "position": "DT",
+          "weight": 77,
+          "raw_score": 0.54,
+          "tier": "High",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: DL3T, NT, DL5T",
+          "source_detail": "NFL.com #2; Drafttek DL3T: High starter need; Drafttek NT: High mid-round fill; Drafttek DL5T: Late-round fill"
+        },
+        {
+          "rank": 3,
+          "position": "RB",
+          "weight": 71,
+          "raw_score": 0.5,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: RB",
+          "source_detail": "NFL.com #1; MDDB #2; Drafttek RB: Depth fill"
+        },
+        {
+          "rank": 4,
+          "position": "LB",
+          "weight": 50,
+          "raw_score": 0.35,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: ILB",
+          "source_detail": "MDDB #4; Drafttek ILB: High starter need"
+        },
+        {
+          "rank": 5,
+          "position": "S",
+          "weight": 48,
+          "raw_score": 0.3367,
+          "tier": "Moderate",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: SFTY",
+          "source_detail": "NFL.com #4; PFM #3 (Secondary Need); MDDB #3; Drafttek SFTY: Depth fill"
+        },
+        {
+          "rank": 6,
+          "position": "CB",
+          "weight": 48,
+          "raw_score": 0.3333,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: CB, CBN",
+          "source_detail": "PFM #2 (Moderate Priority); Drafttek CB: Medium starter need; Drafttek CBN: Late-round fill"
+        }
+      ]
+    },
+    {
+      "team": "Los Angeles Rams",
+      "abbr": "LAR",
+      "current_pick": null,
+      "current_pick_note": "No Round 1 pick in current Tankathon order",
+      "top_3_needs": [
+        {
+          "rank": 1,
+          "position": "WR",
+          "score": 8,
+          "sources_listing": 3,
+          "note": "NFL.com #1; MDDB #1; Drafttek high starter need"
+        },
+        {
+          "rank": 2,
+          "position": "LB",
+          "score": 5,
+          "sources_listing": 3,
+          "note": "PFM #3; MDDB #2; Drafttek high starter need"
+        },
+        {
+          "rank": 3,
+          "position": "QB",
+          "score": 3,
+          "sources_listing": 1,
+          "note": "PFM #1"
+        }
+      ],
+      "source_needs": {
+        "nflcom_reuter": [
+          "WR",
+          "DT",
+          "IOL"
+        ],
+        "pfm": [
+          "QB",
+          "OT",
+          "LB"
+        ],
+        "mddb_must_address": [
+          "WR",
+          "LB",
+          "IOL"
+        ],
+        "drafttek_high_starter_need": [
+          "WR",
+          "LB"
+        ],
+        "drafttek_medium_starter_need": [
+          "OT",
+          "DT",
+          "EDGE"
+        ]
+      },
+      "offseason_moves_log": [],
+      "source_needs_full": {
+        "nflcom_reuter_top5": [
+          "WR",
+          "DT",
+          "IOL",
+          "OT",
+          "EDGE"
+        ],
+        "pfm_top3": [
+          {
+            "position": "QB",
+            "priority": "High Priority"
+          },
+          {
+            "position": "OT",
+            "priority": "Moderate Priority"
+          },
+          {
+            "position": "LB",
+            "priority": "Secondary Need"
+          }
+        ],
+        "mddb_must_address": [
+          "WR",
+          "LB",
+          "IOL",
+          "OT"
+        ],
+        "drafttek_tiers": {
+          "High starter need": [
+            "WR",
+            "ILB"
+          ],
+          "Medium starter need": [
+            "OT",
+            "DL5T",
+            "EDGE"
+          ],
+          "High mid-round fill": [
+            "WRS",
+            "OG",
+            "OC",
+            "TE",
+            "NT",
+            "DL3T",
+            "CBN"
+          ],
+          "Depth fill": [
+            "RB",
+            "OLB",
+            "SFTY",
+            "CB"
+          ],
+          "Late-round fill": [
+            "QB"
+          ],
+          "Minimal need": []
+        }
+      },
+      "weighted_needs": [
+        {
+          "rank": 1,
+          "position": "WR",
+          "weight": 100,
+          "raw_score": 0.8,
+          "tier": "Critical",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: WR, WRS",
+          "source_detail": "NFL.com #1; MDDB #1; Drafttek WR: High starter need; Drafttek WRS: High mid-round fill"
+        },
+        {
+          "rank": 2,
+          "position": "LB",
+          "weight": 65,
+          "raw_score": 0.5167,
+          "tier": "High",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: ILB",
+          "source_detail": "PFM #3 (Secondary Need); MDDB #2; Drafttek ILB: High starter need"
+        },
+        {
+          "rank": 3,
+          "position": "OT",
+          "weight": 63,
+          "raw_score": 0.5033,
+          "tier": "High",
+          "sources_listing": 4,
+          "role_note": "Drafttek role labels: OT",
+          "source_detail": "NFL.com #4; PFM #2 (Moderate Priority); MDDB #4; Drafttek OT: Medium starter need"
+        },
+        {
+          "rank": 4,
+          "position": "DT",
+          "weight": 55,
+          "raw_score": 0.44,
+          "tier": "Moderate",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: DL5T, NT, DL3T",
+          "source_detail": "NFL.com #2; Drafttek DL5T: Medium starter need; Drafttek NT: High mid-round fill; Drafttek DL3T: High mid-round fill"
+        },
+        {
+          "rank": 5,
+          "position": "IOL",
+          "weight": 48,
+          "raw_score": 0.38,
+          "tier": "Moderate",
+          "sources_listing": 3,
+          "role_note": "Drafttek role labels: OG, OC",
+          "source_detail": "NFL.com #3; MDDB #3; Drafttek OG: High mid-round fill; Drafttek OC: High mid-round fill"
+        },
+        {
+          "rank": 6,
+          "position": "QB",
+          "weight": 28,
+          "raw_score": 0.225,
+          "tier": "Depth",
+          "sources_listing": 2,
+          "role_note": "Drafttek role labels: QB",
+          "source_detail": "PFM #1 (High Priority); Drafttek QB: Late-round fill"
+        }
+      ]
+    }
+  ],
+  "by_position": {
+    "QB": {
+      "team_count": 9,
+      "teams": [
+        {
+          "team": "Miami Dolphins",
+          "abbr": "MIA",
+          "need_rank": 1,
+          "current_pick": 1
+        },
+        {
+          "team": "New York Jets",
+          "abbr": "NYJ",
+          "need_rank": 1,
+          "current_pick": 7
+        },
+        {
+          "team": "Arizona Cardinals",
+          "abbr": "ARI",
+          "need_rank": 1,
+          "current_pick": 10
+        },
+        {
+          "team": "Cleveland Browns",
+          "abbr": "CLE",
+          "need_rank": 1,
+          "current_pick": 17
+        },
+        {
+          "team": "Pittsburgh Steelers",
+          "abbr": "PIT",
+          "need_rank": 1,
+          "current_pick": 22
+        },
+        {
+          "team": "Minnesota Vikings",
+          "abbr": "MIN",
+          "need_rank": 1,
+          "current_pick": 28
+        },
+        {
+          "team": "Indianapolis Colts",
+          "abbr": "IND",
+          "need_rank": 1,
+          "current_pick": null
+        },
+        {
+          "team": "Atlanta Falcons",
+          "abbr": "ATL",
+          "need_rank": 2,
+          "current_pick": 5
+        },
+        {
+          "team": "Los Angeles Rams",
+          "abbr": "LAR",
+          "need_rank": 3,
+          "current_pick": null
+        }
+      ]
+    },
+    "RB": {
+      "team_count": 3,
+      "teams": [
+        {
+          "team": "Houston Texans",
+          "abbr": "HOU",
+          "need_rank": 2,
+          "current_pick": 11
+        },
+        {
+          "team": "Minnesota Vikings",
+          "abbr": "MIN",
+          "need_rank": 2,
+          "current_pick": 28
+        },
+        {
+          "team": "Jacksonville Jaguars",
+          "abbr": "JAX",
+          "need_rank": 2,
+          "current_pick": null
+        }
+      ]
+    },
+    "WR": {
+      "team_count": 13,
+      "teams": [
+        {
+          "team": "Tennessee Titans",
+          "abbr": "TEN",
+          "need_rank": 1,
+          "current_pick": 3
+        },
+        {
+          "team": "Las Vegas Raiders",
+          "abbr": "LV",
+          "need_rank": 1,
+          "current_pick": 14
+        },
+        {
+          "team": "Los Angeles Rams",
+          "abbr": "LAR",
+          "need_rank": 1,
+          "current_pick": null
+        },
+        {
+          "team": "Los Angeles Chargers",
+          "abbr": "LAC",
+          "need_rank": 2,
+          "current_pick": 2
+        },
+        {
+          "team": "Arizona Cardinals",
+          "abbr": "ARI",
+          "need_rank": 2,
+          "current_pick": 10
+        },
+        {
+          "team": "Tampa Bay Buccaneers",
+          "abbr": "TB",
+          "need_rank": 2,
+          "current_pick": 13
+        },
+        {
+          "team": "Washington Commanders",
+          "abbr": "WAS",
+          "need_rank": 2,
+          "current_pick": 15
+        },
+        {
+          "team": "New England Patriots",
+          "abbr": "NE",
+          "need_rank": 2,
+          "current_pick": 18
+        },
+        {
+          "team": "Kansas City Chiefs",
+          "abbr": "KC",
+          "need_rank": 2,
+          "current_pick": 24
+        },
+        {
+          "team": "Indianapolis Colts",
+          "abbr": "IND",
+          "need_rank": 2,
+          "current_pick": null
+        },
+        {
+          "team": "Miami Dolphins",
+          "abbr": "MIA",
+          "need_rank": 3,
+          "current_pick": 1
+        },
+        {
+          "team": "Seattle Seahawks",
+          "abbr": "SEA",
+          "need_rank": 3,
+          "current_pick": 23
+        },
+        {
+          "team": "Buffalo Bills",
+          "abbr": "BUF",
+          "need_rank": 3,
+          "current_pick": 31
+        }
+      ]
+    },
+    "TE": {
+      "team_count": 3,
+      "teams": [
+        {
+          "team": "Denver Broncos",
+          "abbr": "DEN",
+          "need_rank": 1,
+          "current_pick": 29
+        },
+        {
+          "team": "Carolina Panthers",
+          "abbr": "CAR",
+          "need_rank": 3,
+          "current_pick": 19
+        },
+        {
+          "team": "Kansas City Chiefs",
+          "abbr": "KC",
+          "need_rank": 3,
+          "current_pick": 24
+        }
+      ]
+    },
+    "OT": {
+      "team_count": 11,
+      "teams": [
+        {
+          "team": "Atlanta Falcons",
+          "abbr": "ATL",
+          "need_rank": 1,
+          "current_pick": 5
+        },
+        {
+          "team": "Philadelphia Eagles",
+          "abbr": "PHI",
+          "need_rank": 1,
+          "current_pick": 6
+        },
+        {
+          "team": "Houston Texans",
+          "abbr": "HOU",
+          "need_rank": 1,
+          "current_pick": 11
+        },
+        {
+          "team": "Carolina Panthers",
+          "abbr": "CAR",
+          "need_rank": 1,
+          "current_pick": 19
+        },
+        {
+          "team": "Kansas City Chiefs",
+          "abbr": "KC",
+          "need_rank": 1,
+          "current_pick": 24
+        },
+        {
+          "team": "San Francisco 49ers",
+          "abbr": "SF",
+          "need_rank": 1,
+          "current_pick": 32
+        },
+        {
+          "team": "Jacksonville Jaguars",
+          "abbr": "JAX",
+          "need_rank": 1,
+          "current_pick": null
+        },
+        {
+          "team": "Baltimore Ravens",
+          "abbr": "BAL",
+          "need_rank": 3,
+          "current_pick": 8
+        },
+        {
+          "team": "Cleveland Browns",
+          "abbr": "CLE",
+          "need_rank": 3,
+          "current_pick": 17
+        },
+        {
+          "team": "Chicago Bears",
+          "abbr": "CHI",
+          "need_rank": 3,
+          "current_pick": null
+        },
+        {
+          "team": "Green Bay Packers",
+          "abbr": "GB",
+          "need_rank": 3,
+          "current_pick": null
+        }
+      ]
+    },
+    "IOL": {
+      "team_count": 8,
+      "teams": [
+        {
+          "team": "New York Giants",
+          "abbr": "NYG",
+          "need_rank": 2,
+          "current_pick": 20
+        },
+        {
+          "team": "Seattle Seahawks",
+          "abbr": "SEA",
+          "need_rank": 2,
+          "current_pick": 23
+        },
+        {
+          "team": "San Francisco 49ers",
+          "abbr": "SF",
+          "need_rank": 2,
+          "current_pick": 32
+        },
+        {
+          "team": "Green Bay Packers",
+          "abbr": "GB",
+          "need_rank": 2,
+          "current_pick": null
+        },
+        {
+          "team": "Los Angeles Chargers",
+          "abbr": "LAC",
+          "need_rank": 3,
+          "current_pick": 2
+        },
+        {
+          "team": "Atlanta Falcons",
+          "abbr": "ATL",
+          "need_rank": 3,
+          "current_pick": 5
+        },
+        {
+          "team": "Tampa Bay Buccaneers",
+          "abbr": "TB",
+          "need_rank": 3,
+          "current_pick": 13
+        },
+        {
+          "team": "New England Patriots",
+          "abbr": "NE",
+          "need_rank": 3,
+          "current_pick": 18
+        }
+      ]
+    },
+    "EDGE": {
+      "team_count": 14,
+      "teams": [
+        {
+          "team": "Los Angeles Chargers",
+          "abbr": "LAC",
+          "need_rank": 1,
+          "current_pick": 2
+        },
+        {
+          "team": "Seattle Seahawks",
+          "abbr": "SEA",
+          "need_rank": 1,
+          "current_pick": 23
+        },
+        {
+          "team": "Chicago Bears",
+          "abbr": "CHI",
+          "need_rank": 1,
+          "current_pick": null
+        },
+        {
+          "team": "Miami Dolphins",
+          "abbr": "MIA",
+          "need_rank": 2,
+          "current_pick": 1
+        },
+        {
+          "team": "Cleveland Browns",
+          "abbr": "CLE",
+          "need_rank": 2,
+          "current_pick": 17
+        },
+        {
+          "team": "Cincinnati Bengals",
+          "abbr": "CIN",
+          "need_rank": 2,
+          "current_pick": 25
+        },
+        {
+          "team": "Detroit Lions",
+          "abbr": "DET",
+          "need_rank": 2,
+          "current_pick": 27
+        },
+        {
+          "team": "Tennessee Titans",
+          "abbr": "TEN",
+          "need_rank": 3,
+          "current_pick": 3
+        },
+        {
+          "team": "New Orleans Saints",
+          "abbr": "NO",
+          "need_rank": 3,
+          "current_pick": 4
+        },
+        {
+          "team": "Philadelphia Eagles",
+          "abbr": "PHI",
+          "need_rank": 3,
+          "current_pick": 6
+        },
+        {
+          "team": "Arizona Cardinals",
+          "abbr": "ARI",
+          "need_rank": 3,
+          "current_pick": 10
+        },
+        {
+          "team": "Washington Commanders",
+          "abbr": "WAS",
+          "need_rank": 3,
+          "current_pick": 15
+        },
+        {
+          "team": "Dallas Cowboys",
+          "abbr": "DAL",
+          "need_rank": 3,
+          "current_pick": 16
+        },
+        {
+          "team": "San Francisco 49ers",
+          "abbr": "SF",
+          "need_rank": 3,
+          "current_pick": 32
+        }
+      ]
+    },
+    "DT": {
+      "team_count": 13,
+      "teams": [
+        {
+          "team": "New Orleans Saints",
+          "abbr": "NO",
+          "need_rank": 1,
+          "current_pick": 4
+        },
+        {
+          "team": "Tampa Bay Buccaneers",
+          "abbr": "TB",
+          "need_rank": 1,
+          "current_pick": 13
+        },
+        {
+          "team": "New York Giants",
+          "abbr": "NYG",
+          "need_rank": 1,
+          "current_pick": 20
+        },
+        {
+          "team": "Tennessee Titans",
+          "abbr": "TEN",
+          "need_rank": 2,
+          "current_pick": 3
+        },
+        {
+          "team": "Philadelphia Eagles",
+          "abbr": "PHI",
+          "need_rank": 2,
+          "current_pick": 6
+        },
+        {
+          "team": "Baltimore Ravens",
+          "abbr": "BAL",
+          "need_rank": 2,
+          "current_pick": 8
+        },
+        {
+          "team": "Las Vegas Raiders",
+          "abbr": "LV",
+          "need_rank": 2,
+          "current_pick": 14
+        },
+        {
+          "team": "New York Jets",
+          "abbr": "NYJ",
+          "need_rank": 3,
+          "current_pick": 7
+        },
+        {
+          "team": "Houston Texans",
+          "abbr": "HOU",
+          "need_rank": 3,
+          "current_pick": 11
+        },
+        {
+          "team": "Minnesota Vikings",
+          "abbr": "MIN",
+          "need_rank": 3,
+          "current_pick": 28
+        },
+        {
+          "team": "Denver Broncos",
+          "abbr": "DEN",
+          "need_rank": 3,
+          "current_pick": 29
+        },
+        {
+          "team": "Indianapolis Colts",
+          "abbr": "IND",
+          "need_rank": 3,
+          "current_pick": null
+        },
+        {
+          "team": "Jacksonville Jaguars",
+          "abbr": "JAX",
+          "need_rank": 3,
+          "current_pick": null
+        }
+      ]
+    },
+    "LB": {
+      "team_count": 5,
+      "teams": [
+        {
+          "team": "Dallas Cowboys",
+          "abbr": "DAL",
+          "need_rank": 2,
+          "current_pick": 16
+        },
+        {
+          "team": "Denver Broncos",
+          "abbr": "DEN",
+          "need_rank": 2,
+          "current_pick": 29
+        },
+        {
+          "team": "Buffalo Bills",
+          "abbr": "BUF",
+          "need_rank": 2,
+          "current_pick": 31
+        },
+        {
+          "team": "Los Angeles Rams",
+          "abbr": "LAR",
+          "need_rank": 2,
+          "current_pick": null
+        },
+        {
+          "team": "Detroit Lions",
+          "abbr": "DET",
+          "need_rank": 3,
+          "current_pick": 27
+        }
+      ]
+    },
+    "CB": {
+      "team_count": 14,
+      "teams": [
+        {
+          "team": "Baltimore Ravens",
+          "abbr": "BAL",
+          "need_rank": 1,
+          "current_pick": 8
+        },
+        {
+          "team": "Washington Commanders",
+          "abbr": "WAS",
+          "need_rank": 1,
+          "current_pick": 15
+        },
+        {
+          "team": "Dallas Cowboys",
+          "abbr": "DAL",
+          "need_rank": 1,
+          "current_pick": 16
+        },
+        {
+          "team": "Cincinnati Bengals",
+          "abbr": "CIN",
+          "need_rank": 1,
+          "current_pick": 25
+        },
+        {
+          "team": "Detroit Lions",
+          "abbr": "DET",
+          "need_rank": 1,
+          "current_pick": 27
+        },
+        {
+          "team": "Buffalo Bills",
+          "abbr": "BUF",
+          "need_rank": 1,
+          "current_pick": 31
+        },
+        {
+          "team": "Green Bay Packers",
+          "abbr": "GB",
+          "need_rank": 1,
+          "current_pick": null
+        },
+        {
+          "team": "New Orleans Saints",
+          "abbr": "NO",
+          "need_rank": 2,
+          "current_pick": 4
+        },
+        {
+          "team": "New York Jets",
+          "abbr": "NYJ",
+          "need_rank": 2,
+          "current_pick": 7
+        },
+        {
+          "team": "Carolina Panthers",
+          "abbr": "CAR",
+          "need_rank": 2,
+          "current_pick": 19
+        },
+        {
+          "team": "Pittsburgh Steelers",
+          "abbr": "PIT",
+          "need_rank": 2,
+          "current_pick": 22
+        },
+        {
+          "team": "Chicago Bears",
+          "abbr": "CHI",
+          "need_rank": 2,
+          "current_pick": null
+        },
+        {
+          "team": "Las Vegas Raiders",
+          "abbr": "LV",
+          "need_rank": 3,
+          "current_pick": 14
+        },
+        {
+          "team": "New York Giants",
+          "abbr": "NYG",
+          "need_rank": 3,
+          "current_pick": 20
+        }
+      ]
+    },
+    "S": {
+      "team_count": 3,
+      "teams": [
+        {
+          "team": "New England Patriots",
+          "abbr": "NE",
+          "need_rank": 1,
+          "current_pick": 18
+        },
+        {
+          "team": "Pittsburgh Steelers",
+          "abbr": "PIT",
+          "need_rank": 3,
+          "current_pick": 22
+        },
+        {
+          "team": "Cincinnati Bengals",
+          "abbr": "CIN",
+          "need_rank": 3,
+          "current_pick": 25
+        }
+      ]
+    }
+  },
+  "weighted_needs_method": [
+    "weighted_needs lists each team's top 5 to 6 needs, ranked by a 0-100 weight for simulator AI. Existing top_3_needs, by_position, source_needs, and offseason_moves_log are unchanged.",
+    "Sources: NFL.com Chad Reuter top five needs (Dec 15, 2026; full top five re-parsed for all 32 teams), Pro Football Mania top three with priority labels (Dec 11, 2026), NFL Mock Draft Database must-address list (Dec 19, 2026, up to four positions), Drafttek tiered team needs (Dec 19, 2026).",
+    "Points per source: NFL.com 5 for #1 down to 1 for #5; PFM 3 for #1 down to 1 for #3; MDDB 4 for #1 down to 1 for #4; Drafttek 3 for High starter need, 2 for Medium starter need, 1 for High mid-round fill, 0.5 for Depth fill, 0.25 for Late-round fill. When Drafttek splits a position into roles (for example CB and CBN), the highest tier counts.",
+    "Each source is normalized to its maximum, then combined: NFL.com 30%, Drafttek 30%, PFM 20%, MDDB 20%. The team's top position is scaled to 100 and the others are scaled in proportion.",
+    "Tier by weight: Critical 80-100, High 60-79, Moderate 40-59, Depth below 40. A sixth need is dropped if its combined score is under 0.08.",
+    "Every position in the existing consensus top_3_needs is kept inside weighted_needs, replacing the lowest non-top-3 entry if the deeper scoring left it out (this happened only for LA Rams QB).",
+    "role_note lists Drafttek role labels when Drafttek lists the position (for example CBN nickel corner, NT nose tackle, OC center, OG guard, WRS slot receiver, DL3T or DL5T defensive line technique). NFL.com context blurbs are stored in source_needs_full only where the page provided them.",
+    "source_needs_full stores each source's full list used for weighted_needs."
+  ],
+  "offseason_moves_log_schema": {
+    "description": "One entry per free agency or offseason move that changes a team need. Each team has its own offseason_moves_log list (currently empty, pre-free agency).",
+    "fields": {
+      "date": "YYYY-MM-DD of the move",
+      "move_type": "signing | re-signing | trade_in | trade_out | release | cut | retirement | franchise_tag | transition_tag | draft_pick | injury",
+      "player": "Player name",
+      "position": "Standard code: QB, RB, WR, TE, OT, IOL, EDGE, DT, LB, CB, S",
+      "from_team": "Previous team abbr, if applicable",
+      "to_team": "New team abbr, if applicable",
+      "impact_on_need_weight": {
+        "position": "Position code affected",
+        "weight_change": "Signed integer change to that position weight (negative lowers the need)",
+        "note": "Short explanation"
+      },
+      "source_url": "Public source for the move"
+    },
+    "example": {
+      "date": "2027-03-15",
+      "move_type": "signing",
+      "player": "Example Player",
+      "position": "CB",
+      "from_team": "XXX",
+      "to_team": "DAL",
+      "impact_on_need_weight": {
+        "position": "CB",
+        "weight_change": -20,
+        "note": "Signed starting-caliber CB in free agency"
+      },
+      "source_url": ""
+    }
+  },
+  "weighted_needs_last_updated": "2026-12-19"
+}
