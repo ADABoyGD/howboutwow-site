@@ -1,6 +1,6 @@
 {
   "title": "2027 NFL Draft scouting reports, consensus ranks 241-300",
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-24",
   "timezone": "America/Chicago",
   "count": 60,
   "method": "Stats from ESPN player data (public ESPN athlete API) and the consensus board, cross-checked against Tankathon where pages exist. Traits synthesized from published public scouting (PFN scouting reports and trait grades, NFL Draft Buzz, StickToTheModel, Draft Countdown, Bleacher Report, First And Ten, NFLMocks, ScoutSZN, a June 2026 summer scouting report) and written fresh. Where published trait scouting is thin (notably ranks 262, 281, 288, 295), the report says so and leans on verified production and grades. Declaration and return status checked against the PFN declarations tracker (updated Dec 18, 2026), the MockPro tracker and December news reports. League-neutral throughout. Links checked live on Dec 19, 2026.",
@@ -66,11 +66,13 @@
         "https://www.profootballnetwork.com/players/alex-honig/draft",
         "https://www.nfldraftbuzz.com/Player/Alex-Honig-QB-TCU",
         "https://www.youtube.com/watch?v=oae0aVe0UVw"
-      ]
+      ],
+      "slug": "alex-honig",
+      "player_id": "alex-honig"
     },
     {
       "consensus_rank": 242,
-      "position_rank": "EDGE31",
+      "position_rank": "EDGE32",
       "name": "Melkart Abou-Jaoude",
       "position": "EDGE",
       "school": "North Carolina",
@@ -141,11 +143,13 @@
         "https://sticktothemodel.com/player/melkart-abou-jaoude",
         "https://www.youtube.com/watch?v=C_i8kaLT-WY",
         "https://www.youtube.com/watch?v=OUJSNL-uhQA"
-      ]
+      ],
+      "slug": "melkart-abou-jaoude",
+      "player_id": "melkart-abou-jaoude"
     },
     {
       "consensus_rank": 243,
-      "position_rank": "EDGE32",
+      "position_rank": "EDGE33",
       "name": "Jalen Thompson",
       "position": "EDGE",
       "school": "Arizona State",
@@ -210,7 +214,9 @@
         "https://www.youtube.com/watch?v=hr0KF4Dqnuo",
         "https://bucswire.usatoday.com/story/sports/nfl/buccaneers/2026/06/05/2027-nfl-draft-summer-report-jalen-thompson-edge-arizona-state/90410863007/",
         "https://www.profootballnetwork.com/players/jalen-thompson-26v4"
-      ]
+      ],
+      "slug": "jalen-thompson",
+      "player_id": "jalen-thompson"
     },
     {
       "consensus_rank": 244,
@@ -279,7 +285,9 @@
         "https://www.profootballnetwork.com/players/marcus-neal-jr/draft",
         "https://www.nfldraftbuzz.com/Player/Marcus-Neal-S-IowaState",
         "https://www.youtube.com/watch?v=m1VtQ3Yy728"
-      ]
+      ],
+      "slug": "marcus-neal",
+      "player_id": "marcus-neal"
     },
     {
       "consensus_rank": 245,
@@ -348,7 +356,9 @@
         "https://www.nfldraftbuzz.com/Player/Jay'Vion-Cole-DB-CalPoly",
         "https://sticktothemodel.com/player/jayvion-cole",
         "https://www.youtube.com/watch?v=ngcZywxJXfM"
-      ]
+      ],
+      "slug": "jayvion-cole",
+      "player_id": "jayvion-cole"
     },
     {
       "consensus_rank": 246,
@@ -429,7 +439,9 @@
         "https://sticktothemodel.com/player/xavier-scott",
         "https://www.youtube.com/watch?v=7KLW9GFeI10",
         "https://dailyillini.com/sports-stories/mens-sports/football/2026/12/09/houser-bailey-scott-out-mayo-bowl/"
-      ]
+      ],
+      "slug": "xavier-scott",
+      "player_id": "xavier-scott"
     },
     {
       "consensus_rank": 247,
@@ -440,7 +452,7 @@
       "class_year": "Redshirt senior",
       "draft_status": "Senior, draft eligible",
       "draft_status_note": "Redshirt senior, draft eligible; Senior Bowl invite accepted. Knee injury on Nov 28; availability afterward not confirmed in sources reviewed. Consensus No. 247 and TE15, average big board 255.0 across 2 boards; no mocks counted. Projected range: Rounds 6-7.",
-      "height": "6'7\"",
+      "height": "6'8\"",
       "weight": "266",
       "projected_range": "Rounds 6-7",
       "avg_big_board": 255.0,
@@ -498,7 +510,9 @@
         "https://www.youtube.com/watch?v=ZfUwo80JUJs",
         "https://www.draftcountdown.com/2027-nfl-draft/prospect-profile/hayden-hansen-te-oklahoma-2027/",
         "https://stormininnorman.com/hayden-hansen-injury-update-oklahoma-te-left-in-first-half-vs-missouri"
-      ]
+      ],
+      "slug": "hayden-hansen",
+      "player_id": "hayden-hansen"
     },
     {
       "consensus_rank": 248,
@@ -579,7 +593,9 @@
         "https://sticktothemodel.com/player/austin-romaine",
         "https://www.youtube.com/watch?v=SpdqXgmBark",
         "https://www.youtube.com/watch?v=NTFx8Ec2zWk"
-      ]
+      ],
+      "slug": "austin-romaine",
+      "player_id": "austin-romaine"
     },
     {
       "consensus_rank": 249,
@@ -648,7 +664,9 @@
         "https://www.nfldraftbuzz.com/Player/Jayden-Bellamy-CB-NotreDame",
         "https://sticktothemodel.com/player/jayden-bellamy",
         "https://www.youtube.com/watch?v=DbZAmya8pJA"
-      ]
+      ],
+      "slug": "jayden-bellamy",
+      "player_id": "jayden-bellamy"
     },
     {
       "consensus_rank": 250,
@@ -723,11 +741,13 @@
         "https://sticktothemodel.com/player/jontez-williams",
         "https://www.youtube.com/watch?v=UYLS4F-FkpM",
         "https://www.youtube.com/watch?v=AoDuqo9EF6A"
-      ]
+      ],
+      "slug": "jontez-williams",
+      "player_id": "jontez-williams"
     },
     {
       "consensus_rank": 251,
-      "position_rank": "OT27",
+      "position_rank": "OT29",
       "name": "Elijah Pritchett",
       "position": "OT",
       "school": "Nebraska",
@@ -792,17 +812,19 @@
         "https://www.profootballnetwork.com/players/elijah-pritchett/draft",
         "https://www.nfldraftbuzz.com/Player/Elijah-Pritchett-OL-Alabama",
         "https://www.youtube.com/watch?v=Bq1xjNu4-ro"
-      ]
+      ],
+      "slug": "elijah-pritchett",
+      "player_id": "elijah-pritchett"
     },
     {
       "consensus_rank": 252,
-      "position_rank": "DT30",
+      "position_rank": "DT29",
       "name": "DJ Hicks",
       "position": "DT",
       "school": "Texas A&M",
       "class_year": "Senior",
-      "draft_status": "Senior, draft eligible",
-      "draft_status_note": "Senior, draft eligible. Consensus No. 252 and DT30, average big board 245.5 across 4 boards; no mocks counted. Projected range: Rounds 6-7.",
+      "draft_status": "Returning to school (announced Dec 23, 2026)",
+      "draft_status_note": "Texas A&M DT DJ Hicks is returning to school (announced Dec 23, 2026).",
       "height": "6'3\"",
       "weight": "293",
       "projected_range": "Rounds 6-7",
@@ -861,11 +883,13 @@
         "https://www.profootballnetwork.com/players/dj-hicks/draft",
         "https://www.nfldraftbuzz.com/Player/DJ-Hicks-DL-TexasAM",
         "https://www.youtube.com/watch?v=V6818Lt5cqQ"
-      ]
+      ],
+      "slug": "dj-hicks",
+      "player_id": "dj-hicks"
     },
     {
       "consensus_rank": 253,
-      "position_rank": "DT31",
+      "position_rank": "DT30",
       "name": "Dominick McKinley",
       "position": "DT",
       "school": "LSU",
@@ -930,11 +954,13 @@
         "https://www.nfldraftbuzz.com/Player/Dominick-McKinley-DT-LSU",
         "https://sticktothemodel.com/player/dominick-mckinley",
         "https://www.youtube.com/results?search_query=Dominick+McKinley+LSU+football+highlights"
-      ]
+      ],
+      "slug": "dominick-mckinley",
+      "player_id": "dominick-mckinley"
     },
     {
       "consensus_rank": 254,
-      "position_rank": "DT32",
+      "position_rank": "DT31",
       "name": "Jaray Bledsoe",
       "position": "DT",
       "school": "Mississippi State",
@@ -999,7 +1025,9 @@
         "https://www.nfldraftbuzz.com/Player/Jaray-Bledsoe-DL-Texas",
         "https://sticktothemodel.com/player/jaray-bledsoe",
         "https://www.youtube.com/watch?v=2tEpF43VKB8"
-      ]
+      ],
+      "slug": "jaray-bledsoe",
+      "player_id": "jaray-bledsoe"
     },
     {
       "consensus_rank": 255,
@@ -1068,7 +1096,9 @@
         "https://www.nfldraftbuzz.com/Player/Terry-Moore-RB-Duke",
         "https://sticktothemodel.com/player/terry-moore",
         "https://www.youtube.com/watch?v=n0WGkLbQMUc"
-      ]
+      ],
+      "slug": "terry-moore",
+      "player_id": "terry-moore"
     },
     {
       "consensus_rank": 256,
@@ -1137,7 +1167,9 @@
         "https://www.nfldraftbuzz.com/Player/Khalil-Barnes-S-Clemson",
         "https://sticktothemodel.com/player/khalil-barnes",
         "https://www.youtube.com/watch?v=wvh-WcrdzNo"
-      ]
+      ],
+      "slug": "khalil-barnes",
+      "player_id": "khalil-barnes"
     },
     {
       "consensus_rank": 257,
@@ -1200,7 +1232,9 @@
         "https://www.profootballnetwork.com/players/miguel-mitchell/draft",
         "https://www.draftcountdown.com/2027-nfl-draft/prospect-profile/miguel-mitchell-s-arkansas-2027-nfl-draft-prospect-profile-scouting-report/",
         "https://www.espn.com/video/clip?id=50207218"
-      ]
+      ],
+      "slug": "miguel-mitchell",
+      "player_id": "miguel-mitchell"
     },
     {
       "consensus_rank": 258,
@@ -1269,7 +1303,9 @@
         "https://www.youtube.com/watch?v=-xd9z_EcM3c",
         "https://www.youtube.com/watch?v=vjlZ9mbH4Bg",
         "https://www.draftcountdown.com/2027-nfl-draft/prospect-profile/nathaniel-staehling-lb-michigan-2027-nfl-draft-prospect-profile-scouting-report/"
-      ]
+      ],
+      "slug": "nathaniel-staehling",
+      "player_id": "nathaniel-staehling"
     },
     {
       "consensus_rank": 259,
@@ -1338,7 +1374,9 @@
         "https://www.youtube.com/watch?v=2l0xdkjjPIY",
         "https://www.youtube.com/watch?v=l3tiNqGO3FI",
         "https://www.draftcountdown.com/2027-nfl-draft/prospect-profile/jalen-buckley-rb-western-michigan-2027/"
-      ]
+      ],
+      "slug": "jalen-buckley",
+      "player_id": "jalen-buckley"
     },
     {
       "consensus_rank": 260,
@@ -1407,7 +1445,9 @@
         "https://www.nfldraftbuzz.com/Player/Amare-Campbell-LB-NorthCarolina",
         "https://sticktothemodel.com/player/amare-campbell",
         "https://www.youtube.com/watch?v=v774CEr-rVg"
-      ]
+      ],
+      "slug": "amare-campbell",
+      "player_id": "amare-campbell"
     },
     {
       "consensus_rank": 261,
@@ -1470,7 +1510,9 @@
         "https://www.profootballnetwork.com/players/dwight-phillips-jr/draft",
         "https://www.nfldraftbuzz.com/Player/Dwight-PhillipsJr-RB-Georgia",
         "https://www.youtube.com/watch?v=SfFiVECKLKU"
-      ]
+      ],
+      "slug": "dwight-phillips",
+      "player_id": "dwight-phillips"
     },
     {
       "consensus_rank": 262,
@@ -1533,7 +1575,9 @@
         "https://www.youtube.com/watch?v=O0I9wm6Jvc8",
         "https://mocknfldraft.com/player/jabari-mack",
         "https://pigskinnightly.com/draft/prospects/jabari-mack-louisville"
-      ]
+      ],
+      "slug": "jabari-mack",
+      "player_id": "jabari-mack"
     },
     {
       "consensus_rank": 263,
@@ -1602,18 +1646,20 @@
         "https://www.nfldraftbuzz.com/Player/Tamarcus-Cooley-DB-Maryland",
         "https://scoutszn.com/player/3745",
         "https://www.espn.com/video/clip?id=50039276"
-      ]
+      ],
+      "slug": "tamarcus-cooley",
+      "player_id": "tamarcus-cooley"
     },
     {
       "consensus_rank": 264,
-      "position_rank": "IOL19",
+      "position_rank": "IOL17",
       "name": "Conner Moore",
       "position": "IOL",
       "school": "Michigan State",
       "class_year": "Redshirt senior",
       "draft_status": "Senior, draft eligible",
       "draft_status_note": "Redshirt senior, draft eligible; Senior Bowl invite accepted. Consensus No. 264 and IOL19, average big board 271.0 across 2 boards; no mocks counted. Projected range: Late Day 3 / Priority FA.",
-      "height": "6'5\"",
+      "height": "6'6\"",
       "weight": "311",
       "projected_range": "Late Day 3 / Priority FA",
       "avg_big_board": 271.0,
@@ -1621,7 +1667,7 @@
       "avg_mock": null,
       "mocks_counted": 0,
       "scouting_report": {
-        "broadcast_hook": "Michigan State redshirt senior interior lineman and former Montana State tackle, a tall 6-5 blocker with tackle-to-guard flexibility who accepted a Senior Bowl invite.",
+        "broadcast_hook": "Michigan State redshirt senior interior lineman and former Montana State tackle, a tall 6-6 blocker with tackle-to-guard flexibility who accepted a Senior Bowl invite.",
         "production": "PFN credits him with 559 offensive snaps in 2026, with a 71.2 OL Impact grade, 67.2 pass block and 74.1 run block. Draft Countdown lists only 2 games of interior action in 2026, so snap totals differ by source. Senior Bowl invite accepted (Dec 13).",
         "strengths": [
           "Mobility in space, with heavy hands, drive power and surprising lateral agility when pulling or climbing (Draft Countdown).",
@@ -1665,7 +1711,9 @@
         "https://www.profootballnetwork.com/players/conner-moore/draft",
         "https://www.youtube.com/watch?v=2vGsz7blQNU",
         "https://www.draftcountdown.com/2027-nfl-draft/prospect-profile/conner-moore-iol-michigan-state-2027-nfl-draft-prospect-profile-scouting-report/"
-      ]
+      ],
+      "slug": "conner-moore",
+      "player_id": "conner-moore"
     },
     {
       "consensus_rank": 265,
@@ -1734,11 +1782,13 @@
         "https://www.nfldraftbuzz.com/Player/Jeremiah-Hasley-LB-Duke",
         "https://sticktothemodel.com/player/jeremiah-hasley",
         "https://www.youtube.com/watch?v=1fqfBuHcB-c"
-      ]
+      ],
+      "slug": "jeremiah-hasley",
+      "player_id": "jeremiah-hasley"
     },
     {
       "consensus_rank": 266,
-      "position_rank": "DT33",
+      "position_rank": "DT32",
       "name": "Hero Kanu",
       "position": "DT",
       "school": "Texas",
@@ -1809,11 +1859,13 @@
         "https://sticktothemodel.com/player/hero-kanu",
         "https://www.youtube.com/watch?v=De404PUAGSk",
         "https://www.espn.com/college-football/story/_/id/50503942/texas-dl-hero-kanu-undergoes-season-ending-surgery-arm"
-      ]
+      ],
+      "slug": "hero-kanu",
+      "player_id": "hero-kanu"
     },
     {
       "consensus_rank": 267,
-      "position_rank": "IOL20",
+      "position_rank": "IOL18",
       "name": "Carson Hinzman",
       "position": "IOL",
       "school": "Ohio State",
@@ -1884,17 +1936,19 @@
         "https://sticktothemodel.com/player/carson-hinzman",
         "https://www.youtube.com/watch?v=5EvvHOZwj4g",
         "https://bleacherreport.com/articles/25525272-nfl-draft-2027-scouting-report-ohio-state-iol-carson-hinzman"
-      ]
+      ],
+      "slug": "carson-hinzman",
+      "player_id": "carson-hinzman"
     },
     {
       "consensus_rank": 268,
-      "position_rank": "DT34",
+      "position_rank": "DT33",
       "name": "Ansel Din-Mbuh",
       "position": "DT",
       "school": "TCU",
       "class_year": "Senior",
-      "draft_status": "Senior, draft eligible",
-      "draft_status_note": "Announced Dec 19, 2026 that he re-signed with TCU for 2027, so he is returning to school rather than entering the draft. Consensus No. 268 and DT34, average big board 291.0 across 2 boards; no mocks counted. Projected range: Late Day 3 / Priority FA.",
+      "draft_status": "Returning to school (re-signed with TCU, Dec 19, 2026)",
+      "draft_status_note": "Announced Dec 19, 2026 that he re-signed with TCU for 2027, so he is returning to school rather than entering the draft.",
       "height": "6'3\"",
       "weight": "300",
       "projected_range": "Late Day 3 / Priority FA",
@@ -1953,11 +2007,13 @@
         "https://www.youtube.com/watch?v=yWc3OXBaWYY",
         "https://firstandten.net/player/ansel-din-mbuh-2027",
         "https://www.frogsowar.com/big12-football/51924/football-tcu-re-signs-dl-ansel-din-mbuh"
-      ]
+      ],
+      "slug": "ansel-din-mbuh",
+      "player_id": "ansel-din-mbuh"
     },
     {
       "consensus_rank": 269,
-      "position_rank": "EDGE33",
+      "position_rank": "EDGE34",
       "name": "Darren Agu",
       "position": "EDGE",
       "school": "New Mexico",
@@ -2016,7 +2072,9 @@
         "https://www.profootballnetwork.com/players/darren-agu/draft",
         "https://nflmocks.com/new-mexico-darren-agu-2027-nfl-draft-scouts-intrigued-01m6vw3p1s4y",
         "https://www.youtube.com/results?search_query=Darren+Agu+New+Mexico+football+highlights"
-      ]
+      ],
+      "slug": "darren-agu",
+      "player_id": "darren-agu"
     },
     {
       "consensus_rank": 270,
@@ -2085,13 +2143,15 @@
         "https://www.youtube.com/watch?v=hzqR5Fydy_Q",
         "https://www.youtube.com/watch?v=dIlY9rxlGWE",
         "https://www.draftcountdown.com/2027-nfl-draft/prospect-profile/eli-gillman-rb-montana-2027/"
-      ]
+      ],
+      "slug": "eli-gillman",
+      "player_id": "eli-gillman"
     },
     {
       "consensus_rank": 271,
-      "position_rank": "CB30",
+      "position_rank": "S28",
       "name": "Prophet Brown",
-      "position": "CB",
+      "position": "S",
       "school": "USC",
       "class_year": "Redshirt senior",
       "draft_status": "Senior, draft eligible",
@@ -2148,7 +2208,9 @@
         "https://www.profootballnetwork.com/players/prophet-brown/draft",
         "https://www.nfldraftbuzz.com/Player/Prophet-Brown-CB-USC",
         "https://www.youtube.com/watch?v=Q6O7H9iVdgM"
-      ]
+      ],
+      "slug": "prophet-brown",
+      "player_id": "prophet-brown"
     },
     {
       "consensus_rank": 272,
@@ -2241,7 +2303,9 @@
         "https://www.youtube.com/watch?v=PN16rmDTj2M",
         "https://www.espn.com/college-football/story/_/id/50359851/no-4-notre-dame-rules-lb-drayk-bowen-vs-no-1-miami",
         "https://www.on3.com/teams/notre-dame-fighting-irish/news/notre-dame-fighting-irish-football-injury-update-december-6-2026/"
-      ]
+      ],
+      "slug": "drayk-bowen",
+      "player_id": "drayk-bowen"
     },
     {
       "consensus_rank": 273,
@@ -2310,11 +2374,13 @@
         "https://www.nfldraftbuzz.com/Player/Jaden-Craig-QB-Harvard",
         "https://www.rotowire.com/cfootball/headlines/jaden-craig-injury-wont-play-in-week-13-241265",
         "https://www.espn.com/video/clip?id=50482801"
-      ]
+      ],
+      "slug": "jaden-craig",
+      "player_id": "jaden-craig"
     },
     {
       "consensus_rank": 274,
-      "position_rank": "CB31",
+      "position_rank": "CB30",
       "name": "Bo Mascoe",
       "position": "CB",
       "school": "Texas",
@@ -2379,7 +2445,9 @@
         "https://www.nfldraftbuzz.com/Player/Bo-Mascoe-DB-Rutgers",
         "https://sticktothemodel.com/player/bo-mascoe",
         "https://www.youtube.com/watch?v=5VsrEPTCOsY"
-      ]
+      ],
+      "slug": "bo-mascoe",
+      "player_id": "bo-mascoe"
     },
     {
       "consensus_rank": 275,
@@ -2448,11 +2516,13 @@
         "https://www.nfldraftbuzz.com/Player/Cayden-Lee-WR-Mississippi",
         "https://sticktothemodel.com/player/cayden-lee",
         "https://www.youtube.com/watch?v=f4xMMwy4Q-o"
-      ]
+      ],
+      "slug": "cayden-lee",
+      "player_id": "cayden-lee"
     },
     {
       "consensus_rank": 276,
-      "position_rank": "CB32",
+      "position_rank": "CB31",
       "name": "Elijah Green",
       "position": "CB",
       "school": "Tulsa",
@@ -2517,7 +2587,9 @@
         "https://www.profootballnetwork.com/players/elijah-green/draft",
         "https://sticktothemodel.com/player/elijah-green",
         "https://www.espn.com/video/clip?id=46491268"
-      ]
+      ],
+      "slug": "elijah-green",
+      "player_id": "elijah-green"
     },
     {
       "consensus_rank": 277,
@@ -2580,7 +2652,9 @@
         "https://www.nfldraftbuzz.com/Player/Jayden-Montgomery-LB-Iowa",
         "https://sticktothemodel.com/player/jayden-montgomery",
         "https://www.youtube.com/watch?v=hdySiHU1MHs"
-      ]
+      ],
+      "slug": "jayden-montgomery",
+      "player_id": "jayden-montgomery"
     },
     {
       "consensus_rank": 278,
@@ -2655,11 +2729,13 @@
         "https://sticktothemodel.com/player/ian-strong",
         "https://www.youtube.com/watch?v=F4nQue9r12o",
         "https://www.youtube.com/watch?v=WE9ozNDMu0Y"
-      ]
+      ],
+      "slug": "ian-strong",
+      "player_id": "ian-strong"
     },
     {
       "consensus_rank": 279,
-      "position_rank": "S28",
+      "position_rank": "S29",
       "name": "Bryce Thornton",
       "position": "S",
       "school": "Florida",
@@ -2724,7 +2800,9 @@
         "https://www.nfldraftbuzz.com/Player/Bryce-Thornton-S-Florida",
         "https://sticktothemodel.com/player/bryce-thornton",
         "https://www.youtube.com/watch?v=lQhmsOg1jLw"
-      ]
+      ],
+      "slug": "bryce-thornton",
+      "player_id": "bryce-thornton"
     },
     {
       "consensus_rank": 280,
@@ -2799,18 +2877,20 @@
         "https://sticktothemodel.com/player/anthony-evans-iii",
         "https://www.youtube.com/watch?v=SoHk4LXo3E8",
         "https://www.youtube.com/watch?v=Ec6EO9hEvZ4"
-      ]
+      ],
+      "slug": "anthony-evans",
+      "player_id": "anthony-evans"
     },
     {
       "consensus_rank": 281,
-      "position_rank": "IOL21",
+      "position_rank": "OT30",
       "name": "Matthew McCoy",
-      "position": "IOL",
+      "position": "OT",
       "school": "Miami (FL)",
       "class_year": "Redshirt senior",
       "draft_status": "Senior, draft eligible",
       "draft_status_note": "Redshirt senior, draft eligible. Consensus No. 281 and IOL21, average big board 284.0 across 2 boards; no mocks counted. Projected range: Late Day 3 / Priority FA.",
-      "height": "6'5\"",
+      "height": "6'6\"",
       "weight": "325",
       "projected_range": "Late Day 3 / Priority FA",
       "avg_big_board": 284.0,
@@ -2822,7 +2902,7 @@
         "production": "PFN lists him at right tackle in 2026 with 765 offensive snaps, a 90.2 OL Impact grade (57th among offensive linemen), 82.5 pass block, 85.8 run block and 10 penalties. Started 15 games at left guard in 2025, including Miami's playoff run (Miami roster bio).",
         "strengths": [
           "Run blocking grades in the 93rd percentile among offensive linemen on PFN's 2026 rankings.",
-          "Massive 6-5, 325-pound frame with multi-year starting experience at left guard (Miami roster bio).",
+          "Massive 6-6, 325-pound frame with multi-year starting experience at left guard (Miami roster bio).",
           "Position flexibility, moving outside to right tackle in 2026 after two seasons at left guard (Miami Herald)."
         ],
         "weaknesses": [
@@ -2868,7 +2948,9 @@
         "https://www.youtube.com/watch?v=u5KDpcacpXs",
         "https://miamihurricanes.com/sports/football/roster/player/matthew-mccoy",
         "https://www.miamiherald.com/sports/college/acc/university-of-miami/article317040319.html"
-      ]
+      ],
+      "slug": "matthew-mccoy",
+      "player_id": "matthew-mccoy"
     },
     {
       "consensus_rank": 282,
@@ -2937,7 +3019,9 @@
         "https://www.youtube.com/watch?v=-OGUmaIcKlQ",
         "https://www.youtube.com/watch?v=uaTr32pL_Cg",
         "https://www.draftcountdown.com/2027-nfl-draft/prospect-profile/chas-nimrod-wr-auburn-2027-nfl-draft-prospect-profile-scouting-report/"
-      ]
+      ],
+      "slug": "chas-nimrod",
+      "player_id": "chas-nimrod"
     },
     {
       "consensus_rank": 283,
@@ -3024,11 +3108,13 @@
         "https://www.youtube.com/watch?v=DnWyIbB3ZSU",
         "https://www.youtube.com/watch?v=QScCmqGZbRU",
         "https://www.espn.com/college-football/story/_/id/50217703/oregon-wr-evan-stewart-arrested-dui-charge"
-      ]
+      ],
+      "slug": "evan-stewart",
+      "player_id": "evan-stewart"
     },
     {
       "consensus_rank": 284,
-      "position_rank": "CB33",
+      "position_rank": "CB32",
       "name": "Deshaun Lee",
       "position": "CB",
       "school": "Iowa",
@@ -3093,11 +3179,13 @@
         "https://sticktothemodel.com/player/deshaun-lee",
         "https://www.youtube.com/watch?v=O6J-9WzkBpo",
         "https://www.on3.com/news/iowa-db-deshaun-lee-injured-in-fourth-quarter-vs-tennessee-in-college-football-playoff/"
-      ]
+      ],
+      "slug": "deshaun-lee",
+      "player_id": "deshaun-lee"
     },
     {
       "consensus_rank": 285,
-      "position_rank": "CB34",
+      "position_rank": "CB33",
       "name": "Christian Gray",
       "position": "CB",
       "school": "Notre Dame",
@@ -3168,7 +3256,9 @@
         "https://www.nfldraftbuzz.com/Player/Christian-Gray-CB-NotreDame",
         "https://sticktothemodel.com/player/christian-gray",
         "https://www.youtube.com/watch?v=CtKWlH956zU"
-      ]
+      ],
+      "slug": "christian-gray",
+      "player_id": "christian-gray"
     },
     {
       "consensus_rank": 286,
@@ -3243,17 +3333,19 @@
         "https://sticktothemodel.com/player/eli-finley",
         "https://www.youtube.com/watch?v=--1d49q-cQ4",
         "https://www.youtube.com/watch?v=cts1zobmx78"
-      ]
+      ],
+      "slug": "eli-finley",
+      "player_id": "eli-finley"
     },
     {
       "consensus_rank": 287,
-      "position_rank": "DT35",
+      "position_rank": "DT34",
       "name": "C.J. Fite",
       "position": "DT",
       "school": "Arizona State",
       "class_year": "Senior",
-      "draft_status": "Senior, draft eligible",
-      "draft_status_note": "Announced Dec 17, 2026 that he will return to Arizona State for a fifth season in 2027. Consensus No. 287 and DT35, average big board 171.0 across 2 boards; no mocks counted. Projected range: Late Day 3 / Priority FA.",
+      "draft_status": "Returning to school (announced Dec 17, 2026)",
+      "draft_status_note": "Announced Dec 17, 2026 that he will return to Arizona State for a fifth season in 2027.",
       "height": "6'2\"",
       "weight": "305",
       "projected_range": "Late Day 3 / Priority FA",
@@ -3312,11 +3404,13 @@
         "https://www.nfldraftbuzz.com/Player/CJ-Fite-DL-ArizonaState",
         "https://www.youtube.com/watch?v=KKma78aLbBw",
         "https://arizonasports.com/ncaa/arizona-state/asu-football/cj-fite-returns-2027"
-      ]
+      ],
+      "slug": "cj-fite",
+      "player_id": "cj-fite"
     },
     {
       "consensus_rank": 288,
-      "position_rank": "IOL22",
+      "position_rank": "IOL19",
       "name": "Roger Carreon",
       "position": "IOL",
       "school": "Boise State",
@@ -3381,11 +3475,13 @@
         "https://www.youtube.com/watch?v=P8noglIqeo8",
         "https://scoutszn.com/player/9968",
         "https://www.si.com/college/boise-state/football/where-boise-state-and-texas-players-stand-in-the-latest-nfl-mock-drafts"
-      ]
+      ],
+      "slug": "roger-carreon",
+      "player_id": "roger-carreon"
     },
     {
       "consensus_rank": 289,
-      "position_rank": "IOL23",
+      "position_rank": "IOL20",
       "name": "Tegra Tshabola",
       "position": "IOL",
       "school": "Kentucky",
@@ -3450,7 +3546,9 @@
         "https://www.nfldraftbuzz.com/Player/Tegra-Tshabola-OL-OhioState",
         "https://sticktothemodel.com/player/tegra-tshabola",
         "https://www.youtube.com/watch?v=8utKTZt-nT4"
-      ]
+      ],
+      "slug": "tegra-tshabola",
+      "player_id": "tegra-tshabola"
     },
     {
       "consensus_rank": 290,
@@ -3525,11 +3623,13 @@
         "https://sticktothemodel.com/player/devon-jackson",
         "https://www.youtube.com/watch?v=Xt-oDZTz6-c",
         "https://www.youtube.com/watch?v=S1UjnJJck3I"
-      ]
+      ],
+      "slug": "devon-jackson",
+      "player_id": "devon-jackson"
     },
     {
       "consensus_rank": 291,
-      "position_rank": "CB35",
+      "position_rank": "CB34",
       "name": "Ethan O'Connor",
       "position": "CB",
       "school": "Miami (FL)",
@@ -3588,11 +3688,13 @@
         "https://www.nfldraftbuzz.com/Player/Ethan-OConnor-DB-WashingtonState",
         "https://sticktothemodel.com/player/ethan-oconnor",
         "https://www.youtube.com/watch?v=8zFiPrDlQmU"
-      ]
+      ],
+      "slug": "ethan-oconnor",
+      "player_id": "ethan-oconnor"
     },
     {
       "consensus_rank": 292,
-      "position_rank": "EDGE34",
+      "position_rank": "EDGE35",
       "name": "Tyree Weathersby",
       "position": "EDGE",
       "school": "Tennessee",
@@ -3657,17 +3759,19 @@
         "https://sticktothemodel.com/player/tyree-weathersby",
         "https://www.youtube.com/watch?v=RQf277HGLvA",
         "https://www.espn.com/college-football/story/_/id/50434137/tennessee-loses-top-pass-rusher-tyree-weathersby-season"
-      ]
+      ],
+      "slug": "tyree-weathersby",
+      "player_id": "tyree-weathersby"
     },
     {
       "consensus_rank": 293,
-      "position_rank": "S29",
+      "position_rank": "S30",
       "name": "Corey Myrick",
       "position": "S",
       "school": "Clemson",
       "class_year": "Junior",
-      "draft_status": "No declaration logged",
-      "draft_status_note": "Junior; reported Dec 13, 2026 to intend to return to Clemson in 2027 (Clemson Wire, citing The Clemson Insider). No declaration logged. Consensus No. 293 and S29, average big board 139.5 across 4 boards; no mocks counted. Projected range: Late Day 3 / Priority FA.",
+      "draft_status": "Returning to school (reported Dec 13, 2026)",
+      "draft_status_note": "Reported Dec 13, 2026 to plan to return to Clemson for 2027 (The Clemson Insider; Clemson Wire). Rubbing the Rock (Dec 14, 2026) reported he announced the return on TikTok. Mock NFL Draft declarations tracker lists him as returning.",
       "height": "6'3\"",
       "weight": "200",
       "projected_range": "Late Day 3 / Priority FA",
@@ -3738,7 +3842,9 @@
         "https://sticktothemodel.com/player/corey-myrick",
         "https://www.youtube.com/watch?v=TDWifI6vbKk",
         "https://clemsonwire.usatoday.com/story/sports/college/clemson/football/2026/12/13/clemson-football-star-defensive-back-corey-myrick-set-to-return-per-report/93217439007/"
-      ]
+      ],
+      "slug": "corey-myrick",
+      "player_id": "corey-myrick"
     },
     {
       "consensus_rank": 294,
@@ -3807,11 +3913,13 @@
         "https://www.nfldraftbuzz.com/Player/Brett-Norfleet-TE-Missouri",
         "https://sticktothemodel.com/player/brett-norfleet",
         "https://www.youtube.com/watch?v=QZsPa0jm3iA"
-      ]
+      ],
+      "slug": "brett-norfleet",
+      "player_id": "brett-norfleet"
     },
     {
       "consensus_rank": 295,
-      "position_rank": "CB36",
+      "position_rank": "CB35",
       "name": "Javan Robinson",
       "position": "CB",
       "school": "Wisconsin",
@@ -3876,7 +3984,9 @@
         "https://uwbadgers.com/sports/football/roster/javan-robinson/15444",
         "https://badgerswire.usatoday.com/story/sports/college/badgers/football/2026/12/19/wisconsin-cb-accepts-invitation-to-shriners-childrens-east-west-bowl/93274751007/",
         "https://www.espn.com/video/clip?id=43251140"
-      ]
+      ],
+      "slug": "javan-robinson",
+      "player_id": "javan-robinson"
     },
     {
       "consensus_rank": 296,
@@ -3933,11 +4043,13 @@
         "https://www.espn.com/college-football/player/_/id/5085509",
         "https://www.profootballnetwork.com/players/chris-corbo/draft",
         "https://www.youtube.com/watch?v=mD-oUvu3uZQ"
-      ]
+      ],
+      "slug": "chris-corbo",
+      "player_id": "chris-corbo"
     },
     {
       "consensus_rank": 297,
-      "position_rank": "S30",
+      "position_rank": "S31",
       "name": "Matthew Bailey",
       "position": "S",
       "school": "Illinois",
@@ -4002,19 +4114,21 @@
         "https://sticktothemodel.com/player/matthew-bailey",
         "https://www.youtube.com/watch?v=dgsQYBkrFmk",
         "https://dailyillini.com/sports-stories/mens-sports/football/2026/12/09/houser-bailey-scott-out-mayo-bowl/"
-      ]
+      ],
+      "slug": "matthew-bailey",
+      "player_id": "matthew-bailey"
     },
     {
       "consensus_rank": 298,
-      "position_rank": "IOL24",
+      "position_rank": "IOL21",
       "name": "Dominick Giudice",
       "position": "IOL",
       "school": "Missouri",
       "class_year": "Redshirt senior",
       "draft_status": "Senior, draft eligible",
       "draft_status_note": "Redshirt senior, draft eligible. Consensus No. 298 and IOL24, ranked on 1 board (Drafttek 212); no mocks counted. Projected range: Late Day 3 / Priority FA.",
-      "height": "6'4\"",
-      "weight": "312",
+      "height": "6'3\"",
+      "weight": "305",
       "projected_range": "Late Day 3 / Priority FA",
       "avg_big_board": 212.0,
       "big_boards_counted": 1,
@@ -4065,11 +4179,13 @@
         "https://www.profootballnetwork.com/players/dominick-giudice/draft",
         "https://sticktothemodel.com/player/dominick-giudice",
         "https://www.youtube.com/watch?v=3C-6ceaqJtc"
-      ]
+      ],
+      "slug": "dominick-giudice",
+      "player_id": "dominick-giudice"
     },
     {
       "consensus_rank": 299,
-      "position_rank": "S31",
+      "position_rank": "S32",
       "name": "Dashawn Spears",
       "position": "S",
       "school": "LSU",
@@ -4152,11 +4268,13 @@
         "https://www.youtube.com/watch?v=p959W7EjGa4",
         "https://www.cbssports.com/college-football/news/lsu-dashawn-spears-acl-injury-treydez-green/",
         "https://www.espn.com/video/clip?id=46248617"
-      ]
+      ],
+      "slug": "dashawn-spears",
+      "player_id": "dashawn-spears"
     },
     {
       "consensus_rank": 300,
-      "position_rank": "DT36",
+      "position_rank": "DT35",
       "name": "Stephen Daley",
       "position": "DT",
       "school": "Indiana",
@@ -4227,7 +4345,9 @@
         "https://www.youtube.com/watch?v=3Xv2cOtD2XE",
         "https://www.youtube.com/watch?v=Rk_EKNa1j-A",
         "https://www.espn.com/college-football/story/_/id/50013970/stephen-daley-kellan-wyatt-get-injunction-play-hoosiers"
-      ]
+      ],
+      "slug": "stephen-daley",
+      "player_id": "stephen-daley"
     }
   ]
 }

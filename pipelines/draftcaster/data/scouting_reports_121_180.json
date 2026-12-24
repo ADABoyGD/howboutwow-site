@@ -1,6 +1,6 @@
 {
   "title": "2027 NFL Draft scouting reports, consensus ranks 121-180",
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-24",
   "timezone": "America/Chicago",
   "count": 60,
   "method": "Stats from Tankathon player pages and ESPN player pages and stats API; measurables from the consensus board cross-checked against Tankathon and ESPN. Traits synthesized from PFN, Bleacher Report, NFL Draft Buzz and WalterFootball scouting reports, written fresh and league-neutral. Declaration status checked against the PFN declarations tracker (refetched Dec 19, 2026), MockPro, Draftanomics, Yahoo Sports and NFL.com trackers, plus ESPN news stories. Links checked live on Dec 19, 2026 (ESPN via its public athlete API, YouTube via oEmbed, others via HTTP status).",
@@ -72,7 +72,9 @@
         "https://www.profootballnetwork.com/players/drew-azzopardi/draft",
         "https://bleacherreport.com/articles/25519457-nfl-draft-2027-scouting-report-washington-ot-drew-azzopardi",
         "https://www.nfldraftbuzz.com/Player/Drew-Azzopardi-OL-SanDiegoState"
-      ]
+      ],
+      "slug": "drew-azzopardi",
+      "player_id": "drew-azzopardi"
     },
     {
       "consensus_rank": 122,
@@ -81,8 +83,8 @@
       "position": "WR",
       "school": "Arizona State",
       "class_year": "Senior",
-      "draft_status": "Senior, draft eligible",
-      "draft_status_note": "Senior, draft eligible. Consensus No. 122, average big board 85.8 across 5 boards.",
+      "draft_status": "Returning to school / entering transfer portal (Dec 21, 2026)",
+      "draft_status_note": "Arizona State coach Kenny Dillingham said Omarion Miller is moving on from the program, and reports confirmed he will enter the transfer portal rather than the 2027 NFL Draft (On3, Arizona Sports, Dec 21, 2026).",
       "height": "6'2\"",
       "weight": "210",
       "projected_range": "Rounds 4-5",
@@ -140,7 +142,9 @@
         "https://www.youtube.com/watch?v=L5eqrabRsX4",
         "https://www.profootballnetwork.com/players/omarion-miller/draft",
         "https://www.nfldraftbuzz.com/Player/Omarion-Miller-WR-Colorado"
-      ]
+      ],
+      "slug": "omarion-miller",
+      "player_id": "omarion-miller"
     },
     {
       "consensus_rank": 123,
@@ -208,7 +212,9 @@
         "https://www.youtube.com/watch?v=CM5lXuuXDuk",
         "https://www.profootballnetwork.com/players/koi-perich/draft",
         "https://www.nfldraftbuzz.com/Player/Koi-Perich-DB-Minnesota"
-      ]
+      ],
+      "slug": "koi-perich",
+      "player_id": "koi-perich"
     },
     {
       "consensus_rank": 124,
@@ -271,7 +277,9 @@
         "https://www.youtube.com/watch?v=cVf30aaeQeg",
         "https://www.profootballnetwork.com/players/koron-hayward/draft",
         "https://www.nfldraftbuzz.com/Player/Koron-Hayward-LB-WesternKentucky"
-      ]
+      ],
+      "slug": "koron-hayward",
+      "player_id": "koron-hayward"
     },
     {
       "consensus_rank": 125,
@@ -340,7 +348,9 @@
         "https://www.profootballnetwork.com/players/tobi-osunsanmi/draft",
         "https://bleacherreport.com/articles/25537071-nfl-draft-2027-scouting-report-indiana-edge-tobi-osunsanmi",
         "https://www.nfldraftbuzz.com/Player/Tobi-Osunsanmi-LB-KansasState"
-      ]
+      ],
+      "slug": "tobi-osunsanmi",
+      "player_id": "tobi-osunsanmi"
     },
     {
       "consensus_rank": 126,
@@ -403,7 +413,9 @@
         "https://www.profootballnetwork.com/players/carlos-hernandez/draft",
         "https://bleacherreport.com/articles/25536157-nfl-draft-2027-scouting-report-wake-forest-wr-carlos-hernandez",
         "https://www.nfldraftbuzz.com/Player/Carlos-Hernandez-WR-WashingtonState"
-      ]
+      ],
+      "slug": "carlos-hernandez",
+      "player_id": "carlos-hernandez"
     },
     {
       "consensus_rank": 127,
@@ -477,7 +489,9 @@
         "https://www.profootballnetwork.com/players/peyton-bowen/draft",
         "https://bleacherreport.com/articles/25510171-nfl-draft-2027-scouting-report-oklahoma-s-peyton-bowen",
         "https://www.nfldraftbuzz.com/Player/Peyton-Bowen-DB-Oklahoma"
-      ]
+      ],
+      "slug": "peyton-bowen",
+      "player_id": "peyton-bowen"
     },
     {
       "consensus_rank": 128,
@@ -551,7 +565,9 @@
         "https://www.profootballnetwork.com/players/ben-roberts/draft",
         "https://bleacherreport.com/articles/25534717-nfl-draft-2027-scouting-report-texas-tech-lb-ben-roberts",
         "https://www.nfldraftbuzz.com/Player/Ben-Roberts-LB-TexasTech"
-      ]
+      ],
+      "slug": "ben-roberts",
+      "player_id": "ben-roberts"
     },
     {
       "consensus_rank": 129,
@@ -614,7 +630,9 @@
         "https://www.youtube.com/watch?v=tNNVzPGON4Y",
         "https://www.profootballnetwork.com/players/chris-peal/draft",
         "https://www.nfldraftbuzz.com/Player/Chris-Peal-DB-Georgia"
-      ]
+      ],
+      "slug": "chris-peal",
+      "player_id": "chris-peal"
     },
     {
       "consensus_rank": 130,
@@ -683,7 +701,9 @@
         "https://www.profootballnetwork.com/players/dylan-riley/draft",
         "https://bleacherreport.com/articles/25513516-nfl-draft-2027-scouting-report-boise-state-rb-dylan-riley",
         "https://www.nfldraftbuzz.com/Player/Dylan-Riley-RB-BoiseState"
-      ]
+      ],
+      "slug": "dylan-riley",
+      "player_id": "dylan-riley"
     },
     {
       "consensus_rank": 131,
@@ -752,7 +772,9 @@
         "https://atozsports.com/college-football/transfer-portal-intel-what-im-hearing-lanorris-sellers-drake-lindsey-sam-leavitt-guerby-lambert/",
         "https://www.profootballnetwork.com/players/guerby-lambert/draft",
         "https://www.nfldraftbuzz.com/Player/Guerby-Lambert-OL-NotreDame"
-      ]
+      ],
+      "slug": "guerby-lambert",
+      "player_id": "guerby-lambert"
     },
     {
       "consensus_rank": 132,
@@ -815,7 +837,9 @@
         "https://www.profootballnetwork.com/players/lawson-luckie/draft",
         "https://bleacherreport.com/articles/25535729-nfl-draft-2027-scouting-report-georgia-te-lawson-luckie",
         "https://www.nfldraftbuzz.com/Player/Lawson-Luckie-TE-Georgia"
-      ]
+      ],
+      "slug": "lawson-luckie",
+      "player_id": "lawson-luckie"
     },
     {
       "consensus_rank": 133,
@@ -883,7 +907,9 @@
         "https://www.espn.com/college-football/story/_/id/50655136/quarterback-brendan-sorsby-accepts-invitation-senior-bowl",
         "https://www.profootballnetwork.com/players/brendan-sorsby/draft",
         "https://www.nfldraftbuzz.com/Player/Brendan-Sorsby-QB-Indiana"
-      ]
+      ],
+      "slug": "brendan-sorsby",
+      "player_id": "brendan-sorsby"
     },
     {
       "consensus_rank": 134,
@@ -951,7 +977,9 @@
         "https://www.youtube.com/watch?v=wyIMTDMCFYQ",
         "https://www.profootballnetwork.com/players/mateen-ibirogba/draft",
         "https://www.nfldraftbuzz.com/Player/Mateen-Ibirogba-DL-Georgetown"
-      ]
+      ],
+      "slug": "mateen-ibirogba",
+      "player_id": "mateen-ibirogba"
     },
     {
       "consensus_rank": 135,
@@ -1026,7 +1054,9 @@
         "https://www.profootballnetwork.com/players/mark-fletcher/draft",
         "https://bleacherreport.com/articles/25531920-nfl-draft-2027-scouting-report-miami-rb-mark-fletcher-jr",
         "https://www.nfldraftbuzz.com/Player/Mark-FletcherJr-RB-MiamiFL"
-      ]
+      ],
+      "slug": "mark-fletcher",
+      "player_id": "mark-fletcher"
     },
     {
       "consensus_rank": 136,
@@ -1089,7 +1119,9 @@
         "https://www.youtube.com/watch?v=ZuF6VzNANdo",
         "https://www.profootballnetwork.com/players/braden-pegan/draft",
         "https://www.nfldraftbuzz.com/Player/Braden-Pegan-WR-UCLA"
-      ]
+      ],
+      "slug": "braden-pegan",
+      "player_id": "braden-pegan"
     },
     {
       "consensus_rank": 137,
@@ -1098,8 +1130,8 @@
       "position": "DT",
       "school": "Iowa",
       "class_year": "Senior",
-      "draft_status": "Senior, draft eligible",
-      "draft_status_note": "Senior, draft eligible. Consensus No. 137.",
+      "draft_status": "Returning to school (announced Dec 22, 2026)",
+      "draft_status_note": "Iowa DT Bryce Hawthorne is returning to school (announced Dec 22, 2026).",
       "height": "6'3\"",
       "weight": "298",
       "projected_range": "Rounds 4-5",
@@ -1152,7 +1184,9 @@
         "https://www.youtube.com/watch?v=52cSi4PPeHY",
         "https://www.profootballnetwork.com/players/bryce-hawthorne/draft",
         "https://www.nfldraftbuzz.com/Player/Bryce-Hawthorne-DT-SouthDakotaState"
-      ]
+      ],
+      "slug": "bryce-hawthorne",
+      "player_id": "bryce-hawthorne"
     },
     {
       "consensus_rank": 138,
@@ -1215,7 +1249,9 @@
         "https://www.youtube.com/watch?v=448S8HTBiXk",
         "https://www.profootballnetwork.com/players/keon-sabb/draft",
         "https://www.nfldraftbuzz.com/Player/Keon-Sabb-S-Alabama"
-      ]
+      ],
+      "slug": "keon-sabb",
+      "player_id": "keon-sabb"
     },
     {
       "consensus_rank": 139,
@@ -1284,7 +1320,9 @@
         "https://www.profootballnetwork.com/players/coleton-price/draft",
         "https://bleacherreport.com/articles/25523155-nfl-draft-2027-scouting-report-kentucky-iol-coleton-price",
         "https://www.nfldraftbuzz.com/Player/Coleton-Price-OL-Baylor"
-      ]
+      ],
+      "slug": "coleton-price",
+      "player_id": "coleton-price"
     },
     {
       "consensus_rank": 140,
@@ -1359,7 +1397,9 @@
         "https://www.profootballnetwork.com/players/whit-weeks/draft",
         "https://bleacherreport.com/articles/25511601-nfl-draft-2027-scouting-report-lsu-lb-whit-weeks",
         "https://www.nfldraftbuzz.com/Player/Whit-Weeks-LB-LSU"
-      ]
+      ],
+      "slug": "whit-weeks",
+      "player_id": "whit-weeks"
     },
     {
       "consensus_rank": 141,
@@ -1422,7 +1462,9 @@
         "https://www.youtube.com/watch?v=0eOEGMILjbw",
         "https://www.profootballnetwork.com/players/john-nestor/draft",
         "https://www.nfldraftbuzz.com/Player/John-Nestor-DB-Iowa"
-      ]
+      ],
+      "slug": "john-nestor",
+      "player_id": "john-nestor"
     },
     {
       "consensus_rank": 142,
@@ -1491,7 +1533,9 @@
         "https://sports.yahoo.com/college-football/articles/sam-leavitt-expected-enter-transfer-140000368.html",
         "https://www.profootballnetwork.com/players/sam-leavitt/draft",
         "https://www.nfldraftbuzz.com/Player/Sam-Leavitt-QB-MichiganState"
-      ]
+      ],
+      "slug": "sam-leavitt",
+      "player_id": "sam-leavitt"
     },
     {
       "consensus_rank": 143,
@@ -1502,7 +1546,7 @@
       "class_year": "Senior",
       "draft_status": "Senior, draft eligible",
       "draft_status_note": "Senior, draft eligible. Torn right Achilles against SMU on Nov 21, 2026 ended his season (ESPN, Nov 22). NDB notes he has a fifth year available and had not said whether he will declare. Consensus No. 143.",
-      "height": "6'3\"",
+      "height": "6'4\"",
       "weight": "222",
       "projected_range": "Rounds 4-5",
       "avg_big_board": 129.0,
@@ -1561,7 +1605,9 @@
         "https://www.profootballnetwork.com/players/luke-talich/draft",
         "https://www.nfldraftbuzz.com/Player/Luke-Talich-S-NotreDame",
         "https://walterfootball.com/scoutingreports2027ltalich.php"
-      ]
+      ],
+      "slug": "luke-talich",
+      "player_id": "luke-talich"
     },
     {
       "consensus_rank": 144,
@@ -1624,7 +1670,9 @@
         "https://www.profootballnetwork.com/players/rocky-beers/draft",
         "https://bleacherreport.com/articles/25520137-nfl-draft-2027-scouting-report-oklahoma-te-rocky-beers",
         "https://www.nfldraftbuzz.com/Player/Rocky-Beers-TE-AirForce"
-      ]
+      ],
+      "slug": "rocky-beers",
+      "player_id": "rocky-beers"
     },
     {
       "consensus_rank": 145,
@@ -1687,7 +1735,9 @@
         "https://www.youtube.com/watch?v=ZwfqmHsDWR4",
         "https://www.profootballnetwork.com/players/justin-bowick/draft",
         "https://bleacherreport.com/articles/25528446-nfl-draft-2027-scouting-report-oklahoma-st-wr-justin-bowick"
-      ]
+      ],
+      "slug": "justin-bowick",
+      "player_id": "justin-bowick"
     },
     {
       "consensus_rank": 146,
@@ -1762,7 +1812,9 @@
         "https://www.profootballnetwork.com/players/cj-heard/draft",
         "https://bleacherreport.com/articles/25529619-nfl-draft-2027-scouting-report-vanderbilt-s-cj-heard",
         "https://www.nfldraftbuzz.com/Player/CJ-Heard-S-FloridaAtlantic"
-      ]
+      ],
+      "slug": "cj-heard",
+      "player_id": "cj-heard"
     },
     {
       "consensus_rank": 147,
@@ -1771,8 +1823,8 @@
       "position": "TE",
       "school": "Iowa",
       "class_year": "Redshirt sophomore",
-      "draft_status": "No declaration logged",
-      "draft_status_note": "Redshirt sophomore, no declaration logged. NDB notes a return to Iowa to add strength is a real possibility. Missed time early in 2026 with an injury (ESPN, Sep 15). Consensus No. 147, average big board 94.0.",
+      "draft_status": "Returning to school (announced Dec 22, 2026)",
+      "draft_status_note": "Iowa TE DJ Vonnahme is returning to school (announced Dec 22, 2026).",
       "height": "6'4\"",
       "weight": "241",
       "projected_range": "Rounds 4-5",
@@ -1837,7 +1889,9 @@
         "https://www.profootballnetwork.com/players/dj-vonnahme/draft",
         "https://bleacherreport.com/articles/25529927-nfl-draft-2027-scouting-report-iowa-te-dj-vonnahme",
         "https://www.nfldraftbuzz.com/Player/DJ-Vonnahme-TE-Iowa"
-      ]
+      ],
+      "slug": "dj-vonnahme",
+      "player_id": "dj-vonnahme"
     },
     {
       "consensus_rank": 148,
@@ -1848,7 +1902,7 @@
       "class_year": "Junior",
       "draft_status": "No declaration logged",
       "draft_status_note": "Junior, no declaration logged. Consensus No. 148, average big board 92.3.",
-      "height": "6'0\"",
+      "height": "6'2\"",
       "weight": "190",
       "projected_range": "Rounds 4-5",
       "avg_big_board": 92.3,
@@ -1906,7 +1960,9 @@
         "https://www.profootballnetwork.com/players/jackson-bennee/draft",
         "https://bleacherreport.com/articles/25534959-nfl-draft-2027-scouting-report-utah-db-jackson-bennee",
         "https://www.nfldraftbuzz.com/Player/Jackson-Bennee-S-Utah"
-      ]
+      ],
+      "slug": "jackson-bennee",
+      "player_id": "jackson-bennee"
     },
     {
       "consensus_rank": 149,
@@ -1981,7 +2037,9 @@
         "https://www.profootballnetwork.com/players/desean-bishop/draft",
         "https://bleacherreport.com/articles/25531970-nfl-draft-2027-scouting-report-tennessee-rb-desean-bishop",
         "https://www.nfldraftbuzz.com/Player/DeSean-Bishop-RB-Tennessee"
-      ]
+      ],
+      "slug": "desean-bishop",
+      "player_id": "desean-bishop"
     },
     {
       "consensus_rank": 150,
@@ -2050,7 +2108,9 @@
         "https://www.espn.com/college-football/story/_/id/50550966/sources-houston-qb-conner-weigman-henderson-start",
         "https://www.profootballnetwork.com/players/conner-weigman/draft",
         "https://www.nfldraftbuzz.com/Player/Conner-Weigman-QB-TexasAANDM"
-      ]
+      ],
+      "slug": "conner-weigman",
+      "player_id": "conner-weigman"
     },
     {
       "consensus_rank": 151,
@@ -2119,7 +2179,9 @@
         "https://www.profootballnetwork.com/players/raylen-wilson/draft",
         "https://bleacherreport.com/articles/25537372-nfl-draft-2027-scouting-report-georgia-lb-raylen-wilson",
         "https://www.nfldraftbuzz.com/Player/Raylen-Wilson-LB-Georgia"
-      ]
+      ],
+      "slug": "raylen-wilson",
+      "player_id": "raylen-wilson"
     },
     {
       "consensus_rank": 152,
@@ -2193,7 +2255,9 @@
         "https://www.profootballnetwork.com/players/pj-williams/draft",
         "https://bleacherreport.com/articles/25504917-nfl-draft-2027-scouting-report-smu-ot-pj-williams",
         "https://www.nfldraftbuzz.com/Player/PJ-Williams-OL-SMU"
-      ]
+      ],
+      "slug": "pj-williams",
+      "player_id": "pj-williams"
     },
     {
       "consensus_rank": 153,
@@ -2202,10 +2266,10 @@
       "position": "DT",
       "school": "Oklahoma",
       "class_year": "Junior",
-      "draft_status": "No declaration logged",
-      "draft_status_note": "Junior, no declaration logged. B/R notes a foot injury limited him late in 2025. Consensus No. 153.",
+      "draft_status": "Returning to school (announced Dec 19, 2026)",
+      "draft_status_note": "His representation announced Saturday, Dec 19, 2026 that he re-signed with Oklahoma and will return for his senior season in 2027 rather than enter the draft (The Oklahoman via Yahoo Sports; On3).",
       "height": "6'2\"",
-      "weight": "322",
+      "weight": "306",
       "projected_range": "Rounds 4-5",
       "avg_big_board": 125.7,
       "big_boards_counted": 3,
@@ -2261,7 +2325,9 @@
         "https://www.youtube.com/watch?v=d1SL0B5DEik",
         "https://bleacherreport.com/articles/25526745-nfl-draft-2027-scouting-report-oklahoma-dl-jayden-jackson",
         "https://www.nfldraftbuzz.com/Player/Jayden-Jackson-DT-Oklahoma"
-      ]
+      ],
+      "slug": "jayden-jackson",
+      "player_id": "jayden-jackson"
     },
     {
       "consensus_rank": 154,
@@ -2318,7 +2384,9 @@
         "https://www.youtube.com/watch?v=07yetegnxeQ",
         "https://www.profootballnetwork.com/players/chris-marshall/draft",
         "https://www.nfldraftbuzz.com/Player/Chris-Marshall-WR-TexasAANDM"
-      ]
+      ],
+      "slug": "chris-marshall",
+      "player_id": "chris-marshall"
     },
     {
       "consensus_rank": 155,
@@ -2387,7 +2455,9 @@
         "https://www.espn.com/college-football/story/_/id/50369889/sources-fsu-top-wr-duce-robinson-acl-season",
         "https://www.profootballnetwork.com/players/duce-robinson/draft",
         "https://www.nfldraftbuzz.com/Player/Duce-Robinson-WR-USC"
-      ]
+      ],
+      "slug": "duce-robinson",
+      "player_id": "duce-robinson"
     },
     {
       "consensus_rank": 156,
@@ -2449,7 +2519,9 @@
         "https://www.youtube.com/watch?v=EN9a4S3BJmo",
         "https://www.profootballnetwork.com/players/tj-moore/draft",
         "https://www.nfldraftbuzz.com/Player/TJ-Moore-WR-Clemson"
-      ]
+      ],
+      "slug": "tj-moore",
+      "player_id": "tj-moore"
     },
     {
       "consensus_rank": 157,
@@ -2517,7 +2589,9 @@
         "https://www.profootballnetwork.com/players/andrew-rappleyea/draft",
         "https://bleacherreport.com/articles/25512052-nfl-draft-2027-scouting-report-penn-state-te-andrew-rappleyea",
         "https://www.nfldraftbuzz.com/Player/Andrew-Rappleyea-TE-PennState"
-      ]
+      ],
+      "slug": "andrew-rappleyea",
+      "player_id": "andrew-rappleyea"
     },
     {
       "consensus_rank": 158,
@@ -2586,7 +2660,9 @@
         "https://www.espn.com/college-football/story/_/id/50496356/tennessee-leading-receiver-mike-matthews-season",
         "https://www.profootballnetwork.com/players/mike-matthews/draft",
         "https://www.nfldraftbuzz.com/Player/Mike-Matthews-WR-Tennessee"
-      ]
+      ],
+      "slug": "mike-matthews",
+      "player_id": "mike-matthews"
     },
     {
       "consensus_rank": 159,
@@ -2643,7 +2719,9 @@
         "https://www.youtube.com/watch?v=ngrBAzn8FO0",
         "https://www.profootballnetwork.com/players/wayne-knight/draft",
         "https://www.nfldraftbuzz.com/Player/Wayne-Knight-RB-JamesMadison"
-      ]
+      ],
+      "slug": "wayne-knight",
+      "player_id": "wayne-knight"
     },
     {
       "consensus_rank": 160,
@@ -2706,7 +2784,9 @@
         "https://www.youtube.com/watch?v=S8y-SlbHlhE",
         "https://www.profootballnetwork.com/players/marquise-lightfoot/draft",
         "https://www.nfldraftbuzz.com/Player/Marquise-Lightfoot-DL-Miami"
-      ]
+      ],
+      "slug": "marquise-lightfoot",
+      "player_id": "marquise-lightfoot"
     },
     {
       "consensus_rank": 161,
@@ -2774,7 +2854,9 @@
         "https://www.youtube.com/watch?v=XIDRPjkk51I",
         "https://www.profootballnetwork.com/players/justice-haynes/draft",
         "https://www.nfldraftbuzz.com/Player/Justice-Haynes-RB-Alabama"
-      ]
+      ],
+      "slug": "justice-haynes",
+      "player_id": "justice-haynes"
     },
     {
       "consensus_rank": 162,
@@ -2837,7 +2919,9 @@
         "https://www.youtube.com/watch?v=l9QtC9J1Qwk",
         "https://www.profootballnetwork.com/players/horace-lockett/draft",
         "https://www.nfldraftbuzz.com/Player/Horace-Lockett-DL-GeorgiaTech"
-      ]
+      ],
+      "slug": "horace-lockett",
+      "player_id": "horace-lockett"
     },
     {
       "consensus_rank": 163,
@@ -2900,7 +2984,9 @@
         "https://www.youtube.com/watch?v=eWDkS26Sino",
         "https://www.profootballnetwork.com/players/zeke-berry/draft",
         "https://www.nfldraftbuzz.com/Player/Zeke-Berry-DB-Michigan"
-      ]
+      ],
+      "slug": "zeke-berry",
+      "player_id": "zeke-berry"
     },
     {
       "consensus_rank": 164,
@@ -2968,7 +3054,9 @@
         "https://www.youtube.com/watch?v=EPUXAsCaIeM",
         "https://www.profootballnetwork.com/players/peter-clarke/draft",
         "https://www.nfldraftbuzz.com/Player/Peter-Clarke-TE-Temple"
-      ]
+      ],
+      "slug": "peter-clarke",
+      "player_id": "peter-clarke"
     },
     {
       "consensus_rank": 165,
@@ -3042,7 +3130,9 @@
         "https://www.espn.com/college-football/story/_/id/50395712/texas-hollywood-smothers-done-season-torn-mcl",
         "https://www.profootballnetwork.com/players/hollywood-smothers/draft",
         "https://www.nfldraftbuzz.com/Player/Hollywood-Smothers-RB-NCState"
-      ]
+      ],
+      "slug": "hollywood-smothers",
+      "player_id": "hollywood-smothers"
     },
     {
       "consensus_rank": 166,
@@ -3116,7 +3206,9 @@
         "https://www.profootballnetwork.com/players/amare-ferrell/draft",
         "https://bleacherreport.com/articles/25532594-nfl-draft-2027-scouting-report-indiana-s-amare-ferrell",
         "https://www.nfldraftbuzz.com/Player/Amare-Ferrell-DB-Indiana"
-      ]
+      ],
+      "slug": "amare-ferrell",
+      "player_id": "amare-ferrell"
     },
     {
       "consensus_rank": 167,
@@ -3172,7 +3264,9 @@
         "https://www.tankathon.com/nfl/players/anthony-smith",
         "https://www.youtube.com/watch?v=nQtNtKUrUD0",
         "https://www.nfldraftbuzz.com/Player/Anthony-Smith-DL-Minnesota"
-      ]
+      ],
+      "slug": "anthony-smith",
+      "player_id": "anthony-smith"
     },
     {
       "consensus_rank": 168,
@@ -3241,7 +3335,9 @@
         "https://www.profootballnetwork.com/players/robert-fitzgerald/draft",
         "https://bleacherreport.com/articles/25504033-nfl-draft-2027-scouting-report-northwestern-s-robert-fitzgerald",
         "https://www.nfldraftbuzz.com/Player/Robert-Fitzgerald-DB-Northwestern"
-      ]
+      ],
+      "slug": "robert-fitzgerald",
+      "player_id": "robert-fitzgerald"
     },
     {
       "consensus_rank": 169,
@@ -3304,7 +3400,9 @@
         "https://www.youtube.com/results?search_query=Tawfiq+Thomas+Georgia+Tech+football+highlights+2026",
         "https://www.profootballnetwork.com/players/tawfiq-thomas/draft",
         "https://www.nfldraftbuzz.com/Player/Tawfiq-Thomas-DL-Louisville"
-      ]
+      ],
+      "slug": "tawfiq-thomas",
+      "player_id": "tawfiq-thomas"
     },
     {
       "consensus_rank": 170,
@@ -3367,7 +3465,9 @@
         "https://www.youtube.com/watch?v=gEsyQu9Vaa4",
         "https://www.profootballnetwork.com/players/francis-brewu/draft",
         "https://www.nfldraftbuzz.com/Player/Francis-Brewu-DL-Pittsburgh"
-      ]
+      ],
+      "slug": "francis-brewu",
+      "player_id": "francis-brewu"
     },
     {
       "consensus_rank": 171,
@@ -3423,7 +3523,9 @@
         "https://www.espn.com/college-football/player/_/id/4685437/earl-little-jr",
         "https://www.youtube.com/watch?v=lTBnytxofbA",
         "https://www.nfldraftbuzz.com/Player/Earl-LittleII-DB-Alabama"
-      ]
+      ],
+      "slug": "earl-little",
+      "player_id": "earl-little"
     },
     {
       "consensus_rank": 172,
@@ -3480,7 +3582,9 @@
         "https://www.youtube.com/watch?v=SYU5E1c_Vq4",
         "https://www.profootballnetwork.com/players/maraad-watson/draft",
         "https://www.nfldraftbuzz.com/Player/Maraad-Watson-DT-Syracuse"
-      ]
+      ],
+      "slug": "maraad-watson",
+      "player_id": "maraad-watson"
     },
     {
       "consensus_rank": 173,
@@ -3548,7 +3652,9 @@
         "https://www.youtube.com/watch?v=aDGRkdpVvvI",
         "https://www.profootballnetwork.com/players/brandon-baker/draft",
         "https://www.nfldraftbuzz.com/Player/Brandon-Baker-OT-Texas"
-      ]
+      ],
+      "slug": "brandon-baker",
+      "player_id": "brandon-baker"
     },
     {
       "consensus_rank": 174,
@@ -3616,7 +3722,9 @@
         "https://www.youtube.com/watch?v=l4_NlEf1A50",
         "https://www.profootballnetwork.com/players/christian-alliegro/draft",
         "https://www.nfldraftbuzz.com/Player/Christian-Alliegro-LB-Wisconsin"
-      ]
+      ],
+      "slug": "christian-alliegro",
+      "player_id": "christian-alliegro"
     },
     {
       "consensus_rank": 175,
@@ -3673,7 +3781,9 @@
         "https://www.youtube.com/watch?v=UyHLGtrniZQ",
         "https://www.profootballnetwork.com/players/isaiah-sategna-iii/draft",
         "https://www.nfldraftbuzz.com/Player/Isaiah-Sategna-WR-Arkansas"
-      ]
+      ],
+      "slug": "isaiah-sategna",
+      "player_id": "isaiah-sategna"
     },
     {
       "consensus_rank": 176,
@@ -3736,7 +3846,9 @@
         "https://www.youtube.com/watch?v=8gfJ7ILHHek",
         "https://www.profootballnetwork.com/players/faletau-satuala/draft",
         "https://www.nfldraftbuzz.com/Player/Faletau-Satuala-S-BYU"
-      ]
+      ],
+      "slug": "faletau-satuala",
+      "player_id": "faletau-satuala"
     },
     {
       "consensus_rank": 177,
@@ -3799,7 +3911,9 @@
         "https://www.youtube.com/watch?v=fvvvwpRu820",
         "https://www.profootballnetwork.com/players/jermaine-mathews-jr/draft",
         "https://www.nfldraftbuzz.com/Player/Jermaine-MathewsJr-CB-OhioState"
-      ]
+      ],
+      "slug": "jermaine-mathews",
+      "player_id": "jermaine-mathews"
     },
     {
       "consensus_rank": 178,
@@ -3862,7 +3976,9 @@
         "https://www.espn.com/college-football/story/_/id/49723716/suspension-vols-lb-arion-carter-reduced-1-game-ad-says",
         "https://www.profootballnetwork.com/players/arion-carter/draft",
         "https://www.nfldraftbuzz.com/Player/Arion-Carter-LB-Tennessee"
-      ]
+      ],
+      "slug": "arion-carter",
+      "player_id": "arion-carter"
     },
     {
       "consensus_rank": 179,
@@ -3882,7 +3998,7 @@
       "mocks_counted": 0,
       "scouting_report": {
         "broadcast_hook": "Nebraska's veteran center is a smart, steady pass protector and line-caller with guard experience, whose size limits his ceiling.",
-        "production": "Played 12 games in 2026 after 13 games in both 2025 and 2024 (Tankathon games played). More than 40 career starts at center and left guard (NDB); NDB charts five pressures and one sack allowed on 470 pass-blocking snaps in 2026.",
+        "production": "Played 12 games in 2026 after 13 games in both 2025 and 2024. More than 40 career starts at center and left guard (NDB); NDB charts five pressures and one sack allowed on 470 pass-blocking snaps in 2026.",
         "strengths": [
           "Strong anchor in pass protection, sitting down against bull rushes (NDB).",
           "Effective punch and mirror skills keep interior rushers in front of him (NDB).",
@@ -3925,7 +4041,9 @@
         "https://www.youtube.com/watch?v=CeT6TxWKhAE",
         "https://www.profootballnetwork.com/players/justin-evans/draft",
         "https://www.nfldraftbuzz.com/Player/Justin-Evans-Jenkins-OL-Nebraska"
-      ]
+      ],
+      "slug": "justin-evans",
+      "player_id": "justin-evans"
     },
     {
       "consensus_rank": 180,
@@ -3982,7 +4100,9 @@
         "https://www.youtube.com/watch?v=VOQp7TXU2DY",
         "https://www.profootballnetwork.com/players/shadre-hurst/draft",
         "https://www.nfldraftbuzz.com/Player/Shadre-Hurst-OL-Tulane"
-      ]
+      ],
+      "slug": "shadre-hurst",
+      "player_id": "shadre-hurst"
     }
   ]
 }
