@@ -95,7 +95,7 @@ if (root) {
     const nearTop = state.phase === 'draft' || state.phase === 'result';
     root.innerHTML = `
       <div class="game-top">
-        <div class="game-brand"><img src="/img/howbout20-logo.webp?v=official1" alt="HOWBOUT 20-0 official logo" width="96" height="96"><div><p class="kicker">Cowboys only</p><h1>HOWBOUT 20-0</h1></div></div>
+        <div class="game-brand"><img src="/img/howbout20-logo.webp?v=official1" alt="HOWBOUT 20-0 official logo" width="96" height="96"><div><p class="kicker">Cowboys only</p><p class="game-title">HOWBOUT 20-0</p></div></div>
         <div class="chip-row">
           <button class="ghost" type="button" data-act="play">Play</button>
           <button class="ghost" type="button" data-act="board">Board</button>

@@ -243,7 +243,7 @@ input:focus, textarea:focus { outline: 2px solid var(--blue); border-color: tran
 .howard-ph { display: grid; place-items: center; color: var(--muted); font-family: var(--display); text-transform: uppercase; letter-spacing: .04em; background: repeating-linear-gradient(135deg, var(--navy) 0 14px, var(--navy2) 14px 28px); }
 
 /* Howard's talk panel (public/js/howard.js): one big button, a status line, the transcript and a typing box. */
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sr, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .howard-stage { display: grid; gap: 20px; align-items: start; }
 @media (min-width: 860px) { .howard-stage { grid-template-columns: 3fr 2fr; } }
 .howard-panel { display: flex; flex-direction: column; gap: 10px; padding: 16px; background: rgba(10,26,51,.92); border: 1px solid var(--line); border-radius: var(--radius); }

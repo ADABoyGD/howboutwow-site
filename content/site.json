@@ -1,7 +1,8 @@
 {
   "name": "How Bout Wow",
   "tagline": "Dallas Cowboys talk with Dawson & Newbear. Every day.",
-  "url": "https://www.howboutwow.com",
+  "url": "https://howboutwow.com",
+  "og_image": "/img/hbw-og.png",
   "voice_agent": { "agent_id": "agent_2201m9sg3f4sfwztnz663edqkq6y" },
   "youtube": {
     "channel_id": "UClCkTxJP02PT3p3k-u56Lkw",
@@ -106,6 +107,6 @@
   "team_up": "Interested in working together? We know teamwork makes the dream work. If some part of the content featured here has made you feel some kind of way, then we\u2019re open to everything from collabs to sponsored sections. Fill out the form and we\u2019ll get into it.",
   "podcast": {
     "spotify": "https://open.spotify.com/show/0kFf9RC5SmrN94PYDxWMUc",
-    "rss": "https://www.howboutwow.com/feed.xml"
+    "rss": "https://howboutwow.com/feed.xml"
   }
 }

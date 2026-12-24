@@ -2,7 +2,7 @@
 .game{--gold:var(--led);--cowboys:var(--blue);--danger:#ff8b7a;--ok:#9ddeb5;color-scheme:dark;padding:8px 0 88px}
 .game-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin:22px 0 16px;padding:18px;border:1px solid #26406b;border-radius:20px;background:radial-gradient(560px 200px at 12% 0,rgba(59,130,246,.34),transparent),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 60px),linear-gradient(180deg,rgba(16,42,82,.88),rgba(5,12,24,.92));box-shadow:0 24px 60px rgba(0,0,0,.38)}
 .game-brand{display:flex;gap:16px;align-items:center}.game-brand img{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,.45))}
-.game h1{margin:0;font-size:clamp(2.2rem,8vw,4rem);line-height:.95;color:#fff;text-shadow:0 4px 24px rgba(59,130,246,.35)}
+.game h1,.game .game-title{margin:0;font-size:clamp(2.2rem,8vw,4rem);line-height:.95;color:#fff;text-shadow:0 4px 24px rgba(59,130,246,.35);font-family:var(--display);font-weight:700}
 .game h2{font-size:clamp(1.5rem,3.4vw,2.2rem);color:#fff}.game h3{color:#fff}
 .game .mode-row,.game .chip-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .game button,.game .choice,.game .chip,.game .primary,.game .ghost,.game .mode-card{font:600 .98rem var(--display);letter-spacing:.04em;text-transform:uppercase;border-radius:12px;border:1px solid rgba(217,226,238,.35);background:linear-gradient(180deg,#173763,var(--navy2));color:#fff;min-height:48px;padding:12px 16px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}

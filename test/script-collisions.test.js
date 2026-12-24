@@ -29,7 +29,10 @@ function pageContext(path) {
   return ctx;
 }
 function inlineScripts(html) {
-  return [...html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).filter(s => s.trim());
+  return [...html.matchAll(/<script(?![^>]*\ssrc=)([^>]*)>([\s\S]*?)<\/script>/g)]
+    .filter(m => !/type\s*=\s*["']application\/ld\+json["']/.test(m[1]))
+    .map(m => m[2])
+    .filter(s => s.trim());
 }
 function loadsTogether(label, path, html) {
   const ctx = pageContext(path);

@@ -57,13 +57,45 @@ export async function GET(request) {
       }).join('')}</div></section>`
     : '';
 
+  const origin = 'https://howboutwow.com';
+  const productUrl = `${origin}/store/product/${encodeURIComponent(product.id)}/`;
+  const productDesc = (product.description || `${product.title} from the How Bout Wow Store.`).slice(0, 160);
+  const firstImage = (product.images || [])[0];
+  const ogImage = firstImage
+    ? (/^https?:/.test(firstImage) ? firstImage : `${origin}/store/${firstImage.replace(/^\//, '')}`)
+    : `${origin}/img/og/store.png`;
+  const productLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.title,
+    description: product.description || product.title,
+    image: ogImage,
+    brand: { '@type': 'Brand', name: 'How Bout Wow' },
+    offers: {
+      '@type': 'Offer',
+      url: productUrl,
+      priceCurrency: 'USD',
+      price: first.price_cents ? (first.price_cents / 100).toFixed(2) : '0.00',
+      availability: product.coming_soon || product.draft || soldOut ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock',
+    },
+  };
   const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZVR6LL5JE"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-7ZVR6LL5JE');</script>
-<title>${esc(product.title)} · ${esc(config.name || 'Shop')}</title>
-<meta name="description" content="${esc((product.description || '').slice(0, 160))}">
+<title>${esc(product.title)} | How Bout Wow Store</title>
+<meta name="description" content="${esc(productDesc)}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="${esc(productUrl)}">
+<meta property="og:type" content="product"><meta property="og:site_name" content="How Bout Wow">
+<meta property="og:title" content="${esc(product.title)} | How Bout Wow Store">
+<meta property="og:description" content="${esc(productDesc)}">
+<meta property="og:url" content="${esc(productUrl)}">
+<meta property="og:image" content="${esc(ogImage)}"><meta property="og:image:alt" content="${esc(product.title)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(product.title)} | How Bout Wow Store">
+<meta name="twitter:description" content="${esc(productDesc)}"><meta name="twitter:image" content="${esc(ogImage)}">
+<script type="application/ld+json">${JSON.stringify(productLd).replace(/</g, '\\u003c')}</script>
 <link id="css" rel="stylesheet" href="../store.css">
 </head>
 <body>

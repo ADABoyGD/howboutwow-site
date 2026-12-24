@@ -1,6 +1,11 @@
 User-agent: *
+Allow: /
 Disallow: /admin
 Disallow: /ship/
 Disallow: /buy/
 Disallow: /api/
 Disallow: /unsubscribe
+Disallow: /cart/
+Disallow: /confirmation/
+
+Sitemap: https://howboutwow.com/sitemap.xml

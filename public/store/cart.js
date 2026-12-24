@@ -114,7 +114,7 @@ function render() {
   ensureDrawer();
   const name = catalog?.store?.name;
   if (name) {
-    document.title = name + ' · Cart';
+    if (document.getElementById('cart-page')) document.title = name + ' Store Cart | How Bout Wow';
     document.querySelectorAll('.site-logo').forEach(el => { el.textContent = name; });
   }
   const cart = getCart();
