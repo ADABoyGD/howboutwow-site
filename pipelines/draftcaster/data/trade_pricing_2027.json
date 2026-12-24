@@ -1,0 +1,5848 @@
+{
+ "title": "2027 NFL Draft simulator: historical trades and anti-cheese pricing database",
+ "last_updated": "2026-12-19",
+ "as_of": "Saturday, Dec 19, 2026 (CT)",
+ "sources": [
+  {
+   "outlet": "Drafttek Rich Hill model",
+   "url": "https://www.drafttek.com/2022-NFL-Draft-Team-Pages/NFL-Trade-Value-Chart-Rich-Hill.asp",
+   "fetched": "2026-12-19",
+   "used_for": "Rich Hill chart values, picks 1-262 (saved snapshot raw/picks/rh_c89b2d.html, re-fetched live and identical)"
+  },
+  {
+   "outlet": "Drafttek classic chart",
+   "url": "https://www.drafttek.com/NFL-Trade-Value-Chart.asp",
+   "fetched": "2026-12-19",
+   "used_for": "Jimmy Johnson chart values, picks 1-256 (page states values use the classic Jimmy Johnson chart)"
+  },
+  {
+   "outlet": "Sporting News",
+   "url": "https://www.sportingnews.com/us/nfl/news/nfl-draft-pick-trade-value-chart-jimmy-johnson-rich-hill/osqu1t12mtdo16qmrfidzbzu",
+   "fetched": "2026-12-19",
+   "used_for": "Jimmy Johnson values for picks 257-262 (all 1), and cross-check of Rich Hill picks 1-262 (exact match with Drafttek). Its Johnson values differ slightly from Drafttek for picks 145-226, so Drafttek is used for 1-256."
+  },
+  {
+   "outlet": "OverTheCap, Fitzgerald-Spielberger NFL Draft Trade Value Chart",
+   "url": "https://overthecap.com/draft-trade-value-chart",
+   "fetched": "2026-12-19",
+   "used_for": "Fitzgerald-Spielberger values, picks 1-256"
+  },
+  {
+   "outlet": "OverTheCap Trade Calculator data (public page data load)",
+   "url": "https://overthecap.com/trade-calculator",
+   "fetched": "2026-12-19",
+   "used_for": "Fitzgerald-Spielberger values, picks 257-262 (188, 186, 184, 182, 180, 178); matches the chart page exactly on picks 1-256. Pick 257 = 188 also matches the NFL Lines chart image and its note that picks 250-257 total 1560 points."
+  },
+  {
+   "outlet": "Wikipedia draft pages 2020-2026 (trade notes)",
+   "url": "https://en.wikipedia.org/wiki/2026_NFL_draft",
+   "fetched": "2026-12-19",
+   "used_for": "230 verified draft-day trades, 2020-2026 (saved snapshots raw/gm/trade_texts.json, trades_classified.json)"
+  },
+  {
+   "outlet": "Wikipedia draft pages 2017-2019 (trade notes)",
+   "url": "https://en.wikipedia.org/wiki/2018_NFL_draft",
+   "fetched": "2026-12-19",
+   "used_for": "19 verified Round 1 draft-day trades, 2017-2019, added for QB trade-up sample size (saved in raw/trades/)"
+  },
+  {
+   "outlet": "Wikipedia draft results 2017-2026",
+   "url": "https://en.wikipedia.org/wiki/2026_NFL_draft",
+   "fetched": "2026-12-19",
+   "used_for": "Player and position selected at each pick, and round boundaries for each draft year"
+  }
+ ],
+ "chart_coverage": {
+  "rich_hill": {
+   "coverage": "1-262",
+   "notes": "Drafttek table lists all 262 picks."
+  },
+  "jimmy_johnson": {
+   "coverage": "1-262",
+   "notes": "Drafttek lists 1-256. Picks 257-262 are 1 each per Sporting News, consistent with Drafttek values of 1 for picks 227-256."
+  },
+  "otc_fitzgerald_spielberger": {
+   "coverage": "1-262",
+   "notes": "OverTheCap chart page lists 1-256. Picks 257-262 come from OverTheCap trade calculator data."
+  },
+  "projected_2027_picks": 257
+ },
+ "trade_value_charts": [
+  {
+   "pick": 1,
+   "rich_hill": 1000.0,
+   "jimmy_johnson": 3000.0,
+   "otc_fitzgerald_spielberger": 3000.0
+  },
+  {
+   "pick": 2,
+   "rich_hill": 717.0,
+   "jimmy_johnson": 2600.0,
+   "otc_fitzgerald_spielberger": 2649.0
+  },
+  {
+   "pick": 3,
+   "rich_hill": 514.0,
+   "jimmy_johnson": 2200.0,
+   "otc_fitzgerald_spielberger": 2443.0
+  },
+  {
+   "pick": 4,
+   "rich_hill": 491.0,
+   "jimmy_johnson": 1800.0,
+   "otc_fitzgerald_spielberger": 2297.0
+  },
+  {
+   "pick": 5,
+   "rich_hill": 468.0,
+   "jimmy_johnson": 1700.0,
+   "otc_fitzgerald_spielberger": 2184.0
+  },
+  {
+   "pick": 6,
+   "rich_hill": 446.0,
+   "jimmy_johnson": 1600.0,
+   "otc_fitzgerald_spielberger": 2092.0
+  },
+  {
+   "pick": 7,
+   "rich_hill": 426.0,
+   "jimmy_johnson": 1500.0,
+   "otc_fitzgerald_spielberger": 2014.0
+  },
+  {
+   "pick": 8,
+   "rich_hill": 406.0,
+   "jimmy_johnson": 1400.0,
+   "otc_fitzgerald_spielberger": 1946.0
+  },
+  {
+   "pick": 9,
+   "rich_hill": 387.0,
+   "jimmy_johnson": 1350.0,
+   "otc_fitzgerald_spielberger": 1887.0
+  },
+  {
+   "pick": 10,
+   "rich_hill": 369.0,
+   "jimmy_johnson": 1300.0,
+   "otc_fitzgerald_spielberger": 1833.0
+  },
+  {
+   "pick": 11,
+   "rich_hill": 358.0,
+   "jimmy_johnson": 1250.0,
+   "otc_fitzgerald_spielberger": 1785.0
+  },
+  {
+   "pick": 12,
+   "rich_hill": 347.0,
+   "jimmy_johnson": 1200.0,
+   "otc_fitzgerald_spielberger": 1741.0
+  },
+  {
+   "pick": 13,
+   "rich_hill": 336.0,
+   "jimmy_johnson": 1150.0,
+   "otc_fitzgerald_spielberger": 1700.0
+  },
+  {
+   "pick": 14,
+   "rich_hill": 325.0,
+   "jimmy_johnson": 1100.0,
+   "otc_fitzgerald_spielberger": 1663.0
+  },
+  {
+   "pick": 15,
+   "rich_hill": 315.0,
+   "jimmy_johnson": 1050.0,
+   "otc_fitzgerald_spielberger": 1628.0
+  },
+  {
+   "pick": 16,
+   "rich_hill": 305.0,
+   "jimmy_johnson": 1000.0,
+   "otc_fitzgerald_spielberger": 1595.0
+  },
+  {
+   "pick": 17,
+   "rich_hill": 296.0,
+   "jimmy_johnson": 950.0,
+   "otc_fitzgerald_spielberger": 1564.0
+  },
+  {
+   "pick": 18,
+   "rich_hill": 287.0,
+   "jimmy_johnson": 900.0,
+   "otc_fitzgerald_spielberger": 1535.0
+  },
+  {
+   "pick": 19,
+   "rich_hill": 278.0,
+   "jimmy_johnson": 875.0,
+   "otc_fitzgerald_spielberger": 1508.0
+  },
+  {
+   "pick": 20,
+   "rich_hill": 269.0,
+   "jimmy_johnson": 850.0,
+   "otc_fitzgerald_spielberger": 1482.0
+  },
+  {
+   "pick": 21,
+   "rich_hill": 261.0,
+   "jimmy_johnson": 800.0,
+   "otc_fitzgerald_spielberger": 1457.0
+  },
+  {
+   "pick": 22,
+   "rich_hill": 253.0,
+   "jimmy_johnson": 780.0,
+   "otc_fitzgerald_spielberger": 1434.0
+  },
+  {
+   "pick": 23,
+   "rich_hill": 245.0,
+   "jimmy_johnson": 760.0,
+   "otc_fitzgerald_spielberger": 1411.0
+  },
+  {
+   "pick": 24,
+   "rich_hill": 237.0,
+   "jimmy_johnson": 740.0,
+   "otc_fitzgerald_spielberger": 1389.0
+  },
+  {
+   "pick": 25,
+   "rich_hill": 230.0,
+   "jimmy_johnson": 720.0,
+   "otc_fitzgerald_spielberger": 1369.0
+  },
+  {
+   "pick": 26,
+   "rich_hill": 223.0,
+   "jimmy_johnson": 700.0,
+   "otc_fitzgerald_spielberger": 1349.0
+  },
+  {
+   "pick": 27,
+   "rich_hill": 216.0,
+   "jimmy_johnson": 680.0,
+   "otc_fitzgerald_spielberger": 1330.0
+  },
+  {
+   "pick": 28,
+   "rich_hill": 209.0,
+   "jimmy_johnson": 660.0,
+   "otc_fitzgerald_spielberger": 1311.0
+  },
+  {
+   "pick": 29,
+   "rich_hill": 203.0,
+   "jimmy_johnson": 640.0,
+   "otc_fitzgerald_spielberger": 1294.0
+  },
+  {
+   "pick": 30,
+   "rich_hill": 196.0,
+   "jimmy_johnson": 620.0,
+   "otc_fitzgerald_spielberger": 1276.0
+  },
+  {
+   "pick": 31,
+   "rich_hill": 190.0,
+   "jimmy_johnson": 600.0,
+   "otc_fitzgerald_spielberger": 1260.0
+  },
+  {
+   "pick": 32,
+   "rich_hill": 184.0,
+   "jimmy_johnson": 590.0,
+   "otc_fitzgerald_spielberger": 1244.0
+  },
+  {
+   "pick": 33,
+   "rich_hill": 180.0,
+   "jimmy_johnson": 580.0,
+   "otc_fitzgerald_spielberger": 1228.0
+  },
+  {
+   "pick": 34,
+   "rich_hill": 175.0,
+   "jimmy_johnson": 560.0,
+   "otc_fitzgerald_spielberger": 1213.0
+  },
+  {
+   "pick": 35,
+   "rich_hill": 170.0,
+   "jimmy_johnson": 550.0,
+   "otc_fitzgerald_spielberger": 1198.0
+  },
+  {
+   "pick": 36,
+   "rich_hill": 166.0,
+   "jimmy_johnson": 540.0,
+   "otc_fitzgerald_spielberger": 1184.0
+  },
+  {
+   "pick": 37,
+   "rich_hill": 162.0,
+   "jimmy_johnson": 530.0,
+   "otc_fitzgerald_spielberger": 1170.0
+  },
+  {
+   "pick": 38,
+   "rich_hill": 157.0,
+   "jimmy_johnson": 520.0,
+   "otc_fitzgerald_spielberger": 1157.0
+  },
+  {
+   "pick": 39,
+   "rich_hill": 153.0,
+   "jimmy_johnson": 510.0,
+   "otc_fitzgerald_spielberger": 1143.0
+  },
+  {
+   "pick": 40,
+   "rich_hill": 149.0,
+   "jimmy_johnson": 500.0,
+   "otc_fitzgerald_spielberger": 1131.0
+  },
+  {
+   "pick": 41,
+   "rich_hill": 146.0,
+   "jimmy_johnson": 490.0,
+   "otc_fitzgerald_spielberger": 1118.0
+  },
+  {
+   "pick": 42,
+   "rich_hill": 142.0,
+   "jimmy_johnson": 480.0,
+   "otc_fitzgerald_spielberger": 1106.0
+  },
+  {
+   "pick": 43,
+   "rich_hill": 138.0,
+   "jimmy_johnson": 470.0,
+   "otc_fitzgerald_spielberger": 1094.0
+  },
+  {
+   "pick": 44,
+   "rich_hill": 135.0,
+   "jimmy_johnson": 460.0,
+   "otc_fitzgerald_spielberger": 1082.0
+  },
+  {
+   "pick": 45,
+   "rich_hill": 131.0,
+   "jimmy_johnson": 450.0,
+   "otc_fitzgerald_spielberger": 1071.0
+  },
+  {
+   "pick": 46,
+   "rich_hill": 128.0,
+   "jimmy_johnson": 440.0,
+   "otc_fitzgerald_spielberger": 1060.0
+  },
+  {
+   "pick": 47,
+   "rich_hill": 124.0,
+   "jimmy_johnson": 430.0,
+   "otc_fitzgerald_spielberger": 1049.0
+  },
+  {
+   "pick": 48,
+   "rich_hill": 121.0,
+   "jimmy_johnson": 420.0,
+   "otc_fitzgerald_spielberger": 1038.0
+  },
+  {
+   "pick": 49,
+   "rich_hill": 118.0,
+   "jimmy_johnson": 410.0,
+   "otc_fitzgerald_spielberger": 1028.0
+  },
+  {
+   "pick": 50,
+   "rich_hill": 115.0,
+   "jimmy_johnson": 400.0,
+   "otc_fitzgerald_spielberger": 1018.0
+  },
+  {
+   "pick": 51,
+   "rich_hill": 112.0,
+   "jimmy_johnson": 390.0,
+   "otc_fitzgerald_spielberger": 1007.0
+  },
+  {
+   "pick": 52,
+   "rich_hill": 109.0,
+   "jimmy_johnson": 380.0,
+   "otc_fitzgerald_spielberger": 998.0
+  },
+  {
+   "pick": 53,
+   "rich_hill": 106.0,
+   "jimmy_johnson": 370.0,
+   "otc_fitzgerald_spielberger": 988.0
+  },
+  {
+   "pick": 54,
+   "rich_hill": 104.0,
+   "jimmy_johnson": 360.0,
+   "otc_fitzgerald_spielberger": 979.0
+  },
+  {
+   "pick": 55,
+   "rich_hill": 101.0,
+   "jimmy_johnson": 350.0,
+   "otc_fitzgerald_spielberger": 969.0
+  },
+  {
+   "pick": 56,
+   "rich_hill": 98.0,
+   "jimmy_johnson": 340.0,
+   "otc_fitzgerald_spielberger": 960.0
+  },
+  {
+   "pick": 57,
+   "rich_hill": 96.0,
+   "jimmy_johnson": 330.0,
+   "otc_fitzgerald_spielberger": 951.0
+  },
+  {
+   "pick": 58,
+   "rich_hill": 93.0,
+   "jimmy_johnson": 320.0,
+   "otc_fitzgerald_spielberger": 942.0
+  },
+  {
+   "pick": 59,
+   "rich_hill": 91.0,
+   "jimmy_johnson": 310.0,
+   "otc_fitzgerald_spielberger": 934.0
+  },
+  {
+   "pick": 60,
+   "rich_hill": 88.0,
+   "jimmy_johnson": 300.0,
+   "otc_fitzgerald_spielberger": 925.0
+  },
+  {
+   "pick": 61,
+   "rich_hill": 86.0,
+   "jimmy_johnson": 292.0,
+   "otc_fitzgerald_spielberger": 917.0
+  },
+  {
+   "pick": 62,
+   "rich_hill": 84.0,
+   "jimmy_johnson": 284.0,
+   "otc_fitzgerald_spielberger": 909.0
+  },
+  {
+   "pick": 63,
+   "rich_hill": 82.0,
+   "jimmy_johnson": 276.0,
+   "otc_fitzgerald_spielberger": 900.0
+  },
+  {
+   "pick": 64,
+   "rich_hill": 80.0,
+   "jimmy_johnson": 270.0,
+   "otc_fitzgerald_spielberger": 892.0
+  },
+  {
+   "pick": 65,
+   "rich_hill": 78.0,
+   "jimmy_johnson": 265.0,
+   "otc_fitzgerald_spielberger": 885.0
+  },
+  {
+   "pick": 66,
+   "rich_hill": 76.0,
+   "jimmy_johnson": 260.0,
+   "otc_fitzgerald_spielberger": 877.0
+  },
+  {
+   "pick": 67,
+   "rich_hill": 75.0,
+   "jimmy_johnson": 255.0,
+   "otc_fitzgerald_spielberger": 869.0
+  },
+  {
+   "pick": 68,
+   "rich_hill": 73.0,
+   "jimmy_johnson": 250.0,
+   "otc_fitzgerald_spielberger": 862.0
+  },
+  {
+   "pick": 69,
+   "rich_hill": 71.0,
+   "jimmy_johnson": 245.0,
+   "otc_fitzgerald_spielberger": 854.0
+  },
+  {
+   "pick": 70,
+   "rich_hill": 70.0,
+   "jimmy_johnson": 240.0,
+   "otc_fitzgerald_spielberger": 847.0
+  },
+  {
+   "pick": 71,
+   "rich_hill": 68.0,
+   "jimmy_johnson": 235.0,
+   "otc_fitzgerald_spielberger": 840.0
+  },
+  {
+   "pick": 72,
+   "rich_hill": 67.0,
+   "jimmy_johnson": 230.0,
+   "otc_fitzgerald_spielberger": 833.0
+  },
+  {
+   "pick": 73,
+   "rich_hill": 65.0,
+   "jimmy_johnson": 225.0,
+   "otc_fitzgerald_spielberger": 826.0
+  },
+  {
+   "pick": 74,
+   "rich_hill": 64.0,
+   "jimmy_johnson": 220.0,
+   "otc_fitzgerald_spielberger": 819.0
+  },
+  {
+   "pick": 75,
+   "rich_hill": 63.0,
+   "jimmy_johnson": 215.0,
+   "otc_fitzgerald_spielberger": 812.0
+  },
+  {
+   "pick": 76,
+   "rich_hill": 61.0,
+   "jimmy_johnson": 210.0,
+   "otc_fitzgerald_spielberger": 805.0
+  },
+  {
+   "pick": 77,
+   "rich_hill": 60.0,
+   "jimmy_johnson": 205.0,
+   "otc_fitzgerald_spielberger": 799.0
+  },
+  {
+   "pick": 78,
+   "rich_hill": 59.0,
+   "jimmy_johnson": 200.0,
+   "otc_fitzgerald_spielberger": 792.0
+  },
+  {
+   "pick": 79,
+   "rich_hill": 57.0,
+   "jimmy_johnson": 195.0,
+   "otc_fitzgerald_spielberger": 786.0
+  },
+  {
+   "pick": 80,
+   "rich_hill": 56.0,
+   "jimmy_johnson": 190.0,
+   "otc_fitzgerald_spielberger": 779.0
+  },
+  {
+   "pick": 81,
+   "rich_hill": 55.0,
+   "jimmy_johnson": 185.0,
+   "otc_fitzgerald_spielberger": 773.0
+  },
+  {
+   "pick": 82,
+   "rich_hill": 54.0,
+   "jimmy_johnson": 180.0,
+   "otc_fitzgerald_spielberger": 767.0
+  },
+  {
+   "pick": 83,
+   "rich_hill": 52.0,
+   "jimmy_johnson": 175.0,
+   "otc_fitzgerald_spielberger": 761.0
+  },
+  {
+   "pick": 84,
+   "rich_hill": 51.0,
+   "jimmy_johnson": 170.0,
+   "otc_fitzgerald_spielberger": 755.0
+  },
+  {
+   "pick": 85,
+   "rich_hill": 50.0,
+   "jimmy_johnson": 165.0,
+   "otc_fitzgerald_spielberger": 749.0
+  },
+  {
+   "pick": 86,
+   "rich_hill": 49.0,
+   "jimmy_johnson": 160.0,
+   "otc_fitzgerald_spielberger": 743.0
+  },
+  {
+   "pick": 87,
+   "rich_hill": 48.0,
+   "jimmy_johnson": 155.0,
+   "otc_fitzgerald_spielberger": 737.0
+  },
+  {
+   "pick": 88,
+   "rich_hill": 47.0,
+   "jimmy_johnson": 150.0,
+   "otc_fitzgerald_spielberger": 731.0
+  },
+  {
+   "pick": 89,
+   "rich_hill": 46.0,
+   "jimmy_johnson": 145.0,
+   "otc_fitzgerald_spielberger": 725.0
+  },
+  {
+   "pick": 90,
+   "rich_hill": 45.0,
+   "jimmy_johnson": 140.0,
+   "otc_fitzgerald_spielberger": 720.0
+  },
+  {
+   "pick": 91,
+   "rich_hill": 44.0,
+   "jimmy_johnson": 136.0,
+   "otc_fitzgerald_spielberger": 714.0
+  },
+  {
+   "pick": 92,
+   "rich_hill": 43.0,
+   "jimmy_johnson": 132.0,
+   "otc_fitzgerald_spielberger": 709.0
+  },
+  {
+   "pick": 93,
+   "rich_hill": 42.0,
+   "jimmy_johnson": 128.0,
+   "otc_fitzgerald_spielberger": 703.0
+  },
+  {
+   "pick": 94,
+   "rich_hill": 41.0,
+   "jimmy_johnson": 124.0,
+   "otc_fitzgerald_spielberger": 698.0
+  },
+  {
+   "pick": 95,
+   "rich_hill": 40.0,
+   "jimmy_johnson": 120.0,
+   "otc_fitzgerald_spielberger": 692.0
+  },
+  {
+   "pick": 96,
+   "rich_hill": 39.0,
+   "jimmy_johnson": 116.0,
+   "otc_fitzgerald_spielberger": 687.0
+  },
+  {
+   "pick": 97,
+   "rich_hill": 38.0,
+   "jimmy_johnson": 112.0,
+   "otc_fitzgerald_spielberger": 682.0
+  },
+  {
+   "pick": 98,
+   "rich_hill": 38.0,
+   "jimmy_johnson": 108.0,
+   "otc_fitzgerald_spielberger": 676.0
+  },
+  {
+   "pick": 99,
+   "rich_hill": 37.0,
+   "jimmy_johnson": 104.0,
+   "otc_fitzgerald_spielberger": 671.0
+  },
+  {
+   "pick": 100,
+   "rich_hill": 37.0,
+   "jimmy_johnson": 100.0,
+   "otc_fitzgerald_spielberger": 666.0
+  },
+  {
+   "pick": 101,
+   "rich_hill": 36.0,
+   "jimmy_johnson": 96.0,
+   "otc_fitzgerald_spielberger": 661.0
+  },
+  {
+   "pick": 102,
+   "rich_hill": 35.0,
+   "jimmy_johnson": 92.0,
+   "otc_fitzgerald_spielberger": 656.0
+  },
+  {
+   "pick": 103,
+   "rich_hill": 35.0,
+   "jimmy_johnson": 88.0,
+   "otc_fitzgerald_spielberger": 651.0
+  },
+  {
+   "pick": 104,
+   "rich_hill": 34.0,
+   "jimmy_johnson": 86.0,
+   "otc_fitzgerald_spielberger": 646.0
+  },
+  {
+   "pick": 105,
+   "rich_hill": 34.0,
+   "jimmy_johnson": 84.0,
+   "otc_fitzgerald_spielberger": 642.0
+  },
+  {
+   "pick": 106,
+   "rich_hill": 33.0,
+   "jimmy_johnson": 82.0,
+   "otc_fitzgerald_spielberger": 637.0
+  },
+  {
+   "pick": 107,
+   "rich_hill": 33.0,
+   "jimmy_johnson": 80.0,
+   "otc_fitzgerald_spielberger": 632.0
+  },
+  {
+   "pick": 108,
+   "rich_hill": 32.0,
+   "jimmy_johnson": 78.0,
+   "otc_fitzgerald_spielberger": 627.0
+  },
+  {
+   "pick": 109,
+   "rich_hill": 32.0,
+   "jimmy_johnson": 76.0,
+   "otc_fitzgerald_spielberger": 623.0
+  },
+  {
+   "pick": 110,
+   "rich_hill": 31.0,
+   "jimmy_johnson": 74.0,
+   "otc_fitzgerald_spielberger": 618.0
+  },
+  {
+   "pick": 111,
+   "rich_hill": 31.0,
+   "jimmy_johnson": 72.0,
+   "otc_fitzgerald_spielberger": 613.0
+  },
+  {
+   "pick": 112,
+   "rich_hill": 30.0,
+   "jimmy_johnson": 70.0,
+   "otc_fitzgerald_spielberger": 609.0
+  },
+  {
+   "pick": 113,
+   "rich_hill": 29.0,
+   "jimmy_johnson": 68.0,
+   "otc_fitzgerald_spielberger": 604.0
+  },
+  {
+   "pick": 114,
+   "rich_hill": 29.0,
+   "jimmy_johnson": 66.0,
+   "otc_fitzgerald_spielberger": 600.0
+  },
+  {
+   "pick": 115,
+   "rich_hill": 28.0,
+   "jimmy_johnson": 64.0,
+   "otc_fitzgerald_spielberger": 595.0
+  },
+  {
+   "pick": 116,
+   "rich_hill": 28.0,
+   "jimmy_johnson": 62.0,
+   "otc_fitzgerald_spielberger": 591.0
+  },
+  {
+   "pick": 117,
+   "rich_hill": 27.0,
+   "jimmy_johnson": 60.0,
+   "otc_fitzgerald_spielberger": 587.0
+  },
+  {
+   "pick": 118,
+   "rich_hill": 27.0,
+   "jimmy_johnson": 58.0,
+   "otc_fitzgerald_spielberger": 582.0
+  },
+  {
+   "pick": 119,
+   "rich_hill": 26.0,
+   "jimmy_johnson": 56.0,
+   "otc_fitzgerald_spielberger": 578.0
+  },
+  {
+   "pick": 120,
+   "rich_hill": 26.0,
+   "jimmy_johnson": 54.0,
+   "otc_fitzgerald_spielberger": 574.0
+  },
+  {
+   "pick": 121,
+   "rich_hill": 25.0,
+   "jimmy_johnson": 52.0,
+   "otc_fitzgerald_spielberger": 570.0
+  },
+  {
+   "pick": 122,
+   "rich_hill": 25.0,
+   "jimmy_johnson": 50.0,
+   "otc_fitzgerald_spielberger": 565.0
+  },
+  {
+   "pick": 123,
+   "rich_hill": 24.0,
+   "jimmy_johnson": 49.0,
+   "otc_fitzgerald_spielberger": 561.0
+  },
+  {
+   "pick": 124,
+   "rich_hill": 24.0,
+   "jimmy_johnson": 48.0,
+   "otc_fitzgerald_spielberger": 557.0
+  },
+  {
+   "pick": 125,
+   "rich_hill": 23.0,
+   "jimmy_johnson": 47.0,
+   "otc_fitzgerald_spielberger": 553.0
+  },
+  {
+   "pick": 126,
+   "rich_hill": 23.0,
+   "jimmy_johnson": 46.0,
+   "otc_fitzgerald_spielberger": 549.0
+  },
+  {
+   "pick": 127,
+   "rich_hill": 22.0,
+   "jimmy_johnson": 45.0,
+   "otc_fitzgerald_spielberger": 545.0
+  },
+  {
+   "pick": 128,
+   "rich_hill": 22.0,
+   "jimmy_johnson": 44.0,
+   "otc_fitzgerald_spielberger": 541.0
+  },
+  {
+   "pick": 129,
+   "rich_hill": 21.0,
+   "jimmy_johnson": 43.0,
+   "otc_fitzgerald_spielberger": 537.0
+  },
+  {
+   "pick": 130,
+   "rich_hill": 21.0,
+   "jimmy_johnson": 42.0,
+   "otc_fitzgerald_spielberger": 533.0
+  },
+  {
+   "pick": 131,
+   "rich_hill": 20.0,
+   "jimmy_johnson": 41.0,
+   "otc_fitzgerald_spielberger": 529.0
+  },
+  {
+   "pick": 132,
+   "rich_hill": 20.0,
+   "jimmy_johnson": 40.0,
+   "otc_fitzgerald_spielberger": 526.0
+  },
+  {
+   "pick": 133,
+   "rich_hill": 19.0,
+   "jimmy_johnson": 39.5,
+   "otc_fitzgerald_spielberger": 522.0
+  },
+  {
+   "pick": 134,
+   "rich_hill": 19.0,
+   "jimmy_johnson": 39.0,
+   "otc_fitzgerald_spielberger": 518.0
+  },
+  {
+   "pick": 135,
+   "rich_hill": 18.0,
+   "jimmy_johnson": 38.5,
+   "otc_fitzgerald_spielberger": 514.0
+  },
+  {
+   "pick": 136,
+   "rich_hill": 18.0,
+   "jimmy_johnson": 38.0,
+   "otc_fitzgerald_spielberger": 510.0
+  },
+  {
+   "pick": 137,
+   "rich_hill": 18.0,
+   "jimmy_johnson": 37.5,
+   "otc_fitzgerald_spielberger": 507.0
+  },
+  {
+   "pick": 138,
+   "rich_hill": 17.0,
+   "jimmy_johnson": 37.0,
+   "otc_fitzgerald_spielberger": 503.0
+  },
+  {
+   "pick": 139,
+   "rich_hill": 17.0,
+   "jimmy_johnson": 36.5,
+   "otc_fitzgerald_spielberger": 499.0
+  },
+  {
+   "pick": 140,
+   "rich_hill": 17.0,
+   "jimmy_johnson": 36.0,
+   "otc_fitzgerald_spielberger": 496.0
+  },
+  {
+   "pick": 141,
+   "rich_hill": 16.0,
+   "jimmy_johnson": 35.5,
+   "otc_fitzgerald_spielberger": 492.0
+  },
+  {
+   "pick": 142,
+   "rich_hill": 16.0,
+   "jimmy_johnson": 35.0,
+   "otc_fitzgerald_spielberger": 489.0
+  },
+  {
+   "pick": 143,
+   "rich_hill": 15.0,
+   "jimmy_johnson": 34.5,
+   "otc_fitzgerald_spielberger": 485.0
+  },
+  {
+   "pick": 144,
+   "rich_hill": 15.0,
+   "jimmy_johnson": 34.0,
+   "otc_fitzgerald_spielberger": 481.0
+  },
+  {
+   "pick": 145,
+   "rich_hill": 14.0,
+   "jimmy_johnson": 33.5,
+   "otc_fitzgerald_spielberger": 478.0
+  },
+  {
+   "pick": 146,
+   "rich_hill": 14.0,
+   "jimmy_johnson": 33.0,
+   "otc_fitzgerald_spielberger": 474.0
+  },
+  {
+   "pick": 147,
+   "rich_hill": 14.0,
+   "jimmy_johnson": 32.6,
+   "otc_fitzgerald_spielberger": 471.0
+  },
+  {
+   "pick": 148,
+   "rich_hill": 13.0,
+   "jimmy_johnson": 32.3,
+   "otc_fitzgerald_spielberger": 468.0
+  },
+  {
+   "pick": 149,
+   "rich_hill": 13.0,
+   "jimmy_johnson": 31.8,
+   "otc_fitzgerald_spielberger": 464.0
+  },
+  {
+   "pick": 150,
+   "rich_hill": 13.0,
+   "jimmy_johnson": 31.4,
+   "otc_fitzgerald_spielberger": 461.0
+  },
+  {
+   "pick": 151,
+   "rich_hill": 12.0,
+   "jimmy_johnson": 31.0,
+   "otc_fitzgerald_spielberger": 457.0
+  },
+  {
+   "pick": 152,
+   "rich_hill": 12.0,
+   "jimmy_johnson": 30.6,
+   "otc_fitzgerald_spielberger": 454.0
+  },
+  {
+   "pick": 153,
+   "rich_hill": 12.0,
+   "jimmy_johnson": 30.2,
+   "otc_fitzgerald_spielberger": 451.0
+  },
+  {
+   "pick": 154,
+   "rich_hill": 12.0,
+   "jimmy_johnson": 29.8,
+   "otc_fitzgerald_spielberger": 447.0
+  },
+  {
+   "pick": 155,
+   "rich_hill": 11.0,
+   "jimmy_johnson": 29.4,
+   "otc_fitzgerald_spielberger": 444.0
+  },
+  {
+   "pick": 156,
+   "rich_hill": 11.0,
+   "jimmy_johnson": 29.0,
+   "otc_fitzgerald_spielberger": 441.0
+  },
+  {
+   "pick": 157,
+   "rich_hill": 11.0,
+   "jimmy_johnson": 28.6,
+   "otc_fitzgerald_spielberger": 438.0
+  },
+  {
+   "pick": 158,
+   "rich_hill": 11.0,
+   "jimmy_johnson": 28.2,
+   "otc_fitzgerald_spielberger": 434.0
+  },
+  {
+   "pick": 159,
+   "rich_hill": 10.0,
+   "jimmy_johnson": 27.8,
+   "otc_fitzgerald_spielberger": 431.0
+  },
+  {
+   "pick": 160,
+   "rich_hill": 10.0,
+   "jimmy_johnson": 27.4,
+   "otc_fitzgerald_spielberger": 428.0
+  },
+  {
+   "pick": 161,
+   "rich_hill": 10.0,
+   "jimmy_johnson": 27.0,
+   "otc_fitzgerald_spielberger": 425.0
+  },
+  {
+   "pick": 162,
+   "rich_hill": 10.0,
+   "jimmy_johnson": 26.6,
+   "otc_fitzgerald_spielberger": 422.0
+  },
+  {
+   "pick": 163,
+   "rich_hill": 9.0,
+   "jimmy_johnson": 26.2,
+   "otc_fitzgerald_spielberger": 419.0
+  },
+  {
+   "pick": 164,
+   "rich_hill": 9.0,
+   "jimmy_johnson": 25.8,
+   "otc_fitzgerald_spielberger": 416.0
+  },
+  {
+   "pick": 165,
+   "rich_hill": 9.0,
+   "jimmy_johnson": 25.4,
+   "otc_fitzgerald_spielberger": 412.0
+  },
+  {
+   "pick": 166,
+   "rich_hill": 9.0,
+   "jimmy_johnson": 25.0,
+   "otc_fitzgerald_spielberger": 409.0
+  },
+  {
+   "pick": 167,
+   "rich_hill": 9.0,
+   "jimmy_johnson": 24.6,
+   "otc_fitzgerald_spielberger": 406.0
+  },
+  {
+   "pick": 168,
+   "rich_hill": 8.0,
+   "jimmy_johnson": 24.2,
+   "otc_fitzgerald_spielberger": 403.0
+  },
+  {
+   "pick": 169,
+   "rich_hill": 8.0,
+   "jimmy_johnson": 23.8,
+   "otc_fitzgerald_spielberger": 400.0
+  },
+  {
+   "pick": 170,
+   "rich_hill": 8.0,
+   "jimmy_johnson": 23.4,
+   "otc_fitzgerald_spielberger": 397.0
+  },
+  {
+   "pick": 171,
+   "rich_hill": 8.0,
+   "jimmy_johnson": 23.0,
+   "otc_fitzgerald_spielberger": 394.0
+  },
+  {
+   "pick": 172,
+   "rich_hill": 8.0,
+   "jimmy_johnson": 22.6,
+   "otc_fitzgerald_spielberger": 391.0
+  },
+  {
+   "pick": 173,
+   "rich_hill": 8.0,
+   "jimmy_johnson": 22.2,
+   "otc_fitzgerald_spielberger": 388.0
+  },
+  {
+   "pick": 174,
+   "rich_hill": 7.0,
+   "jimmy_johnson": 21.8,
+   "otc_fitzgerald_spielberger": 386.0
+  },
+  {
+   "pick": 175,
+   "rich_hill": 7.0,
+   "jimmy_johnson": 21.4,
+   "otc_fitzgerald_spielberger": 383.0
+  },
+  {
+   "pick": 176,
+   "rich_hill": 7.0,
+   "jimmy_johnson": 21.0,
+   "otc_fitzgerald_spielberger": 380.0
+  },
+  {
+   "pick": 177,
+   "rich_hill": 7.0,
+   "jimmy_johnson": 20.6,
+   "otc_fitzgerald_spielberger": 377.0
+  },
+  {
+   "pick": 178,
+   "rich_hill": 7.0,
+   "jimmy_johnson": 19.8,
+   "otc_fitzgerald_spielberger": 374.0
+  },
+  {
+   "pick": 179,
+   "rich_hill": 7.0,
+   "jimmy_johnson": 19.4,
+   "otc_fitzgerald_spielberger": 371.0
+  },
+  {
+   "pick": 180,
+   "rich_hill": 7.0,
+   "jimmy_johnson": 19.0,
+   "otc_fitzgerald_spielberger": 368.0
+  },
+  {
+   "pick": 181,
+   "rich_hill": 7.0,
+   "jimmy_johnson": 18.6,
+   "otc_fitzgerald_spielberger": 366.0
+  },
+  {
+   "pick": 182,
+   "rich_hill": 7.0,
+   "jimmy_johnson": 18.2,
+   "otc_fitzgerald_spielberger": 363.0
+  },
+  {
+   "pick": 183,
+   "rich_hill": 7.0,
+   "jimmy_johnson": 17.8,
+   "otc_fitzgerald_spielberger": 360.0
+  },
+  {
+   "pick": 184,
+   "rich_hill": 6.0,
+   "jimmy_johnson": 17.4,
+   "otc_fitzgerald_spielberger": 357.0
+  },
+  {
+   "pick": 185,
+   "rich_hill": 6.0,
+   "jimmy_johnson": 17.0,
+   "otc_fitzgerald_spielberger": 354.0
+  },
+  {
+   "pick": 186,
+   "rich_hill": 6.0,
+   "jimmy_johnson": 16.6,
+   "otc_fitzgerald_spielberger": 352.0
+  },
+  {
+   "pick": 187,
+   "rich_hill": 6.0,
+   "jimmy_johnson": 16.2,
+   "otc_fitzgerald_spielberger": 349.0
+  },
+  {
+   "pick": 188,
+   "rich_hill": 6.0,
+   "jimmy_johnson": 15.8,
+   "otc_fitzgerald_spielberger": 346.0
+  },
+  {
+   "pick": 189,
+   "rich_hill": 6.0,
+   "jimmy_johnson": 15.4,
+   "otc_fitzgerald_spielberger": 344.0
+  },
+  {
+   "pick": 190,
+   "rich_hill": 6.0,
+   "jimmy_johnson": 15.0,
+   "otc_fitzgerald_spielberger": 341.0
+  },
+  {
+   "pick": 191,
+   "rich_hill": 6.0,
+   "jimmy_johnson": 14.6,
+   "otc_fitzgerald_spielberger": 338.0
+  },
+  {
+   "pick": 192,
+   "rich_hill": 6.0,
+   "jimmy_johnson": 14.2,
+   "otc_fitzgerald_spielberger": 336.0
+  },
+  {
+   "pick": 193,
+   "rich_hill": 6.0,
+   "jimmy_johnson": 13.8,
+   "otc_fitzgerald_spielberger": 333.0
+  },
+  {
+   "pick": 194,
+   "rich_hill": 5.0,
+   "jimmy_johnson": 13.4,
+   "otc_fitzgerald_spielberger": 330.0
+  },
+  {
+   "pick": 195,
+   "rich_hill": 5.0,
+   "jimmy_johnson": 13.0,
+   "otc_fitzgerald_spielberger": 328.0
+  },
+  {
+   "pick": 196,
+   "rich_hill": 5.0,
+   "jimmy_johnson": 12.6,
+   "otc_fitzgerald_spielberger": 325.0
+  },
+  {
+   "pick": 197,
+   "rich_hill": 5.0,
+   "jimmy_johnson": 12.2,
+   "otc_fitzgerald_spielberger": 323.0
+  },
+  {
+   "pick": 198,
+   "rich_hill": 5.0,
+   "jimmy_johnson": 11.8,
+   "otc_fitzgerald_spielberger": 320.0
+  },
+  {
+   "pick": 199,
+   "rich_hill": 5.0,
+   "jimmy_johnson": 11.4,
+   "otc_fitzgerald_spielberger": 318.0
+  },
+  {
+   "pick": 200,
+   "rich_hill": 5.0,
+   "jimmy_johnson": 11.0,
+   "otc_fitzgerald_spielberger": 315.0
+  },
+  {
+   "pick": 201,
+   "rich_hill": 5.0,
+   "jimmy_johnson": 10.6,
+   "otc_fitzgerald_spielberger": 312.0
+  },
+  {
+   "pick": 202,
+   "rich_hill": 5.0,
+   "jimmy_johnson": 10.2,
+   "otc_fitzgerald_spielberger": 310.0
+  },
+  {
+   "pick": 203,
+   "rich_hill": 5.0,
+   "jimmy_johnson": 9.8,
+   "otc_fitzgerald_spielberger": 307.0
+  },
+  {
+   "pick": 204,
+   "rich_hill": 4.0,
+   "jimmy_johnson": 9.4,
+   "otc_fitzgerald_spielberger": 305.0
+  },
+  {
+   "pick": 205,
+   "rich_hill": 4.0,
+   "jimmy_johnson": 9.0,
+   "otc_fitzgerald_spielberger": 302.0
+  },
+  {
+   "pick": 206,
+   "rich_hill": 4.0,
+   "jimmy_johnson": 8.6,
+   "otc_fitzgerald_spielberger": 300.0
+  },
+  {
+   "pick": 207,
+   "rich_hill": 4.0,
+   "jimmy_johnson": 8.2,
+   "otc_fitzgerald_spielberger": 298.0
+  },
+  {
+   "pick": 208,
+   "rich_hill": 4.0,
+   "jimmy_johnson": 7.8,
+   "otc_fitzgerald_spielberger": 295.0
+  },
+  {
+   "pick": 209,
+   "rich_hill": 4.0,
+   "jimmy_johnson": 7.4,
+   "otc_fitzgerald_spielberger": 293.0
+  },
+  {
+   "pick": 210,
+   "rich_hill": 4.0,
+   "jimmy_johnson": 7.0,
+   "otc_fitzgerald_spielberger": 290.0
+  },
+  {
+   "pick": 211,
+   "rich_hill": 4.0,
+   "jimmy_johnson": 6.6,
+   "otc_fitzgerald_spielberger": 288.0
+  },
+  {
+   "pick": 212,
+   "rich_hill": 4.0,
+   "jimmy_johnson": 6.2,
+   "otc_fitzgerald_spielberger": 285.0
+  },
+  {
+   "pick": 213,
+   "rich_hill": 4.0,
+   "jimmy_johnson": 5.8,
+   "otc_fitzgerald_spielberger": 283.0
+  },
+  {
+   "pick": 214,
+   "rich_hill": 3.0,
+   "jimmy_johnson": 5.4,
+   "otc_fitzgerald_spielberger": 281.0
+  },
+  {
+   "pick": 215,
+   "rich_hill": 3.0,
+   "jimmy_johnson": 5.0,
+   "otc_fitzgerald_spielberger": 278.0
+  },
+  {
+   "pick": 216,
+   "rich_hill": 3.0,
+   "jimmy_johnson": 4.6,
+   "otc_fitzgerald_spielberger": 276.0
+  },
+  {
+   "pick": 217,
+   "rich_hill": 3.0,
+   "jimmy_johnson": 4.2,
+   "otc_fitzgerald_spielberger": 274.0
+  },
+  {
+   "pick": 218,
+   "rich_hill": 3.0,
+   "jimmy_johnson": 3.8,
+   "otc_fitzgerald_spielberger": 271.0
+  },
+  {
+   "pick": 219,
+   "rich_hill": 3.0,
+   "jimmy_johnson": 3.0,
+   "otc_fitzgerald_spielberger": 269.0
+  },
+  {
+   "pick": 220,
+   "rich_hill": 3.0,
+   "jimmy_johnson": 2.6,
+   "otc_fitzgerald_spielberger": 267.0
+  },
+  {
+   "pick": 221,
+   "rich_hill": 3.0,
+   "jimmy_johnson": 2.3,
+   "otc_fitzgerald_spielberger": 264.0
+  },
+  {
+   "pick": 222,
+   "rich_hill": 3.0,
+   "jimmy_johnson": 2.0,
+   "otc_fitzgerald_spielberger": 262.0
+  },
+  {
+   "pick": 223,
+   "rich_hill": 3.0,
+   "jimmy_johnson": 1.8,
+   "otc_fitzgerald_spielberger": 260.0
+  },
+  {
+   "pick": 224,
+   "rich_hill": 3.0,
+   "jimmy_johnson": 1.6,
+   "otc_fitzgerald_spielberger": 258.0
+  },
+  {
+   "pick": 225,
+   "rich_hill": 3.0,
+   "jimmy_johnson": 1.4,
+   "otc_fitzgerald_spielberger": 255.0
+  },
+  {
+   "pick": 226,
+   "rich_hill": 3.0,
+   "jimmy_johnson": 1.2,
+   "otc_fitzgerald_spielberger": 253.0
+  },
+  {
+   "pick": 227,
+   "rich_hill": 3.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 251.0
+  },
+  {
+   "pick": 228,
+   "rich_hill": 3.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 249.0
+  },
+  {
+   "pick": 229,
+   "rich_hill": 3.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 246.0
+  },
+  {
+   "pick": 230,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 244.0
+  },
+  {
+   "pick": 231,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 242.0
+  },
+  {
+   "pick": 232,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 240.0
+  },
+  {
+   "pick": 233,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 238.0
+  },
+  {
+   "pick": 234,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 235.0
+  },
+  {
+   "pick": 235,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 233.0
+  },
+  {
+   "pick": 236,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 231.0
+  },
+  {
+   "pick": 237,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 229.0
+  },
+  {
+   "pick": 238,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 227.0
+  },
+  {
+   "pick": 239,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 225.0
+  },
+  {
+   "pick": 240,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 223.0
+  },
+  {
+   "pick": 241,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 220.0
+  },
+  {
+   "pick": 242,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 218.0
+  },
+  {
+   "pick": 243,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 216.0
+  },
+  {
+   "pick": 244,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 214.0
+  },
+  {
+   "pick": 245,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 212.0
+  },
+  {
+   "pick": 246,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 210.0
+  },
+  {
+   "pick": 247,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 208.0
+  },
+  {
+   "pick": 248,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 206.0
+  },
+  {
+   "pick": 249,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 204.0
+  },
+  {
+   "pick": 250,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 202.0
+  },
+  {
+   "pick": 251,
+   "rich_hill": 2.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 200.0
+  },
+  {
+   "pick": 252,
+   "rich_hill": 1.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 198.0
+  },
+  {
+   "pick": 253,
+   "rich_hill": 1.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 196.0
+  },
+  {
+   "pick": 254,
+   "rich_hill": 1.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 194.0
+  },
+  {
+   "pick": 255,
+   "rich_hill": 1.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 192.0
+  },
+  {
+   "pick": 256,
+   "rich_hill": 1.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 190.0
+  },
+  {
+   "pick": 257,
+   "rich_hill": 1.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 188.0
+  },
+  {
+   "pick": 258,
+   "rich_hill": 1.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 186.0
+  },
+  {
+   "pick": 259,
+   "rich_hill": 1.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 184.0
+  },
+  {
+   "pick": 260,
+   "rich_hill": 1.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 182.0
+  },
+  {
+   "pick": 261,
+   "rich_hill": 1.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 180.0
+  },
+  {
+   "pick": 262,
+   "rich_hill": 1.0,
+   "jimmy_johnson": 1.0,
+   "otc_fitzgerald_spielberger": 178.0
+  }
+ ],
+ "trade_log_counts": {
+  "draft_day_trades_2020_2026": 230,
+  "draft_day_trades_2020_2026_by_type": {
+   "pick_move": 202,
+   "pick_for_player": 12,
+   "current_for_future_only": 16
+  },
+  "pick_only_move_trades_2020_2026_priced": 202,
+  "pick_only_current_for_future_only_2020_2026": 16,
+  "player_involved_2020_2026_not_priced": 12,
+  "round1_draft_day_supplement_2017_2019": 19,
+  "rows_in_csv": 249
+ },
+ "methodology": {
+  "trade_up_team": "The team that received the best (lowest overall) current-year pick in the trade.",
+  "ratio": "Value paid by the team moving up divided by value received by the team moving up. Above 1 means the team moving up paid more than chart value.",
+  "same_year_ratio": "Uses only current-year picks at their exact chart values.",
+  "future_adjusted_ratio": "Future picks are valued with the empirical future-pick discount curve for that chart.",
+  "undiscounted_ratio": "Future picks valued at the current-year average of their round, with no discount. Shown for comparison.",
+  "player_trades": "Draft-day trades involving players are logged but not priced.",
+  "deferred_trades": "Current picks traded only for future picks are logged with the implied value of the future pick(s).",
+  "round_labels": "Rounds of current picks were checked against actual round boundaries for each draft year. Two source texts mislabel rounds (2020 picks 196 and 200 called fifth-round; 2025 pick 142 called fourth-round); overall pick numbers were used.",
+  "supplement_tag": "2017-2019 rows are tagged in the sample column and only include Round 1 draft-day trades."
+ },
+ "empirical_market_benchmarks": {
+  "2020_2026": {
+   "same_year_picks_only": {
+    "R1 Top 5": {
+     "rh": {
+      "n": 0
+     },
+     "jj": {
+      "n": 0
+     },
+     "otc": {
+      "n": 0
+     }
+    },
+    "R1 6-15": {
+     "rh": {
+      "n": 10,
+      "median_ratio": 1.042,
+      "mean_ratio": 1.037,
+      "median_overpay_pct": 4.2,
+      "mean_overpay_pct": 3.7,
+      "p10_ratio": 0.999,
+      "p25_ratio": 1.033,
+      "p75_ratio": 1.064,
+      "p90_ratio": 1.08,
+      "min_ratio": 0.916,
+      "max_ratio": 1.088,
+      "share_moving_up_team_paid_above_chart": 0.9
+     },
+     "jj": {
+      "n": 10,
+      "median_ratio": 1.001,
+      "mean_ratio": 0.989,
+      "median_overpay_pct": 0.1,
+      "mean_overpay_pct": -1.1,
+      "p10_ratio": 0.923,
+      "p25_ratio": 0.994,
+      "p75_ratio": 1.009,
+      "p90_ratio": 1.041,
+      "min_ratio": 0.86,
+      "max_ratio": 1.054,
+      "share_moving_up_team_paid_above_chart": 0.5
+     },
+     "otc": {
+      "n": 10,
+      "median_ratio": 1.377,
+      "mean_ratio": 1.388,
+      "median_overpay_pct": 37.7,
+      "mean_overpay_pct": 38.8,
+      "p10_ratio": 1.176,
+      "p25_ratio": 1.215,
+      "p75_ratio": 1.491,
+      "p90_ratio": 1.612,
+      "min_ratio": 1.172,
+      "max_ratio": 1.774,
+      "share_moving_up_team_paid_above_chart": 1.0
+     }
+    },
+    "R1 16-32": {
+     "rh": {
+      "n": 17,
+      "median_ratio": 1.019,
+      "mean_ratio": 1.008,
+      "median_overpay_pct": 1.9,
+      "mean_overpay_pct": 0.8,
+      "p10_ratio": 0.957,
+      "p25_ratio": 0.974,
+      "p75_ratio": 1.031,
+      "p90_ratio": 1.04,
+      "min_ratio": 0.939,
+      "max_ratio": 1.082,
+      "share_moving_up_team_paid_above_chart": 0.647
+     },
+     "jj": {
+      "n": 17,
+      "median_ratio": 1.011,
+      "mean_ratio": 1.011,
+      "median_overpay_pct": 1.1,
+      "mean_overpay_pct": 1.1,
+      "p10_ratio": 0.958,
+      "p25_ratio": 1.002,
+      "p75_ratio": 1.026,
+      "p90_ratio": 1.049,
+      "min_ratio": 0.94,
+      "max_ratio": 1.112,
+      "share_moving_up_team_paid_above_chart": 0.765
+     },
+     "otc": {
+      "n": 17,
+      "median_ratio": 1.324,
+      "mean_ratio": 1.339,
+      "median_overpay_pct": 32.4,
+      "mean_overpay_pct": 33.9,
+      "p10_ratio": 1.087,
+      "p25_ratio": 1.229,
+      "p75_ratio": 1.425,
+      "p90_ratio": 1.648,
+      "min_ratio": 1.079,
+      "max_ratio": 1.758,
+      "share_moving_up_team_paid_above_chart": 1.0
+     }
+    },
+    "R2": {
+     "rh": {
+      "n": 42,
+      "median_ratio": 1.014,
+      "mean_ratio": 1.021,
+      "median_overpay_pct": 1.4,
+      "mean_overpay_pct": 2.1,
+      "p10_ratio": 0.977,
+      "p25_ratio": 0.993,
+      "p75_ratio": 1.05,
+      "p90_ratio": 1.073,
+      "min_ratio": 0.931,
+      "max_ratio": 1.126,
+      "share_moving_up_team_paid_above_chart": 0.548
+     },
+     "jj": {
+      "n": 42,
+      "median_ratio": 1.003,
+      "mean_ratio": 1.003,
+      "median_overpay_pct": 0.3,
+      "mean_overpay_pct": 0.3,
+      "p10_ratio": 0.932,
+      "p25_ratio": 0.971,
+      "p75_ratio": 1.024,
+      "p90_ratio": 1.086,
+      "min_ratio": 0.817,
+      "max_ratio": 1.214,
+      "share_moving_up_team_paid_above_chart": 0.524
+     },
+     "otc": {
+      "n": 42,
+      "median_ratio": 1.353,
+      "mean_ratio": 1.344,
+      "median_overpay_pct": 35.3,
+      "mean_overpay_pct": 34.4,
+      "p10_ratio": 1.041,
+      "p25_ratio": 1.155,
+      "p75_ratio": 1.472,
+      "p90_ratio": 1.623,
+      "min_ratio": 1.004,
+      "max_ratio": 1.891,
+      "share_moving_up_team_paid_above_chart": 1.0
+     }
+    },
+    "R3": {
+     "rh": {
+      "n": 27,
+      "median_ratio": 1.059,
+      "mean_ratio": 1.085,
+      "median_overpay_pct": 5.9,
+      "mean_overpay_pct": 8.5,
+      "p10_ratio": 1.0,
+      "p25_ratio": 1.028,
+      "p75_ratio": 1.128,
+      "p90_ratio": 1.227,
+      "min_ratio": 0.974,
+      "max_ratio": 1.282,
+      "share_moving_up_team_paid_above_chart": 0.852
+     },
+     "jj": {
+      "n": 27,
+      "median_ratio": 0.963,
+      "mean_ratio": 0.942,
+      "median_overpay_pct": -3.7,
+      "mean_overpay_pct": -5.8,
+      "p10_ratio": 0.819,
+      "p25_ratio": 0.913,
+      "p75_ratio": 0.998,
+      "p90_ratio": 1.024,
+      "min_ratio": 0.747,
+      "max_ratio": 1.045,
+      "share_moving_up_team_paid_above_chart": 0.222
+     },
+     "otc": {
+      "n": 27,
+      "median_ratio": 1.481,
+      "mean_ratio": 1.524,
+      "median_overpay_pct": 48.1,
+      "mean_overpay_pct": 52.4,
+      "p10_ratio": 1.234,
+      "p25_ratio": 1.376,
+      "p75_ratio": 1.635,
+      "p90_ratio": 1.85,
+      "min_ratio": 1.05,
+      "max_ratio": 2.265,
+      "share_moving_up_team_paid_above_chart": 1.0
+     }
+    },
+    "Day 3 (R4-7)": {
+     "rh": {
+      "n": 68,
+      "median_ratio": 1.037,
+      "mean_ratio": 1.067,
+      "median_overpay_pct": 3.7,
+      "mean_overpay_pct": 6.7,
+      "p10_ratio": 0.889,
+      "p25_ratio": 0.991,
+      "p75_ratio": 1.149,
+      "p90_ratio": 1.271,
+      "min_ratio": 0.667,
+      "max_ratio": 1.5,
+      "share_moving_up_team_paid_above_chart": 0.529
+     },
+     "jj": {
+      "n": 68,
+      "median_ratio": 0.97,
+      "mean_ratio": 0.944,
+      "median_overpay_pct": -3.0,
+      "mean_overpay_pct": -5.6,
+      "p10_ratio": 0.664,
+      "p25_ratio": 0.883,
+      "p75_ratio": 1.027,
+      "p90_ratio": 1.105,
+      "min_ratio": 0.137,
+      "max_ratio": 2.0,
+      "share_moving_up_team_paid_above_chart": 0.368
+     },
+     "otc": {
+      "n": 68,
+      "median_ratio": 1.518,
+      "mean_ratio": 1.47,
+      "median_overpay_pct": 51.8,
+      "mean_overpay_pct": 47.0,
+      "p10_ratio": 1.067,
+      "p25_ratio": 1.437,
+      "p75_ratio": 1.566,
+      "p90_ratio": 1.625,
+      "min_ratio": 0.995,
+      "max_ratio": 2.155,
+      "share_moving_up_team_paid_above_chart": 0.985
+     }
+    },
+    "all_buckets": {
+     "rh": {
+      "n": 164,
+      "median_ratio": 1.03,
+      "mean_ratio": 1.05,
+      "median_overpay_pct": 3.0,
+      "mean_overpay_pct": 5.0,
+      "p10_ratio": 0.938,
+      "p25_ratio": 1.0,
+      "p75_ratio": 1.083,
+      "p90_ratio": 1.222,
+      "min_ratio": 0.667,
+      "max_ratio": 1.5,
+      "share_moving_up_team_paid_above_chart": 0.622
+     },
+     "jj": {
+      "n": 164,
+      "median_ratio": 0.991,
+      "mean_ratio": 0.968,
+      "median_overpay_pct": -0.9,
+      "mean_overpay_pct": -3.2,
+      "p10_ratio": 0.837,
+      "p25_ratio": 0.931,
+      "p75_ratio": 1.024,
+      "p90_ratio": 1.063,
+      "min_ratio": 0.137,
+      "max_ratio": 2.0,
+      "share_moving_up_team_paid_above_chart": 0.433
+     },
+     "otc": {
+      "n": 164,
+      "median_ratio": 1.455,
+      "mean_ratio": 1.428,
+      "median_overpay_pct": 45.5,
+      "mean_overpay_pct": 42.8,
+      "p10_ratio": 1.072,
+      "p25_ratio": 1.288,
+      "p75_ratio": 1.559,
+      "p90_ratio": 1.647,
+      "min_ratio": 0.995,
+      "max_ratio": 2.265,
+      "share_moving_up_team_paid_above_chart": 0.994
+     }
+    }
+   },
+   "including_future_pick_trades_future_adjusted": {
+    "R1 Top 5": {
+     "rh": {
+      "n": 2,
+      "median_ratio": 1.118,
+      "mean_ratio": 1.118,
+      "median_overpay_pct": 11.8,
+      "mean_overpay_pct": 11.8,
+      "p10_ratio": 1.039,
+      "p25_ratio": 1.069,
+      "p75_ratio": 1.167,
+      "p90_ratio": 1.197,
+      "min_ratio": 1.02,
+      "max_ratio": 1.216,
+      "share_moving_up_team_paid_above_chart": 1.0
+     },
+     "jj": {
+      "n": 2,
+      "median_ratio": 0.986,
+      "mean_ratio": 0.986,
+      "median_overpay_pct": -1.4,
+      "mean_overpay_pct": -1.4,
+      "p10_ratio": 0.983,
+      "p25_ratio": 0.985,
+      "p75_ratio": 0.988,
+      "p90_ratio": 0.989,
+      "min_ratio": 0.983,
+      "max_ratio": 0.99,
+      "share_moving_up_team_paid_above_chart": 0.0
+     },
+     "otc": {
+      "n": 2,
+      "median_ratio": 1.138,
+      "mean_ratio": 1.138,
+      "median_overpay_pct": 13.8,
+      "mean_overpay_pct": 13.8,
+      "p10_ratio": 1.133,
+      "p25_ratio": 1.135,
+      "p75_ratio": 1.141,
+      "p90_ratio": 1.143,
+      "min_ratio": 1.132,
+      "max_ratio": 1.144,
+      "share_moving_up_team_paid_above_chart": 1.0
+     }
+    },
+    "R1 6-15": {
+     "rh": {
+      "n": 12,
+      "median_ratio": 1.042,
+      "mean_ratio": 1.041,
+      "median_overpay_pct": 4.2,
+      "mean_overpay_pct": 4.1,
+      "p10_ratio": 0.99,
+      "p25_ratio": 1.025,
+      "p75_ratio": 1.069,
+      "p90_ratio": 1.087,
+      "min_ratio": 0.916,
+      "max_ratio": 1.129,
+      "share_moving_up_team_paid_above_chart": 0.833
+     },
+     "jj": {
+      "n": 12,
+      "median_ratio": 1.001,
+      "mean_ratio": 0.993,
+      "median_overpay_pct": 0.1,
+      "mean_overpay_pct": -0.7,
+      "p10_ratio": 0.935,
+      "p25_ratio": 0.991,
+      "p75_ratio": 1.014,
+      "p90_ratio": 1.039,
+      "min_ratio": 0.86,
+      "max_ratio": 1.054,
+      "share_moving_up_team_paid_above_chart": 0.5
+     },
+     "otc": {
+      "n": 12,
+      "median_ratio": 1.351,
+      "mean_ratio": 1.362,
+      "median_overpay_pct": 35.1,
+      "mean_overpay_pct": 36.2,
+      "p10_ratio": 1.172,
+      "p25_ratio": 1.187,
+      "p75_ratio": 1.438,
+      "p90_ratio": 1.586,
+      "min_ratio": 1.127,
+      "max_ratio": 1.774,
+      "share_moving_up_team_paid_above_chart": 1.0
+     }
+    },
+    "R1 16-32": {
+     "rh": {
+      "n": 22,
+      "median_ratio": 1.02,
+      "mean_ratio": 1.013,
+      "median_overpay_pct": 2.0,
+      "mean_overpay_pct": 1.3,
+      "p10_ratio": 0.955,
+      "p25_ratio": 0.977,
+      "p75_ratio": 1.033,
+      "p90_ratio": 1.078,
+      "min_ratio": 0.939,
+      "max_ratio": 1.126,
+      "share_moving_up_team_paid_above_chart": 0.636
+     },
+     "jj": {
+      "n": 22,
+      "median_ratio": 1.016,
+      "mean_ratio": 1.017,
+      "median_overpay_pct": 1.6,
+      "mean_overpay_pct": 1.7,
+      "p10_ratio": 0.948,
+      "p25_ratio": 1.002,
+      "p75_ratio": 1.03,
+      "p90_ratio": 1.058,
+      "min_ratio": 0.94,
+      "max_ratio": 1.168,
+      "share_moving_up_team_paid_above_chart": 0.773
+     },
+     "otc": {
+      "n": 22,
+      "median_ratio": 1.354,
+      "mean_ratio": 1.349,
+      "median_overpay_pct": 35.4,
+      "mean_overpay_pct": 34.9,
+      "p10_ratio": 1.084,
+      "p25_ratio": 1.234,
+      "p75_ratio": 1.525,
+      "p90_ratio": 1.624,
+      "min_ratio": 0.742,
+      "max_ratio": 1.758,
+      "share_moving_up_team_paid_above_chart": 0.955
+     }
+    },
+    "R2": {
+     "rh": {
+      "n": 45,
+      "median_ratio": 1.01,
+      "mean_ratio": 1.02,
+      "median_overpay_pct": 1.0,
+      "mean_overpay_pct": 2.0,
+      "p10_ratio": 0.974,
+      "p25_ratio": 0.993,
+      "p75_ratio": 1.05,
+      "p90_ratio": 1.07,
+      "min_ratio": 0.931,
+      "max_ratio": 1.126,
+      "share_moving_up_team_paid_above_chart": 0.533
+     },
+     "jj": {
+      "n": 45,
+      "median_ratio": 1.002,
+      "mean_ratio": 1.003,
+      "median_overpay_pct": 0.2,
+      "mean_overpay_pct": 0.3,
+      "p10_ratio": 0.933,
+      "p25_ratio": 0.971,
+      "p75_ratio": 1.024,
+      "p90_ratio": 1.072,
+      "min_ratio": 0.817,
+      "max_ratio": 1.214,
+      "share_moving_up_team_paid_above_chart": 0.511
+     },
+     "otc": {
+      "n": 45,
+      "median_ratio": 1.346,
+      "mean_ratio": 1.342,
+      "median_overpay_pct": 34.6,
+      "mean_overpay_pct": 34.2,
+      "p10_ratio": 1.046,
+      "p25_ratio": 1.146,
+      "p75_ratio": 1.473,
+      "p90_ratio": 1.626,
+      "min_ratio": 1.004,
+      "max_ratio": 1.891,
+      "share_moving_up_team_paid_above_chart": 1.0
+     }
+    },
+    "R3": {
+     "rh": {
+      "n": 37,
+      "median_ratio": 1.059,
+      "mean_ratio": 1.075,
+      "median_overpay_pct": 5.9,
+      "mean_overpay_pct": 7.5,
+      "p10_ratio": 0.992,
+      "p25_ratio": 1.026,
+      "p75_ratio": 1.107,
+      "p90_ratio": 1.227,
+      "min_ratio": 0.769,
+      "max_ratio": 1.282,
+      "share_moving_up_team_paid_above_chart": 0.811
+     },
+     "jj": {
+      "n": 37,
+      "median_ratio": 0.946,
+      "mean_ratio": 0.928,
+      "median_overpay_pct": -5.4,
+      "mean_overpay_pct": -7.2,
+      "p10_ratio": 0.788,
+      "p25_ratio": 0.884,
+      "p75_ratio": 0.991,
+      "p90_ratio": 1.014,
+      "min_ratio": 0.684,
+      "max_ratio": 1.045,
+      "share_moving_up_team_paid_above_chart": 0.162
+     },
+     "otc": {
+      "n": 37,
+      "median_ratio": 1.454,
+      "mean_ratio": 1.477,
+      "median_overpay_pct": 45.4,
+      "mean_overpay_pct": 47.7,
+      "p10_ratio": 1.086,
+      "p25_ratio": 1.312,
+      "p75_ratio": 1.637,
+      "p90_ratio": 1.854,
+      "min_ratio": 0.937,
+      "max_ratio": 2.265,
+      "share_moving_up_team_paid_above_chart": 0.919
+     }
+    },
+    "Day 3 (R4-7)": {
+     "rh": {
+      "n": 84,
+      "median_ratio": 1.0,
+      "mean_ratio": 1.053,
+      "median_overpay_pct": 0.0,
+      "mean_overpay_pct": 5.3,
+      "p10_ratio": 0.862,
+      "p25_ratio": 0.958,
+      "p75_ratio": 1.146,
+      "p90_ratio": 1.272,
+      "min_ratio": 0.667,
+      "max_ratio": 1.5,
+      "share_moving_up_team_paid_above_chart": 0.5
+     },
+     "jj": {
+      "n": 84,
+      "median_ratio": 0.972,
+      "mean_ratio": 0.958,
+      "median_overpay_pct": -2.8,
+      "mean_overpay_pct": -4.2,
+      "p10_ratio": 0.662,
+      "p25_ratio": 0.867,
+      "p75_ratio": 1.055,
+      "p90_ratio": 1.231,
+      "min_ratio": 0.137,
+      "max_ratio": 2.0,
+      "share_moving_up_team_paid_above_chart": 0.393
+     },
+     "otc": {
+      "n": 84,
+      "median_ratio": 1.484,
+      "mean_ratio": 1.414,
+      "median_overpay_pct": 48.4,
+      "mean_overpay_pct": 41.4,
+      "p10_ratio": 1.046,
+      "p25_ratio": 1.274,
+      "p75_ratio": 1.557,
+      "p90_ratio": 1.613,
+      "min_ratio": 0.798,
+      "max_ratio": 2.155,
+      "share_moving_up_team_paid_above_chart": 0.929
+     }
+    },
+    "all_buckets": {
+     "rh": {
+      "n": 202,
+      "median_ratio": 1.029,
+      "mean_ratio": 1.045,
+      "median_overpay_pct": 2.9,
+      "mean_overpay_pct": 4.5,
+      "p10_ratio": 0.932,
+      "p25_ratio": 0.996,
+      "p75_ratio": 1.082,
+      "p90_ratio": 1.222,
+      "min_ratio": 0.667,
+      "max_ratio": 1.5,
+      "share_moving_up_team_paid_above_chart": 0.604
+     },
+     "jj": {
+      "n": 202,
+      "median_ratio": 0.99,
+      "mean_ratio": 0.971,
+      "median_overpay_pct": -1.0,
+      "mean_overpay_pct": -2.9,
+      "p10_ratio": 0.824,
+      "p25_ratio": 0.928,
+      "p75_ratio": 1.024,
+      "p90_ratio": 1.093,
+      "min_ratio": 0.137,
+      "max_ratio": 2.0,
+      "share_moving_up_team_paid_above_chart": 0.421
+     },
+     "otc": {
+      "n": 202,
+      "median_ratio": 1.427,
+      "mean_ratio": 1.397,
+      "median_overpay_pct": 42.7,
+      "mean_overpay_pct": 39.7,
+      "p10_ratio": 1.057,
+      "p25_ratio": 1.205,
+      "p75_ratio": 1.554,
+      "p90_ratio": 1.646,
+      "min_ratio": 0.742,
+      "max_ratio": 2.265,
+      "share_moving_up_team_paid_above_chart": 0.95
+     }
+    }
+   }
+  },
+  "2017_2026_with_round1_supplement": {
+   "same_year_picks_only": {
+    "R1 Top 5": {
+     "rh": {
+      "n": 0
+     },
+     "jj": {
+      "n": 0
+     },
+     "otc": {
+      "n": 0
+     }
+    },
+    "R1 6-15": {
+     "rh": {
+      "n": 12,
+      "median_ratio": 1.042,
+      "mean_ratio": 1.058,
+      "median_overpay_pct": 4.2,
+      "mean_overpay_pct": 5.8,
+      "p10_ratio": 1.011,
+      "p25_ratio": 1.038,
+      "p75_ratio": 1.069,
+      "p90_ratio": 1.087,
+      "min_ratio": 0.916,
+      "max_ratio": 1.29,
+      "share_moving_up_team_paid_above_chart": 0.917
+     },
+     "jj": {
+      "n": 12,
+      "median_ratio": 1.001,
+      "mean_ratio": 1.012,
+      "median_overpay_pct": 0.1,
+      "mean_overpay_pct": 1.2,
+      "p10_ratio": 0.935,
+      "p25_ratio": 0.989,
+      "p75_ratio": 1.017,
+      "p90_ratio": 1.052,
+      "min_ratio": 0.86,
+      "max_ratio": 1.272,
+      "share_moving_up_team_paid_above_chart": 0.5
+     },
+     "otc": {
+      "n": 12,
+      "median_ratio": 1.402,
+      "mean_ratio": 1.426,
+      "median_overpay_pct": 40.2,
+      "mean_overpay_pct": 42.6,
+      "p10_ratio": 1.178,
+      "p25_ratio": 1.265,
+      "p75_ratio": 1.572,
+      "p90_ratio": 1.664,
+      "min_ratio": 1.172,
+      "max_ratio": 1.774,
+      "share_moving_up_team_paid_above_chart": 1.0
+     }
+    },
+    "R1 16-32": {
+     "rh": {
+      "n": 27,
+      "median_ratio": 1.018,
+      "mean_ratio": 1.01,
+      "median_overpay_pct": 1.8,
+      "mean_overpay_pct": 1.0,
+      "p10_ratio": 0.962,
+      "p25_ratio": 0.977,
+      "p75_ratio": 1.036,
+      "p90_ratio": 1.044,
+      "min_ratio": 0.939,
+      "max_ratio": 1.084,
+      "share_moving_up_team_paid_above_chart": 0.63
+     },
+     "jj": {
+      "n": 27,
+      "median_ratio": 1.011,
+      "mean_ratio": 1.01,
+      "median_overpay_pct": 1.1,
+      "mean_overpay_pct": 1.0,
+      "p10_ratio": 0.958,
+      "p25_ratio": 0.988,
+      "p75_ratio": 1.029,
+      "p90_ratio": 1.055,
+      "min_ratio": 0.93,
+      "max_ratio": 1.112,
+      "share_moving_up_team_paid_above_chart": 0.704
+     },
+     "otc": {
+      "n": 27,
+      "median_ratio": 1.361,
+      "mean_ratio": 1.373,
+      "median_overpay_pct": 36.1,
+      "mean_overpay_pct": 37.3,
+      "p10_ratio": 1.098,
+      "p25_ratio": 1.207,
+      "p75_ratio": 1.507,
+      "p90_ratio": 1.682,
+      "min_ratio": 1.079,
+      "max_ratio": 1.758,
+      "share_moving_up_team_paid_above_chart": 1.0
+     }
+    },
+    "R2": {
+     "rh": {
+      "n": 42,
+      "median_ratio": 1.014,
+      "mean_ratio": 1.021,
+      "median_overpay_pct": 1.4,
+      "mean_overpay_pct": 2.1,
+      "p10_ratio": 0.977,
+      "p25_ratio": 0.993,
+      "p75_ratio": 1.05,
+      "p90_ratio": 1.073,
+      "min_ratio": 0.931,
+      "max_ratio": 1.126,
+      "share_moving_up_team_paid_above_chart": 0.548
+     },
+     "jj": {
+      "n": 42,
+      "median_ratio": 1.003,
+      "mean_ratio": 1.003,
+      "median_overpay_pct": 0.3,
+      "mean_overpay_pct": 0.3,
+      "p10_ratio": 0.932,
+      "p25_ratio": 0.971,
+      "p75_ratio": 1.024,
+      "p90_ratio": 1.086,
+      "min_ratio": 0.817,
+      "max_ratio": 1.214,
+      "share_moving_up_team_paid_above_chart": 0.524
+     },
+     "otc": {
+      "n": 42,
+      "median_ratio": 1.353,
+      "mean_ratio": 1.344,
+      "median_overpay_pct": 35.3,
+      "mean_overpay_pct": 34.4,
+      "p10_ratio": 1.041,
+      "p25_ratio": 1.155,
+      "p75_ratio": 1.472,
+      "p90_ratio": 1.623,
+      "min_ratio": 1.004,
+      "max_ratio": 1.891,
+      "share_moving_up_team_paid_above_chart": 1.0
+     }
+    },
+    "R3": {
+     "rh": {
+      "n": 27,
+      "median_ratio": 1.059,
+      "mean_ratio": 1.085,
+      "median_overpay_pct": 5.9,
+      "mean_overpay_pct": 8.5,
+      "p10_ratio": 1.0,
+      "p25_ratio": 1.028,
+      "p75_ratio": 1.128,
+      "p90_ratio": 1.227,
+      "min_ratio": 0.974,
+      "max_ratio": 1.282,
+      "share_moving_up_team_paid_above_chart": 0.852
+     },
+     "jj": {
+      "n": 27,
+      "median_ratio": 0.963,
+      "mean_ratio": 0.942,
+      "median_overpay_pct": -3.7,
+      "mean_overpay_pct": -5.8,
+      "p10_ratio": 0.819,
+      "p25_ratio": 0.913,
+      "p75_ratio": 0.998,
+      "p90_ratio": 1.024,
+      "min_ratio": 0.747,
+      "max_ratio": 1.045,
+      "share_moving_up_team_paid_above_chart": 0.222
+     },
+     "otc": {
+      "n": 27,
+      "median_ratio": 1.481,
+      "mean_ratio": 1.524,
+      "median_overpay_pct": 48.1,
+      "mean_overpay_pct": 52.4,
+      "p10_ratio": 1.234,
+      "p25_ratio": 1.376,
+      "p75_ratio": 1.635,
+      "p90_ratio": 1.85,
+      "min_ratio": 1.05,
+      "max_ratio": 2.265,
+      "share_moving_up_team_paid_above_chart": 1.0
+     }
+    },
+    "Day 3 (R4-7)": {
+     "rh": {
+      "n": 68,
+      "median_ratio": 1.037,
+      "mean_ratio": 1.067,
+      "median_overpay_pct": 3.7,
+      "mean_overpay_pct": 6.7,
+      "p10_ratio": 0.889,
+      "p25_ratio": 0.991,
+      "p75_ratio": 1.149,
+      "p90_ratio": 1.271,
+      "min_ratio": 0.667,
+      "max_ratio": 1.5,
+      "share_moving_up_team_paid_above_chart": 0.529
+     },
+     "jj": {
+      "n": 68,
+      "median_ratio": 0.97,
+      "mean_ratio": 0.944,
+      "median_overpay_pct": -3.0,
+      "mean_overpay_pct": -5.6,
+      "p10_ratio": 0.664,
+      "p25_ratio": 0.883,
+      "p75_ratio": 1.027,
+      "p90_ratio": 1.105,
+      "min_ratio": 0.137,
+      "max_ratio": 2.0,
+      "share_moving_up_team_paid_above_chart": 0.368
+     },
+     "otc": {
+      "n": 68,
+      "median_ratio": 1.518,
+      "mean_ratio": 1.47,
+      "median_overpay_pct": 51.8,
+      "mean_overpay_pct": 47.0,
+      "p10_ratio": 1.067,
+      "p25_ratio": 1.437,
+      "p75_ratio": 1.566,
+      "p90_ratio": 1.625,
+      "min_ratio": 0.995,
+      "max_ratio": 2.155,
+      "share_moving_up_team_paid_above_chart": 0.985
+     }
+    },
+    "all_buckets": {
+     "rh": {
+      "n": 176,
+      "median_ratio": 1.03,
+      "mean_ratio": 1.049,
+      "median_overpay_pct": 3.0,
+      "mean_overpay_pct": 4.9,
+      "p10_ratio": 0.942,
+      "p25_ratio": 1.0,
+      "p75_ratio": 1.082,
+      "p90_ratio": 1.222,
+      "min_ratio": 0.667,
+      "max_ratio": 1.5,
+      "share_moving_up_team_paid_above_chart": 0.625
+     },
+     "jj": {
+      "n": 176,
+      "median_ratio": 0.993,
+      "mean_ratio": 0.972,
+      "median_overpay_pct": -0.7,
+      "mean_overpay_pct": -2.8,
+      "p10_ratio": 0.84,
+      "p25_ratio": 0.933,
+      "p75_ratio": 1.024,
+      "p90_ratio": 1.062,
+      "min_ratio": 0.137,
+      "max_ratio": 2.0,
+      "share_moving_up_team_paid_above_chart": 0.443
+     },
+     "otc": {
+      "n": 176,
+      "median_ratio": 1.455,
+      "mean_ratio": 1.43,
+      "median_overpay_pct": 45.5,
+      "mean_overpay_pct": 43.0,
+      "p10_ratio": 1.078,
+      "p25_ratio": 1.288,
+      "p75_ratio": 1.565,
+      "p90_ratio": 1.673,
+      "min_ratio": 0.995,
+      "max_ratio": 2.265,
+      "share_moving_up_team_paid_above_chart": 0.994
+     }
+    }
+   },
+   "including_future_pick_trades_future_adjusted": {
+    "R1 Top 5": {
+     "rh": {
+      "n": 3,
+      "median_ratio": 1.02,
+      "mean_ratio": 1.044,
+      "median_overpay_pct": 2.0,
+      "mean_overpay_pct": 4.4,
+      "p10_ratio": 0.921,
+      "p25_ratio": 0.958,
+      "p75_ratio": 1.118,
+      "p90_ratio": 1.177,
+      "min_ratio": 0.896,
+      "max_ratio": 1.216,
+      "share_moving_up_team_paid_above_chart": 0.667
+     },
+     "jj": {
+      "n": 3,
+      "median_ratio": 0.99,
+      "mean_ratio": 0.99,
+      "median_overpay_pct": -1.0,
+      "mean_overpay_pct": -1.0,
+      "p10_ratio": 0.984,
+      "p25_ratio": 0.986,
+      "p75_ratio": 0.994,
+      "p90_ratio": 0.997,
+      "min_ratio": 0.983,
+      "max_ratio": 0.999,
+      "share_moving_up_team_paid_above_chart": 0.0
+     },
+     "otc": {
+      "n": 3,
+      "median_ratio": 1.144,
+      "mean_ratio": 1.29,
+      "median_overpay_pct": 14.4,
+      "mean_overpay_pct": 29.0,
+      "p10_ratio": 1.134,
+      "p25_ratio": 1.138,
+      "p75_ratio": 1.37,
+      "p90_ratio": 1.505,
+      "min_ratio": 1.132,
+      "max_ratio": 1.595,
+      "share_moving_up_team_paid_above_chart": 1.0
+     }
+    },
+    "R1 6-15": {
+     "rh": {
+      "n": 18,
+      "median_ratio": 1.042,
+      "mean_ratio": 1.054,
+      "median_overpay_pct": 4.2,
+      "mean_overpay_pct": 5.4,
+      "p10_ratio": 0.99,
+      "p25_ratio": 1.018,
+      "p75_ratio": 1.075,
+      "p90_ratio": 1.1,
+      "min_ratio": 0.916,
+      "max_ratio": 1.29,
+      "share_moving_up_team_paid_above_chart": 0.833
+     },
+     "jj": {
+      "n": 18,
+      "median_ratio": 1.0,
+      "mean_ratio": 1.0,
+      "median_overpay_pct": -0.0,
+      "mean_overpay_pct": 0.0,
+      "p10_ratio": 0.921,
+      "p25_ratio": 0.983,
+      "p75_ratio": 1.009,
+      "p90_ratio": 1.044,
+      "min_ratio": 0.86,
+      "max_ratio": 1.272,
+      "share_moving_up_team_paid_above_chart": 0.444
+     },
+     "otc": {
+      "n": 18,
+      "median_ratio": 1.351,
+      "mean_ratio": 1.359,
+      "median_overpay_pct": 35.1,
+      "mean_overpay_pct": 35.9,
+      "p10_ratio": 1.158,
+      "p25_ratio": 1.195,
+      "p75_ratio": 1.519,
+      "p90_ratio": 1.617,
+      "min_ratio": 0.908,
+      "max_ratio": 1.774,
+      "share_moving_up_team_paid_above_chart": 0.944
+     }
+    },
+    "R1 16-32": {
+     "rh": {
+      "n": 34,
+      "median_ratio": 1.017,
+      "mean_ratio": 0.999,
+      "median_overpay_pct": 1.7,
+      "mean_overpay_pct": -0.1,
+      "p10_ratio": 0.946,
+      "p25_ratio": 0.968,
+      "p75_ratio": 1.036,
+      "p90_ratio": 1.07,
+      "min_ratio": 0.722,
+      "max_ratio": 1.126,
+      "share_moving_up_team_paid_above_chart": 0.588
+     },
+     "jj": {
+      "n": 34,
+      "median_ratio": 1.013,
+      "mean_ratio": 1.002,
+      "median_overpay_pct": 1.3,
+      "mean_overpay_pct": 0.2,
+      "p10_ratio": 0.941,
+      "p25_ratio": 0.978,
+      "p75_ratio": 1.03,
+      "p90_ratio": 1.056,
+      "min_ratio": 0.772,
+      "max_ratio": 1.168,
+      "share_moving_up_team_paid_above_chart": 0.676
+     },
+     "otc": {
+      "n": 34,
+      "median_ratio": 1.372,
+      "mean_ratio": 1.359,
+      "median_overpay_pct": 37.2,
+      "mean_overpay_pct": 35.9,
+      "p10_ratio": 1.091,
+      "p25_ratio": 1.148,
+      "p75_ratio": 1.557,
+      "p90_ratio": 1.663,
+      "min_ratio": 0.742,
+      "max_ratio": 1.758,
+      "share_moving_up_team_paid_above_chart": 0.971
+     }
+    },
+    "R2": {
+     "rh": {
+      "n": 45,
+      "median_ratio": 1.01,
+      "mean_ratio": 1.02,
+      "median_overpay_pct": 1.0,
+      "mean_overpay_pct": 2.0,
+      "p10_ratio": 0.974,
+      "p25_ratio": 0.993,
+      "p75_ratio": 1.05,
+      "p90_ratio": 1.07,
+      "min_ratio": 0.931,
+      "max_ratio": 1.126,
+      "share_moving_up_team_paid_above_chart": 0.533
+     },
+     "jj": {
+      "n": 45,
+      "median_ratio": 1.002,
+      "mean_ratio": 1.003,
+      "median_overpay_pct": 0.2,
+      "mean_overpay_pct": 0.3,
+      "p10_ratio": 0.933,
+      "p25_ratio": 0.971,
+      "p75_ratio": 1.024,
+      "p90_ratio": 1.072,
+      "min_ratio": 0.817,
+      "max_ratio": 1.214,
+      "share_moving_up_team_paid_above_chart": 0.511
+     },
+     "otc": {
+      "n": 45,
+      "median_ratio": 1.346,
+      "mean_ratio": 1.342,
+      "median_overpay_pct": 34.6,
+      "mean_overpay_pct": 34.2,
+      "p10_ratio": 1.046,
+      "p25_ratio": 1.146,
+      "p75_ratio": 1.473,
+      "p90_ratio": 1.626,
+      "min_ratio": 1.004,
+      "max_ratio": 1.891,
+      "share_moving_up_team_paid_above_chart": 1.0
+     }
+    },
+    "R3": {
+     "rh": {
+      "n": 37,
+      "median_ratio": 1.059,
+      "mean_ratio": 1.075,
+      "median_overpay_pct": 5.9,
+      "mean_overpay_pct": 7.5,
+      "p10_ratio": 0.992,
+      "p25_ratio": 1.026,
+      "p75_ratio": 1.107,
+      "p90_ratio": 1.227,
+      "min_ratio": 0.769,
+      "max_ratio": 1.282,
+      "share_moving_up_team_paid_above_chart": 0.811
+     },
+     "jj": {
+      "n": 37,
+      "median_ratio": 0.946,
+      "mean_ratio": 0.928,
+      "median_overpay_pct": -5.4,
+      "mean_overpay_pct": -7.2,
+      "p10_ratio": 0.788,
+      "p25_ratio": 0.884,
+      "p75_ratio": 0.991,
+      "p90_ratio": 1.014,
+      "min_ratio": 0.684,
+      "max_ratio": 1.045,
+      "share_moving_up_team_paid_above_chart": 0.162
+     },
+     "otc": {
+      "n": 37,
+      "median_ratio": 1.454,
+      "mean_ratio": 1.477,
+      "median_overpay_pct": 45.4,
+      "mean_overpay_pct": 47.7,
+      "p10_ratio": 1.086,
+      "p25_ratio": 1.312,
+      "p75_ratio": 1.637,
+      "p90_ratio": 1.854,
+      "min_ratio": 0.937,
+      "max_ratio": 2.265,
+      "share_moving_up_team_paid_above_chart": 0.919
+     }
+    },
+    "Day 3 (R4-7)": {
+     "rh": {
+      "n": 84,
+      "median_ratio": 1.0,
+      "mean_ratio": 1.053,
+      "median_overpay_pct": 0.0,
+      "mean_overpay_pct": 5.3,
+      "p10_ratio": 0.862,
+      "p25_ratio": 0.958,
+      "p75_ratio": 1.146,
+      "p90_ratio": 1.272,
+      "min_ratio": 0.667,
+      "max_ratio": 1.5,
+      "share_moving_up_team_paid_above_chart": 0.5
+     },
+     "jj": {
+      "n": 84,
+      "median_ratio": 0.972,
+      "mean_ratio": 0.958,
+      "median_overpay_pct": -2.8,
+      "mean_overpay_pct": -4.2,
+      "p10_ratio": 0.662,
+      "p25_ratio": 0.867,
+      "p75_ratio": 1.055,
+      "p90_ratio": 1.231,
+      "min_ratio": 0.137,
+      "max_ratio": 2.0,
+      "share_moving_up_team_paid_above_chart": 0.393
+     },
+     "otc": {
+      "n": 84,
+      "median_ratio": 1.484,
+      "mean_ratio": 1.414,
+      "median_overpay_pct": 48.4,
+      "mean_overpay_pct": 41.4,
+      "p10_ratio": 1.046,
+      "p25_ratio": 1.274,
+      "p75_ratio": 1.557,
+      "p90_ratio": 1.613,
+      "min_ratio": 0.798,
+      "max_ratio": 2.155,
+      "share_moving_up_team_paid_above_chart": 0.929
+     }
+    },
+    "all_buckets": {
+     "rh": {
+      "n": 221,
+      "median_ratio": 1.028,
+      "mean_ratio": 1.042,
+      "median_overpay_pct": 2.8,
+      "mean_overpay_pct": 4.2,
+      "p10_ratio": 0.929,
+      "p25_ratio": 0.992,
+      "p75_ratio": 1.081,
+      "p90_ratio": 1.22,
+      "min_ratio": 0.667,
+      "max_ratio": 1.5,
+      "share_moving_up_team_paid_above_chart": 0.602
+     },
+     "jj": {
+      "n": 221,
+      "median_ratio": 0.991,
+      "mean_ratio": 0.973,
+      "median_overpay_pct": -0.9,
+      "mean_overpay_pct": -2.7,
+      "p10_ratio": 0.829,
+      "p25_ratio": 0.93,
+      "p75_ratio": 1.024,
+      "p90_ratio": 1.091,
+      "min_ratio": 0.137,
+      "max_ratio": 2.0,
+      "share_moving_up_team_paid_above_chart": 0.421
+     },
+     "otc": {
+      "n": 221,
+      "median_ratio": 1.43,
+      "mean_ratio": 1.395,
+      "median_overpay_pct": 43.0,
+      "mean_overpay_pct": 39.5,
+      "p10_ratio": 1.058,
+      "p25_ratio": 1.198,
+      "p75_ratio": 1.558,
+      "p90_ratio": 1.647,
+      "min_ratio": 0.742,
+      "max_ratio": 2.265,
+      "share_moving_up_team_paid_above_chart": 0.95
+     }
+    }
+   }
+  }
+ },
+ "qb_trade_up_premium": {
+  "definition": "Round 1 draft-day trade-ups (pick-only trades) where the team moving up selected a QB with the acquired pick, versus all other Round 1 draft-day trade-ups. Ratio = value the moving-up team paid divided by value it received, with future picks valued on the empirical future-pick curve.",
+  "qb_trade_ups": [
+   {
+    "year": 2017,
+    "sample": "2017-2019 Round 1 draft-day supplement",
+    "trade_up_team": "CHI",
+    "trade_down_team": "SF",
+    "from_pick": 3,
+    "to_pick": 2,
+    "spots_jumped": 1,
+    "selection_at_target_pick": "Mitchell Trubisky (QB, Chicago Bears)",
+    "trade_up_team_sent_current_picks": [
+     3,
+     67,
+     111
+    ],
+    "trade_up_team_sent_future_picks": [
+     "2018 round 3"
+    ],
+    "trade_up_team_received_current_picks": [
+     2
+    ],
+    "trade_up_team_received_future_picks": [],
+    "ratio_rh_future_adjusted": 0.8962,
+    "ratio_jj_future_adjusted": 0.9989,
+    "ratio_rh_future_picks_undiscounted": 0.936,
+    "ratio_jj_future_picks_undiscounted": 1.035,
+    "trade_text": "San Francisco traded a first-round selection (2nd overall) to Chicago in exchange for first-, third- and fourth-round selections (3rd, 67th and 111th overall), and a 2018 third-round selection."
+   },
+   {
+    "year": 2017,
+    "sample": "2017-2019 Round 1 draft-day supplement",
+    "trade_up_team": "KC",
+    "trade_down_team": "BUF",
+    "from_pick": 27,
+    "to_pick": 10,
+    "spots_jumped": 17,
+    "selection_at_target_pick": "Patrick Mahomes (QB, Kansas City Chiefs)",
+    "trade_up_team_sent_current_picks": [
+     27,
+     91
+    ],
+    "trade_up_team_sent_future_picks": [
+     "2018 round 1"
+    ],
+    "trade_up_team_received_current_picks": [
+     10
+    ],
+    "trade_up_team_received_future_picks": [],
+    "ratio_rh_future_adjusted": 1.0135,
+    "ratio_jj_future_adjusted": 0.9223,
+    "ratio_rh_future_picks_undiscounted": 1.6351,
+    "ratio_jj_future_picks_undiscounted": 1.5187,
+    "trade_text": "Buffalo traded a first-round selection (10th overall) to Kansas City in exchange for first- and third-round selections (27th and 91st overall), and a 2018 first-round selection."
+   },
+   {
+    "year": 2017,
+    "sample": "2017-2019 Round 1 draft-day supplement",
+    "trade_up_team": "HOU",
+    "trade_down_team": "CLE",
+    "from_pick": 25,
+    "to_pick": 12,
+    "spots_jumped": 13,
+    "selection_at_target_pick": "Deshaun Watson (QB, Houston Texans)",
+    "trade_up_team_sent_current_picks": [
+     25
+    ],
+    "trade_up_team_sent_future_picks": [
+     "2018 round 1"
+    ],
+    "trade_up_team_received_current_picks": [
+     12
+    ],
+    "trade_up_team_received_future_picks": [],
+    "ratio_rh_future_adjusted": 0.9913,
+    "ratio_jj_future_adjusted": 0.9192,
+    "ratio_rh_future_picks_undiscounted": 1.6523,
+    "ratio_jj_future_picks_undiscounted": 1.5652,
+    "trade_text": "Cleveland traded a first-round selection (12th overall) to Houston in exchange for a first-round selection (25th overall) and a 2018 first-round selection."
+   },
+   {
+    "year": 2018,
+    "sample": "2017-2019 Round 1 draft-day supplement",
+    "trade_up_team": "BUF",
+    "trade_down_team": "TB",
+    "from_pick": 12,
+    "to_pick": 7,
+    "spots_jumped": 5,
+    "selection_at_target_pick": "Josh Allen (QB, Buffalo Bills)",
+    "trade_up_team_sent_current_picks": [
+     12,
+     53,
+     56
+    ],
+    "trade_up_team_sent_future_picks": [],
+    "trade_up_team_received_current_picks": [
+     7,
+     255
+    ],
+    "trade_up_team_received_future_picks": [],
+    "ratio_rh_future_adjusted": 1.2904,
+    "ratio_jj_future_adjusted": 1.2725,
+    "ratio_rh_future_picks_undiscounted": 1.2904,
+    "ratio_jj_future_picks_undiscounted": 1.2725,
+    "trade_text": "Tampa Bay traded first- and seventh-round selections (7th and 255th overall) to Buffalo in exchange for a first-round selection and two second-round selections (12th, 53rd and 56th overall)."
+   },
+   {
+    "year": 2018,
+    "sample": "2017-2019 Round 1 draft-day supplement",
+    "trade_up_team": "ARI",
+    "trade_down_team": "LV",
+    "from_pick": 15,
+    "to_pick": 10,
+    "spots_jumped": 5,
+    "selection_at_target_pick": "Josh Rosen (QB, Arizona Cardinals)",
+    "trade_up_team_sent_current_picks": [
+     15,
+     79,
+     152
+    ],
+    "trade_up_team_sent_future_picks": [],
+    "trade_up_team_received_current_picks": [
+     10
+    ],
+    "trade_up_team_received_future_picks": [],
+    "ratio_rh_future_adjusted": 1.0407,
+    "ratio_jj_future_adjusted": 0.9812,
+    "ratio_rh_future_picks_undiscounted": 1.0407,
+    "ratio_jj_future_picks_undiscounted": 0.9812,
+    "trade_text": "Oakland traded a first-round selection (10th overall) to Arizona in exchange for first-, third- and fifth-round selections (15th, 79th and 152nd overall)."
+   },
+   {
+    "year": 2018,
+    "sample": "2017-2019 Round 1 draft-day supplement",
+    "trade_up_team": "BAL",
+    "trade_down_team": "PHI",
+    "from_pick": 52,
+    "to_pick": 32,
+    "spots_jumped": 20,
+    "selection_at_target_pick": "Lamar Jackson (QB, Baltimore Ravens)",
+    "trade_up_team_sent_current_picks": [
+     52,
+     125
+    ],
+    "trade_up_team_sent_future_picks": [
+     "2019 round 2"
+    ],
+    "trade_up_team_received_current_picks": [
+     32,
+     132
+    ],
+    "trade_up_team_received_future_picks": [],
+    "ratio_rh_future_adjusted": 0.8088,
+    "ratio_jj_future_adjusted": 0.8374,
+    "ratio_rh_future_picks_undiscounted": 1.2506,
+    "ratio_jj_future_picks_undiscounted": 1.3381,
+    "trade_text": "Philadelphia traded first- and fourth-round selections (32nd and 132nd overall) to Baltimore in exchange for second- and fourth-round selections (52nd and 125th overall), and a 2019 second-round selection."
+   },
+   {
+    "year": 2020,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "GB",
+    "trade_down_team": "MIA",
+    "from_pick": 30,
+    "to_pick": 26,
+    "spots_jumped": 4,
+    "selection_at_target_pick": "Jordan Love (QB, Green Bay Packers)",
+    "trade_up_team_sent_current_picks": [
+     30,
+     136
+    ],
+    "trade_up_team_sent_future_picks": [],
+    "trade_up_team_received_current_picks": [
+     26
+    ],
+    "trade_up_team_received_future_picks": [],
+    "ratio_rh_future_adjusted": 0.9596,
+    "ratio_jj_future_adjusted": 0.94,
+    "ratio_rh_future_picks_undiscounted": 0.9596,
+    "ratio_jj_future_picks_undiscounted": 0.94,
+    "trade_text": "Miami traded a first-round selection (26th overall) to Green Bay in exchange for first- and fourth-round selections (30th and 136th overall)."
+   },
+   {
+    "year": 2021,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "CHI",
+    "trade_down_team": "NYG",
+    "from_pick": 20,
+    "to_pick": 11,
+    "spots_jumped": 9,
+    "selection_at_target_pick": "Justin Fields (QB, Chicago Bears)",
+    "trade_up_team_sent_current_picks": [
+     20,
+     164
+    ],
+    "trade_up_team_sent_future_picks": [
+     "2022 round 1",
+     "2022 round 4"
+    ],
+    "trade_up_team_received_current_picks": [
+     11
+    ],
+    "trade_up_team_received_future_picks": [],
+    "ratio_rh_future_adjusted": 1.1285,
+    "ratio_jj_future_adjusted": 1.0305,
+    "ratio_rh_future_picks_undiscounted": 1.8013,
+    "ratio_jj_future_picks_undiscounted": 1.6685,
+    "trade_text": "The NY Giants traded a first-round selection (11th overall) to Chicago in exchange for first- and fifth-round selections (20th and 164th overall), and 2022 first- and fourth-round selections."
+   },
+   {
+    "year": 2024,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "MIN",
+    "trade_down_team": "NYJ",
+    "from_pick": 11,
+    "to_pick": 10,
+    "spots_jumped": 1,
+    "selection_at_target_pick": "J. J. McCarthy (QB, Minnesota Vikings)",
+    "trade_up_team_sent_current_picks": [
+     11,
+     129,
+     157
+    ],
+    "trade_up_team_sent_future_picks": [],
+    "trade_up_team_received_current_picks": [
+     10,
+     203
+    ],
+    "trade_up_team_received_future_picks": [],
+    "ratio_rh_future_adjusted": 1.0428,
+    "ratio_jj_future_adjusted": 1.009,
+    "ratio_rh_future_picks_undiscounted": 1.0428,
+    "ratio_jj_future_picks_undiscounted": 1.009,
+    "trade_text": "NY Jets traded first- and sixth-round selections (10th and 203rd overall) to Minnesota in exchange for first-, fourth- and fifth-round selections (11th, 129th and 157th overall)."
+   },
+   {
+    "year": 2025,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "NYG",
+    "trade_down_team": "HOU",
+    "from_pick": 34,
+    "to_pick": 25,
+    "spots_jumped": 9,
+    "selection_at_target_pick": "Jaxson Dart (QB, New York Giants)",
+    "trade_up_team_sent_current_picks": [
+     34,
+     99
+    ],
+    "trade_up_team_sent_future_picks": [
+     "2026 round 3"
+    ],
+    "trade_up_team_received_current_picks": [
+     25
+    ],
+    "trade_up_team_received_future_picks": [],
+    "ratio_rh_future_adjusted": 1.0244,
+    "ratio_jj_future_adjusted": 1.0259,
+    "ratio_rh_future_picks_undiscounted": 1.154,
+    "ratio_jj_future_picks_undiscounted": 1.1647,
+    "trade_text": "Houston traded a first-round selection (25th overall) to the NY Giants in exchange for second- and third-round selections (34th and 99th overall) and a 2026 third-round selection."
+   }
+  ],
+  "summary": {
+   "round_curve": {
+    "rh": {
+     "qb": {
+      "n": 10,
+      "median_ratio": 1.019,
+      "mean_ratio": 1.02,
+      "median_overpay_pct": 1.9,
+      "mean_overpay_pct": 2.0,
+      "p10_ratio": 0.887,
+      "p25_ratio": 0.968,
+      "p75_ratio": 1.042,
+      "p90_ratio": 1.145,
+      "min_ratio": 0.809,
+      "max_ratio": 1.29,
+      "share_moving_up_team_paid_above_chart": 0.6
+     },
+     "non_qb": {
+      "n": 45,
+      "median_ratio": 1.024,
+      "mean_ratio": 1.019,
+      "median_overpay_pct": 2.4,
+      "mean_overpay_pct": 1.9,
+      "p10_ratio": 0.958,
+      "p25_ratio": 0.987,
+      "p75_ratio": 1.044,
+      "p90_ratio": 1.083,
+      "min_ratio": 0.722,
+      "max_ratio": 1.216,
+      "share_moving_up_team_paid_above_chart": 0.689
+     },
+     "permutation_p_one_sided_median_difference": 0.6418
+    },
+    "jj": {
+     "qb": {
+      "n": 10,
+      "median_ratio": 0.99,
+      "mean_ratio": 0.994,
+      "median_overpay_pct": -1.0,
+      "mean_overpay_pct": -0.6,
+      "p10_ratio": 0.911,
+      "p25_ratio": 0.927,
+      "p75_ratio": 1.022,
+      "p90_ratio": 1.055,
+      "min_ratio": 0.837,
+      "max_ratio": 1.272,
+      "share_moving_up_team_paid_above_chart": 0.4
+     },
+     "non_qb": {
+      "n": 45,
+      "median_ratio": 1.004,
+      "mean_ratio": 1.002,
+      "median_overpay_pct": 0.4,
+      "mean_overpay_pct": 0.2,
+      "p10_ratio": 0.944,
+      "p25_ratio": 0.988,
+      "p75_ratio": 1.028,
+      "p90_ratio": 1.054,
+      "min_ratio": 0.772,
+      "max_ratio": 1.168,
+      "share_moving_up_team_paid_above_chart": 0.6
+     }
+    }
+   },
+   "next_round": {
+    "rh": {
+     "qb": {
+      "n": 10,
+      "median_ratio": 1.036,
+      "mean_ratio": 1.038,
+      "median_overpay_pct": 3.6,
+      "mean_overpay_pct": 3.8,
+      "p10_ratio": 0.912,
+      "p25_ratio": 0.974,
+      "p75_ratio": 1.042,
+      "p90_ratio": 1.161,
+      "min_ratio": 0.897,
+      "max_ratio": 1.29,
+      "share_moving_up_team_paid_above_chart": 0.7
+     },
+     "non_qb": {
+      "n": 45,
+      "median_ratio": 1.03,
+      "mean_ratio": 1.024,
+      "median_overpay_pct": 3.0,
+      "mean_overpay_pct": 2.4,
+      "p10_ratio": 0.965,
+      "p25_ratio": 0.987,
+      "p75_ratio": 1.044,
+      "p90_ratio": 1.086,
+      "min_ratio": 0.814,
+      "max_ratio": 1.24,
+      "share_moving_up_team_paid_above_chart": 0.689
+     }
+    },
+    "jj": {
+     "qb": {
+      "n": 10,
+      "median_ratio": 0.986,
+      "mean_ratio": 1.011,
+      "median_overpay_pct": -1.4,
+      "mean_overpay_pct": 1.1,
+      "p10_ratio": 0.946,
+      "p25_ratio": 0.951,
+      "p75_ratio": 1.007,
+      "p90_ratio": 1.076,
+      "min_ratio": 0.94,
+      "max_ratio": 1.272,
+      "share_moving_up_team_paid_above_chart": 0.4
+     },
+     "non_qb": {
+      "n": 45,
+      "median_ratio": 1.006,
+      "mean_ratio": 1.005,
+      "median_overpay_pct": 0.6,
+      "mean_overpay_pct": 0.5,
+      "p10_ratio": 0.936,
+      "p25_ratio": 0.99,
+      "p75_ratio": 1.028,
+      "p90_ratio": 1.056,
+      "min_ratio": 0.86,
+      "max_ratio": 1.164,
+      "share_moving_up_team_paid_above_chart": 0.622
+     }
+    }
+   },
+   "undiscounted": {
+    "rh": {
+     "qb": {
+      "n": 10,
+      "median_ratio": 1.202,
+      "mean_ratio": 1.276,
+      "median_overpay_pct": 20.2,
+      "mean_overpay_pct": 27.6,
+      "p10_ratio": 0.957,
+      "p25_ratio": 1.041,
+      "p75_ratio": 1.549,
+      "p90_ratio": 1.667,
+      "min_ratio": 0.936,
+      "max_ratio": 1.801,
+      "share_moving_up_team_paid_above_chart": 0.8
+     },
+     "non_qb": {
+      "n": 45,
+      "median_ratio": 1.034,
+      "mean_ratio": 1.087,
+      "median_overpay_pct": 3.4,
+      "mean_overpay_pct": 8.7,
+      "p10_ratio": 0.965,
+      "p25_ratio": 1.01,
+      "p75_ratio": 1.079,
+      "p90_ratio": 1.155,
+      "min_ratio": 0.916,
+      "max_ratio": 1.828,
+      "share_moving_up_team_paid_above_chart": 0.778
+     }
+    },
+    "jj": {
+     "qb": {
+      "n": 10,
+      "median_ratio": 1.219,
+      "mean_ratio": 1.249,
+      "median_overpay_pct": 21.9,
+      "mean_overpay_pct": 24.9,
+      "p10_ratio": 0.977,
+      "p25_ratio": 1.015,
+      "p75_ratio": 1.474,
+      "p90_ratio": 1.576,
+      "min_ratio": 0.94,
+      "max_ratio": 1.669,
+      "share_moving_up_team_paid_above_chart": 0.8
+     },
+     "non_qb": {
+      "n": 45,
+      "median_ratio": 1.015,
+      "mean_ratio": 1.07,
+      "median_overpay_pct": 1.5,
+      "mean_overpay_pct": 7.0,
+      "p10_ratio": 0.97,
+      "p25_ratio": 1.0,
+      "p75_ratio": 1.054,
+      "p90_ratio": 1.201,
+      "min_ratio": 0.86,
+      "max_ratio": 2.009,
+      "share_moving_up_team_paid_above_chart": 0.733
+     }
+    }
+   }
+  },
+  "splits_future_adjusted": {
+   "jumped_5_or_more_spots": {
+    "rh": {
+     "qb": {
+      "n": 7,
+      "median_ratio": 1.024,
+      "mean_ratio": 1.043,
+      "median_overpay_pct": 2.4,
+      "mean_overpay_pct": 4.3,
+      "p10_ratio": 0.918,
+      "p25_ratio": 1.002,
+      "p75_ratio": 1.085,
+      "p90_ratio": 1.193,
+      "min_ratio": 0.809,
+      "max_ratio": 1.29,
+      "share_moving_up_team_paid_above_chart": 0.714
+     },
+     "non_qb": {
+      "n": 22,
+      "median_ratio": 1.014,
+      "mean_ratio": 1.007,
+      "median_overpay_pct": 1.4,
+      "mean_overpay_pct": 0.7,
+      "p10_ratio": 0.939,
+      "p25_ratio": 0.965,
+      "p75_ratio": 1.054,
+      "p90_ratio": 1.088,
+      "min_ratio": 0.722,
+      "max_ratio": 1.216,
+      "share_moving_up_team_paid_above_chart": 0.545
+     }
+    },
+    "jj": {
+     "qb": {
+      "n": 7,
+      "median_ratio": 0.981,
+      "mean_ratio": 0.998,
+      "median_overpay_pct": -1.9,
+      "mean_overpay_pct": -0.2,
+      "p10_ratio": 0.886,
+      "p25_ratio": 0.921,
+      "p75_ratio": 1.028,
+      "p90_ratio": 1.127,
+      "min_ratio": 0.837,
+      "max_ratio": 1.272,
+      "share_moving_up_team_paid_above_chart": 0.429
+     },
+     "non_qb": {
+      "n": 22,
+      "median_ratio": 1.003,
+      "mean_ratio": 0.989,
+      "median_overpay_pct": 0.3,
+      "mean_overpay_pct": -1.1,
+      "p10_ratio": 0.93,
+      "p25_ratio": 0.953,
+      "p75_ratio": 1.028,
+      "p90_ratio": 1.04,
+      "min_ratio": 0.772,
+      "max_ratio": 1.168,
+      "share_moving_up_team_paid_above_chart": 0.545
+     }
+    }
+   },
+   "jumped_fewer_than_5_spots": {
+    "rh": {
+     "qb": {
+      "n": 3,
+      "median_ratio": 0.96,
+      "mean_ratio": 0.966,
+      "median_overpay_pct": -4.0,
+      "mean_overpay_pct": -3.4,
+      "p10_ratio": 0.909,
+      "p25_ratio": 0.928,
+      "p75_ratio": 1.001,
+      "p90_ratio": 1.026,
+      "min_ratio": 0.896,
+      "max_ratio": 1.043,
+      "share_moving_up_team_paid_above_chart": 0.333
+     },
+     "non_qb": {
+      "n": 23,
+      "median_ratio": 1.03,
+      "mean_ratio": 1.031,
+      "median_overpay_pct": 3.0,
+      "mean_overpay_pct": 3.1,
+      "p10_ratio": 0.988,
+      "p25_ratio": 1.016,
+      "p75_ratio": 1.044,
+      "p90_ratio": 1.081,
+      "min_ratio": 0.954,
+      "max_ratio": 1.084,
+      "share_moving_up_team_paid_above_chart": 0.826
+     }
+    },
+    "jj": {
+     "qb": {
+      "n": 3,
+      "median_ratio": 0.999,
+      "mean_ratio": 0.983,
+      "median_overpay_pct": -0.1,
+      "mean_overpay_pct": -1.7,
+      "p10_ratio": 0.952,
+      "p25_ratio": 0.969,
+      "p75_ratio": 1.004,
+      "p90_ratio": 1.007,
+      "min_ratio": 0.94,
+      "max_ratio": 1.009,
+      "share_moving_up_team_paid_above_chart": 0.333
+     },
+     "non_qb": {
+      "n": 23,
+      "median_ratio": 1.008,
+      "mean_ratio": 1.015,
+      "median_overpay_pct": 0.8,
+      "mean_overpay_pct": 1.5,
+      "p10_ratio": 0.982,
+      "p25_ratio": 0.994,
+      "p75_ratio": 1.027,
+      "p90_ratio": 1.054,
+      "min_ratio": 0.967,
+      "max_ratio": 1.112,
+      "share_moving_up_team_paid_above_chart": 0.652
+     }
+    }
+   },
+   "target_pick_top_12": {
+    "rh": {
+     "qb": {
+      "n": 7,
+      "median_ratio": 1.041,
+      "mean_ratio": 1.058,
+      "median_overpay_pct": 4.1,
+      "mean_overpay_pct": 5.8,
+      "p10_ratio": 0.953,
+      "p25_ratio": 1.002,
+      "p75_ratio": 1.086,
+      "p90_ratio": 1.193,
+      "min_ratio": 0.896,
+      "max_ratio": 1.29,
+      "share_moving_up_team_paid_above_chart": 0.714
+     },
+     "non_qb": {
+      "n": 10,
+      "median_ratio": 1.036,
+      "mean_ratio": 1.044,
+      "median_overpay_pct": 3.6,
+      "mean_overpay_pct": 4.4,
+      "p10_ratio": 0.981,
+      "p25_ratio": 1.011,
+      "p75_ratio": 1.073,
+      "p90_ratio": 1.101,
+      "min_ratio": 0.916,
+      "max_ratio": 1.216,
+      "share_moving_up_team_paid_above_chart": 0.8
+     }
+    },
+    "jj": {
+     "qb": {
+      "n": 7,
+      "median_ratio": 0.999,
+      "mean_ratio": 1.019,
+      "median_overpay_pct": -0.1,
+      "mean_overpay_pct": 1.9,
+      "p10_ratio": 0.921,
+      "p25_ratio": 0.952,
+      "p75_ratio": 1.02,
+      "p90_ratio": 1.127,
+      "min_ratio": 0.919,
+      "max_ratio": 1.272,
+      "share_moving_up_team_paid_above_chart": 0.429
+     },
+     "non_qb": {
+      "n": 10,
+      "median_ratio": 0.991,
+      "mean_ratio": 0.98,
+      "median_overpay_pct": -0.9,
+      "mean_overpay_pct": -2.0,
+      "p10_ratio": 0.923,
+      "p25_ratio": 0.984,
+      "p75_ratio": 1.001,
+      "p90_ratio": 1.009,
+      "min_ratio": 0.86,
+      "max_ratio": 1.054,
+      "share_moving_up_team_paid_above_chart": 0.3
+     }
+    }
+   },
+   "included_future_picks": {
+    "rh": {
+     "qb": {
+      "n": 6,
+      "median_ratio": 1.002,
+      "mean_ratio": 0.977,
+      "median_overpay_pct": 0.2,
+      "mean_overpay_pct": -2.3,
+      "p10_ratio": 0.853,
+      "p25_ratio": 0.92,
+      "p75_ratio": 1.022,
+      "p90_ratio": 1.076,
+      "min_ratio": 0.809,
+      "max_ratio": 1.129,
+      "share_moving_up_team_paid_above_chart": 0.5
+     },
+     "non_qb": {
+      "n": 10,
+      "median_ratio": 1.039,
+      "mean_ratio": 1.023,
+      "median_overpay_pct": 3.9,
+      "mean_overpay_pct": 2.3,
+      "p10_ratio": 0.92,
+      "p25_ratio": 0.986,
+      "p75_ratio": 1.087,
+      "p90_ratio": 1.135,
+      "min_ratio": 0.722,
+      "max_ratio": 1.216,
+      "share_moving_up_team_paid_above_chart": 0.6
+     }
+    },
+    "jj": {
+     "qb": {
+      "n": 6,
+      "median_ratio": 0.961,
+      "mean_ratio": 0.956,
+      "median_overpay_pct": -3.9,
+      "mean_overpay_pct": -4.4,
+      "p10_ratio": 0.878,
+      "p25_ratio": 0.92,
+      "p75_ratio": 1.019,
+      "p90_ratio": 1.028,
+      "min_ratio": 0.837,
+      "max_ratio": 1.03,
+      "share_moving_up_team_paid_above_chart": 0.333
+     },
+     "non_qb": {
+      "n": 10,
+      "median_ratio": 0.993,
+      "mean_ratio": 0.989,
+      "median_overpay_pct": -0.7,
+      "mean_overpay_pct": -1.1,
+      "p10_ratio": 0.926,
+      "p25_ratio": 0.984,
+      "p75_ratio": 1.012,
+      "p90_ratio": 1.048,
+      "min_ratio": 0.772,
+      "max_ratio": 1.168,
+      "share_moving_up_team_paid_above_chart": 0.4
+     }
+    }
+   },
+   "same_year_picks_only": {
+    "rh": {
+     "qb": {
+      "n": 4,
+      "median_ratio": 1.042,
+      "mean_ratio": 1.083,
+      "median_overpay_pct": 4.2,
+      "mean_overpay_pct": 8.3,
+      "p10_ratio": 0.984,
+      "p25_ratio": 1.02,
+      "p75_ratio": 1.105,
+      "p90_ratio": 1.216,
+      "min_ratio": 0.96,
+      "max_ratio": 1.29,
+      "share_moving_up_team_paid_above_chart": 0.75
+     },
+     "non_qb": {
+      "n": 35,
+      "median_ratio": 1.024,
+      "mean_ratio": 1.018,
+      "median_overpay_pct": 2.4,
+      "mean_overpay_pct": 1.8,
+      "p10_ratio": 0.965,
+      "p25_ratio": 0.988,
+      "p75_ratio": 1.043,
+      "p90_ratio": 1.073,
+      "min_ratio": 0.916,
+      "max_ratio": 1.088,
+      "share_moving_up_team_paid_above_chart": 0.714
+     }
+    },
+    "jj": {
+     "qb": {
+      "n": 4,
+      "median_ratio": 0.995,
+      "mean_ratio": 1.051,
+      "median_overpay_pct": -0.5,
+      "mean_overpay_pct": 5.1,
+      "p10_ratio": 0.952,
+      "p25_ratio": 0.971,
+      "p75_ratio": 1.075,
+      "p90_ratio": 1.193,
+      "min_ratio": 0.94,
+      "max_ratio": 1.272,
+      "share_moving_up_team_paid_above_chart": 0.5
+     },
+     "non_qb": {
+      "n": 35,
+      "median_ratio": 1.007,
+      "mean_ratio": 1.006,
+      "median_overpay_pct": 0.7,
+      "mean_overpay_pct": 0.6,
+      "p10_ratio": 0.954,
+      "p25_ratio": 0.994,
+      "p75_ratio": 1.029,
+      "p90_ratio": 1.054,
+      "min_ratio": 0.86,
+      "max_ratio": 1.112,
+      "share_moving_up_team_paid_above_chart": 0.657
+     }
+    }
+   }
+  },
+  "finding": "With future picks valued on the empirical discount curve, the 10 verified Round 1 QB trade-ups do not show a consistent extra premium over other Round 1 trade-ups: on the Rich Hill chart the median QB trade-up paid about 2 percent above chart value, versus about 2 percent for non-QB trade-ups (permutation p about 0.64). The QB premium is deal-specific. The biggest QB overpays were Buffalo moving from 12 to 7 for Josh Allen in 2018 (about 29 percent over on Rich Hill) and Chicago moving from 20 to 11 for Justin Fields in 2021 (about 13 percent over after discounting its future first and fourth). Other QB trade-ups, including Kansas City for Mahomes, Houston for Watson, and Baltimore for Lamar Jackson, priced at or below chart value once future picks are discounted. If future picks are counted at full current-year value with no discount, QB trade-ups look far more expensive (median about 20 percent over on Rich Hill versus about 3 percent for non-QB trade-ups), because 6 of the 10 QB trade-ups included future picks. How future picks are valued decides whether a QB tax appears, which is why the simulator should show the future-pick discount on screen."
+ },
+ "future_pick_discount_curve": {
+  "method": "For each pick-only 2020-2026 draft-day trade where future picks were on only one side, implied future value = current-pick chart value received by the team that gave the future picks minus current-pick chart value it sent. Compare with the baseline: the average chart value of that round in the same draft year. Ratio = implied / baseline.",
+  "exclusions": "Two trades where the team moving down added a future 7th as a sweetener (Dallas in 2024 and 2026) are listed but excluded, because the residual is dominated by the main pick exchange.",
+  "baseline": "Average chart value of all picks in the future pick's round during the draft year of the trade.",
+  "curves": {
+   "rh": {
+    "overall_single_future_median_ratio": 0.461,
+    "by_round": [
+     {
+      "future_pick_round": 1,
+      "isolated_trades_n": 2,
+      "observed_median_ratio_to_same_round_avg": 0.332,
+      "observed_min": 0.288,
+      "observed_max": 0.376,
+      "model_ratio_used": 0.332,
+      "model_discount_pct": 66.8,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.359,
+      "same_round_avg_value_2020_2026_pool": 344.1,
+      "modeled_future_pick_value_pool": 114.2
+     },
+     {
+      "future_pick_round": 2,
+      "isolated_trades_n": 1,
+      "observed_median_ratio_to_same_round_avg": 0.268,
+      "observed_min": 0.268,
+      "observed_max": 0.268,
+      "model_ratio_used": 0.268,
+      "model_discount_pct": 73.2,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.43,
+      "same_round_avg_value_2020_2026_pool": 123.6,
+      "modeled_future_pick_value_pool": 33.1
+     },
+     {
+      "future_pick_round": 3,
+      "isolated_trades_n": 11,
+      "observed_median_ratio_to_same_round_avg": 0.442,
+      "observed_min": 0.337,
+      "observed_max": 0.628,
+      "model_ratio_used": 0.442,
+      "model_discount_pct": 55.8,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.47,
+      "same_round_avg_value_2020_2026_pool": 53.1,
+      "modeled_future_pick_value_pool": 23.5
+     },
+     {
+      "future_pick_round": 4,
+      "isolated_trades_n": 15,
+      "observed_median_ratio_to_same_round_avg": 0.51,
+      "observed_min": 0.128,
+      "observed_max": 0.765,
+      "model_ratio_used": 0.51,
+      "model_discount_pct": 49.0,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.423,
+      "same_round_avg_value_2020_2026_pool": 25.0,
+      "modeled_future_pick_value_pool": 12.7
+     },
+     {
+      "future_pick_round": 5,
+      "isolated_trades_n": 7,
+      "observed_median_ratio_to_same_round_avg": 0.516,
+      "observed_min": 0.172,
+      "observed_max": 0.609,
+      "model_ratio_used": 0.516,
+      "model_discount_pct": 48.4,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.467,
+      "same_round_avg_value_2020_2026_pool": 10.6,
+      "modeled_future_pick_value_pool": 5.4
+     },
+     {
+      "future_pick_round": 6,
+      "isolated_trades_n": 10,
+      "observed_median_ratio_to_same_round_avg": 0.392,
+      "observed_min": -1.547,
+      "observed_max": 1.416,
+      "model_ratio_used": 0.392,
+      "model_discount_pct": 60.8,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.42,
+      "same_round_avg_value_2020_2026_pool": 4.9,
+      "modeled_future_pick_value_pool": 1.9
+     },
+     {
+      "future_pick_round": 7,
+      "isolated_trades_n": 1,
+      "observed_median_ratio_to_same_round_avg": 0.461,
+      "observed_min": 0.461,
+      "observed_max": 0.461,
+      "model_ratio_used": 0.461,
+      "model_discount_pct": 53.9,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": null,
+      "same_round_avg_value_2020_2026_pool": 2.1,
+      "modeled_future_pick_value_pool": 1.0
+     }
+    ]
+   },
+   "jj": {
+    "overall_single_future_median_ratio": 0.476,
+    "by_round": [
+     {
+      "future_pick_round": 1,
+      "isolated_trades_n": 2,
+      "observed_median_ratio_to_same_round_avg": 0.331,
+      "observed_min": 0.306,
+      "observed_max": 0.355,
+      "model_ratio_used": 0.331,
+      "model_discount_pct": 66.9,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.36,
+      "same_round_avg_value_2020_2026_pool": 1160.9,
+      "modeled_future_pick_value_pool": 383.9
+     },
+     {
+      "future_pick_round": 2,
+      "isolated_trades_n": 1,
+      "observed_median_ratio_to_same_round_avg": 0.242,
+      "observed_min": 0.242,
+      "observed_max": 0.242,
+      "model_ratio_used": 0.242,
+      "model_discount_pct": 75.8,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.415,
+      "same_round_avg_value_2020_2026_pool": 417.4,
+      "modeled_future_pick_value_pool": 100.9
+     },
+     {
+      "future_pick_round": 3,
+      "isolated_trades_n": 11,
+      "observed_median_ratio_to_same_round_avg": 0.428,
+      "observed_min": 0.253,
+      "observed_max": 0.575,
+      "model_ratio_used": 0.428,
+      "model_discount_pct": 57.2,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.32,
+      "same_round_avg_value_2020_2026_pool": 173.1,
+      "modeled_future_pick_value_pool": 74.0
+     },
+     {
+      "future_pick_round": 4,
+      "isolated_trades_n": 15,
+      "observed_median_ratio_to_same_round_avg": 0.57,
+      "observed_min": 0.174,
+      "observed_max": 1.771,
+      "model_ratio_used": 0.57,
+      "model_discount_pct": 43.0,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.495,
+      "same_round_avg_value_2020_2026_pool": 55.4,
+      "modeled_future_pick_value_pool": 31.6
+     },
+     {
+      "future_pick_round": 5,
+      "isolated_trades_n": 7,
+      "observed_median_ratio_to_same_round_avg": 0.466,
+      "observed_min": 0.094,
+      "observed_max": 0.702,
+      "model_ratio_used": 0.466,
+      "model_discount_pct": 53.4,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.41,
+      "same_round_avg_value_2020_2026_pool": 27.4,
+      "modeled_future_pick_value_pool": 12.8
+     },
+     {
+      "future_pick_round": 6,
+      "isolated_trades_n": 10,
+      "observed_median_ratio_to_same_round_avg": 0.259,
+      "observed_min": 0.082,
+      "observed_max": 0.947,
+      "model_ratio_used": 0.259,
+      "model_discount_pct": 74.1,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.11,
+      "same_round_avg_value_2020_2026_pool": 11.3,
+      "modeled_future_pick_value_pool": 2.9
+     },
+     {
+      "future_pick_round": 7,
+      "isolated_trades_n": 1,
+      "observed_median_ratio_to_same_round_avg": 2.987,
+      "observed_min": 2.987,
+      "observed_max": 2.987,
+      "model_ratio_used": 0.476,
+      "model_discount_pct": 52.4,
+      "fallback_to_overall_median": true,
+      "next_round_avg_over_same_round_avg": null,
+      "same_round_avg_value_2020_2026_pool": 1.2,
+      "modeled_future_pick_value_pool": 0.6
+     }
+    ]
+   },
+   "otc": {
+    "overall_single_future_median_ratio": 0.402,
+    "by_round": [
+     {
+      "future_pick_round": 1,
+      "isolated_trades_n": 2,
+      "observed_median_ratio_to_same_round_avg": 0.124,
+      "observed_min": -0.18,
+      "observed_max": 0.428,
+      "model_ratio_used": 0.124,
+      "model_discount_pct": 87.6,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.61,
+      "same_round_avg_value_2020_2026_pool": 1710.6,
+      "modeled_future_pick_value_pool": 212.8
+     },
+     {
+      "future_pick_round": 2,
+      "isolated_trades_n": 1,
+      "observed_median_ratio_to_same_round_avg": -0.287,
+      "observed_min": -0.287,
+      "observed_max": -0.287,
+      "model_ratio_used": 0.402,
+      "model_discount_pct": 59.8,
+      "fallback_to_overall_median": true,
+      "next_round_avg_over_same_round_avg": 0.728,
+      "same_round_avg_value_2020_2026_pool": 1044.0,
+      "modeled_future_pick_value_pool": 419.9
+     },
+     {
+      "future_pick_round": 3,
+      "isolated_trades_n": 11,
+      "observed_median_ratio_to_same_round_avg": 0.402,
+      "observed_min": -0.676,
+      "observed_max": 0.839,
+      "model_ratio_used": 0.402,
+      "model_discount_pct": 59.8,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.747,
+      "same_round_avg_value_2020_2026_pool": 760.2,
+      "modeled_future_pick_value_pool": 305.8
+     },
+     {
+      "future_pick_round": 4,
+      "isolated_trades_n": 15,
+      "observed_median_ratio_to_same_round_avg": 0.507,
+      "observed_min": -0.598,
+      "observed_max": 1.204,
+      "model_ratio_used": 0.507,
+      "model_discount_pct": 49.3,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.756,
+      "same_round_avg_value_2020_2026_pool": 567.6,
+      "modeled_future_pick_value_pool": 287.9
+     },
+     {
+      "future_pick_round": 5,
+      "isolated_trades_n": 7,
+      "observed_median_ratio_to_same_round_avg": 0.767,
+      "observed_min": 0.036,
+      "observed_max": 1.151,
+      "model_ratio_used": 0.767,
+      "model_discount_pct": 23.3,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.74,
+      "same_round_avg_value_2020_2026_pool": 429.3,
+      "modeled_future_pick_value_pool": 329.3
+     },
+     {
+      "future_pick_round": 6,
+      "isolated_trades_n": 10,
+      "observed_median_ratio_to_same_round_avg": 0.443,
+      "observed_min": -1.327,
+      "observed_max": 1.227,
+      "model_ratio_used": 0.443,
+      "model_discount_pct": 55.7,
+      "fallback_to_overall_median": false,
+      "next_round_avg_over_same_round_avg": 0.71,
+      "same_round_avg_value_2020_2026_pool": 317.5,
+      "modeled_future_pick_value_pool": 140.6
+     },
+     {
+      "future_pick_round": 7,
+      "isolated_trades_n": 1,
+      "observed_median_ratio_to_same_round_avg": 0.022,
+      "observed_min": 0.022,
+      "observed_max": 0.022,
+      "model_ratio_used": 0.402,
+      "model_discount_pct": 59.8,
+      "fallback_to_overall_median": true,
+      "next_round_avg_over_same_round_avg": null,
+      "same_round_avg_value_2020_2026_pool": 225.5,
+      "modeled_future_pick_value_pool": 90.7
+     }
+    ]
+   }
+  },
+  "two_years_ahead": "No pick-only draft-day trade isolated a pick two drafts ahead, so a second-year discount is extrapolated by applying the one-year factor again.",
+  "interpretation": "Next-year picks traded at well below the current-year average value of the same round. On the Rich Hill chart, the overall median single-future-pick trade valued a future pick at about 46 percent of its round's current average, close to the common rule of thumb that a future pick is worth about one round later in the current draft. Future 1sts (small sample, 2 isolated trades) traded at about 33 percent of the current first-round average on Rich Hill.",
+  "observations": [
+   {
+    "year": 2020,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2021 round 3"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 19.0,
+    "baseline_same_round_avg_rh": 51.6,
+    "ratio_rh": 0.3684,
+    "implied_value_jj": 71.0,
+    "baseline_same_round_avg_jj": 166.0,
+    "ratio_jj": 0.4276,
+    "trade_text": "Cleveland traded third- and seventh-round selections (74th and 244th overall) to New Orleans in exchange for a third-round selection (88th overall) and a 2021 third-round selection."
+   },
+   {
+    "year": 2020,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2021 round 6"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": -8.0,
+    "baseline_same_round_avg_rh": 5.2,
+    "ratio_rh": -1.547,
+    "implied_value_jj": 6.0,
+    "baseline_same_round_avg_jj": 12.2,
+    "ratio_jj": 0.4918,
+    "trade_text": "The NY Jets traded a third-round selection (101st overall) to New England in exchange for two fourth-round selections (125th and 129th overall) and a 2021 sixth-round selection."
+   },
+   {
+    "year": 2020,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2021 round 5"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 5.0,
+    "baseline_same_round_avg_rh": 9.7,
+    "ratio_rh": 0.5156,
+    "implied_value_jj": 7.2,
+    "baseline_same_round_avg_jj": 26.2,
+    "ratio_jj": 0.275,
+    "trade_text": "Philadelphia traded a fourth-round selection (146th overall) to Dallas in exchange for a fifth-round selection (164th overall) and a 2021 fifth-round selection."
+   },
+   {
+    "year": 2020,
+    "future_giver_role": "receiver",
+    "future_picks": [
+     "2021 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 11.0,
+    "baseline_same_round_avg_rh": 22.8,
+    "ratio_rh": 0.4825,
+    "implied_value_jj": 29.4,
+    "baseline_same_round_avg_jj": 49.8,
+    "ratio_jj": 0.5902,
+    "trade_text": "Minnesota traded a fifth-round selection (155th overall) to Chicago in exchange for a 2021 fourth-round selection."
+   },
+   {
+    "year": 2020,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2021 round 5"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 5.0,
+    "baseline_same_round_avg_rh": 9.7,
+    "ratio_rh": 0.5156,
+    "implied_value_jj": 12.2,
+    "baseline_same_round_avg_jj": 26.2,
+    "ratio_jj": 0.466,
+    "trade_text": "Minnesota traded sixth- and seventh-round selections (201st and 219th overall) to Baltimore in exchange for a seventh-round selection (225th overall) and a 2021 fifth-round selection."
+   },
+   {
+    "year": 2020,
+    "future_giver_role": "receiver",
+    "future_picks": [
+     "2021 round 6"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 2.0,
+    "baseline_same_round_avg_rh": 5.2,
+    "ratio_rh": 0.3867,
+    "implied_value_jj": 1.0,
+    "baseline_same_round_avg_jj": 12.2,
+    "ratio_jj": 0.082,
+    "trade_text": "Tennessee traded a seventh-round selection (237th overall) to Kansas City in exchange for a 2021 sixth-round selection"
+   },
+   {
+    "year": 2020,
+    "future_giver_role": "receiver",
+    "future_picks": [
+     "2021 round 6"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 2.0,
+    "baseline_same_round_avg_rh": 5.2,
+    "ratio_rh": 0.3867,
+    "implied_value_jj": 1.0,
+    "baseline_same_round_avg_jj": 12.2,
+    "ratio_jj": 0.082,
+    "trade_text": "Houston traded a seventh-round selection (240th overall) to New Orleans in exchange for a 2021 sixth-round selection."
+   },
+   {
+    "year": 2020,
+    "future_giver_role": "receiver",
+    "future_picks": [
+     "2021 round 6"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 2.0,
+    "baseline_same_round_avg_rh": 5.2,
+    "ratio_rh": 0.3867,
+    "implied_value_jj": 1.0,
+    "baseline_same_round_avg_jj": 12.2,
+    "ratio_jj": 0.082,
+    "trade_text": "Miami traded a seventh-round selection (251st overall) in exchange for a 2021 sixth-round selection."
+   },
+   {
+    "year": 2021,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2022 round 1",
+     "2022 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 80.0,
+    "baseline_same_round_avg_rh": 366.9,
+    "ratio_rh": 0.2181,
+    "implied_value_jj": 374.2,
+    "baseline_same_round_avg_jj": 1209.8,
+    "ratio_jj": 0.3093,
+    "trade_text": "The NY Giants traded a first-round selection (11th overall) to Chicago in exchange for first- and fifth-round selections (20th and 164th overall), and 2022 first- and fourth-round selections."
+   },
+   {
+    "year": 2021,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2022 round 3"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 27.0,
+    "baseline_same_round_avg_rh": 52.0,
+    "ratio_rh": 0.519,
+    "implied_value_jj": 80.0,
+    "baseline_same_round_avg_jj": 168.1,
+    "ratio_jj": 0.476,
+    "trade_text": "The NY Giants traded a second-round selection (42nd overall) to Miami in exchange for a second-round selection (50th overall) and a 2022 third-round selection."
+   },
+   {
+    "year": 2021,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2022 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 3.0,
+    "baseline_same_round_avg_rh": 23.5,
+    "ratio_rh": 0.1276,
+    "implied_value_jj": 40.8,
+    "baseline_same_round_avg_jj": 51.5,
+    "ratio_jj": 0.7924,
+    "trade_text": "Carolina traded a third-round selection (89th overall) to Houston in exchange for fourth- and fifth-round selections (109th and 158th overall) and a 2022 fourth-round selection."
+   },
+   {
+    "year": 2021,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2022 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 18.0,
+    "baseline_same_round_avg_rh": 23.5,
+    "ratio_rh": 0.7655,
+    "implied_value_jj": 38.8,
+    "baseline_same_round_avg_jj": 51.5,
+    "ratio_jj": 0.7536,
+    "trade_text": "Cleveland traded fourth- and seventh-round selections (113th and 257th overall) to Detroit in exchange for a fifth-round selection (153rd overall) and a 2022 fourth-round selection."
+   },
+   {
+    "year": 2021,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2022 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 12.0,
+    "baseline_same_round_avg_rh": 23.5,
+    "ratio_rh": 0.5104,
+    "implied_value_jj": 17.6,
+    "baseline_same_round_avg_jj": 51.5,
+    "ratio_jj": 0.3418,
+    "trade_text": "Baltimore traded fourth- and sixth-round selections (136th and 210th overall) to Arizona in exchange for a fifth-round selection (160th overall) and a 2022 fourth-round selection."
+   },
+   {
+    "year": 2021,
+    "future_giver_role": "receiver",
+    "future_picks": [
+     "2022 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 11.0,
+    "baseline_same_round_avg_rh": 23.5,
+    "ratio_rh": 0.4678,
+    "implied_value_jj": 29.0,
+    "baseline_same_round_avg_jj": 51.5,
+    "ratio_jj": 0.5632,
+    "trade_text": "Miami traded a fifth-round selection (156th overall) to Pittsburgh in exchange for a 2022 fourth-round selection."
+   },
+   {
+    "year": 2021,
+    "future_giver_role": "receiver",
+    "future_picks": [
+     "2022 round 5"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 5.0,
+    "baseline_same_round_avg_rh": 9.6,
+    "ratio_rh": 0.5236,
+    "implied_value_jj": 2.4,
+    "baseline_same_round_avg_jj": 25.5,
+    "ratio_jj": 0.094,
+    "trade_text": "Philadelphia traded sixth- and seventh-round selections (225th and 240th overall) to Washington in exchange for a 2022 fifth-round selection."
+   },
+   {
+    "year": 2022,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2023 round 3"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 23.0,
+    "baseline_same_round_avg_rh": 52.0,
+    "ratio_rh": 0.4421,
+    "implied_value_jj": 86.5,
+    "baseline_same_round_avg_jj": 168.1,
+    "ratio_jj": 0.5147,
+    "trade_text": "New England traded a third-round selection (94th overall) to Carolina in exchange for a fourth-round selection (137th overall) and a 2023 third-round selection."
+   },
+   {
+    "year": 2022,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2023 round 3"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 32.0,
+    "baseline_same_round_avg_rh": 52.0,
+    "ratio_rh": 0.6151,
+    "implied_value_jj": 96.6,
+    "baseline_same_round_avg_jj": 168.1,
+    "ratio_jj": 0.5747,
+    "trade_text": "Denver traded a third-round selection (96th overall) to Indianapolis in exchange for a fifth-round selection (179th overall) and a 2023 third-round selection."
+   },
+   {
+    "year": 2022,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2023 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 16.0,
+    "baseline_same_round_avg_rh": 23.7,
+    "ratio_rh": 0.6741,
+    "implied_value_jj": 29.0,
+    "baseline_same_round_avg_jj": 51.9,
+    "ratio_jj": 0.5583,
+    "trade_text": "Cleveland traded a fourth-round selection (118th overall) to Minnesota in exchange for a fifth-round selection (156th overall) and a 2023 fourth-round selection."
+   },
+   {
+    "year": 2022,
+    "future_giver_role": "receiver",
+    "future_picks": [
+     "2023 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 13.0,
+    "baseline_same_round_avg_rh": 23.7,
+    "ratio_rh": 0.5477,
+    "implied_value_jj": 29.6,
+    "baseline_same_round_avg_jj": 51.9,
+    "ratio_jj": 0.5698,
+    "trade_text": "Jacksonville traded fifth- and seventh-round selections (157th and 235th overall) to Tampa Bay in exchange for a 2023 fourth-round selection."
+   },
+   {
+    "year": 2022,
+    "future_giver_role": "receiver",
+    "future_picks": [
+     "2023 round 6"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 2.0,
+    "baseline_same_round_avg_rh": 4.8,
+    "ratio_rh": 0.4158,
+    "implied_value_jj": 2.0,
+    "baseline_same_round_avg_jj": 10.8,
+    "ratio_jj": 0.1856,
+    "trade_text": "The LA Chargers traded two seventh-round selections (254th and 255th overall) to Chicago in exchange for a 2023 sixth-round selection."
+   },
+   {
+    "year": 2023,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2024 round 1",
+     "2024 round 3"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 21.0,
+    "baseline_same_round_avg_rh": 402.6,
+    "ratio_rh": 0.0522,
+    "implied_value_jj": 504.0,
+    "baseline_same_round_avg_jj": 1353.6,
+    "ratio_jj": 0.3723,
+    "trade_text": "Arizona traded first- and fourth-round selections (3rd and 105th overall) to Houston in exchange for first- and second-round selections (12th and 33rd overall), and 2024 first- and third-round selections."
+   },
+   {
+    "year": 2023,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2024 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 18.0,
+    "baseline_same_round_avg_rh": 26.4,
+    "ratio_rh": 0.682,
+    "implied_value_jj": 50.0,
+    "baseline_same_round_avg_jj": 58.8,
+    "ratio_jj": 0.8496,
+    "trade_text": "Chicago traded a first-round selection (9th overall) to Philadelphia in exchange for a first-round selection (10th overall) and a 2024 fourth-round selection."
+   },
+   {
+    "year": 2023,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2024 round 3"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 22.0,
+    "baseline_same_round_avg_rh": 54.1,
+    "ratio_rh": 0.4066,
+    "implied_value_jj": 45.0,
+    "baseline_same_round_avg_jj": 177.0,
+    "ratio_jj": 0.2542,
+    "trade_text": "Arizona traded second- and third-round selections (33rd and 81st overall) to Tennessee in exchange for second- and third-round selections (41st and 72nd overall), and a 2024 third-round selection."
+   },
+   {
+    "year": 2023,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2024 round 3"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 20.0,
+    "baseline_same_round_avg_rh": 54.1,
+    "ratio_rh": 0.3697,
+    "implied_value_jj": 97.0,
+    "baseline_same_round_avg_jj": 177.0,
+    "ratio_jj": 0.548,
+    "trade_text": "Seattle traded a third-round selection (83rd overall) to Denver in exchange for a fourth-round selection (108th overall) and a 2024 third-round selection."
+   },
+   {
+    "year": 2023,
+    "future_giver_role": "receiver",
+    "future_picks": [
+     "2024 round 3"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 34.0,
+    "baseline_same_round_avg_rh": 54.1,
+    "ratio_rh": 0.6284,
+    "implied_value_jj": 84.0,
+    "baseline_same_round_avg_jj": 177.0,
+    "ratio_jj": 0.4746,
+    "trade_text": "Houston traded a fourth-round selection (105th overall) to Philadelphia in exchange for a 2024 third-round selection."
+   },
+   {
+    "year": 2023,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2024 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 19.0,
+    "baseline_same_round_avg_rh": 26.4,
+    "ratio_rh": 0.7199,
+    "implied_value_jj": 44.0,
+    "baseline_same_round_avg_jj": 58.8,
+    "ratio_jj": 0.7477,
+    "trade_text": "Jacksonville traded a fourth-round selection (127th overall) to New Orleans in exchange for a seventh-round selection (227th overall) and a 2024 fourth-round selection."
+   },
+   {
+    "year": 2023,
+    "future_giver_role": "receiver",
+    "future_picks": [
+     "2024 round 5"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 7.0,
+    "baseline_same_round_avg_rh": 11.5,
+    "ratio_rh": 0.6087,
+    "implied_value_jj": 19.8,
+    "baseline_same_round_avg_jj": 28.9,
+    "ratio_jj": 0.6843,
+    "trade_text": "Kansas City traded a sixth-round selection (178th overall) to Dallas in exchange for a 2024 fifth-round selection."
+   },
+   {
+    "year": 2023,
+    "future_giver_role": "receiver",
+    "future_picks": [
+     "2024 round 5"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 6.0,
+    "baseline_same_round_avg_rh": 11.5,
+    "ratio_rh": 0.5217,
+    "implied_value_jj": 14.6,
+    "baseline_same_round_avg_jj": 28.9,
+    "ratio_jj": 0.5046,
+    "trade_text": "Philadelphia traded a sixth-round selection (191st overall) to Tampa Bay in exchange for a 2024 fifth-round selection."
+   },
+   {
+    "year": 2023,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2024 round 6"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 2.0,
+    "baseline_same_round_avg_rh": 5.1,
+    "ratio_rh": 0.3922,
+    "implied_value_jj": 8.0,
+    "baseline_same_round_avg_jj": 12.0,
+    "ratio_jj": 0.6667,
+    "trade_text": "Buffalo traded a sixth-round selection (205th overall) to Houston in exchange for a seventh-round selection (230th overall) and a 2024 sixth-round selection."
+   },
+   {
+    "year": 2023,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2024 round 6"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 2.0,
+    "baseline_same_round_avg_rh": 5.1,
+    "ratio_rh": 0.3922,
+    "implied_value_jj": 4.0,
+    "baseline_same_round_avg_jj": 12.0,
+    "ratio_jj": 0.3333,
+    "trade_text": "Buffalo traded a sixth-round selection (215th overall) to LA Rams in exchange for a seventh-round selection (252nd overall) and a 2024 sixth-round selection."
+   },
+   {
+    "year": 2023,
+    "future_giver_role": "receiver",
+    "future_picks": [
+     "2024 round 6"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 3.0,
+    "baseline_same_round_avg_rh": 5.1,
+    "ratio_rh": 0.5882,
+    "implied_value_jj": 1.0,
+    "baseline_same_round_avg_jj": 12.0,
+    "ratio_jj": 0.0833,
+    "trade_text": "Cleveland traded a seventh-round selection (229th overall) to Baltimore in exchange for a 2024 sixth-round selection."
+   },
+   {
+    "year": 2024,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2025 round 3",
+     "2025 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 42.0,
+    "baseline_same_round_avg_rh": 81.3,
+    "ratio_rh": 0.5164,
+    "implied_value_jj": 165.4,
+    "baseline_same_round_avg_jj": 239.9,
+    "ratio_jj": 0.6895,
+    "trade_text": "Jacksonville traded a first-round selection (17th overall) to Minnesota in exchange for first- and fifth-round selections (23rd and 167th overall) and 2025 third and fourth-round selections."
+   },
+   {
+    "year": 2024,
+    "future_giver_role": "down",
+    "future_picks": [
+     "2025 round 7"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": false,
+    "exclusion_reason": "Future pick was a small sweetener added by the team moving down; the residual is dominated by the main pick exchange and is not a usable price for the future pick",
+    "implied_value_rh": 31.0,
+    "baseline_same_round_avg_rh": 2.1,
+    "ratio_rh": 14.8961,
+    "implied_value_jj": 125.0,
+    "baseline_same_round_avg_jj": 1.1,
+    "ratio_jj": 111.9855,
+    "trade_text": "Dallas traded a first-round selection (24th overall) and a 2025 seventh-round selection to Detroit in exchange for first- and third-round selections (29th and 73rd overall)."
+   },
+   {
+    "year": 2024,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2025 round 2"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 33.0,
+    "baseline_same_round_avg_rh": 123.1,
+    "ratio_rh": 0.268,
+    "implied_value_jj": 100.6,
+    "baseline_same_round_avg_jj": 416.0,
+    "ratio_jj": 0.2418,
+    "trade_text": "Carolina traded a second-round selection (39th overall) to LA Rams in exchange for second- and fifth-round selections (52nd and 155th overall) and a 2025 second-round selection."
+   },
+   {
+    "year": 2024,
+    "future_giver_role": "receiver",
+    "future_picks": [
+     "2025 round 3"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 26.0,
+    "baseline_same_round_avg_rh": 54.4,
+    "ratio_rh": 0.4778,
+    "implied_value_jj": 54.0,
+    "baseline_same_round_avg_jj": 179.0,
+    "ratio_jj": 0.3016,
+    "trade_text": "Philadelphia traded a fourth-round selection (120th overall) to Miami in exchange for a 2025 third-round selection."
+   },
+   {
+    "year": 2024,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2025 round 5"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 2.0,
+    "baseline_same_round_avg_rh": 11.6,
+    "ratio_rh": 0.1723,
+    "implied_value_jj": 4.0,
+    "baseline_same_round_avg_jj": 29.1,
+    "ratio_jj": 0.1373,
+    "trade_text": "Philadelphia traded a fourth-round selection (123rd overall) to Houston in exchange for a fourth-round selection (127th overall) and a 2025 fifth-round selection."
+   },
+   {
+    "year": 2024,
+    "future_giver_role": "receiver",
+    "future_picks": [
+     "2025 round 3"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 23.0,
+    "baseline_same_round_avg_rh": 54.4,
+    "ratio_rh": 0.4227,
+    "implied_value_jj": 46.0,
+    "baseline_same_round_avg_jj": 179.0,
+    "ratio_jj": 0.2569,
+    "trade_text": "NY Jets traded a fourth-round selection (126th overall) to Detroit in exchange for a 2025 third-round selection."
+   },
+   {
+    "year": 2024,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2025 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 10.0,
+    "baseline_same_round_avg_rh": 26.9,
+    "ratio_rh": 0.3715,
+    "implied_value_jj": 10.6,
+    "baseline_same_round_avg_jj": 60.9,
+    "ratio_jj": 0.1742,
+    "trade_text": "Philadelphia traded fourth- and sixth-round selections (132nd and 210th overall) to Detroit in exchange for fifth- and sixth-round selections (164th and 201st overall), and a 2025 fourth-round selection."
+   },
+   {
+    "year": 2024,
+    "future_giver_role": "receiver",
+    "future_picks": [
+     "2025 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 15.0,
+    "baseline_same_round_avg_rh": 26.9,
+    "ratio_rh": 0.5573,
+    "implied_value_jj": 34.0,
+    "baseline_same_round_avg_jj": 60.9,
+    "ratio_jj": 0.5587,
+    "trade_text": "Buffalo traded a fifth-round selection (144th overall) to Chicago in exchange for a 2025 fourth-round selection."
+   },
+   {
+    "year": 2025,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2026 round 1"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 99.0,
+    "baseline_same_round_avg_rh": 343.3,
+    "ratio_rh": 0.2883,
+    "implied_value_jj": 411.0,
+    "baseline_same_round_avg_jj": 1158.3,
+    "ratio_jj": 0.3548,
+    "trade_text": "Cleveland traded first-, fourth- and sixth-round selections (2nd, 104th and 200th overall) to Jacksonville in exchange for first-, second- and fourth-round selections (5th, 36th and 126th overall) and a 2026 first-round selection."
+   },
+   {
+    "year": 2025,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2026 round 3"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 18.0,
+    "baseline_same_round_avg_rh": 53.4,
+    "ratio_rh": 0.3369,
+    "implied_value_jj": 56.0,
+    "baseline_same_round_avg_jj": 174.6,
+    "ratio_jj": 0.3208,
+    "trade_text": "Houston traded a first-round selection (25th overall) to the NY Giants in exchange for second- and third-round selections (34th and 99th overall) and a 2026 third-round selection."
+   },
+   {
+    "year": 2025,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2026 round 1"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 129.0,
+    "baseline_same_round_avg_rh": 343.3,
+    "ratio_rh": 0.3757,
+    "implied_value_jj": 355.0,
+    "baseline_same_round_avg_jj": 1158.3,
+    "ratio_jj": 0.3065,
+    "trade_text": "LA Rams traded first- and third-round selections (26th and 101st overall) to Atlanta in exchange for second- and seventh-round selections (46th and 242th overall), and a 2026 first-round selection."
+   },
+   {
+    "year": 2025,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2026 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 10.0,
+    "baseline_same_round_avg_rh": 25.7,
+    "ratio_rh": 0.3896,
+    "implied_value_jj": 45.0,
+    "baseline_same_round_avg_jj": 57.1,
+    "ratio_jj": 0.7885,
+    "trade_text": "New England traded a third-round selection (85th overall) to Kansas City in exchange for a third-round selection (95th overall) and a 2026 fourth-round selection."
+   },
+   {
+    "year": 2025,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2026 round 5"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 3.0,
+    "baseline_same_round_avg_rh": 11.1,
+    "ratio_rh": 0.2695,
+    "implied_value_jj": 20.0,
+    "baseline_same_round_avg_jj": 28.5,
+    "ratio_jj": 0.7023,
+    "trade_text": "Philadelphia traded a third-round selection (96th overall) to Atlanta in exchange for a third-round selection (101st overall) and a 2026 fifth-round selection."
+   },
+   {
+    "year": 2025,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2026 round 3"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 24.0,
+    "baseline_same_round_avg_rh": 53.4,
+    "ratio_rh": 0.4493,
+    "implied_value_jj": 44.2,
+    "baseline_same_round_avg_jj": 174.6,
+    "ratio_jj": 0.2532,
+    "trade_text": "Miami traded fourth- and seventh-round selections (116th and 224th overall) to Houston in exchange for a sixth-round selection (179th overall) and a 2026 third-round selection."
+   },
+   {
+    "year": 2025,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2026 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 8.0,
+    "baseline_same_round_avg_rh": 25.7,
+    "ratio_rh": 0.3117,
+    "implied_value_jj": 19.3,
+    "baseline_same_round_avg_jj": 57.1,
+    "ratio_jj": 0.3382,
+    "trade_text": "Chicago traded a fifth-round selection (148th overall) to the LA Rams in exchange for a sixth-round selection (195th overall) and a 2026 fourth-round selection."
+   },
+   {
+    "year": 2026,
+    "future_giver_role": "down",
+    "future_picks": [
+     "2027 round 7"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": false,
+    "exclusion_reason": "Future pick was a small sweetener added by the team moving down; the residual is dominated by the main pick exchange and is not a usable price for the future pick",
+    "implied_value_rh": 23.0,
+    "baseline_same_round_avg_rh": 2.2,
+    "ratio_rh": 10.5955,
+    "implied_value_jj": 13.5,
+    "baseline_same_round_avg_jj": 1.3,
+    "ratio_jj": 10.082,
+    "trade_text": "Dallas traded a first-round selection (20th overall) and a 2027 seventh-round selection to Philadelphia in exchange for a first- and two fourth-round selections (23rd, 114th and 137th overall)."
+   },
+   {
+    "year": 2026,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2027 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 16.0,
+    "baseline_same_round_avg_rh": 25.7,
+    "ratio_rh": 0.622,
+    "implied_value_jj": 102.5,
+    "baseline_same_round_avg_jj": 57.9,
+    "ratio_jj": 1.7711,
+    "trade_text": "Cleveland traded a third-round selection (74th overall) to the NY Giants in exchange for fourth- and fifth- round selections (105th and 145th overall) and a 2027 fourth-round selection."
+   },
+   {
+    "year": 2026,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2027 round 7"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 1.0,
+    "baseline_same_round_avg_rh": 2.2,
+    "ratio_rh": 0.4607,
+    "implied_value_jj": 4.0,
+    "baseline_same_round_avg_jj": 1.3,
+    "ratio_jj": 2.9872,
+    "trade_text": "Buffalo traded a fourth-round selection (101st overall) to Las Vegas in exchange for a fourth-round selection (102nd overall) and a 2027 seventh-round selection."
+   },
+   {
+    "year": 2026,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2027 round 6"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 7.0,
+    "baseline_same_round_avg_rh": 4.9,
+    "ratio_rh": 1.4162,
+    "implied_value_jj": 9.7,
+    "baseline_same_round_avg_jj": 11.4,
+    "ratio_jj": 0.8509,
+    "trade_text": "San Francisco traded a fourth-round selection (133rd overall) to Baltimore in exchange for a fifth-round selection (154th overall) and a 2027 sixth-round selection."
+   },
+   {
+    "year": 2026,
+    "future_giver_role": "receiver",
+    "future_picks": [
+     "2027 round 4"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 13.0,
+    "baseline_same_round_avg_rh": 25.7,
+    "ratio_rh": 0.5053,
+    "implied_value_jj": 32.3,
+    "baseline_same_round_avg_jj": 57.9,
+    "ratio_jj": 0.5581,
+    "trade_text": "Cleveland traded a fifth-round selection (148th overall) to Seattle in exchange for a 2027 fourth-round selection."
+   },
+   {
+    "year": 2026,
+    "future_giver_role": "up",
+    "future_picks": [
+     "2027 round 6"
+    ],
+    "years_ahead": [
+     1
+    ],
+    "included_in_curve": true,
+    "exclusion_reason": "",
+    "implied_value_rh": 3.0,
+    "baseline_same_round_avg_rh": 4.9,
+    "ratio_rh": 0.6069,
+    "implied_value_jj": 10.8,
+    "baseline_same_round_avg_jj": 11.4,
+    "ratio_jj": 0.9474,
+    "trade_text": "New England traded a sixth-round selection (198th overall) to Minnesota in exchange for a seventh-round selection (234th overall) and a 2027 sixth-round selection."
+   }
+  ]
+ },
+ "historical_trade_comps": {
+  "jump_buckets": [
+   "Top 5",
+   "Picks 6-12",
+   "Picks 13-22",
+   "Late Round 1",
+   "Round 2",
+   "Round 3"
+  ],
+  "usage": "Pick the comp whose target pick is closest to the target pick in the negotiation, preferring the same bucket and, for QB negotiations, a QB comp.",
+  "comps": [
+   {
+    "comp_id": "T108",
+    "jump_bucket": "Top 5",
+    "year": 2023,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "HOU",
+    "trade_down_team": "ARI",
+    "from_pick": 12,
+    "target_pick": 3,
+    "spots_jumped": 9,
+    "selection_at_target_pick": "Will Anderson Jr. (LB, Houston Texans)",
+    "qb_trade_up": false,
+    "includes_future_picks": true,
+    "trade_up_team_sent": {
+     "current_picks": [
+      12,
+      33
+     ],
+     "future_picks": [
+      "2024R1",
+      "2024R3"
+     ]
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      3,
+      105
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 1.2165,
+    "ratio_paid_over_received_jj_future_adjusted": 0.9828,
+    "on_screen_line": "In 2023, Houston moved up from No. 12 to No. 3 with Arizona, sending No. 12, No. 33, a 2024 1st and a 2024 3rd-rounder for No. 3 and No. 105, and drafted Will Anderson Jr. (LB).",
+    "on_screen_value_line": "Rich Hill chart: Houston paid 21.6% over chart value. Jimmy Johnson chart: Houston paid 1.7% under chart value.",
+    "lesson": "Getting into the top 5 takes a future 1st on top of current picks. Houston also got No. 105 back, which kept the price manageable.",
+    "source_trade_text": "Arizona traded first- and fourth-round selections (3rd and 105th overall) to Houston in exchange for first- and second-round selections (12th and 33rd overall), and 2024 first- and third-round selections."
+   },
+   {
+    "comp_id": "T175",
+    "jump_bucket": "Top 5",
+    "year": 2025,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "JAX",
+    "trade_down_team": "CLE",
+    "from_pick": 5,
+    "target_pick": 2,
+    "spots_jumped": 3,
+    "selection_at_target_pick": "Travis Hunter (CB, Jacksonville Jaguars)",
+    "qb_trade_up": false,
+    "includes_future_picks": true,
+    "trade_up_team_sent": {
+     "current_picks": [
+      5,
+      36,
+      126
+     ],
+     "future_picks": [
+      "2026R1"
+     ]
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      2,
+      104,
+      200
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 1.0198,
+    "ratio_paid_over_received_jj_future_adjusted": 0.9896,
+    "on_screen_line": "In 2025, Jacksonville moved up from No. 5 to No. 2 with Cleveland, sending No. 5, No. 36, No. 126 and a 2026 1st for No. 2, No. 104 and No. 200, and drafted Travis Hunter (CB).",
+    "on_screen_value_line": "Rich Hill chart: Jacksonville paid 2.0% over chart value. Jimmy Johnson chart: Jacksonville paid a price about even with chart value.",
+    "lesson": "Jacksonville moved from 5 to 2 for Travis Hunter by adding a future 1st, and got Nos. 104 and 200 back.",
+    "source_trade_text": "Cleveland traded first-, fourth- and sixth-round selections (2nd, 104th and 200th overall) to Jacksonville in exchange for first-, second- and fourth-round selections (5th, 36th and 126th overall) and a 2026 first-round selection."
+   },
+   {
+    "comp_id": "T001",
+    "jump_bucket": "Top 5",
+    "year": 2017,
+    "sample": "2017-2019 Round 1 draft-day supplement",
+    "trade_up_team": "CHI",
+    "trade_down_team": "SF",
+    "from_pick": 3,
+    "target_pick": 2,
+    "spots_jumped": 1,
+    "selection_at_target_pick": "Mitchell Trubisky (QB, Chicago Bears)",
+    "qb_trade_up": true,
+    "includes_future_picks": true,
+    "trade_up_team_sent": {
+     "current_picks": [
+      3,
+      67,
+      111
+     ],
+     "future_picks": [
+      "2018R3"
+     ]
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      2
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 0.8962,
+    "ratio_paid_over_received_jj_future_adjusted": 0.9989,
+    "on_screen_line": "In 2017, Chicago moved up from No. 3 to No. 2 with San Francisco, sending No. 3, No. 67, No. 111 and a 2018 3rd-rounder for No. 2, and drafted Mitchell Trubisky (QB).",
+    "on_screen_value_line": "Rich Hill chart: Chicago paid 10.4% under chart value. Jimmy Johnson chart: Chicago paid a price about even with chart value.",
+    "lesson": "Chicago moved up one spot to No. 2 for Mitchell Trubisky. On the Rich Hill chart the package came in under value, a reminder that one-spot jumps are priced by leverage, not just the chart.",
+    "source_trade_text": "San Francisco traded a first-round selection (2nd overall) to Chicago in exchange for first-, third- and fourth-round selections (3rd, 67th and 111th overall), and a 2018 third-round selection."
+   },
+   {
+    "comp_id": "T007",
+    "jump_bucket": "Picks 6-12",
+    "year": 2018,
+    "sample": "2017-2019 Round 1 draft-day supplement",
+    "trade_up_team": "BUF",
+    "trade_down_team": "TB",
+    "from_pick": 12,
+    "target_pick": 7,
+    "spots_jumped": 5,
+    "selection_at_target_pick": "Josh Allen (QB, Buffalo Bills)",
+    "qb_trade_up": true,
+    "includes_future_picks": false,
+    "trade_up_team_sent": {
+     "current_picks": [
+      12,
+      53,
+      56
+     ],
+     "future_picks": []
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      7,
+      255
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 1.2904,
+    "ratio_paid_over_received_jj_future_adjusted": 1.2725,
+    "on_screen_line": "In 2018, Buffalo moved up from No. 12 to No. 7 with Tampa Bay, sending No. 12, No. 53 and No. 56 for No. 7 and No. 255, and drafted Josh Allen (QB).",
+    "on_screen_value_line": "Rich Hill chart: Buffalo paid 29.0% over chart value. Jimmy Johnson chart: Buffalo paid 27.2% over chart value.",
+    "lesson": "Buffalo sent its 1st and two 2nds to climb from 12 to 7 for Josh Allen, the largest QB trade-up overpay in the sample.",
+    "source_trade_text": "Tampa Bay traded first- and seventh-round selections (7th and 255th overall) to Buffalo in exchange for a first-round selection and two second-round selections (12th, 53rd and 56th overall)."
+   },
+   {
+    "comp_id": "T047",
+    "jump_bucket": "Picks 6-12",
+    "year": 2021,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "CHI",
+    "trade_down_team": "NYG",
+    "from_pick": 20,
+    "target_pick": 11,
+    "spots_jumped": 9,
+    "selection_at_target_pick": "Justin Fields (QB, Chicago Bears)",
+    "qb_trade_up": true,
+    "includes_future_picks": true,
+    "trade_up_team_sent": {
+     "current_picks": [
+      20,
+      164
+     ],
+     "future_picks": [
+      "2022R1",
+      "2022R4"
+     ]
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      11
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 1.1285,
+    "ratio_paid_over_received_jj_future_adjusted": 1.0305,
+    "on_screen_line": "In 2021, Chicago moved up from No. 20 to No. 11 with the NY Giants, sending No. 20, No. 164, a 2022 1st and a 2022 4th-rounder for No. 11, and drafted Justin Fields (QB).",
+    "on_screen_value_line": "Rich Hill chart: Chicago paid 12.9% over chart value. Jimmy Johnson chart: Chicago paid 3.0% over chart value.",
+    "lesson": "Chicago jumped nine spots for Justin Fields using a future 1st and 4th. Discount those future picks and the deal is about 13 percent over Rich Hill value; count them at full value and it looks far richer.",
+    "source_trade_text": "The NY Giants traded a first-round selection (11th overall) to Chicago in exchange for first- and fifth-round selections (20th and 164th overall), and 2022 first- and fourth-round selections."
+   },
+   {
+    "comp_id": "T002",
+    "jump_bucket": "Picks 6-12",
+    "year": 2017,
+    "sample": "2017-2019 Round 1 draft-day supplement",
+    "trade_up_team": "KC",
+    "trade_down_team": "BUF",
+    "from_pick": 27,
+    "target_pick": 10,
+    "spots_jumped": 17,
+    "selection_at_target_pick": "Patrick Mahomes (QB, Kansas City Chiefs)",
+    "qb_trade_up": true,
+    "includes_future_picks": true,
+    "trade_up_team_sent": {
+     "current_picks": [
+      27,
+      91
+     ],
+     "future_picks": [
+      "2018R1"
+     ]
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      10
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 1.0135,
+    "ratio_paid_over_received_jj_future_adjusted": 0.9223,
+    "on_screen_line": "In 2017, Kansas City moved up from No. 27 to No. 10 with Buffalo, sending No. 27, No. 91 and a 2018 1st for No. 10, and drafted Patrick Mahomes (QB).",
+    "on_screen_value_line": "Rich Hill chart: Kansas City paid 1.4% over chart value. Jimmy Johnson chart: Kansas City paid 7.8% under chart value.",
+    "lesson": "Kansas City moved from 27 to 10 for Patrick Mahomes with No. 27, No. 91 and a future 1st. With the future 1st discounted, it priced close to chart value.",
+    "source_trade_text": "Buffalo traded a first-round selection (10th overall) to Kansas City in exchange for first- and third-round selections (27th and 91st overall), and a 2018 first-round selection."
+   },
+   {
+    "comp_id": "T003",
+    "jump_bucket": "Picks 6-12",
+    "year": 2017,
+    "sample": "2017-2019 Round 1 draft-day supplement",
+    "trade_up_team": "HOU",
+    "trade_down_team": "CLE",
+    "from_pick": 25,
+    "target_pick": 12,
+    "spots_jumped": 13,
+    "selection_at_target_pick": "Deshaun Watson (QB, Houston Texans)",
+    "qb_trade_up": true,
+    "includes_future_picks": true,
+    "trade_up_team_sent": {
+     "current_picks": [
+      25
+     ],
+     "future_picks": [
+      "2018R1"
+     ]
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      12
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 0.9913,
+    "ratio_paid_over_received_jj_future_adjusted": 0.9192,
+    "on_screen_line": "In 2017, Houston moved up from No. 25 to No. 12 with Cleveland, sending No. 25 and a 2018 1st for No. 12, and drafted Deshaun Watson (QB).",
+    "on_screen_value_line": "Rich Hill chart: Houston paid a price about even with chart value. Jimmy Johnson chart: Houston paid 8.1% under chart value.",
+    "lesson": "Houston gave Cleveland No. 25 and a future 1st to move up to No. 12 for Deshaun Watson.",
+    "source_trade_text": "Cleveland traded a first-round selection (12th overall) to Houston in exchange for a first-round selection (25th overall) and a 2018 first-round selection."
+   },
+   {
+    "comp_id": "T075",
+    "jump_bucket": "Picks 6-12",
+    "year": 2022,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "DET",
+    "trade_down_team": "MIN",
+    "from_pick": 32,
+    "target_pick": 12,
+    "spots_jumped": 20,
+    "selection_at_target_pick": "Jameson Williams (WR, Detroit Lions)",
+    "qb_trade_up": false,
+    "includes_future_picks": false,
+    "trade_up_team_sent": {
+     "current_picks": [
+      32,
+      34,
+      66
+     ],
+     "future_picks": []
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      12,
+      46
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 0.9158,
+    "ratio_paid_over_received_jj_future_adjusted": 0.8598,
+    "on_screen_line": "In 2022, Detroit moved up from No. 32 to No. 12 with Minnesota, sending No. 32, No. 34 and No. 66 for No. 12 and No. 46, and drafted Jameson Williams (WR).",
+    "on_screen_value_line": "Rich Hill chart: Detroit paid 8.4% under chart value. Jimmy Johnson chart: Detroit paid 14.0% under chart value.",
+    "lesson": "Detroit climbed 20 spots from 32 to 12 for Jameson Williams by packaging its 1st, 2nd and 3rd, and got No. 46 back.",
+    "source_trade_text": "Minnesota traded first- and second-round selections (12th and 46th overall) to the Detroit Lions in exchange for first-, second- and third-round selections (32nd, 34th and 66th overall)."
+   },
+   {
+    "comp_id": "T009",
+    "jump_bucket": "Picks 13-22",
+    "year": 2018,
+    "sample": "2017-2019 Round 1 draft-day supplement",
+    "trade_up_team": "NO",
+    "trade_down_team": "GB",
+    "from_pick": 27,
+    "target_pick": 14,
+    "spots_jumped": 13,
+    "selection_at_target_pick": "Marcus Davenport (DE, New Orleans Saints)",
+    "qb_trade_up": false,
+    "includes_future_picks": true,
+    "trade_up_team_sent": {
+     "current_picks": [
+      27,
+      147
+     ],
+     "future_picks": [
+      "2019R1"
+     ]
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      14
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 1.0584,
+    "ratio_paid_over_received_jj_future_adjusted": 0.996,
+    "on_screen_line": "In 2018, New Orleans moved up from No. 27 to No. 14 with Green Bay, sending No. 27, No. 147 and a 2019 1st for No. 14, and drafted Marcus Davenport (DE).",
+    "on_screen_value_line": "Rich Hill chart: New Orleans paid 5.8% over chart value. Jimmy Johnson chart: New Orleans paid a price about even with chart value.",
+    "lesson": "New Orleans moved from 27 to 14 for Marcus Davenport with a future 1st, a classic future-1st price for a mid-first jump.",
+    "source_trade_text": "Green Bay traded a first-round selection (14th overall) to New Orleans in exchange for first- and fifth-round selections (27th and 147th overall), and a 2019 first-round selection."
+   },
+   {
+    "comp_id": "T048",
+    "jump_bucket": "Picks 13-22",
+    "year": 2021,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "NYJ",
+    "trade_down_team": "MIN",
+    "from_pick": 23,
+    "target_pick": 14,
+    "spots_jumped": 9,
+    "selection_at_target_pick": "Alijah Vera-Tucker (G, New York Jets)",
+    "qb_trade_up": false,
+    "includes_future_picks": false,
+    "trade_up_team_sent": {
+     "current_picks": [
+      23,
+      66,
+      86
+     ],
+     "future_picks": []
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      14,
+      143
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 1.0882,
+    "ratio_paid_over_received_jj_future_adjusted": 1.0401,
+    "on_screen_line": "In 2021, the NY Jets moved up from No. 23 to No. 14 with Minnesota, sending No. 23, No. 66 and No. 86 for No. 14 and No. 143, and drafted Alijah Vera-Tucker (G).",
+    "on_screen_value_line": "Rich Hill chart: the NY Jets paid 8.8% over chart value. Jimmy Johnson chart: the NY Jets paid 4.0% over chart value.",
+    "lesson": "The Jets moved from 23 to 14 for Alijah Vera-Tucker and sent two 3rds, getting No. 143 back.",
+    "source_trade_text": "Minnesota traded first- and fourth-round selections (14th and 143rd overall) to the NY Jets in exchange for a first-round selection and two third-round selections (23rd, 66th and 86th overall)."
+   },
+   {
+    "comp_id": "T148",
+    "jump_bucket": "Picks 13-22",
+    "year": 2024,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "MIN",
+    "trade_down_team": "JAX",
+    "from_pick": 23,
+    "target_pick": 17,
+    "spots_jumped": 6,
+    "selection_at_target_pick": "Dallas Turner (DE, Minnesota Vikings)",
+    "qb_trade_up": false,
+    "includes_future_picks": true,
+    "trade_up_team_sent": {
+     "current_picks": [
+      23,
+      167
+     ],
+     "future_picks": [
+      "2025R3",
+      "2025R4"
+     ]
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      17
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 0.9858,
+    "ratio_paid_over_received_jj_future_adjusted": 0.943,
+    "on_screen_line": "In 2024, Minnesota moved up from No. 23 to No. 17 with Jacksonville, sending No. 23, No. 167, a 2025 3rd-rounder and a 2025 4th-rounder for No. 17, and drafted Dallas Turner (DE).",
+    "on_screen_value_line": "Rich Hill chart: Minnesota paid 1.4% under chart value. Jimmy Johnson chart: Minnesota paid 5.7% under chart value.",
+    "lesson": "Minnesota moved from 23 to 17 for Dallas Turner using future 3rd and 4th round picks instead of current ones.",
+    "source_trade_text": "Jacksonville traded a first-round selection (17th overall) to Minnesota in exchange for first- and fifth-round selections (23rd and 167th overall) and 2025 third and fourth-round selections."
+   },
+   {
+    "comp_id": "T021",
+    "jump_bucket": "Picks 13-22",
+    "year": 2020,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "LAC",
+    "trade_down_team": "NE",
+    "from_pick": 37,
+    "target_pick": 23,
+    "spots_jumped": 14,
+    "selection_at_target_pick": "Kenneth Murray (LB, Los Angeles Chargers)",
+    "qb_trade_up": false,
+    "includes_future_picks": false,
+    "trade_up_team_sent": {
+     "current_picks": [
+      37,
+      71
+     ],
+     "future_picks": []
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      23
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 0.9388,
+    "ratio_paid_over_received_jj_future_adjusted": 1.0066,
+    "on_screen_line": "In 2020, the LA Chargers moved up from No. 37 to No. 23 with New England, sending No. 37 and No. 71 for No. 23, and drafted Kenneth Murray (LB).",
+    "on_screen_value_line": "Rich Hill chart: the LA Chargers paid 6.1% under chart value. Jimmy Johnson chart: the LA Chargers paid a price about even with chart value.",
+    "lesson": "The Chargers moved from 37 to 23 for Kenneth Murray by sending a 2nd and a 3rd.",
+    "source_trade_text": "New England traded a first-round selection (23rd overall) to the LA Chargers in exchange for second- and third-round selections (37th and 71st overall)."
+   },
+   {
+    "comp_id": "T211",
+    "jump_bucket": "Late Round 1",
+    "year": 2026,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "PHI",
+    "trade_down_team": "DAL",
+    "from_pick": 23,
+    "target_pick": 20,
+    "spots_jumped": 3,
+    "selection_at_target_pick": "Makai Lemon (WR, Philadelphia Eagles)",
+    "qb_trade_up": false,
+    "includes_future_picks": true,
+    "trade_up_team_sent": {
+     "current_picks": [
+      23,
+      114,
+      137
+     ],
+     "future_picks": []
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      20
+     ],
+     "future_picks": [
+      "2027R7"
+     ]
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 1.0815,
+    "ratio_paid_over_received_jj_future_adjusted": 1.0151,
+    "on_screen_line": "In 2026, Philadelphia moved up from No. 23 to No. 20 with Dallas, sending No. 23, No. 114 and No. 137 for No. 20 and a 2027 7th-rounder, and drafted Makai Lemon (WR).",
+    "on_screen_value_line": "Rich Hill chart: Philadelphia paid 8.1% over chart value. Jimmy Johnson chart: Philadelphia paid 1.5% over chart value.",
+    "lesson": "Philadelphia moved from 23 to 20 for Makai Lemon by sending two 4ths, and Dallas added a future 7th to the return.",
+    "source_trade_text": "Dallas traded a first-round selection (20th overall) and a 2027 seventh-round selection to Philadelphia in exchange for a first- and two fourth-round selections (23rd, 114th and 137th overall)."
+   },
+   {
+    "comp_id": "T023",
+    "jump_bucket": "Late Round 1",
+    "year": 2020,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "GB",
+    "trade_down_team": "MIA",
+    "from_pick": 30,
+    "target_pick": 26,
+    "spots_jumped": 4,
+    "selection_at_target_pick": "Jordan Love (QB, Green Bay Packers)",
+    "qb_trade_up": true,
+    "includes_future_picks": false,
+    "trade_up_team_sent": {
+     "current_picks": [
+      30,
+      136
+     ],
+     "future_picks": []
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      26
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 0.9596,
+    "ratio_paid_over_received_jj_future_adjusted": 0.94,
+    "on_screen_line": "In 2020, Green Bay moved up from No. 30 to No. 26 with Miami, sending No. 30 and No. 136 for No. 26, and drafted Jordan Love (QB).",
+    "on_screen_value_line": "Rich Hill chart: Green Bay paid 4.0% under chart value. Jimmy Johnson chart: Green Bay paid 6.0% under chart value.",
+    "lesson": "Green Bay moved from 30 to 26 for Jordan Love by adding a 4th. Late first-round jumps are usually settled with a Day 2 or Day 3 sweetener.",
+    "source_trade_text": "Miami traded a first-round selection (26th overall) to Green Bay in exchange for first- and fourth-round selections (30th and 136th overall)."
+   },
+   {
+    "comp_id": "T176",
+    "jump_bucket": "Late Round 1",
+    "year": 2025,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "NYG",
+    "trade_down_team": "HOU",
+    "from_pick": 34,
+    "target_pick": 25,
+    "spots_jumped": 9,
+    "selection_at_target_pick": "Jaxson Dart (QB, New York Giants)",
+    "qb_trade_up": true,
+    "includes_future_picks": true,
+    "trade_up_team_sent": {
+     "current_picks": [
+      34,
+      99
+     ],
+     "future_picks": [
+      "2026R3"
+     ]
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      25
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 1.0244,
+    "ratio_paid_over_received_jj_future_adjusted": 1.0259,
+    "on_screen_line": "In 2025, the NY Giants moved up from No. 34 to No. 25 with Houston, sending No. 34, No. 99 and a 2026 3rd-rounder for No. 25, and drafted Jaxson Dart (QB).",
+    "on_screen_value_line": "Rich Hill chart: the NY Giants paid 2.4% over chart value. Jimmy Johnson chart: the NY Giants paid 2.6% over chart value.",
+    "lesson": "The Giants moved from 34 to 25 for Jaxson Dart by sending a 3rd and a future 3rd.",
+    "source_trade_text": "Houston traded a first-round selection (25th overall) to the NY Giants in exchange for second- and third-round selections (34th and 99th overall) and a 2026 third-round selection."
+   },
+   {
+    "comp_id": "T013",
+    "jump_bucket": "Late Round 1",
+    "year": 2018,
+    "sample": "2017-2019 Round 1 draft-day supplement",
+    "trade_up_team": "BAL",
+    "trade_down_team": "PHI",
+    "from_pick": 52,
+    "target_pick": 32,
+    "spots_jumped": 20,
+    "selection_at_target_pick": "Lamar Jackson (QB, Baltimore Ravens)",
+    "qb_trade_up": true,
+    "includes_future_picks": true,
+    "trade_up_team_sent": {
+     "current_picks": [
+      52,
+      125
+     ],
+     "future_picks": [
+      "2019R2"
+     ]
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      32,
+      132
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 0.8088,
+    "ratio_paid_over_received_jj_future_adjusted": 0.8374,
+    "on_screen_line": "In 2018, Baltimore moved up from No. 52 to No. 32 with Philadelphia, sending No. 52, No. 125 and a 2019 2nd-rounder for No. 32 and No. 132, and drafted Lamar Jackson (QB).",
+    "on_screen_value_line": "Rich Hill chart: Baltimore paid 19.1% under chart value. Jimmy Johnson chart: Baltimore paid 16.3% under chart value.",
+    "lesson": "Baltimore moved from 52 to 32 for Lamar Jackson with No. 52, No. 125 and a future 2nd, getting No. 132 back.",
+    "source_trade_text": "Philadelphia traded first- and fourth-round selections (32nd and 132nd overall) to Baltimore in exchange for second- and fourth-round selections (52nd and 125th overall), and a 2019 second-round selection."
+   },
+   {
+    "comp_id": "T083",
+    "jump_bucket": "Round 2",
+    "year": 2022,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "GB",
+    "trade_down_team": "MIN",
+    "from_pick": 53,
+    "target_pick": 34,
+    "spots_jumped": 19,
+    "selection_at_target_pick": "Christian Watson (WR, Green Bay Packers)",
+    "qb_trade_up": false,
+    "includes_future_picks": false,
+    "trade_up_team_sent": {
+     "current_picks": [
+      53,
+      59
+     ],
+     "future_picks": []
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      34
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 1.1257,
+    "ratio_paid_over_received_jj_future_adjusted": 1.2143,
+    "on_screen_line": "In 2022, Green Bay moved up from No. 53 to No. 34 with Minnesota, sending No. 53 and No. 59 for No. 34, and drafted Christian Watson (WR).",
+    "on_screen_value_line": "Rich Hill chart: Green Bay paid 12.6% over chart value. Jimmy Johnson chart: Green Bay paid 21.4% over chart value.",
+    "lesson": "Green Bay sent two 2nds, Nos. 53 and 59, to move up to No. 34 for Christian Watson.",
+    "source_trade_text": "Minnesota traded a second-round selection (34th overall) to Green Bay in exchange for two second-round selections (53rd and 59th overall)."
+   },
+   {
+    "comp_id": "T113",
+    "jump_bucket": "Round 2",
+    "year": 2023,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "TEN",
+    "trade_down_team": "ARI",
+    "from_pick": 41,
+    "target_pick": 33,
+    "spots_jumped": 8,
+    "selection_at_target_pick": "Will Levis (QB, Tennessee Titans)",
+    "qb_trade_up": false,
+    "includes_future_picks": true,
+    "trade_up_team_sent": {
+     "current_picks": [
+      41,
+      72
+     ],
+     "future_picks": [
+      "2024R3"
+     ]
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      33,
+      81
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 1.0082,
+    "ratio_paid_over_received_jj_future_adjusted": 1.0401,
+    "on_screen_line": "In 2023, Tennessee moved up from No. 41 to No. 33 with Arizona, sending No. 41, No. 72 and a 2024 3rd-rounder for No. 33 and No. 81, and drafted Will Levis (QB).",
+    "on_screen_value_line": "Rich Hill chart: Tennessee paid a price about even with chart value. Jimmy Johnson chart: Tennessee paid 4.0% over chart value.",
+    "lesson": "Tennessee moved up to No. 33 for Will Levis with a future 3rd in the package, and got No. 81 back.",
+    "source_trade_text": "Arizona traded second- and third-round selections (33rd and 81st overall) to Tennessee in exchange for second- and third-round selections (41st and 72nd overall), and a 2024 third-round selection."
+   },
+   {
+    "comp_id": "T154",
+    "jump_bucket": "Round 2",
+    "year": 2024,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "LAR",
+    "trade_down_team": "CAR",
+    "from_pick": 52,
+    "target_pick": 39,
+    "spots_jumped": 13,
+    "selection_at_target_pick": "Braden Fiske (DT, Los Angeles Rams)",
+    "qb_trade_up": false,
+    "includes_future_picks": true,
+    "trade_up_team_sent": {
+     "current_picks": [
+      52,
+      155
+     ],
+     "future_picks": [
+      "2025R2"
+     ]
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      39
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 1.0,
+    "ratio_paid_over_received_jj_future_adjusted": 1.0,
+    "on_screen_line": "In 2024, the LA Rams moved up from No. 52 to No. 39 with Carolina, sending No. 52, No. 155 and a 2025 2nd-rounder for No. 39, and drafted Braden Fiske (DT).",
+    "on_screen_value_line": "Rich Hill chart: the LA Rams paid a price about even with chart value. Jimmy Johnson chart: the LA Rams paid a price about even with chart value.",
+    "lesson": "The Rams moved from 52 to 39 for Braden Fiske with a 5th and a future 2nd.",
+    "source_trade_text": "Carolina traded a second-round selection (39th overall) to LA Rams in exchange for second- and fifth-round selections (52nd and 155th overall) and a 2025 second-round selection."
+   },
+   {
+    "comp_id": "T030",
+    "jump_bucket": "Round 3",
+    "year": 2020,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "NO",
+    "trade_down_team": "MIN",
+    "from_pick": 130,
+    "target_pick": 105,
+    "spots_jumped": 25,
+    "selection_at_target_pick": "Adam Trautman (TE, New Orleans Saints)",
+    "qb_trade_up": false,
+    "includes_future_picks": false,
+    "trade_up_team_sent": {
+     "current_picks": [
+      130,
+      169,
+      203,
+      244
+     ],
+     "future_picks": []
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      105
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 1.0588,
+    "ratio_paid_over_received_jj_future_adjusted": 0.9119,
+    "on_screen_line": "In 2020, New Orleans moved up from No. 130 to No. 105 with Minnesota, sending No. 130, No. 169, No. 203 and No. 244 for No. 105, and drafted Adam Trautman (TE).",
+    "on_screen_value_line": "Rich Hill chart: New Orleans paid 5.9% over chart value. Jimmy Johnson chart: New Orleans paid 8.8% under chart value.",
+    "lesson": "New Orleans sent four picks (4th, 5th, 6th and 7th) to move from 130 to 105 for Adam Trautman. Volume of late picks rarely adds up to one early Day 2 pick on the Jimmy Johnson chart.",
+    "source_trade_text": "Minnesota traded a third-round selection (105th overall) to New Orleans in exchange for fourth-, fifth-, sixth- and seventh-round selections (130th, 169th, 203rd and 244th overall)."
+   },
+   {
+    "comp_id": "T093",
+    "jump_bucket": "Round 3",
+    "year": 2022,
+    "sample": "2020-2026 draft-day",
+    "trade_up_team": "CAR",
+    "trade_down_team": "NE",
+    "from_pick": 137,
+    "target_pick": 94,
+    "spots_jumped": 43,
+    "selection_at_target_pick": "Matt Corral (QB, Carolina Panthers)",
+    "qb_trade_up": false,
+    "includes_future_picks": true,
+    "trade_up_team_sent": {
+     "current_picks": [
+      137
+     ],
+     "future_picks": [
+      "2023R3"
+     ]
+    },
+    "trade_up_team_received": {
+     "current_picks": [
+      94
+     ],
+     "future_picks": []
+    },
+    "ratio_paid_over_received_rh_future_adjusted": 1.0,
+    "ratio_paid_over_received_jj_future_adjusted": 0.882,
+    "on_screen_line": "In 2022, Carolina moved up from No. 137 to No. 94 with New England, sending No. 137 and a 2023 3rd-rounder for No. 94, and drafted Matt Corral (QB).",
+    "on_screen_value_line": "Rich Hill chart: Carolina paid a price about even with chart value. Jimmy Johnson chart: Carolina paid 11.8% under chart value.",
+    "lesson": "Carolina moved from 137 to 94 for Matt Corral with a future 3rd, a common way to buy a Day 2 pick without giving up current ones.",
+    "source_trade_text": "New England traded a third-round selection (94th overall) to Carolina in exchange for a fourth-round selection (137th overall) and a 2023 third-round selection."
+   }
+  ]
+ },
+ "anti_cheese_trade_engine_guardrails": {
+  "design_principle": "Every trade is valued with transparent chart math shown on screen. The same acceptance test applies no matter who proposes the trade, so neither the user nor the CPU can push through a lopsided deal.",
+  "valuation": {
+   "primary_chart": "rich_hill",
+   "secondary_charts_shown_on_screen": [
+    "jimmy_johnson",
+    "otc_fitzgerald_spielberger"
+   ],
+   "future_pick_valuation": "future pick value = average current-year chart value of its round x model_ratio_used for that round from future_pick_discount_curve (chart-specific). Two years out: multiply by the same factor again (extrapolated, no isolated two-year sample).",
+   "ratio_definition": "ratio = total value the team moving up pays / total value the team moving up receives",
+   "bucket_definition": {
+    "R1 Top 5": "target pick 1-5",
+    "R1 6-15": "target pick 6-15",
+    "R1 16-32": "target pick 16-32",
+    "R2": "target pick in round 2",
+    "R3": "target pick in round 3",
+    "Day 3 (R4-7)": "target pick in rounds 4-7"
+   },
+   "target_pick_definition": "best (lowest overall) current-year pick received by the team moving up"
+  },
+  "symmetric_acceptance_test": {
+   "rule": "Compute the Rich Hill ratio (paid by mover-up / received by mover-up) for any proposed trade, whether proposed by the user or by a CPU team. Accept only if the ratio is inside the window for the target bucket and all hard caps pass. The same test is applied to user offers and CPU offers.",
+   "blocks_user_exploiting_cpu": "If the user moves up and offers less than the window minimum, the CPU rejects and shows its Ask Price. If the user moves down and demands more than the window maximum, the CPU rejects.",
+   "blocks_cpu_ridiculous_offers": "A CPU offer is only shown to the user if it passes the same window. CPU offers that ask for far more than chart value (for example several picks to move up a few spots) are never generated or displayed.",
+   "cpu_offer_generation_band": "CPU-initiated offers are generated inside a tighter band: historical median ratio for the bucket, plus or minus 0.04 in Realistic mode.",
+   "on_screen_explanation": "Show both sides of the ledger (each pick with its chart value), the ratio, the historical window for that bucket, and the closest historical comp."
+  },
+  "modes": {
+   "realistic": {
+    "acceptance_windows_rh": {
+     "R1 Top 5": {
+      "min_ratio_paid_by_mover_up": 0.96,
+      "max_ratio_paid_by_mover_up": 1.35,
+      "historical_median_ratio": 1.042,
+      "historical_p10": 0.99,
+      "historical_p90": 1.087,
+      "historical_n": 12,
+      "basis": "Borrowed from R1 6-15 because only 2 top-5 trades exist in 2020-2026"
+     },
+     "R1 6-15": {
+      "min_ratio_paid_by_mover_up": 0.96,
+      "max_ratio_paid_by_mover_up": 1.137,
+      "historical_median_ratio": 1.042,
+      "historical_p10": 0.99,
+      "historical_p90": 1.087,
+      "historical_n": 12,
+      "basis": "Historical p10 to p90 of Rich Hill paid/received ratio, widened by 0.03 below and 0.05 above"
+     },
+     "R1 16-32": {
+      "min_ratio_paid_by_mover_up": 0.925,
+      "max_ratio_paid_by_mover_up": 1.128,
+      "historical_median_ratio": 1.02,
+      "historical_p10": 0.955,
+      "historical_p90": 1.078,
+      "historical_n": 22,
+      "basis": "Historical p10 to p90 of Rich Hill paid/received ratio, widened by 0.03 below and 0.05 above"
+     },
+     "R2": {
+      "min_ratio_paid_by_mover_up": 0.944,
+      "max_ratio_paid_by_mover_up": 1.12,
+      "historical_median_ratio": 1.01,
+      "historical_p10": 0.974,
+      "historical_p90": 1.07,
+      "historical_n": 45,
+      "basis": "Historical p10 to p90 of Rich Hill paid/received ratio, widened by 0.03 below and 0.05 above"
+     },
+     "R3": {
+      "min_ratio_paid_by_mover_up": 0.962,
+      "max_ratio_paid_by_mover_up": 1.277,
+      "historical_median_ratio": 1.059,
+      "historical_p10": 0.992,
+      "historical_p90": 1.227,
+      "historical_n": 37,
+      "basis": "Historical p10 to p90 of Rich Hill paid/received ratio, widened by 0.03 below and 0.05 above"
+     },
+     "Day 3 (R4-7)": {
+      "min_ratio_paid_by_mover_up": 0.832,
+      "max_ratio_paid_by_mover_up": 1.322,
+      "historical_median_ratio": 1.0,
+      "historical_p10": 0.862,
+      "historical_p90": 1.272,
+      "historical_n": 84,
+      "basis": "Historical p10 to p90 of Rich Hill paid/received ratio, widened by 0.03 below and 0.05 above"
+     }
+    },
+    "future_picks_allowed_years_ahead": [
+     1
+    ],
+    "max_future_picks_per_side_per_trade": 2,
+    "max_future_picks_per_trade": 2,
+    "max_assets_per_side_per_trade": 4,
+    "require_pick_in_trade": true,
+    "player_for_pick_trades": "off by default; if enabled, player value must come from a separate valuation source (not built here)"
+   },
+   "chaos": {
+    "acceptance_windows_rh": {
+     "R1 Top 5": {
+      "min_ratio_paid_by_mover_up": 0.79,
+      "max_ratio_paid_by_mover_up": 1.387
+     },
+     "R1 6-15": {
+      "min_ratio_paid_by_mover_up": 0.79,
+      "max_ratio_paid_by_mover_up": 1.387
+     },
+     "R1 16-32": {
+      "min_ratio_paid_by_mover_up": 0.755,
+      "max_ratio_paid_by_mover_up": 1.378
+     },
+     "R2": {
+      "min_ratio_paid_by_mover_up": 0.774,
+      "max_ratio_paid_by_mover_up": 1.37
+     },
+     "R3": {
+      "min_ratio_paid_by_mover_up": 0.792,
+      "max_ratio_paid_by_mover_up": 1.527
+     },
+     "Day 3 (R4-7)": {
+      "min_ratio_paid_by_mover_up": 0.662,
+      "max_ratio_paid_by_mover_up": 1.572
+     }
+    },
+    "future_picks_allowed_years_ahead": [
+     1,
+     2
+    ],
+    "max_future_picks_per_side_per_trade": 3,
+    "max_future_picks_per_trade": 4,
+    "max_assets_per_side_per_trade": 6,
+    "note": "Wider windows allow unusual but not absurd deals. Symmetric test and hard caps still apply."
+   }
+  },
+  "hard_caps": {
+   "future_pick_caps_basis": "In 54 pick-only 2020-2026 draft-day trades with future picks, one side sent at most 2 future picks, a trade contained at most 3 future picks, and every future pick was for the next draft (1 year ahead). The largest number of assets on one side was 4.",
+   "realistic": {
+    "max_future_picks_sent_by_one_team_per_trade": 2,
+    "max_future_picks_in_one_trade": 2,
+    "max_future_years_ahead": 1,
+    "max_future_first_rounders_sent_by_one_team_per_trade": 1,
+    "max_future_picks_a_team_can_trade_away_per_draft_class_from_any_future_year": 3,
+    "max_future_first_rounders_a_team_can_trade_away_per_draft_class": 2,
+    "future_pick_year_limit_note": "NFL rules generally allow trading picks in the next three drafts; the simulator limits future picks in a single draft-day trade to the next draft in Realistic mode because every verified draft-day future pick in 2020-2026 was for the next draft."
+   },
+   "chaos": {
+    "max_future_picks_sent_by_one_team_per_trade": 3,
+    "max_future_picks_in_one_trade": 4,
+    "max_future_years_ahead": 2,
+    "max_future_first_rounders_sent_by_one_team_per_trade": 2,
+    "max_future_picks_a_team_can_trade_away_per_draft_class_from_any_future_year": 5,
+    "max_future_first_rounders_a_team_can_trade_away_per_draft_class": 3
+   },
+   "ownership_check": "A team can only trade picks it currently owns; future picks already traded away are unavailable."
+  },
+  "ask_price_quote_generator": {
+   "purpose": "When the user wants to move up to a pick owned by a CPU team, show the exact package the CPU asks for, with the math.",
+   "steps": [
+    "1. Identify the target pick and its bucket. Compute its Rich Hill value, plus the value of any other picks the CPU would send back.",
+    "2. Base ask = target package value x historical median ratio for the bucket (Rich Hill, future-adjusted) from empirical_market_benchmarks.",
+    "3. Adjustments, each shown as its own line: QB premium if the user is on the clock for a QB and the target is in the top 12 (add the gap between QB and non-QB medians for big jumps only if configured; default off because the overall sample shows no consistent QB premium); CPU GM trade-down tendency from gm_tendencies_2027 (teams that trade down often ask slightly less, aggressive teams ask slightly more, bounded to plus or minus 0.03); bidding war if another CPU team is offering for the same pick (raise ask toward the window maximum).",
+    "4. Build the package from picks the user owns: start with the user's current pick nearest the target, then add the user's next most valuable available picks until the package reaches the ask, preferring current-year picks and using at most the future-pick cap for the mode.",
+    "5. If the package overshoots the ask by more than the value of the smallest pick added, offer an alternate package where the CPU sends back a later pick to balance it.",
+    "6. Display the quote: each pick with Rich Hill, Jimmy Johnson and OTC values, totals for both sides, the ratio, the historical window, the future-pick discount applied, and the closest historical comp with its on-screen line."
+   ],
+   "counter_offer_rule": "If the user offers below the window minimum, the CPU counters with its Ask Price package. If the user offer is inside the window, the CPU accepts unless a GM personality rule says it wants more, in which case it counters within the window.",
+   "example_display_fields": [
+    "target_pick",
+    "bucket",
+    "target_value_rh",
+    "ask_value_rh",
+    "adjustments",
+    "package_picks",
+    "package_value_rh",
+    "package_value_jj",
+    "package_value_otc",
+    "ratio_rh",
+    "window",
+    "future_discount_applied",
+    "historical_comp"
+   ]
+  },
+  "education_on_screen": {
+   "rule": "Surface real front-office intelligence during every trade negotiation: chart math for all three charts, the historical overpay range for the bucket, the future-pick discount, and a verified historical comp.",
+   "examples": [
+    "In 2023, Houston moved up from No. 12 to No. 3 with Arizona, sending No. 12, No. 33, a 2024 1st and a 2024 3rd-rounder for No. 3 and No. 105, and drafted Will Anderson Jr. (LB).",
+    "In 2025, Jacksonville moved up from No. 5 to No. 2 with Cleveland, sending No. 5, No. 36, No. 126 and a 2026 1st for No. 2, No. 104 and No. 200, and drafted Travis Hunter (CB).",
+    "In 2017, Chicago moved up from No. 3 to No. 2 with San Francisco, sending No. 3, No. 67, No. 111 and a 2018 3rd-rounder for No. 2, and drafted Mitchell Trubisky (QB)."
+   ]
+  }
+ },
+ "files": {
+  "trade_value_charts_csv": "pipelines/draftcaster/data/trade_value_charts.csv",
+  "historical_trades_csv": "pipelines/draftcaster/data/historical_trades_2020_2026.csv",
+  "this_json": "pipelines/draftcaster/data/trade_pricing_2027.json"
+ }
+}

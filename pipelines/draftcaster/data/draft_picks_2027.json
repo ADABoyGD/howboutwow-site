@@ -1,0 +1,7285 @@
+{
+  "title": "2027 NFL Draft 7-round pick inventory (projected order and ownership)",
+  "last_updated": "2026-12-19",
+  "as_of": "Saturday, Dec 19, 2026 (CT)",
+  "status": "Projected. The 2026 regular season is still in progress, so slots move with results. Compensatory picks are OverTheCap projections and are not official until the NFL awards them.",
+  "total_picks": 257,
+  "standard_picks": 224,
+  "projected_compensatory_picks": 33,
+  "traded_picks": 65,
+  "sources": [
+    {
+      "outlet": "Tankathon",
+      "url": "https://www.tankathon.com/nfl/full-draft",
+      "fetched": "2026-12-19",
+      "used_for": "Full 7-round projected order, current and original owner of every pick, compensatory markers (Tankathon cites OverTheCap for comps)"
+    },
+    {
+      "outlet": "Tankathon",
+      "url": "https://www.tankathon.com/nfl/power-rankings",
+      "fetched": "2026-12-19",
+      "used_for": "Cross-check of each team's current pick list"
+    },
+    {
+      "outlet": "Tankathon team pages",
+      "url": "https://www.tankathon.com/nfl/cowboys",
+      "fetched": "2026-12-19",
+      "used_for": "Cross-check of per-team pick lists, round and pick in round"
+    },
+    {
+      "outlet": "Wikipedia, 2027 NFL draft",
+      "url": "https://en.wikipedia.org/wiki/2027_NFL_draft",
+      "fetched": "2026-12-19",
+      "used_for": "Trade descriptions for traded picks, Resolution JC-2A explanation"
+    },
+    {
+      "outlet": "Pro Sports Transactions",
+      "url": "https://www.prosportstransactions.com/football/Search/Search.php",
+      "fetched": "2026-12-19",
+      "used_for": "Trade dates, conditions, and pick chains (search results plus Future Draft Pick Status team pages)"
+    },
+    {
+      "outlet": "OverTheCap compensatory picks",
+      "url": "https://overthecap.com/compensatory-picks",
+      "fetched": "2026-12-19",
+      "used_for": "Projected 2027 compensatory picks by team and round, with compensated departure"
+    },
+    {
+      "outlet": "Drafttek",
+      "url": "https://www.drafttek.com/NFL-Trade-Value-Chart.asp",
+      "fetched": "2026-12-19",
+      "used_for": "Jimmy Johnson chart values by pick number (page notes values use the classic Jimmy Johnson chart; order on that page dated Dec 15), traded pick details cross-check, Cowboys team page"
+    },
+    {
+      "outlet": "Drafttek Rich Hill model",
+      "url": "https://www.drafttek.com/2022-NFL-Draft-Team-Pages/NFL-Trade-Value-Chart-Rich-Hill.asp",
+      "fetched": "2026-12-19",
+      "used_for": "Rich Hill chart values by pick number"
+    },
+    {
+      "outlet": "Deepfield Sports",
+      "url": "https://deepfieldsports.com/team/dal/draft",
+      "fetched": "2026-12-19",
+      "used_for": "Cross-check of non-compensatory pick ownership for all 32 teams"
+    },
+    {
+      "outlet": "DallasCowboys.com",
+      "url": "https://www.dallascowboys.com/news/cowboys-agree-to-terms-on-trade-sending-ot-nate-thomas-to-texans",
+      "date": "2026-08-30",
+      "used_for": "Cowboys acquired a 2027 seventh from Houston for OT Nate Thomas"
+    }
+  ],
+  "corrections_to_tankathon": [
+    {
+      "projected_overall": 239,
+      "round": 7,
+      "original_owner": "NE",
+      "tankathon_current_owner": "HOU",
+      "corrected_current_owner": "DAL",
+      "reason": "Tankathon's full order, power rankings, and Texans and Cowboys team pages still list New England's 2027 seventh with Houston. Houston sent a 2027 seventh to Dallas for OT Nate Thomas on Aug 30, 2026 (DallasCowboys.com, Wikipedia 2027 NFL draft trade 63). Drafttek, The Big Board, Deepfield Sports, Blogging The Boys, the Landry Hat, and Spotrac all list a 2027 seventh with Dallas, and Drafttek, The Big Board, Deepfield, and Spotrac identify it as New England's pick (via Houston). Houston's Deepfield page lists no 2027 seventh.",
+      "sources": [
+        "https://www.dallascowboys.com/news/cowboys-agree-to-terms-on-trade-sending-ot-nate-thomas-to-texans",
+        "https://en.wikipedia.org/wiki/2027_NFL_draft",
+        "https://www.drafttek.com/2027-NFL-Draft-Team-Pages/Cowboys-Draft-Page.asp",
+        "https://deepfieldsports.com/team/dal/draft",
+        "https://www.thebigboard.gg/mock-draft/2027/dallas-cowboys"
+      ]
+    }
+  ],
+  "compensatory_cross_check": {
+    "otc_projected_awarded_count": 33,
+    "otc_note": "OTC lists 33 projected compensatory picks above its \"Over 32-pick limit\" line, including Seattle round 3 for Nolan Teasley, a Resolution JC-2A pick that is awarded separately from the 32 standard compensatory picks.",
+    "otc_not_awarded_over_limit": [
+      "BAL 7 Patrick Ricard",
+      "KC 7 Charles Omenihu",
+      "DEN 7 P.J. Locke",
+      "SF 7 Jordan Elliott",
+      "MIA 7 Jake Bailey",
+      "JAX 7 Andrew Wingard"
+    ],
+    "tankathon_vs_otc_round_mismatches": [
+      {
+        "round": 3,
+        "tankathon": [
+          "PHI",
+          "CIN",
+          "SEA",
+          "SEA"
+        ],
+        "otc": [
+          "PHI",
+          "CIN",
+          "SEA"
+        ]
+      },
+      {
+        "round": 7,
+        "tankathon": [
+          "DET",
+          "DET",
+          "MIA",
+          "KC"
+        ],
+        "otc": [
+          "DET",
+          "DET",
+          "MIA",
+          "KC",
+          "KC"
+        ]
+      }
+    ]
+  },
+  "pending_conditionals": [
+    "Jaguars traded a conditional pick to the Saints for DT Davon Godchaux (Nov 9, 2026): a 2027 sixth if Jacksonville acquires one before the draft, otherwise a 2028 sixth (Cardinals pick). Not reflected as a 2027 ownership change.",
+    "Dallas' 2027 sixth sent to Pittsburgh for CB Joey Porter Jr. was reported as conditional; Tankathon, Drafttek, and Deepfield all list it with Pittsburgh."
+  ],
+  "value_charts": {
+    "jimmy_johnson": "Classic Jimmy Johnson chart values by overall pick number, from Drafttek. The Drafttek table ends at pick 256, so pick 257 is assigned the pick 256 value (1).",
+    "rich_hill": "Rich Hill chart values by overall pick number, from Drafttek Rich Hill model.",
+    "note": "Totals use projected overall slots as of Dec 19, 2026 and include projected compensatory picks."
+  },
+  "field_notes": {
+    "pick_in_round": "Position within the round as numbered by Tankathon, counting compensatory picks at the end of rounds 3-7.",
+    "original_owner": "Team the pick originally belonged to. For compensatory picks this is the team awarded the pick.",
+    "is_traded": "True when the current owner differs from the original owner."
+  },
+  "picks": [
+    {
+      "round": 1,
+      "projected_overall": 1,
+      "pick_in_round": 1,
+      "current_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "original_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 3000.0,
+      "rich_hill_value": 1000.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 2,
+      "pick_in_round": 2,
+      "current_owner": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers"
+      },
+      "original_owner": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 2600.0,
+      "rich_hill_value": 717.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 3,
+      "pick_in_round": 3,
+      "current_owner": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans"
+      },
+      "original_owner": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 2200.0,
+      "rich_hill_value": 514.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 4,
+      "pick_in_round": 4,
+      "current_owner": {
+        "abbr": "NO",
+        "name": "New Orleans Saints"
+      },
+      "original_owner": {
+        "abbr": "NO",
+        "name": "New Orleans Saints"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1800.0,
+      "rich_hill_value": 491.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 5,
+      "pick_in_round": 5,
+      "current_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "original_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1700.0,
+      "rich_hill_value": 468.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 6,
+      "pick_in_round": 6,
+      "current_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "original_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1600.0,
+      "rich_hill_value": 446.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 7,
+      "pick_in_round": 7,
+      "current_owner": {
+        "abbr": "NYJ",
+        "name": "New York Jets"
+      },
+      "original_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Indianapolis traded its 2027 first and 2026 first and WR Adonai Mitchell to the NY Jets for CB Sauce Gardner (Nov 2025).",
+      "jimmy_johnson_value": 1500.0,
+      "rich_hill_value": 426.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 8,
+      "pick_in_round": 8,
+      "current_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "original_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1400.0,
+      "rich_hill_value": 406.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 9,
+      "pick_in_round": 9,
+      "current_owner": {
+        "abbr": "NYJ",
+        "name": "New York Jets"
+      },
+      "original_owner": {
+        "abbr": "NYJ",
+        "name": "New York Jets"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1350.0,
+      "rich_hill_value": 387.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 10,
+      "pick_in_round": 10,
+      "current_owner": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals"
+      },
+      "original_owner": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1300.0,
+      "rich_hill_value": 369.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 11,
+      "pick_in_round": 11,
+      "current_owner": {
+        "abbr": "HOU",
+        "name": "Houston Texans"
+      },
+      "original_owner": {
+        "abbr": "HOU",
+        "name": "Houston Texans"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1250.0,
+      "rich_hill_value": 358.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 12,
+      "pick_in_round": 12,
+      "current_owner": {
+        "abbr": "NYJ",
+        "name": "New York Jets"
+      },
+      "original_owner": {
+        "abbr": "DAL",
+        "name": "Dallas Cowboys"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Dallas traded a 2027 first (the earlier of Dallas' own pick or the Green Bay pick Dallas acquired) plus a 2026 second and DT Mazi Smith to the NY Jets for DT Quinnen Williams (Nov 2025). As of Dec 19, 2026 that is Dallas' own pick.",
+      "jimmy_johnson_value": 1200.0,
+      "rich_hill_value": 347.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 13,
+      "pick_in_round": 13,
+      "current_owner": {
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers"
+      },
+      "original_owner": {
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1150.0,
+      "rich_hill_value": 336.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 14,
+      "pick_in_round": 14,
+      "current_owner": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders"
+      },
+      "original_owner": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1100.0,
+      "rich_hill_value": 325.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 15,
+      "pick_in_round": 15,
+      "current_owner": {
+        "abbr": "WAS",
+        "name": "Washington Commanders"
+      },
+      "original_owner": {
+        "abbr": "WAS",
+        "name": "Washington Commanders"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1050.0,
+      "rich_hill_value": 315.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 16,
+      "pick_in_round": 16,
+      "current_owner": {
+        "abbr": "DAL",
+        "name": "Dallas Cowboys"
+      },
+      "original_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Green Bay traded its 2027 first, a 2026 first and DT Kenny Clark to Dallas for DE Micah Parsons (Aug 2025). Dallas keeps the later of its own first and this Green Bay first.",
+      "jimmy_johnson_value": 1000.0,
+      "rich_hill_value": 305.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 17,
+      "pick_in_round": 17,
+      "current_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "original_owner": {
+        "abbr": "LAR",
+        "name": "Los Angeles Rams"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "LA Rams traded their 2027 first, a 2028 second, a 2029 pick and OLB Jared Verse to Cleveland for DE Myles Garrett (June 2026).",
+      "jimmy_johnson_value": 950.0,
+      "rich_hill_value": 296.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 18,
+      "pick_in_round": 18,
+      "current_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "original_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 900.0,
+      "rich_hill_value": 287.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 19,
+      "pick_in_round": 19,
+      "current_owner": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers"
+      },
+      "original_owner": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 875.0,
+      "rich_hill_value": 278.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 20,
+      "pick_in_round": 20,
+      "current_owner": {
+        "abbr": "NYG",
+        "name": "New York Giants"
+      },
+      "original_owner": {
+        "abbr": "NYG",
+        "name": "New York Giants"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 850.0,
+      "rich_hill_value": 269.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 21,
+      "pick_in_round": 21,
+      "current_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "original_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 800.0,
+      "rich_hill_value": 261.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 22,
+      "pick_in_round": 22,
+      "current_owner": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers"
+      },
+      "original_owner": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 780.0,
+      "rich_hill_value": 253.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 23,
+      "pick_in_round": 23,
+      "current_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "original_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 760.0,
+      "rich_hill_value": 245.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 24,
+      "pick_in_round": 24,
+      "current_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "original_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 740.0,
+      "rich_hill_value": 237.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 25,
+      "pick_in_round": 25,
+      "current_owner": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals"
+      },
+      "original_owner": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 720.0,
+      "rich_hill_value": 230.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 26,
+      "pick_in_round": 26,
+      "current_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "original_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Jacksonville traded its 2027 first and a 2029 second to Philadelphia for DT Jordan Davis (Nov 2026).",
+      "jimmy_johnson_value": 700.0,
+      "rich_hill_value": 223.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 27,
+      "pick_in_round": 27,
+      "current_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "original_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 680.0,
+      "rich_hill_value": 216.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 28,
+      "pick_in_round": 28,
+      "current_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "original_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 660.0,
+      "rich_hill_value": 209.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 29,
+      "pick_in_round": 29,
+      "current_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "original_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 640.0,
+      "rich_hill_value": 203.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 30,
+      "pick_in_round": 30,
+      "current_owner": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans"
+      },
+      "original_owner": {
+        "abbr": "CHI",
+        "name": "Chicago Bears"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Chicago traded its 2027 first, 2027 fourth and a 2028 first to Tennessee for DT Jeffery Simmons and a 2028 fifth (Oct 2026).",
+      "jimmy_johnson_value": 620.0,
+      "rich_hill_value": 196.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 31,
+      "pick_in_round": 31,
+      "current_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "original_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 600.0,
+      "rich_hill_value": 190.0
+    },
+    {
+      "round": 1,
+      "projected_overall": 32,
+      "pick_in_round": 32,
+      "current_owner": {
+        "abbr": "SF",
+        "name": "San Francisco 49ers"
+      },
+      "original_owner": {
+        "abbr": "SF",
+        "name": "San Francisco 49ers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 590.0,
+      "rich_hill_value": 184.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 33,
+      "pick_in_round": 1,
+      "current_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "original_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 580.0,
+      "rich_hill_value": 180.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 34,
+      "pick_in_round": 2,
+      "current_owner": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers"
+      },
+      "original_owner": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 560.0,
+      "rich_hill_value": 175.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 35,
+      "pick_in_round": 3,
+      "current_owner": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans"
+      },
+      "original_owner": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 550.0,
+      "rich_hill_value": 170.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 36,
+      "pick_in_round": 4,
+      "current_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "original_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 540.0,
+      "rich_hill_value": 166.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 37,
+      "pick_in_round": 5,
+      "current_owner": {
+        "abbr": "NO",
+        "name": "New Orleans Saints"
+      },
+      "original_owner": {
+        "abbr": "NO",
+        "name": "New Orleans Saints"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 530.0,
+      "rich_hill_value": 162.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 38,
+      "pick_in_round": 6,
+      "current_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "original_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 520.0,
+      "rich_hill_value": 157.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 39,
+      "pick_in_round": 7,
+      "current_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "original_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 510.0,
+      "rich_hill_value": 153.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 40,
+      "pick_in_round": 8,
+      "current_owner": {
+        "abbr": "NYJ",
+        "name": "New York Jets"
+      },
+      "original_owner": {
+        "abbr": "NYJ",
+        "name": "New York Jets"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 500.0,
+      "rich_hill_value": 149.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 41,
+      "pick_in_round": 9,
+      "current_owner": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals"
+      },
+      "original_owner": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 490.0,
+      "rich_hill_value": 146.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 42,
+      "pick_in_round": 10,
+      "current_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "original_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 480.0,
+      "rich_hill_value": 142.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 43,
+      "pick_in_round": 11,
+      "current_owner": {
+        "abbr": "DAL",
+        "name": "Dallas Cowboys"
+      },
+      "original_owner": {
+        "abbr": "DAL",
+        "name": "Dallas Cowboys"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 470.0,
+      "rich_hill_value": 138.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 44,
+      "pick_in_round": 12,
+      "current_owner": {
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers"
+      },
+      "original_owner": {
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 460.0,
+      "rich_hill_value": 135.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 45,
+      "pick_in_round": 13,
+      "current_owner": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders"
+      },
+      "original_owner": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 450.0,
+      "rich_hill_value": 131.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 46,
+      "pick_in_round": 14,
+      "current_owner": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals"
+      },
+      "original_owner": {
+        "abbr": "HOU",
+        "name": "Houston Texans"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Houston traded its 2027 second and a 2027 seventh to Arizona for WR Marvin Harrison Jr. and a 2027 sixth (Oct 2026).",
+      "jimmy_johnson_value": 440.0,
+      "rich_hill_value": 128.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 47,
+      "pick_in_round": 15,
+      "current_owner": {
+        "abbr": "WAS",
+        "name": "Washington Commanders"
+      },
+      "original_owner": {
+        "abbr": "WAS",
+        "name": "Washington Commanders"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 430.0,
+      "rich_hill_value": 124.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 48,
+      "pick_in_round": 16,
+      "current_owner": {
+        "abbr": "LAR",
+        "name": "Los Angeles Rams"
+      },
+      "original_owner": {
+        "abbr": "LAR",
+        "name": "Los Angeles Rams"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 420.0,
+      "rich_hill_value": 121.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 49,
+      "pick_in_round": 17,
+      "current_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "original_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 410.0,
+      "rich_hill_value": 118.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 50,
+      "pick_in_round": 18,
+      "current_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "original_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 400.0,
+      "rich_hill_value": 115.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 51,
+      "pick_in_round": 19,
+      "current_owner": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers"
+      },
+      "original_owner": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 390.0,
+      "rich_hill_value": 112.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 52,
+      "pick_in_round": 20,
+      "current_owner": {
+        "abbr": "NYG",
+        "name": "New York Giants"
+      },
+      "original_owner": {
+        "abbr": "NYG",
+        "name": "New York Giants"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 380.0,
+      "rich_hill_value": 109.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 53,
+      "pick_in_round": 21,
+      "current_owner": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers"
+      },
+      "original_owner": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 370.0,
+      "rich_hill_value": 106.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 54,
+      "pick_in_round": 22,
+      "current_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "original_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 360.0,
+      "rich_hill_value": 104.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 55,
+      "pick_in_round": 23,
+      "current_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "original_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 350.0,
+      "rich_hill_value": 101.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 56,
+      "pick_in_round": 24,
+      "current_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "original_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 340.0,
+      "rich_hill_value": 98.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 57,
+      "pick_in_round": 25,
+      "current_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "original_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Jacksonville traded its 2027 second and a 2028 fifth to Atlanta for S Jessie Bates III (Nov 2026).",
+      "jimmy_johnson_value": 330.0,
+      "rich_hill_value": 96.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 58,
+      "pick_in_round": 26,
+      "current_owner": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals"
+      },
+      "original_owner": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 320.0,
+      "rich_hill_value": 93.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 59,
+      "pick_in_round": 27,
+      "current_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "original_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 310.0,
+      "rich_hill_value": 91.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 60,
+      "pick_in_round": 28,
+      "current_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "original_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 300.0,
+      "rich_hill_value": 88.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 61,
+      "pick_in_round": 29,
+      "current_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "original_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 292.0,
+      "rich_hill_value": 86.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 62,
+      "pick_in_round": 30,
+      "current_owner": {
+        "abbr": "CHI",
+        "name": "Chicago Bears"
+      },
+      "original_owner": {
+        "abbr": "CHI",
+        "name": "Chicago Bears"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 284.0,
+      "rich_hill_value": 84.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 63,
+      "pick_in_round": 31,
+      "current_owner": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans"
+      },
+      "original_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Buffalo traded its 2027 second to Tennessee for S Amani Hooker and a 2027 fifth (Nov 2026).",
+      "jimmy_johnson_value": 276.0,
+      "rich_hill_value": 82.0
+    },
+    {
+      "round": 2,
+      "projected_overall": 64,
+      "pick_in_round": 32,
+      "current_owner": {
+        "abbr": "SF",
+        "name": "San Francisco 49ers"
+      },
+      "original_owner": {
+        "abbr": "SF",
+        "name": "San Francisco 49ers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 270.0,
+      "rich_hill_value": 80.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 65,
+      "pick_in_round": 1,
+      "current_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "original_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 265.0,
+      "rich_hill_value": 78.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 66,
+      "pick_in_round": 2,
+      "current_owner": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers"
+      },
+      "original_owner": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 260.0,
+      "rich_hill_value": 76.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 67,
+      "pick_in_round": 3,
+      "current_owner": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans"
+      },
+      "original_owner": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 255.0,
+      "rich_hill_value": 75.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 68,
+      "pick_in_round": 4,
+      "current_owner": {
+        "abbr": "NO",
+        "name": "New Orleans Saints"
+      },
+      "original_owner": {
+        "abbr": "NO",
+        "name": "New Orleans Saints"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 250.0,
+      "rich_hill_value": 73.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 69,
+      "pick_in_round": 5,
+      "current_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "original_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 245.0,
+      "rich_hill_value": 71.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 70,
+      "pick_in_round": 6,
+      "current_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "original_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Philadelphia traded its 2027 third and a 2026 third to Minnesota for OLB Jonathan Greenard and a 2026 seventh (Apr 2026).",
+      "jimmy_johnson_value": 240.0,
+      "rich_hill_value": 70.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 71,
+      "pick_in_round": 7,
+      "current_owner": {
+        "abbr": "NYJ",
+        "name": "New York Jets"
+      },
+      "original_owner": {
+        "abbr": "NYJ",
+        "name": "New York Jets"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 235.0,
+      "rich_hill_value": 68.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 72,
+      "pick_in_round": 8,
+      "current_owner": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals"
+      },
+      "original_owner": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 230.0,
+      "rich_hill_value": 67.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 73,
+      "pick_in_round": 9,
+      "current_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "original_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 225.0,
+      "rich_hill_value": 65.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 74,
+      "pick_in_round": 10,
+      "current_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "original_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 220.0,
+      "rich_hill_value": 64.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 75,
+      "pick_in_round": 11,
+      "current_owner": {
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers"
+      },
+      "original_owner": {
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 215.0,
+      "rich_hill_value": 63.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 76,
+      "pick_in_round": 12,
+      "current_owner": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders"
+      },
+      "original_owner": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 210.0,
+      "rich_hill_value": 61.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 77,
+      "pick_in_round": 13,
+      "current_owner": {
+        "abbr": "HOU",
+        "name": "Houston Texans"
+      },
+      "original_owner": {
+        "abbr": "HOU",
+        "name": "Houston Texans"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 205.0,
+      "rich_hill_value": 60.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 78,
+      "pick_in_round": 14,
+      "current_owner": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers"
+      },
+      "original_owner": {
+        "abbr": "DAL",
+        "name": "Dallas Cowboys"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Dallas traded its 2027 third and a 2027 sixth to Pittsburgh for OT Broderick Jones and a 2027 fourth (Aug 2026).",
+      "jimmy_johnson_value": 200.0,
+      "rich_hill_value": 59.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 79,
+      "pick_in_round": 15,
+      "current_owner": {
+        "abbr": "WAS",
+        "name": "Washington Commanders"
+      },
+      "original_owner": {
+        "abbr": "WAS",
+        "name": "Washington Commanders"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 195.0,
+      "rich_hill_value": 57.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 80,
+      "pick_in_round": 16,
+      "current_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "original_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 190.0,
+      "rich_hill_value": 56.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 81,
+      "pick_in_round": 17,
+      "current_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "original_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 185.0,
+      "rich_hill_value": 55.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 82,
+      "pick_in_round": 18,
+      "current_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "original_owner": {
+        "abbr": "LAR",
+        "name": "Los Angeles Rams"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "LA Rams traded their 2027 third and 2026 first, fifth and sixth to Kansas City for CB Trent McDuffie (Mar 2026).",
+      "jimmy_johnson_value": 180.0,
+      "rich_hill_value": 54.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 83,
+      "pick_in_round": 19,
+      "current_owner": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers"
+      },
+      "original_owner": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 175.0,
+      "rich_hill_value": 52.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 84,
+      "pick_in_round": 20,
+      "current_owner": {
+        "abbr": "NYG",
+        "name": "New York Giants"
+      },
+      "original_owner": {
+        "abbr": "NYG",
+        "name": "New York Giants"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 170.0,
+      "rich_hill_value": 51.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 85,
+      "pick_in_round": 21,
+      "current_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "original_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 165.0,
+      "rich_hill_value": 50.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 86,
+      "pick_in_round": 22,
+      "current_owner": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers"
+      },
+      "original_owner": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 160.0,
+      "rich_hill_value": 49.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 87,
+      "pick_in_round": 23,
+      "current_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "original_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Seattle traded its 2027 third and a 2028 fifth to Indianapolis for G Quenton Nelson (Oct 2026).",
+      "jimmy_johnson_value": 155.0,
+      "rich_hill_value": 48.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 88,
+      "pick_in_round": 24,
+      "current_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "original_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 150.0,
+      "rich_hill_value": 47.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 89,
+      "pick_in_round": 25,
+      "current_owner": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals"
+      },
+      "original_owner": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 145.0,
+      "rich_hill_value": 46.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 90,
+      "pick_in_round": 26,
+      "current_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "original_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 140.0,
+      "rich_hill_value": 45.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 91,
+      "pick_in_round": 27,
+      "current_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "original_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 136.0,
+      "rich_hill_value": 44.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 92,
+      "pick_in_round": 28,
+      "current_owner": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders"
+      },
+      "original_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Minnesota traded its 2027 third to Las Vegas for QB Kirk Cousins (Nov 2026).",
+      "jimmy_johnson_value": 132.0,
+      "rich_hill_value": 43.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 93,
+      "pick_in_round": 29,
+      "current_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "original_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 128.0,
+      "rich_hill_value": 42.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 94,
+      "pick_in_round": 30,
+      "current_owner": {
+        "abbr": "CHI",
+        "name": "Chicago Bears"
+      },
+      "original_owner": {
+        "abbr": "CHI",
+        "name": "Chicago Bears"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 124.0,
+      "rich_hill_value": 41.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 95,
+      "pick_in_round": 31,
+      "current_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "original_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 120.0,
+      "rich_hill_value": 40.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 96,
+      "pick_in_round": 32,
+      "current_owner": {
+        "abbr": "SF",
+        "name": "San Francisco 49ers"
+      },
+      "original_owner": {
+        "abbr": "SF",
+        "name": "San Francisco 49ers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 116.0,
+      "rich_hill_value": 39.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 97,
+      "pick_in_round": 33,
+      "current_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "original_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Jaelan Phillips",
+      "trade_note": "",
+      "jimmy_johnson_value": 112.0,
+      "rich_hill_value": 38.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 98,
+      "pick_in_round": 34,
+      "current_owner": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals"
+      },
+      "original_owner": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Trey Hendrickson",
+      "trade_note": "",
+      "jimmy_johnson_value": 108.0,
+      "rich_hill_value": 38.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 99,
+      "pick_in_round": 35,
+      "current_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "original_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Projected compensatory; Seattle Resolution JC-2A third-rounder per OTC and Field Gulls, second Seattle slot not matched to an OTC award",
+      "compensatory_departure": "Nolan Teasley (Resolution JC-2A), per OTC; Tankathon lists two Seattle third-round compensatory picks while OTC lists one",
+      "trade_note": "",
+      "jimmy_johnson_value": 104.0,
+      "rich_hill_value": 37.0
+    },
+    {
+      "round": 3,
+      "projected_overall": 100,
+      "pick_in_round": 36,
+      "current_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "original_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Projected compensatory; Seattle Resolution JC-2A third-rounder per OTC and Field Gulls, second Seattle slot not matched to an OTC award",
+      "compensatory_departure": "Nolan Teasley (Resolution JC-2A), per OTC; Tankathon lists two Seattle third-round compensatory picks while OTC lists one",
+      "trade_note": "",
+      "jimmy_johnson_value": 100.0,
+      "rich_hill_value": 37.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 101,
+      "pick_in_round": 1,
+      "current_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "original_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 96.0,
+      "rich_hill_value": 36.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 102,
+      "pick_in_round": 2,
+      "current_owner": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers"
+      },
+      "original_owner": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 92.0,
+      "rich_hill_value": 35.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 103,
+      "pick_in_round": 3,
+      "current_owner": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans"
+      },
+      "original_owner": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 88.0,
+      "rich_hill_value": 35.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 104,
+      "pick_in_round": 4,
+      "current_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "original_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 86.0,
+      "rich_hill_value": 34.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 105,
+      "pick_in_round": 5,
+      "current_owner": {
+        "abbr": "NO",
+        "name": "New Orleans Saints"
+      },
+      "original_owner": {
+        "abbr": "NO",
+        "name": "New Orleans Saints"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 84.0,
+      "rich_hill_value": 34.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 106,
+      "pick_in_round": 6,
+      "current_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "original_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 82.0,
+      "rich_hill_value": 33.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 107,
+      "pick_in_round": 7,
+      "current_owner": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals"
+      },
+      "original_owner": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 80.0,
+      "rich_hill_value": 33.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 108,
+      "pick_in_round": 8,
+      "current_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "original_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 78.0,
+      "rich_hill_value": 32.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 109,
+      "pick_in_round": 9,
+      "current_owner": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals"
+      },
+      "original_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Baltimore traded its 2027 fourth and a 2028 seventh to Arizona for QB Jacoby Brissett and a 2027 fifth (Nov 2026).",
+      "jimmy_johnson_value": 76.0,
+      "rich_hill_value": 32.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 110,
+      "pick_in_round": 10,
+      "current_owner": {
+        "abbr": "NYJ",
+        "name": "New York Jets"
+      },
+      "original_owner": {
+        "abbr": "NYJ",
+        "name": "New York Jets"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 74.0,
+      "rich_hill_value": 31.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 111,
+      "pick_in_round": 11,
+      "current_owner": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders"
+      },
+      "original_owner": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 72.0,
+      "rich_hill_value": 31.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 112,
+      "pick_in_round": 12,
+      "current_owner": {
+        "abbr": "HOU",
+        "name": "Houston Texans"
+      },
+      "original_owner": {
+        "abbr": "HOU",
+        "name": "Houston Texans"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 70.0,
+      "rich_hill_value": 30.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 113,
+      "pick_in_round": 13,
+      "current_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "original_owner": {
+        "abbr": "DAL",
+        "name": "Dallas Cowboys"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Dallas traded its 2027 fourth to Green Bay for DE Rashan Gary (Mar 2026).",
+      "jimmy_johnson_value": 68.0,
+      "rich_hill_value": 29.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 114,
+      "pick_in_round": 14,
+      "current_owner": {
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers"
+      },
+      "original_owner": {
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 66.0,
+      "rich_hill_value": 29.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 115,
+      "pick_in_round": 15,
+      "current_owner": {
+        "abbr": "WAS",
+        "name": "Washington Commanders"
+      },
+      "original_owner": {
+        "abbr": "WAS",
+        "name": "Washington Commanders"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 64.0,
+      "rich_hill_value": 28.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 116,
+      "pick_in_round": 16,
+      "current_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "original_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 62.0,
+      "rich_hill_value": 28.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 117,
+      "pick_in_round": 17,
+      "current_owner": {
+        "abbr": "LAR",
+        "name": "Los Angeles Rams"
+      },
+      "original_owner": {
+        "abbr": "LAR",
+        "name": "Los Angeles Rams"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 60.0,
+      "rich_hill_value": 27.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 118,
+      "pick_in_round": 18,
+      "current_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "original_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 58.0,
+      "rich_hill_value": 27.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 119,
+      "pick_in_round": 19,
+      "current_owner": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers"
+      },
+      "original_owner": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 56.0,
+      "rich_hill_value": 26.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 120,
+      "pick_in_round": 20,
+      "current_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "original_owner": {
+        "abbr": "NYG",
+        "name": "New York Giants"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "NY Giants traded their 2027 fourth and 2026 fourth and fifth to Cleveland for a 2026 third (2026 draft trade).",
+      "jimmy_johnson_value": 54.0,
+      "rich_hill_value": 26.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 121,
+      "pick_in_round": 21,
+      "current_owner": {
+        "abbr": "DAL",
+        "name": "Dallas Cowboys"
+      },
+      "original_owner": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Pittsburgh traded its 2027 fourth to Dallas with OT Broderick Jones for a 2027 third and a 2027 sixth (Aug 2026).",
+      "jimmy_johnson_value": 52.0,
+      "rich_hill_value": 25.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 122,
+      "pick_in_round": 22,
+      "current_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "original_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 50.0,
+      "rich_hill_value": 25.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 123,
+      "pick_in_round": 23,
+      "current_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "original_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Seattle traded its 2027 fourth to Cleveland for a 2026 fifth (2026 draft trade).",
+      "jimmy_johnson_value": 49.0,
+      "rich_hill_value": 24.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 124,
+      "pick_in_round": 24,
+      "current_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "original_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Kansas City traded its 2027 fourth and fifth to Indianapolis for WR Josh Downs and a 2027 seventh (Nov 2026).",
+      "jimmy_johnson_value": 48.0,
+      "rich_hill_value": 24.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 125,
+      "pick_in_round": 25,
+      "current_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "original_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 47.0,
+      "rich_hill_value": 23.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 126,
+      "pick_in_round": 26,
+      "current_owner": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals"
+      },
+      "original_owner": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 46.0,
+      "rich_hill_value": 23.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 127,
+      "pick_in_round": 27,
+      "current_owner": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers"
+      },
+      "original_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Minnesota traded its 2027 fourth and a 2026 fifth to Carolina for WR Adam Thielen, a 2027 fifth and a conditional 2026 pick (Aug 2025).",
+      "jimmy_johnson_value": 45.0,
+      "rich_hill_value": 22.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 128,
+      "pick_in_round": 28,
+      "current_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "original_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 44.0,
+      "rich_hill_value": 22.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 129,
+      "pick_in_round": 29,
+      "current_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "original_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 43.0,
+      "rich_hill_value": 21.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 130,
+      "pick_in_round": 30,
+      "current_owner": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans"
+      },
+      "original_owner": {
+        "abbr": "CHI",
+        "name": "Chicago Bears"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Chicago traded its 2027 fourth to Tennessee with its 2027 first and a 2028 first for DT Jeffery Simmons and a 2028 fifth (Oct 2026).",
+      "jimmy_johnson_value": 42.0,
+      "rich_hill_value": 21.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 131,
+      "pick_in_round": 31,
+      "current_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "original_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 41.0,
+      "rich_hill_value": 20.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 132,
+      "pick_in_round": 32,
+      "current_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "original_owner": {
+        "abbr": "SF",
+        "name": "San Francisco 49ers"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "San Francisco traded its 2027 fourth to Indianapolis for DT DeForest Buckner (Oct 2026).",
+      "jimmy_johnson_value": 40.0,
+      "rich_hill_value": 20.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 133,
+      "pick_in_round": 33,
+      "current_owner": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers"
+      },
+      "original_owner": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Odafe Oweh",
+      "trade_note": "",
+      "jimmy_johnson_value": 39.5,
+      "rich_hill_value": 19.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 134,
+      "pick_in_round": 34,
+      "current_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "original_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Malik Willis",
+      "trade_note": "",
+      "jimmy_johnson_value": 39.0,
+      "rich_hill_value": 19.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 135,
+      "pick_in_round": 35,
+      "current_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "original_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Boye Mafe",
+      "trade_note": "",
+      "jimmy_johnson_value": 38.5,
+      "rich_hill_value": 18.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 136,
+      "pick_in_round": 36,
+      "current_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "original_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "John Franklin-Myers",
+      "trade_note": "",
+      "jimmy_johnson_value": 38.0,
+      "rich_hill_value": 18.0
+    },
+    {
+      "round": 4,
+      "projected_overall": 137,
+      "pick_in_round": 37,
+      "current_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "original_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "David Edwards",
+      "trade_note": "",
+      "jimmy_johnson_value": 37.5,
+      "rich_hill_value": 18.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 138,
+      "pick_in_round": 1,
+      "current_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "original_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 37.0,
+      "rich_hill_value": 17.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 139,
+      "pick_in_round": 2,
+      "current_owner": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers"
+      },
+      "original_owner": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 36.5,
+      "rich_hill_value": 17.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 140,
+      "pick_in_round": 3,
+      "current_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "original_owner": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Tennessee traded its 2027 fifth to Buffalo for S Amani Hooker and a 2027 second (Nov 2026).",
+      "jimmy_johnson_value": 36.0,
+      "rich_hill_value": 17.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 141,
+      "pick_in_round": 4,
+      "current_owner": {
+        "abbr": "NO",
+        "name": "New Orleans Saints"
+      },
+      "original_owner": {
+        "abbr": "NO",
+        "name": "New Orleans Saints"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 35.5,
+      "rich_hill_value": 16.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 142,
+      "pick_in_round": 5,
+      "current_owner": {
+        "abbr": "CHI",
+        "name": "Chicago Bears"
+      },
+      "original_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Atlanta traded its 2027 fifth and CB Clark Phillips III to Chicago for DT Gervon Dexter (Aug 2026).",
+      "jimmy_johnson_value": 35.0,
+      "rich_hill_value": 16.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 143,
+      "pick_in_round": 6,
+      "current_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "original_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 34.5,
+      "rich_hill_value": 15.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 144,
+      "pick_in_round": 7,
+      "current_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "original_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 34.0,
+      "rich_hill_value": 15.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 145,
+      "pick_in_round": 8,
+      "current_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "original_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Baltimore traded its 2027 fifth and a 2028 second to Philadelphia for C Cam Jurgens and a 2027 seventh (Oct 2026).",
+      "jimmy_johnson_value": 33.5,
+      "rich_hill_value": 14.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 146,
+      "pick_in_round": 9,
+      "current_owner": {
+        "abbr": "NYJ",
+        "name": "New York Jets"
+      },
+      "original_owner": {
+        "abbr": "NYJ",
+        "name": "New York Jets"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 33.0,
+      "rich_hill_value": 14.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 147,
+      "pick_in_round": 10,
+      "current_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "original_owner": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Arizona traded its 2027 fifth to Baltimore with QB Jacoby Brissett for a 2027 fourth and a 2028 seventh (Nov 2026).",
+      "jimmy_johnson_value": 32.6,
+      "rich_hill_value": 14.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 148,
+      "pick_in_round": 11,
+      "current_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "original_owner": {
+        "abbr": "HOU",
+        "name": "Houston Texans"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Houston traded its 2027 fifth and a 2025 fifth to Cleveland for 2025 Day 3 picks (Apr 2025 draft trade).",
+      "jimmy_johnson_value": 32.3,
+      "rich_hill_value": 13.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 149,
+      "pick_in_round": 12,
+      "current_owner": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers"
+      },
+      "original_owner": {
+        "abbr": "DAL",
+        "name": "Dallas Cowboys"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Dallas traded its 2027 fifth and a 2026 third to Pittsburgh for WR George Pickens and a 2027 sixth (May 2025).",
+      "jimmy_johnson_value": 31.8,
+      "rich_hill_value": 13.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 150,
+      "pick_in_round": 13,
+      "current_owner": {
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers"
+      },
+      "original_owner": {
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 31.4,
+      "rich_hill_value": 13.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 151,
+      "pick_in_round": 14,
+      "current_owner": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders"
+      },
+      "original_owner": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 31.0,
+      "rich_hill_value": 12.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 152,
+      "pick_in_round": 15,
+      "current_owner": {
+        "abbr": "WAS",
+        "name": "Washington Commanders"
+      },
+      "original_owner": {
+        "abbr": "WAS",
+        "name": "Washington Commanders"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 30.6,
+      "rich_hill_value": 12.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 153,
+      "pick_in_round": 16,
+      "current_owner": {
+        "abbr": "LAR",
+        "name": "Los Angeles Rams"
+      },
+      "original_owner": {
+        "abbr": "LAR",
+        "name": "Los Angeles Rams"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 30.2,
+      "rich_hill_value": 12.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 154,
+      "pick_in_round": 17,
+      "current_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "original_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "New England traded its 2027 fifth and a 2028 first to Philadelphia for WR A.J. Brown (June 2026).",
+      "jimmy_johnson_value": 29.8,
+      "rich_hill_value": 12.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 155,
+      "pick_in_round": 18,
+      "current_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "original_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 29.4,
+      "rich_hill_value": 11.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 156,
+      "pick_in_round": 19,
+      "current_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "original_owner": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Carolina traded its 2027 fifth to Minnesota with WR Adam Thielen for a 2027 fourth and a 2026 fifth (Aug 2025).",
+      "jimmy_johnson_value": 29.0,
+      "rich_hill_value": 11.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 157,
+      "pick_in_round": 20,
+      "current_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "original_owner": {
+        "abbr": "NYG",
+        "name": "New York Giants"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "NY Giants traded their 2027 fifth to Minnesota for QB J.J. McCarthy (Sep 2026).",
+      "jimmy_johnson_value": 28.6,
+      "rich_hill_value": 11.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 158,
+      "pick_in_round": 21,
+      "current_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "original_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 28.2,
+      "rich_hill_value": 11.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 159,
+      "pick_in_round": 22,
+      "current_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "original_owner": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Pittsburgh traded its 2027 fifth and S Minkah Fitzpatrick to Miami for CB Jalen Ramsey, TE Jonnu Smith and a 2027 seventh (Jul 2025).",
+      "jimmy_johnson_value": 27.8,
+      "rich_hill_value": 10.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 160,
+      "pick_in_round": 23,
+      "current_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "original_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 27.4,
+      "rich_hill_value": 10.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 161,
+      "pick_in_round": 24,
+      "current_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "original_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Kansas City traded its 2027 fifth to Indianapolis with its 2027 fourth for WR Josh Downs and a 2027 seventh (Nov 2026).",
+      "jimmy_johnson_value": 27.0,
+      "rich_hill_value": 10.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 162,
+      "pick_in_round": 25,
+      "current_owner": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals"
+      },
+      "original_owner": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 26.6,
+      "rich_hill_value": 10.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 163,
+      "pick_in_round": 26,
+      "current_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "original_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 26.2,
+      "rich_hill_value": 9.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 164,
+      "pick_in_round": 27,
+      "current_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "original_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 25.8,
+      "rich_hill_value": 9.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 165,
+      "pick_in_round": 28,
+      "current_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "original_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 25.4,
+      "rich_hill_value": 9.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 166,
+      "pick_in_round": 29,
+      "current_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "original_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 25.0,
+      "rich_hill_value": 9.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 167,
+      "pick_in_round": 30,
+      "current_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "original_owner": {
+        "abbr": "CHI",
+        "name": "Chicago Bears"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Chicago traded its 2027 fifth to New England for C Garrett Bradbury (Mar 2026).",
+      "jimmy_johnson_value": 24.6,
+      "rich_hill_value": 9.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 168,
+      "pick_in_round": 31,
+      "current_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "original_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 24.2,
+      "rich_hill_value": 8.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 169,
+      "pick_in_round": 32,
+      "current_owner": {
+        "abbr": "SF",
+        "name": "San Francisco 49ers"
+      },
+      "original_owner": {
+        "abbr": "SF",
+        "name": "San Francisco 49ers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 23.8,
+      "rich_hill_value": 8.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 170,
+      "pick_in_round": 33,
+      "current_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "original_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Devin Lloyd",
+      "trade_note": "",
+      "jimmy_johnson_value": 23.4,
+      "rich_hill_value": 8.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 171,
+      "pick_in_round": 34,
+      "current_owner": {
+        "abbr": "NYG",
+        "name": "New York Giants"
+      },
+      "original_owner": {
+        "abbr": "NYG",
+        "name": "New York Giants"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Cordale Flott",
+      "trade_note": "",
+      "jimmy_johnson_value": 23.0,
+      "rich_hill_value": 8.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 172,
+      "pick_in_round": 35,
+      "current_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "original_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Kwity Paye",
+      "trade_note": "",
+      "jimmy_johnson_value": 22.6,
+      "rich_hill_value": 8.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 173,
+      "pick_in_round": 36,
+      "current_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "original_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Quay Walker",
+      "trade_note": "",
+      "jimmy_johnson_value": 22.2,
+      "rich_hill_value": 8.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 174,
+      "pick_in_round": 37,
+      "current_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "original_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Isaiah Likely",
+      "trade_note": "",
+      "jimmy_johnson_value": 21.8,
+      "rich_hill_value": 7.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 175,
+      "pick_in_round": 38,
+      "current_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "original_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Romeo Doubs",
+      "trade_note": "",
+      "jimmy_johnson_value": 21.4,
+      "rich_hill_value": 7.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 176,
+      "pick_in_round": 39,
+      "current_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "original_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Bryan Cook",
+      "trade_note": "",
+      "jimmy_johnson_value": 21.0,
+      "rich_hill_value": 7.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 177,
+      "pick_in_round": 40,
+      "current_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "original_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Kenneth Walker III",
+      "trade_note": "",
+      "jimmy_johnson_value": 20.6,
+      "rich_hill_value": 7.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 178,
+      "pick_in_round": 41,
+      "current_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "original_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Tariq Woolen",
+      "trade_note": "",
+      "jimmy_johnson_value": 19.8,
+      "rich_hill_value": 7.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 179,
+      "pick_in_round": 42,
+      "current_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "original_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Dre'Mont Jones",
+      "trade_note": "",
+      "jimmy_johnson_value": 19.4,
+      "rich_hill_value": 7.0
+    },
+    {
+      "round": 5,
+      "projected_overall": 180,
+      "pick_in_round": 43,
+      "current_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "original_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Kaden Elliss",
+      "trade_note": "",
+      "jimmy_johnson_value": 19.0,
+      "rich_hill_value": 7.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 181,
+      "pick_in_round": 1,
+      "current_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "original_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 18.6,
+      "rich_hill_value": 7.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 182,
+      "pick_in_round": 2,
+      "current_owner": {
+        "abbr": "NO",
+        "name": "New Orleans Saints"
+      },
+      "original_owner": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "LA Chargers traded their 2027 sixth to New Orleans for OT Trevor Penning (Nov 2025).",
+      "jimmy_johnson_value": 18.2,
+      "rich_hill_value": 7.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 183,
+      "pick_in_round": 3,
+      "current_owner": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans"
+      },
+      "original_owner": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 17.8,
+      "rich_hill_value": 7.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 184,
+      "pick_in_round": 4,
+      "current_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "original_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Atlanta traded its 2027 sixth to Kansas City for OT Wanya Morris and a 2027 seventh (June 2026).",
+      "jimmy_johnson_value": 17.4,
+      "rich_hill_value": 6.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 185,
+      "pick_in_round": 5,
+      "current_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "original_owner": {
+        "abbr": "NO",
+        "name": "New Orleans Saints"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "New Orleans traded its 2027 sixth to New England for WR Ja'Lynn Polk and a 2028 seventh (Sep 2025).",
+      "jimmy_johnson_value": 17.0,
+      "rich_hill_value": 6.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 186,
+      "pick_in_round": 6,
+      "current_owner": {
+        "abbr": "NYJ",
+        "name": "New York Jets"
+      },
+      "original_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Philadelphia traded a 2027 sixth (the more favorable of the Eagles and Packers sixths) and WR John Metchie III to the NY Jets for CB Michael Carter II and a 2027 seventh (Oct 2025). Tankathon lists this slot as Philadelphia's original pick.",
+      "jimmy_johnson_value": 16.6,
+      "rich_hill_value": 6.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 187,
+      "pick_in_round": 7,
+      "current_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "original_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Baltimore traded its 2027 sixth and a 2026 fifth to San Francisco for a 2026 fourth (2026 draft); San Francisco traded a 2027 sixth to Indianapolis for WR Keenan Allen (Nov 2026). Tankathon lists this slot as Baltimore's original pick, now held by Indianapolis.",
+      "jimmy_johnson_value": 16.2,
+      "rich_hill_value": 6.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 188,
+      "pick_in_round": 8,
+      "current_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "original_owner": {
+        "abbr": "NYJ",
+        "name": "New York Jets"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "NY Jets traded their 2027 sixth and a 2026 sixth to Minnesota for DT Harrison Phillips and a 2027 seventh (Aug 2025).",
+      "jimmy_johnson_value": 15.8,
+      "rich_hill_value": 6.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 189,
+      "pick_in_round": 9,
+      "current_owner": {
+        "abbr": "HOU",
+        "name": "Houston Texans"
+      },
+      "original_owner": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Arizona traded its 2027 sixth to Houston with WR Marvin Harrison Jr. for a 2027 second and seventh (Oct 2026).",
+      "jimmy_johnson_value": 15.4,
+      "rich_hill_value": 6.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 190,
+      "pick_in_round": 10,
+      "current_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "original_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Indianapolis traded its 2027 sixth to Buffalo for C Sedrick Van Pran-Granger and a 2027 seventh (Aug 2026).",
+      "jimmy_johnson_value": 15.0,
+      "rich_hill_value": 6.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 191,
+      "pick_in_round": 11,
+      "current_owner": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers"
+      },
+      "original_owner": {
+        "abbr": "DAL",
+        "name": "Dallas Cowboys"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Dallas traded a conditional 2027 sixth and a 2028 second to Pittsburgh for CB Joey Porter Jr. (Oct 2026).",
+      "jimmy_johnson_value": 14.6,
+      "rich_hill_value": 6.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 192,
+      "pick_in_round": 12,
+      "current_owner": {
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers"
+      },
+      "original_owner": {
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 14.2,
+      "rich_hill_value": 6.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 193,
+      "pick_in_round": 13,
+      "current_owner": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders"
+      },
+      "original_owner": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 13.8,
+      "rich_hill_value": 6.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 194,
+      "pick_in_round": 14,
+      "current_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "original_owner": {
+        "abbr": "HOU",
+        "name": "Houston Texans"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Houston traded its 2027 sixth to New England for LB Marte Mapu and a 2027 seventh (Apr 2026).",
+      "jimmy_johnson_value": 13.4,
+      "rich_hill_value": 5.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 195,
+      "pick_in_round": 15,
+      "current_owner": {
+        "abbr": "WAS",
+        "name": "Washington Commanders"
+      },
+      "original_owner": {
+        "abbr": "WAS",
+        "name": "Washington Commanders"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 13.0,
+      "rich_hill_value": 5.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 196,
+      "pick_in_round": 16,
+      "current_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "original_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 12.6,
+      "rich_hill_value": 5.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 197,
+      "pick_in_round": 17,
+      "current_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "original_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 12.2,
+      "rich_hill_value": 5.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 198,
+      "pick_in_round": 18,
+      "current_owner": {
+        "abbr": "LAR",
+        "name": "Los Angeles Rams"
+      },
+      "original_owner": {
+        "abbr": "LAR",
+        "name": "Los Angeles Rams"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 11.8,
+      "rich_hill_value": 5.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 199,
+      "pick_in_round": 19,
+      "current_owner": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers"
+      },
+      "original_owner": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 11.4,
+      "rich_hill_value": 5.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 200,
+      "pick_in_round": 20,
+      "current_owner": {
+        "abbr": "NYG",
+        "name": "New York Giants"
+      },
+      "original_owner": {
+        "abbr": "NYG",
+        "name": "New York Giants"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 11.0,
+      "rich_hill_value": 5.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 201,
+      "pick_in_round": 21,
+      "current_owner": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers"
+      },
+      "original_owner": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 10.6,
+      "rich_hill_value": 5.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 202,
+      "pick_in_round": 22,
+      "current_owner": {
+        "abbr": "HOU",
+        "name": "Houston Texans"
+      },
+      "original_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Cleveland traded its 2027 sixth to Houston for T Cam Robinson and a 2027 seventh (Sep 2025).",
+      "jimmy_johnson_value": 10.2,
+      "rich_hill_value": 5.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 203,
+      "pick_in_round": 23,
+      "current_owner": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers"
+      },
+      "original_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Seattle traded its 2027 sixth to the LA Chargers for CB Avery Smith (Aug 2026).",
+      "jimmy_johnson_value": 9.8,
+      "rich_hill_value": 5.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 204,
+      "pick_in_round": 24,
+      "current_owner": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders"
+      },
+      "original_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "The NY Jets traded QB Justin Fields to Kansas City (Mar 2026) in a deal involving 2027 sixth-round picks; Pro Sports Transactions lists the 2027 sixth in that deal as the 49ers pick. The Jets then traded a 2027 sixth (Chiefs pick) to Las Vegas for OL Jordan Meredith and a 2029 seventh (Aug 2026). Tankathon lists this slot as Kansas City's original pick, now held by Las Vegas.",
+      "jimmy_johnson_value": 9.4,
+      "rich_hill_value": 4.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 205,
+      "pick_in_round": 25,
+      "current_owner": {
+        "abbr": "NYG",
+        "name": "New York Giants"
+      },
+      "original_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Jacksonville traded its 2027 sixth to the NY Giants for G Daniel Faalele (Aug 2026).",
+      "jimmy_johnson_value": 9.0,
+      "rich_hill_value": 4.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 206,
+      "pick_in_round": 26,
+      "current_owner": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals"
+      },
+      "original_owner": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 8.6,
+      "rich_hill_value": 4.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 207,
+      "pick_in_round": 27,
+      "current_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "original_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Minnesota traded its 2027 sixth and a 2026 seventh to New England for a 2026 sixth (2026 draft); New England traded a 2027 sixth (Vikings pick) to Minnesota for G Walter Rouse and a 2027 seventh (Aug 2026). Tankathon lists this slot with New England.",
+      "jimmy_johnson_value": 8.2,
+      "rich_hill_value": 4.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 208,
+      "pick_in_round": 28,
+      "current_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "original_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 7.8,
+      "rich_hill_value": 4.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 209,
+      "pick_in_round": 29,
+      "current_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "original_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 7.4,
+      "rich_hill_value": 4.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 210,
+      "pick_in_round": 30,
+      "current_owner": {
+        "abbr": "CHI",
+        "name": "Chicago Bears"
+      },
+      "original_owner": {
+        "abbr": "CHI",
+        "name": "Chicago Bears"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 7.0,
+      "rich_hill_value": 4.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 211,
+      "pick_in_round": 31,
+      "current_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "original_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 6.6,
+      "rich_hill_value": 4.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 212,
+      "pick_in_round": 32,
+      "current_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "original_owner": {
+        "abbr": "SF",
+        "name": "San Francisco 49ers"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "San Francisco traded its 2027 sixth to Kansas City for WR Skyy Moore and a 2027 seventh (Aug 2025).",
+      "jimmy_johnson_value": 6.2,
+      "rich_hill_value": 4.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 213,
+      "pick_in_round": 33,
+      "current_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "original_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Jalen Nailor",
+      "trade_note": "",
+      "jimmy_johnson_value": 5.8,
+      "rich_hill_value": 4.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 214,
+      "pick_in_round": 34,
+      "current_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "original_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Travis Etienne",
+      "trade_note": "",
+      "jimmy_johnson_value": 5.4,
+      "rich_hill_value": 3.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 215,
+      "pick_in_round": 35,
+      "current_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "original_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Coby Bryant",
+      "trade_note": "",
+      "jimmy_johnson_value": 5.0,
+      "rich_hill_value": 3.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 216,
+      "pick_in_round": 36,
+      "current_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "original_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Kingsley Enagbare",
+      "trade_note": "",
+      "jimmy_johnson_value": 4.6,
+      "rich_hill_value": 3.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 217,
+      "pick_in_round": 37,
+      "current_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "original_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Amik Robertson",
+      "trade_note": "",
+      "jimmy_johnson_value": 4.2,
+      "rich_hill_value": 3.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 218,
+      "pick_in_round": 38,
+      "current_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "original_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Charlie Kolar",
+      "trade_note": "",
+      "jimmy_johnson_value": 3.8,
+      "rich_hill_value": 3.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 219,
+      "pick_in_round": 39,
+      "current_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "original_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Greg Newsome II",
+      "trade_note": "",
+      "jimmy_johnson_value": 3.0,
+      "rich_hill_value": 3.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 220,
+      "pick_in_round": 40,
+      "current_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "original_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Nick Cross",
+      "trade_note": "",
+      "jimmy_johnson_value": 2.6,
+      "rich_hill_value": 3.0
+    },
+    {
+      "round": 6,
+      "projected_overall": 221,
+      "pick_in_round": 41,
+      "current_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "original_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Tyler Allgeier",
+      "trade_note": "",
+      "jimmy_johnson_value": 2.3,
+      "rich_hill_value": 3.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 222,
+      "pick_in_round": 1,
+      "current_owner": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers"
+      },
+      "original_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Miami traded its 2027 seventh to Pittsburgh with CB Jalen Ramsey and TE Jonnu Smith for S Minkah Fitzpatrick and a 2027 fifth (Jul 2025).",
+      "jimmy_johnson_value": 2.0,
+      "rich_hill_value": 3.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 223,
+      "pick_in_round": 2,
+      "current_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "original_owner": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "LA Chargers traded a conditional 2027 seventh to Houston for T Austin Deculus (Aug 2025); Houston traded a 2027 seventh (Chargers pick if transferred, else Houston's) to Detroit for RB David Montgomery (Mar 2026). Tankathon lists this slot as the Chargers' original pick, now held by Detroit.",
+      "jimmy_johnson_value": 1.8,
+      "rich_hill_value": 3.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 224,
+      "pick_in_round": 3,
+      "current_owner": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans"
+      },
+      "original_owner": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.6,
+      "rich_hill_value": 3.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 225,
+      "pick_in_round": 4,
+      "current_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "original_owner": {
+        "abbr": "NO",
+        "name": "New Orleans Saints"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "New Orleans traded its 2027 seventh and a 2026 fourth to Denver for WR Devaughn Vele (Aug 2025).",
+      "jimmy_johnson_value": 1.4,
+      "rich_hill_value": 3.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 226,
+      "pick_in_round": 5,
+      "current_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "original_owner": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.2,
+      "rich_hill_value": 3.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 227,
+      "pick_in_round": 6,
+      "current_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "original_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Philadelphia traded its 2027 seventh and a 2026 fifth to Minnesota for QB Sam Howell (Aug 2025); Minnesota traded a 2027 seventh (Eagles pick) to New England for G Walter Rouse (Aug 2026). Tankathon lists this slot as Philadelphia's original pick, now held by New England.",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 3.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 228,
+      "pick_in_round": 7,
+      "current_owner": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers"
+      },
+      "original_owner": {
+        "abbr": "NYJ",
+        "name": "New York Jets"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Tankathon lists this slot as the NY Jets' original pick, now held by Carolina. Carolina acquired a 2027 seventh from Philadelphia for QB Andy Dalton (Mar 2026), and Philadelphia had acquired a 2027 seventh from the Jets with CB Michael Carter II (Oct 2025), which appears to be the path, but no checked source states the full chain explicitly.",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 3.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 229,
+      "pick_in_round": 8,
+      "current_owner": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals"
+      },
+      "original_owner": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 3.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 230,
+      "pick_in_round": 9,
+      "current_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "original_owner": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 231,
+      "pick_in_round": 10,
+      "current_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "original_owner": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 232,
+      "pick_in_round": 11,
+      "current_owner": {
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers"
+      },
+      "original_owner": {
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 233,
+      "pick_in_round": 12,
+      "current_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "original_owner": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Las Vegas traded its 2027 seventh and a 2026 fourth to Buffalo for a 2026 fourth (Apr 2026).",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 234,
+      "pick_in_round": 13,
+      "current_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "original_owner": {
+        "abbr": "HOU",
+        "name": "Houston Texans"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Houston traded its 2027 seventh to Cleveland with T Cam Robinson for a 2027 sixth (Sep 2025).",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 235,
+      "pick_in_round": 14,
+      "current_owner": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles"
+      },
+      "original_owner": {
+        "abbr": "DAL",
+        "name": "Dallas Cowboys"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Dallas traded its 2027 seventh and a 2026 first to Philadelphia for a 2026 first and two 2026 fourths (2026 draft trade).",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 236,
+      "pick_in_round": 15,
+      "current_owner": {
+        "abbr": "WAS",
+        "name": "Washington Commanders"
+      },
+      "original_owner": {
+        "abbr": "WAS",
+        "name": "Washington Commanders"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 237,
+      "pick_in_round": 16,
+      "current_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "original_owner": {
+        "abbr": "GB",
+        "name": "Green Bay Packers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 238,
+      "pick_in_round": 17,
+      "current_owner": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers"
+      },
+      "original_owner": {
+        "abbr": "LAR",
+        "name": "Los Angeles Rams"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "LA Rams traded their 2027 seventh and CB Tre'Davious White to Baltimore (Nov 2024); Baltimore traded a 2027 seventh (Rams pick) and OLB Odafe Oweh to the LA Chargers (Oct 2025).",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 239,
+      "pick_in_round": 18,
+      "current_owner": {
+        "abbr": "DAL",
+        "name": "Dallas Cowboys"
+      },
+      "original_owner": {
+        "abbr": "NE",
+        "name": "New England Patriots"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "New England traded its 2027 seventh to Houston for LB Marte Mapu and a 2027 sixth (Apr 2026); Houston traded a 2027 seventh to Dallas for OT Nate Thomas (Aug 30, 2026). Tankathon still lists this slot with Houston.",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 240,
+      "pick_in_round": 19,
+      "current_owner": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers"
+      },
+      "original_owner": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 241,
+      "pick_in_round": 20,
+      "current_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "original_owner": {
+        "abbr": "NYG",
+        "name": "New York Giants"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "NY Giants traded a conditional 2027 seventh and TE Darren Waller to Miami for a 2026 sixth (Jul 2025).",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 242,
+      "pick_in_round": 21,
+      "current_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "original_owner": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 243,
+      "pick_in_round": 22,
+      "current_owner": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers"
+      },
+      "original_owner": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 244,
+      "pick_in_round": 23,
+      "current_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "original_owner": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 245,
+      "pick_in_round": 24,
+      "current_owner": {
+        "abbr": "SF",
+        "name": "San Francisco 49ers"
+      },
+      "original_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Kansas City traded its 2027 seventh to San Francisco with WR Skyy Moore for a 2027 sixth (Aug 2025).",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 246,
+      "pick_in_round": 25,
+      "current_owner": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals"
+      },
+      "original_owner": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 247,
+      "pick_in_round": 26,
+      "current_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "original_owner": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 248,
+      "pick_in_round": 27,
+      "current_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "original_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 249,
+      "pick_in_round": 28,
+      "current_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "original_owner": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 250,
+      "pick_in_round": 29,
+      "current_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "original_owner": {
+        "abbr": "DEN",
+        "name": "Denver Broncos"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 251,
+      "pick_in_round": 30,
+      "current_owner": {
+        "abbr": "CHI",
+        "name": "Chicago Bears"
+      },
+      "original_owner": {
+        "abbr": "CHI",
+        "name": "Chicago Bears"
+      },
+      "is_traded": false,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 2.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 252,
+      "pick_in_round": 31,
+      "current_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "original_owner": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "Buffalo traded its 2027 seventh to Indianapolis with C Sedrick Van Pran-Granger for a 2027 sixth (Aug 2026); Indianapolis sent a 2027 seventh (Bills pick) to Kansas City with WR Josh Downs for a 2027 fourth and fifth (Nov 2026).",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 1.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 253,
+      "pick_in_round": 32,
+      "current_owner": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals"
+      },
+      "original_owner": {
+        "abbr": "SF",
+        "name": "San Francisco 49ers"
+      },
+      "is_traded": true,
+      "is_compensatory": false,
+      "compensatory_status": "",
+      "compensatory_type": "",
+      "compensatory_departure": "",
+      "trade_note": "San Francisco traded its 2027 seventh to Houston for G Jarrett Patterson (Aug 2026); Houston traded a 2027 seventh (49ers pick) to Arizona with a 2027 second for WR Marvin Harrison Jr. (Oct 2026).",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 1.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 254,
+      "pick_in_round": 33,
+      "current_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "original_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Kalif Raymond",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 1.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 255,
+      "pick_in_round": 34,
+      "current_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "original_owner": {
+        "abbr": "DET",
+        "name": "Detroit Lions"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Al-Quadin Muhammad",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 1.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 256,
+      "pick_in_round": 35,
+      "current_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "original_owner": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Larry Borom",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 1.0
+    },
+    {
+      "round": 7,
+      "projected_overall": 257,
+      "pick_in_round": 36,
+      "current_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "original_owner": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs"
+      },
+      "is_traded": false,
+      "is_compensatory": true,
+      "compensatory_status": "projected (OverTheCap projection via Tankathon; not yet awarded by the NFL)",
+      "compensatory_type": "Standard compensatory (free agency formula)",
+      "compensatory_departure": "Joshua Williams",
+      "trade_note": "",
+      "jimmy_johnson_value": 1.0,
+      "rich_hill_value": 1.0
+    }
+  ],
+  "by_team": {
+    "ARI": {
+      "team": "Arizona Cardinals",
+      "abbr": "ARI",
+      "total_picks": 8,
+      "compensatory_picks_projected": 0,
+      "picks_acquired_by_trade": 3,
+      "own_picks_traded_away": 2,
+      "picks_by_round": {
+        "1": 1,
+        "2": 2,
+        "3": 1,
+        "4": 2,
+        "5": 0,
+        "6": 0,
+        "7": 2
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "10"
+        ],
+        "2": [
+          "41",
+          "46 (from HOU)"
+        ],
+        "3": [
+          "72"
+        ],
+        "4": [
+          "107",
+          "109 (from BAL)"
+        ],
+        "5": [],
+        "6": [],
+        "7": [
+          "229",
+          "253 (from SF)"
+        ]
+      },
+      "acquired": [
+        "R2 #46 from HOU",
+        "R4 #109 from BAL",
+        "R7 #253 from SF"
+      ],
+      "traded_away": [
+        "R5 #147 to BAL",
+        "R6 #189 to HOU"
+      ],
+      "day_1_2_notes": [
+        "Extra Day 1-2 picks: R2 #46 from HOU"
+      ],
+      "rich_hill_total": 779.0,
+      "jimmy_johnson_total": 2618.0,
+      "capital_rank_rich_hill": 9,
+      "capital_rank_jimmy_johnson": 8
+    },
+    "ATL": {
+      "team": "Atlanta Falcons",
+      "abbr": "ATL",
+      "total_picks": 8,
+      "compensatory_picks_projected": 2,
+      "picks_acquired_by_trade": 1,
+      "own_picks_traded_away": 2,
+      "picks_by_round": {
+        "1": 1,
+        "2": 2,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "5"
+        ],
+        "2": [
+          "36",
+          "57 (from JAX)"
+        ],
+        "3": [
+          "69"
+        ],
+        "4": [
+          "104"
+        ],
+        "5": [
+          "180 (comp, projected)"
+        ],
+        "6": [
+          "221 (comp, projected)"
+        ],
+        "7": [
+          "226"
+        ]
+      },
+      "acquired": [
+        "R2 #57 from JAX"
+      ],
+      "traded_away": [
+        "R5 #142 to CHI",
+        "R6 #184 to KC"
+      ],
+      "day_1_2_notes": [
+        "Extra Day 1-2 picks: R2 #57 from JAX"
+      ],
+      "rich_hill_total": 848.0,
+      "jimmy_johnson_total": 2923.5,
+      "capital_rank_rich_hill": 6,
+      "capital_rank_jimmy_johnson": 6
+    },
+    "BAL": {
+      "team": "Baltimore Ravens",
+      "abbr": "BAL",
+      "total_picks": 8,
+      "compensatory_picks_projected": 3,
+      "picks_acquired_by_trade": 1,
+      "own_picks_traded_away": 3,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 0,
+        "5": 3,
+        "6": 1,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "8"
+        ],
+        "2": [
+          "39"
+        ],
+        "3": [
+          "74"
+        ],
+        "4": [],
+        "5": [
+          "147 (from ARI)",
+          "174 (comp, projected)",
+          "179 (comp, projected)"
+        ],
+        "6": [
+          "218 (comp, projected)"
+        ],
+        "7": [
+          "231"
+        ]
+      },
+      "acquired": [
+        "R5 #147 from ARI"
+      ],
+      "traded_away": [
+        "R4 #109 to ARI",
+        "R5 #145 to PHI",
+        "R6 #187 to IND"
+      ],
+      "day_1_2_notes": [],
+      "rich_hill_total": 656.0,
+      "jimmy_johnson_total": 2208.6,
+      "capital_rank_rich_hill": 10,
+      "capital_rank_jimmy_johnson": 10
+    },
+    "BUF": {
+      "team": "Buffalo Bills",
+      "abbr": "BUF",
+      "total_picks": 9,
+      "compensatory_picks_projected": 1,
+      "picks_acquired_by_trade": 3,
+      "own_picks_traded_away": 2,
+      "picks_by_round": {
+        "1": 1,
+        "2": 0,
+        "3": 1,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "31"
+        ],
+        "2": [],
+        "3": [
+          "95"
+        ],
+        "4": [
+          "131",
+          "137 (comp, projected)"
+        ],
+        "5": [
+          "140 (from TEN)",
+          "168"
+        ],
+        "6": [
+          "190 (from IND)",
+          "211"
+        ],
+        "7": [
+          "233 (from LV)"
+        ]
+      },
+      "acquired": [
+        "R5 #140 from TEN",
+        "R6 #190 from IND",
+        "R7 #233 from LV"
+      ],
+      "traded_away": [
+        "R2 #63 to TEN",
+        "R7 #252 to KC"
+      ],
+      "day_1_2_notes": [
+        "Own Day 1-2 picks traded away: R2 #63 to TEN"
+      ],
+      "rich_hill_total": 305.0,
+      "jimmy_johnson_total": 881.3,
+      "capital_rank_rich_hill": 28,
+      "capital_rank_jimmy_johnson": 28
+    },
+    "CAR": {
+      "team": "Carolina Panthers",
+      "abbr": "CAR",
+      "total_picks": 8,
+      "compensatory_picks_projected": 0,
+      "picks_acquired_by_trade": 2,
+      "own_picks_traded_away": 1,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "5": 0,
+        "6": 1,
+        "7": 2
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "19"
+        ],
+        "2": [
+          "51"
+        ],
+        "3": [
+          "83"
+        ],
+        "4": [
+          "119",
+          "127 (from MIN)"
+        ],
+        "5": [],
+        "6": [
+          "199"
+        ],
+        "7": [
+          "228 (from NYJ)",
+          "240"
+        ]
+      },
+      "acquired": [
+        "R4 #127 from MIN",
+        "R7 #228 from NYJ"
+      ],
+      "traded_away": [
+        "R5 #156 to MIN"
+      ],
+      "day_1_2_notes": [],
+      "rich_hill_total": 500.0,
+      "jimmy_johnson_total": 1554.4,
+      "capital_rank_rich_hill": 15,
+      "capital_rank_jimmy_johnson": 16
+    },
+    "CHI": {
+      "team": "Chicago Bears",
+      "abbr": "CHI",
+      "total_picks": 5,
+      "compensatory_picks_projected": 0,
+      "picks_acquired_by_trade": 1,
+      "own_picks_traded_away": 3,
+      "picks_by_round": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 0,
+        "5": 1,
+        "6": 1,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [],
+        "2": [
+          "62"
+        ],
+        "3": [
+          "94"
+        ],
+        "4": [],
+        "5": [
+          "142 (from ATL)"
+        ],
+        "6": [
+          "210"
+        ],
+        "7": [
+          "251"
+        ]
+      },
+      "acquired": [
+        "R5 #142 from ATL"
+      ],
+      "traded_away": [
+        "R1 #30 to TEN",
+        "R4 #130 to TEN",
+        "R5 #167 to NE"
+      ],
+      "day_1_2_notes": [
+        "Own Day 1-2 picks traded away: R1 #30 to TEN",
+        "No Round 1 pick"
+      ],
+      "rich_hill_total": 147.0,
+      "jimmy_johnson_total": 451.0,
+      "capital_rank_rich_hill": 31,
+      "capital_rank_jimmy_johnson": 31
+    },
+    "CIN": {
+      "team": "Cincinnati Bengals",
+      "abbr": "CIN",
+      "total_picks": 8,
+      "compensatory_picks_projected": 1,
+      "picks_acquired_by_trade": 0,
+      "own_picks_traded_away": 0,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "25"
+        ],
+        "2": [
+          "58"
+        ],
+        "3": [
+          "89",
+          "98 (comp, projected)"
+        ],
+        "4": [
+          "126"
+        ],
+        "5": [
+          "162"
+        ],
+        "6": [
+          "206"
+        ],
+        "7": [
+          "246"
+        ]
+      },
+      "acquired": [],
+      "traded_away": [],
+      "day_1_2_notes": [
+        "Extra Day 1-2 picks: R3 #98 comp"
+      ],
+      "rich_hill_total": 446.0,
+      "jimmy_johnson_total": 1375.2,
+      "capital_rank_rich_hill": 21,
+      "capital_rank_jimmy_johnson": 22
+    },
+    "CLE": {
+      "team": "Cleveland Browns",
+      "abbr": "CLE",
+      "total_picks": 11,
+      "compensatory_picks_projected": 0,
+      "picks_acquired_by_trade": 5,
+      "own_picks_traded_away": 1,
+      "picks_by_round": {
+        "1": 2,
+        "2": 1,
+        "3": 1,
+        "4": 3,
+        "5": 2,
+        "6": 0,
+        "7": 2
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "17 (from LAR)",
+          "21"
+        ],
+        "2": [
+          "54"
+        ],
+        "3": [
+          "85"
+        ],
+        "4": [
+          "120 (from NYG)",
+          "122",
+          "123 (from SEA)"
+        ],
+        "5": [
+          "148 (from HOU)",
+          "158"
+        ],
+        "6": [],
+        "7": [
+          "234 (from HOU)",
+          "242"
+        ]
+      },
+      "acquired": [
+        "R1 #17 from LAR",
+        "R4 #120 from NYG",
+        "R4 #123 from SEA",
+        "R5 #148 from HOU",
+        "R7 #234 from HOU"
+      ],
+      "traded_away": [
+        "R6 #202 to HOU"
+      ],
+      "day_1_2_notes": [
+        "Extra Day 1-2 picks: R1 #17 from LAR"
+      ],
+      "rich_hill_total": 814.0,
+      "jimmy_johnson_total": 2490.5,
+      "capital_rank_rich_hill": 7,
+      "capital_rank_jimmy_johnson": 9
+    },
+    "DAL": {
+      "team": "Dallas Cowboys",
+      "abbr": "DAL",
+      "total_picks": 4,
+      "compensatory_picks_projected": 0,
+      "picks_acquired_by_trade": 3,
+      "own_picks_traded_away": 6,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 0,
+        "4": 1,
+        "5": 0,
+        "6": 0,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "16 (from GB)"
+        ],
+        "2": [
+          "43"
+        ],
+        "3": [],
+        "4": [
+          "121 (from PIT)"
+        ],
+        "5": [],
+        "6": [],
+        "7": [
+          "239 (from NE)"
+        ]
+      },
+      "acquired": [
+        "R1 #16 from GB",
+        "R4 #121 from PIT",
+        "R7 #239 from NE"
+      ],
+      "traded_away": [
+        "R1 #12 to NYJ",
+        "R3 #78 to PIT",
+        "R4 #113 to GB",
+        "R5 #149 to PIT",
+        "R6 #191 to PIT",
+        "R7 #235 to PHI"
+      ],
+      "day_1_2_notes": [
+        "Extra Day 1-2 picks: R1 #16 from GB",
+        "Own Day 1-2 picks traded away: R1 #12 to NYJ, R3 #78 to PIT"
+      ],
+      "rich_hill_total": 470.0,
+      "jimmy_johnson_total": 1523.0,
+      "capital_rank_rich_hill": 17,
+      "capital_rank_jimmy_johnson": 18
+    },
+    "DEN": {
+      "team": "Denver Broncos",
+      "abbr": "DEN",
+      "total_picks": 9,
+      "compensatory_picks_projected": 1,
+      "picks_acquired_by_trade": 1,
+      "own_picks_traded_away": 0,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "5": 1,
+        "6": 1,
+        "7": 2
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "29"
+        ],
+        "2": [
+          "61"
+        ],
+        "3": [
+          "93"
+        ],
+        "4": [
+          "129",
+          "136 (comp, projected)"
+        ],
+        "5": [
+          "166"
+        ],
+        "6": [
+          "209"
+        ],
+        "7": [
+          "225 (from NO)",
+          "250"
+        ]
+      },
+      "acquired": [
+        "R7 #225 from NO"
+      ],
+      "traded_away": [],
+      "day_1_2_notes": [],
+      "rich_hill_total": 388.0,
+      "jimmy_johnson_total": 1175.8,
+      "capital_rank_rich_hill": 25,
+      "capital_rank_jimmy_johnson": 25
+    },
+    "DET": {
+      "team": "Detroit Lions",
+      "abbr": "DET",
+      "total_picks": 11,
+      "compensatory_picks_projected": 3,
+      "picks_acquired_by_trade": 1,
+      "own_picks_traded_away": 0,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 2,
+        "7": 4
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "27"
+        ],
+        "2": [
+          "60"
+        ],
+        "3": [
+          "91"
+        ],
+        "4": [
+          "128"
+        ],
+        "5": [
+          "164"
+        ],
+        "6": [
+          "208",
+          "217 (comp, projected)"
+        ],
+        "7": [
+          "223 (from LAC)",
+          "248",
+          "254 (comp, projected)",
+          "255 (comp, projected)"
+        ]
+      },
+      "acquired": [
+        "R7 #223 from LAC"
+      ],
+      "traded_away": [],
+      "day_1_2_notes": [],
+      "rich_hill_total": 393.0,
+      "jimmy_johnson_total": 1202.6,
+      "capital_rank_rich_hill": 24,
+      "capital_rank_jimmy_johnson": 24
+    },
+    "GB": {
+      "team": "Green Bay Packers",
+      "abbr": "GB",
+      "total_picks": 11,
+      "compensatory_picks_projected": 4,
+      "picks_acquired_by_trade": 1,
+      "own_picks_traded_away": 1,
+      "picks_by_round": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 3,
+        "5": 3,
+        "6": 2,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [],
+        "2": [
+          "50"
+        ],
+        "3": [
+          "81"
+        ],
+        "4": [
+          "113 (from DAL)",
+          "116",
+          "134 (comp, projected)"
+        ],
+        "5": [
+          "155",
+          "173 (comp, projected)",
+          "175 (comp, projected)"
+        ],
+        "6": [
+          "197",
+          "216 (comp, projected)"
+        ],
+        "7": [
+          "237"
+        ]
+      },
+      "acquired": [
+        "R4 #113 from DAL"
+      ],
+      "traded_away": [
+        "R1 #16 to DAL"
+      ],
+      "day_1_2_notes": [
+        "Own Day 1-2 picks traded away: R1 #16 to DAL",
+        "No Round 1 pick"
+      ],
+      "rich_hill_total": 282.0,
+      "jimmy_johnson_total": 844.8,
+      "capital_rank_rich_hill": 29,
+      "capital_rank_jimmy_johnson": 29
+    },
+    "HOU": {
+      "team": "Houston Texans",
+      "abbr": "HOU",
+      "total_picks": 5,
+      "compensatory_picks_projected": 0,
+      "picks_acquired_by_trade": 2,
+      "own_picks_traded_away": 4,
+      "picks_by_round": {
+        "1": 1,
+        "2": 0,
+        "3": 1,
+        "4": 1,
+        "5": 0,
+        "6": 2,
+        "7": 0
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "11"
+        ],
+        "2": [],
+        "3": [
+          "77"
+        ],
+        "4": [
+          "112"
+        ],
+        "5": [],
+        "6": [
+          "189 (from ARI)",
+          "202 (from CLE)"
+        ],
+        "7": []
+      },
+      "acquired": [
+        "R6 #189 from ARI",
+        "R6 #202 from CLE"
+      ],
+      "traded_away": [
+        "R2 #46 to ARI",
+        "R5 #148 to CLE",
+        "R6 #194 to NE",
+        "R7 #234 to CLE"
+      ],
+      "day_1_2_notes": [
+        "Own Day 1-2 picks traded away: R2 #46 to ARI"
+      ],
+      "rich_hill_total": 459.0,
+      "jimmy_johnson_total": 1550.6,
+      "capital_rank_rich_hill": 19,
+      "capital_rank_jimmy_johnson": 17
+    },
+    "IND": {
+      "team": "Indianapolis Colts",
+      "abbr": "IND",
+      "total_picks": 12,
+      "compensatory_picks_projected": 2,
+      "picks_acquired_by_trade": 5,
+      "own_picks_traded_away": 2,
+      "picks_by_round": {
+        "1": 0,
+        "2": 1,
+        "3": 2,
+        "4": 3,
+        "5": 3,
+        "6": 2,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [],
+        "2": [
+          "42"
+        ],
+        "3": [
+          "73",
+          "87 (from SEA)"
+        ],
+        "4": [
+          "108",
+          "124 (from KC)",
+          "132 (from SF)"
+        ],
+        "5": [
+          "144",
+          "161 (from KC)",
+          "172 (comp, projected)"
+        ],
+        "6": [
+          "187 (from BAL)",
+          "220 (comp, projected)"
+        ],
+        "7": [
+          "230"
+        ]
+      },
+      "acquired": [
+        "R3 #87 from SEA",
+        "R4 #124 from KC",
+        "R4 #132 from SF",
+        "R5 #161 from KC",
+        "R6 #187 from BAL"
+      ],
+      "traded_away": [
+        "R1 #7 to NYJ",
+        "R6 #190 to BUF"
+      ],
+      "day_1_2_notes": [
+        "Extra Day 1-2 picks: R3 #87 from SEA",
+        "Own Day 1-2 picks traded away: R1 #7 to NYJ",
+        "No Round 1 pick"
+      ],
+      "rich_hill_total": 375.0,
+      "jimmy_johnson_total": 1129.4,
+      "capital_rank_rich_hill": 26,
+      "capital_rank_jimmy_johnson": 26
+    },
+    "JAX": {
+      "team": "Jacksonville Jaguars",
+      "abbr": "JAX",
+      "total_picks": 7,
+      "compensatory_picks_projected": 3,
+      "picks_acquired_by_trade": 0,
+      "own_picks_traded_away": 3,
+      "picks_by_round": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1,
+        "5": 2,
+        "6": 2,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [],
+        "2": [],
+        "3": [
+          "90"
+        ],
+        "4": [
+          "125"
+        ],
+        "5": [
+          "163",
+          "170 (comp, projected)"
+        ],
+        "6": [
+          "214 (comp, projected)",
+          "219 (comp, projected)"
+        ],
+        "7": [
+          "247"
+        ]
+      },
+      "acquired": [],
+      "traded_away": [
+        "R1 #26 to PHI",
+        "R2 #57 to ATL",
+        "R6 #205 to NYG"
+      ],
+      "day_1_2_notes": [
+        "Own Day 1-2 picks traded away: R1 #26 to PHI, R2 #57 to ATL",
+        "No Round 1 pick"
+      ],
+      "rich_hill_total": 93.0,
+      "jimmy_johnson_total": 246.0,
+      "capital_rank_rich_hill": 32,
+      "capital_rank_jimmy_johnson": 32
+    },
+    "KC": {
+      "team": "Kansas City Chiefs",
+      "abbr": "KC",
+      "total_picks": 9,
+      "compensatory_picks_projected": 2,
+      "picks_acquired_by_trade": 4,
+      "own_picks_traded_away": 4,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 0,
+        "5": 1,
+        "6": 2,
+        "7": 2
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "24"
+        ],
+        "2": [
+          "56"
+        ],
+        "3": [
+          "82 (from LAR)",
+          "88"
+        ],
+        "4": [],
+        "5": [
+          "176 (comp, projected)"
+        ],
+        "6": [
+          "184 (from ATL)",
+          "212 (from SF)"
+        ],
+        "7": [
+          "252 (from BUF)",
+          "257 (comp, projected)"
+        ]
+      },
+      "acquired": [
+        "R3 #82 from LAR",
+        "R6 #184 from ATL",
+        "R6 #212 from SF",
+        "R7 #252 from BUF"
+      ],
+      "traded_away": [
+        "R4 #124 to IND",
+        "R5 #161 to IND",
+        "R6 #204 to LV",
+        "R7 #245 to SF"
+      ],
+      "day_1_2_notes": [
+        "Extra Day 1-2 picks: R3 #82 from LAR"
+      ],
+      "rich_hill_total": 455.0,
+      "jimmy_johnson_total": 1456.6,
+      "capital_rank_rich_hill": 20,
+      "capital_rank_jimmy_johnson": 19
+    },
+    "LAC": {
+      "team": "Los Angeles Chargers",
+      "abbr": "LAC",
+      "total_picks": 8,
+      "compensatory_picks_projected": 1,
+      "picks_acquired_by_trade": 2,
+      "own_picks_traded_away": 2,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "5": 1,
+        "6": 1,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "2"
+        ],
+        "2": [
+          "34"
+        ],
+        "3": [
+          "66"
+        ],
+        "4": [
+          "102",
+          "133 (comp, projected)"
+        ],
+        "5": [
+          "139"
+        ],
+        "6": [
+          "203 (from SEA)"
+        ],
+        "7": [
+          "238 (from LAR)"
+        ]
+      },
+      "acquired": [
+        "R6 #203 from SEA",
+        "R7 #238 from LAR"
+      ],
+      "traded_away": [
+        "R6 #182 to NO",
+        "R7 #223 to DET"
+      ],
+      "day_1_2_notes": [],
+      "rich_hill_total": 1046.0,
+      "jimmy_johnson_total": 3598.8,
+      "capital_rank_rich_hill": 4,
+      "capital_rank_jimmy_johnson": 4
+    },
+    "LAR": {
+      "team": "Los Angeles Rams",
+      "abbr": "LAR",
+      "total_picks": 4,
+      "compensatory_picks_projected": 0,
+      "picks_acquired_by_trade": 0,
+      "own_picks_traded_away": 3,
+      "picks_by_round": {
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 0
+      },
+      "picks_by_round_detail": {
+        "1": [],
+        "2": [
+          "48"
+        ],
+        "3": [],
+        "4": [
+          "117"
+        ],
+        "5": [
+          "153"
+        ],
+        "6": [
+          "198"
+        ],
+        "7": []
+      },
+      "acquired": [],
+      "traded_away": [
+        "R1 #17 to CLE",
+        "R3 #82 to KC",
+        "R7 #238 to LAC"
+      ],
+      "day_1_2_notes": [
+        "Own Day 1-2 picks traded away: R1 #17 to CLE, R3 #82 to KC",
+        "No Round 1 pick"
+      ],
+      "rich_hill_total": 165.0,
+      "jimmy_johnson_total": 522.0,
+      "capital_rank_rich_hill": 30,
+      "capital_rank_jimmy_johnson": 30
+    },
+    "LV": {
+      "team": "Las Vegas Raiders",
+      "abbr": "LV",
+      "total_picks": 8,
+      "compensatory_picks_projected": 0,
+      "picks_acquired_by_trade": 2,
+      "own_picks_traded_away": 1,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 1,
+        "5": 1,
+        "6": 2,
+        "7": 0
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "14"
+        ],
+        "2": [
+          "45"
+        ],
+        "3": [
+          "76",
+          "92 (from MIN)"
+        ],
+        "4": [
+          "111"
+        ],
+        "5": [
+          "151"
+        ],
+        "6": [
+          "193",
+          "204 (from KC)"
+        ],
+        "7": []
+      },
+      "acquired": [
+        "R3 #92 from MIN",
+        "R6 #204 from KC"
+      ],
+      "traded_away": [
+        "R7 #233 to BUF"
+      ],
+      "day_1_2_notes": [
+        "Extra Day 1-2 picks: R3 #92 from MIN"
+      ],
+      "rich_hill_total": 613.0,
+      "jimmy_johnson_total": 2018.2,
+      "capital_rank_rich_hill": 11,
+      "capital_rank_jimmy_johnson": 11
+    },
+    "MIA": {
+      "team": "Miami Dolphins",
+      "abbr": "MIA",
+      "total_picks": 9,
+      "compensatory_picks_projected": 1,
+      "picks_acquired_by_trade": 2,
+      "own_picks_traded_away": 1,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 2,
+        "6": 1,
+        "7": 2
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "1"
+        ],
+        "2": [
+          "33"
+        ],
+        "3": [
+          "65"
+        ],
+        "4": [
+          "101"
+        ],
+        "5": [
+          "138",
+          "159 (from PIT)"
+        ],
+        "6": [
+          "181"
+        ],
+        "7": [
+          "241 (from NYG)",
+          "256 (comp, projected)"
+        ]
+      },
+      "acquired": [
+        "R5 #159 from PIT",
+        "R7 #241 from NYG"
+      ],
+      "traded_away": [
+        "R7 #222 to PIT"
+      ],
+      "day_1_2_notes": [],
+      "rich_hill_total": 1331.0,
+      "jimmy_johnson_total": 4026.4,
+      "capital_rank_rich_hill": 2,
+      "capital_rank_jimmy_johnson": 3
+    },
+    "MIN": {
+      "team": "Minnesota Vikings",
+      "abbr": "MIN",
+      "total_picks": 9,
+      "compensatory_picks_projected": 1,
+      "picks_acquired_by_trade": 4,
+      "own_picks_traded_away": 3,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 0,
+        "5": 3,
+        "6": 2,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "28"
+        ],
+        "2": [
+          "59"
+        ],
+        "3": [
+          "70 (from PHI)"
+        ],
+        "4": [],
+        "5": [
+          "156 (from CAR)",
+          "157 (from NYG)",
+          "165"
+        ],
+        "6": [
+          "188 (from NYJ)",
+          "213 (comp, projected)"
+        ],
+        "7": [
+          "249"
+        ]
+      },
+      "acquired": [
+        "R3 #70 from PHI",
+        "R5 #156 from CAR",
+        "R5 #157 from NYG",
+        "R6 #188 from NYJ"
+      ],
+      "traded_away": [
+        "R3 #92 to LV",
+        "R4 #127 to CAR",
+        "R6 #207 to NE"
+      ],
+      "day_1_2_notes": [
+        "Extra Day 1-2 picks: R3 #70 from PHI",
+        "Own Day 1-2 picks traded away: R3 #92 to LV"
+      ],
+      "rich_hill_total": 413.0,
+      "jimmy_johnson_total": 1315.6,
+      "capital_rank_rich_hill": 23,
+      "capital_rank_jimmy_johnson": 23
+    },
+    "NE": {
+      "team": "New England Patriots",
+      "abbr": "NE",
+      "total_picks": 10,
+      "compensatory_picks_projected": 0,
+      "picks_acquired_by_trade": 5,
+      "own_picks_traded_away": 2,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 4,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "18"
+        ],
+        "2": [
+          "49"
+        ],
+        "3": [
+          "80"
+        ],
+        "4": [
+          "118"
+        ],
+        "5": [
+          "167 (from CHI)"
+        ],
+        "6": [
+          "185 (from NO)",
+          "194 (from HOU)",
+          "196",
+          "207 (from MIN)"
+        ],
+        "7": [
+          "227 (from PHI)"
+        ]
+      },
+      "acquired": [
+        "R5 #167 from CHI",
+        "R6 #185 from NO",
+        "R6 #194 from HOU",
+        "R6 #207 from MIN",
+        "R7 #227 from PHI"
+      ],
+      "traded_away": [
+        "R5 #154 to PHI",
+        "R7 #239 to DAL"
+      ],
+      "day_1_2_notes": [],
+      "rich_hill_total": 520.0,
+      "jimmy_johnson_total": 1634.8,
+      "capital_rank_rich_hill": 14,
+      "capital_rank_jimmy_johnson": 14
+    },
+    "NO": {
+      "team": "New Orleans Saints",
+      "abbr": "NO",
+      "total_picks": 6,
+      "compensatory_picks_projected": 0,
+      "picks_acquired_by_trade": 1,
+      "own_picks_traded_away": 2,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 0
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "4"
+        ],
+        "2": [
+          "37"
+        ],
+        "3": [
+          "68"
+        ],
+        "4": [
+          "105"
+        ],
+        "5": [
+          "141"
+        ],
+        "6": [
+          "182 (from LAC)"
+        ],
+        "7": []
+      },
+      "acquired": [
+        "R6 #182 from LAC"
+      ],
+      "traded_away": [
+        "R6 #185 to NE",
+        "R7 #225 to DEN"
+      ],
+      "day_1_2_notes": [],
+      "rich_hill_total": 783.0,
+      "jimmy_johnson_total": 2717.7,
+      "capital_rank_rich_hill": 8,
+      "capital_rank_jimmy_johnson": 7
+    },
+    "NYG": {
+      "team": "New York Giants",
+      "abbr": "NYG",
+      "total_picks": 6,
+      "compensatory_picks_projected": 1,
+      "picks_acquired_by_trade": 1,
+      "own_picks_traded_away": 3,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 0,
+        "5": 1,
+        "6": 2,
+        "7": 0
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "20"
+        ],
+        "2": [
+          "52"
+        ],
+        "3": [
+          "84"
+        ],
+        "4": [],
+        "5": [
+          "171 (comp, projected)"
+        ],
+        "6": [
+          "200",
+          "205 (from JAX)"
+        ],
+        "7": []
+      },
+      "acquired": [
+        "R6 #205 from JAX"
+      ],
+      "traded_away": [
+        "R4 #120 to CLE",
+        "R5 #157 to MIN",
+        "R7 #241 to MIA"
+      ],
+      "day_1_2_notes": [],
+      "rich_hill_total": 446.0,
+      "jimmy_johnson_total": 1443.0,
+      "capital_rank_rich_hill": 22,
+      "capital_rank_jimmy_johnson": 20
+    },
+    "NYJ": {
+      "team": "New York Jets",
+      "abbr": "NYJ",
+      "total_picks": 8,
+      "compensatory_picks_projected": 0,
+      "picks_acquired_by_trade": 3,
+      "own_picks_traded_away": 2,
+      "picks_by_round": {
+        "1": 3,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 0
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "7 (from IND)",
+          "9",
+          "12 (from DAL)"
+        ],
+        "2": [
+          "40"
+        ],
+        "3": [
+          "71"
+        ],
+        "4": [
+          "110"
+        ],
+        "5": [
+          "146"
+        ],
+        "6": [
+          "186 (from PHI)"
+        ],
+        "7": []
+      },
+      "acquired": [
+        "R1 #7 from IND",
+        "R1 #12 from DAL",
+        "R6 #186 from PHI"
+      ],
+      "traded_away": [
+        "R6 #188 to MIN",
+        "R7 #228 to CAR"
+      ],
+      "day_1_2_notes": [
+        "Extra Day 1-2 picks: R1 #7 from IND, R1 #12 from DAL"
+      ],
+      "rich_hill_total": 1428.0,
+      "jimmy_johnson_total": 4908.6,
+      "capital_rank_rich_hill": 1,
+      "capital_rank_jimmy_johnson": 1
+    },
+    "PHI": {
+      "team": "Philadelphia Eagles",
+      "abbr": "PHI",
+      "total_picks": 9,
+      "compensatory_picks_projected": 1,
+      "picks_acquired_by_trade": 4,
+      "own_picks_traded_away": 3,
+      "picks_by_round": {
+        "1": 2,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 3,
+        "6": 0,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "6",
+          "26 (from JAX)"
+        ],
+        "2": [
+          "38"
+        ],
+        "3": [
+          "97 (comp, projected)"
+        ],
+        "4": [
+          "106"
+        ],
+        "5": [
+          "143",
+          "145 (from BAL)",
+          "154 (from NE)"
+        ],
+        "6": [],
+        "7": [
+          "235 (from DAL)"
+        ]
+      },
+      "acquired": [
+        "R1 #26 from JAX",
+        "R5 #145 from BAL",
+        "R5 #154 from NE",
+        "R7 #235 from DAL"
+      ],
+      "traded_away": [
+        "R3 #70 to MIN",
+        "R6 #186 to NYJ",
+        "R7 #227 to NE"
+      ],
+      "day_1_2_notes": [
+        "Extra Day 1-2 picks: R1 #26 from JAX, R3 #97 comp",
+        "Own Day 1-2 picks traded away: R3 #70 to MIN"
+      ],
+      "rich_hill_total": 940.0,
+      "jimmy_johnson_total": 3112.8,
+      "capital_rank_rich_hill": 5,
+      "capital_rank_jimmy_johnson": 5
+    },
+    "PIT": {
+      "team": "Pittsburgh Steelers",
+      "abbr": "PIT",
+      "total_picks": 9,
+      "compensatory_picks_projected": 0,
+      "picks_acquired_by_trade": 4,
+      "own_picks_traded_away": 2,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 0,
+        "5": 1,
+        "6": 2,
+        "7": 2
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "22"
+        ],
+        "2": [
+          "53"
+        ],
+        "3": [
+          "78 (from DAL)",
+          "86"
+        ],
+        "4": [],
+        "5": [
+          "149 (from DAL)"
+        ],
+        "6": [
+          "191 (from DAL)",
+          "201"
+        ],
+        "7": [
+          "222 (from MIA)",
+          "243"
+        ]
+      },
+      "acquired": [
+        "R3 #78 from DAL",
+        "R5 #149 from DAL",
+        "R6 #191 from DAL",
+        "R7 #222 from MIA"
+      ],
+      "traded_away": [
+        "R4 #121 to DAL",
+        "R5 #159 to MIA"
+      ],
+      "day_1_2_notes": [
+        "Extra Day 1-2 picks: R3 #78 from DAL"
+      ],
+      "rich_hill_total": 496.0,
+      "jimmy_johnson_total": 1570.0,
+      "capital_rank_rich_hill": 16,
+      "capital_rank_jimmy_johnson": 15
+    },
+    "SEA": {
+      "team": "Seattle Seahawks",
+      "abbr": "SEA",
+      "total_picks": 10,
+      "compensatory_picks_projected": 6,
+      "picks_acquired_by_trade": 0,
+      "own_picks_traded_away": 3,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 1,
+        "5": 3,
+        "6": 1,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "23"
+        ],
+        "2": [
+          "55"
+        ],
+        "3": [
+          "99 (comp, projected)",
+          "100 (comp, projected)"
+        ],
+        "4": [
+          "135 (comp, projected)"
+        ],
+        "5": [
+          "160",
+          "177 (comp, projected)",
+          "178 (comp, projected)"
+        ],
+        "6": [
+          "215 (comp, projected)"
+        ],
+        "7": [
+          "244"
+        ]
+      },
+      "acquired": [],
+      "traded_away": [
+        "R3 #87 to IND",
+        "R4 #123 to CLE",
+        "R6 #203 to LAC"
+      ],
+      "day_1_2_notes": [
+        "Extra Day 1-2 picks: R3 #99 comp, R3 #100 comp",
+        "Own Day 1-2 picks traded away: R3 #87 to IND"
+      ],
+      "rich_hill_total": 467.0,
+      "jimmy_johnson_total": 1426.3,
+      "capital_rank_rich_hill": 18,
+      "capital_rank_jimmy_johnson": 21
+    },
+    "SF": {
+      "team": "San Francisco 49ers",
+      "abbr": "SF",
+      "total_picks": 5,
+      "compensatory_picks_projected": 0,
+      "picks_acquired_by_trade": 1,
+      "own_picks_traded_away": 3,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 0,
+        "5": 1,
+        "6": 0,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "32"
+        ],
+        "2": [
+          "64"
+        ],
+        "3": [
+          "96"
+        ],
+        "4": [],
+        "5": [
+          "169"
+        ],
+        "6": [],
+        "7": [
+          "245 (from KC)"
+        ]
+      },
+      "acquired": [
+        "R7 #245 from KC"
+      ],
+      "traded_away": [
+        "R4 #132 to IND",
+        "R6 #212 to KC",
+        "R7 #253 to ARI"
+      ],
+      "day_1_2_notes": [],
+      "rich_hill_total": 313.0,
+      "jimmy_johnson_total": 1000.8,
+      "capital_rank_rich_hill": 27,
+      "capital_rank_jimmy_johnson": 27
+    },
+    "TB": {
+      "team": "Tampa Bay Buccaneers",
+      "abbr": "TB",
+      "total_picks": 7,
+      "compensatory_picks_projected": 0,
+      "picks_acquired_by_trade": 0,
+      "own_picks_traded_away": 0,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "13"
+        ],
+        "2": [
+          "44"
+        ],
+        "3": [
+          "75"
+        ],
+        "4": [
+          "114"
+        ],
+        "5": [
+          "150"
+        ],
+        "6": [
+          "192"
+        ],
+        "7": [
+          "232"
+        ]
+      },
+      "acquired": [],
+      "traded_away": [],
+      "day_1_2_notes": [],
+      "rich_hill_total": 584.0,
+      "jimmy_johnson_total": 1937.6,
+      "capital_rank_rich_hill": 12,
+      "capital_rank_jimmy_johnson": 12
+    },
+    "TEN": {
+      "team": "Tennessee Titans",
+      "abbr": "TEN",
+      "total_picks": 9,
+      "compensatory_picks_projected": 0,
+      "picks_acquired_by_trade": 3,
+      "own_picks_traded_away": 1,
+      "picks_by_round": {
+        "1": 2,
+        "2": 2,
+        "3": 1,
+        "4": 2,
+        "5": 0,
+        "6": 1,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "3",
+          "30 (from CHI)"
+        ],
+        "2": [
+          "35",
+          "63 (from BUF)"
+        ],
+        "3": [
+          "67"
+        ],
+        "4": [
+          "103",
+          "130 (from CHI)"
+        ],
+        "5": [],
+        "6": [
+          "183"
+        ],
+        "7": [
+          "224"
+        ]
+      },
+      "acquired": [
+        "R1 #30 from CHI",
+        "R2 #63 from BUF",
+        "R4 #130 from CHI"
+      ],
+      "traded_away": [
+        "R5 #140 to BUF"
+      ],
+      "day_1_2_notes": [
+        "Extra Day 1-2 picks: R1 #30 from CHI, R2 #63 from BUF"
+      ],
+      "rich_hill_total": 1103.0,
+      "jimmy_johnson_total": 4050.4,
+      "capital_rank_rich_hill": 3,
+      "capital_rank_jimmy_johnson": 2
+    },
+    "WAS": {
+      "team": "Washington Commanders",
+      "abbr": "WAS",
+      "total_picks": 7,
+      "compensatory_picks_projected": 0,
+      "picks_acquired_by_trade": 0,
+      "own_picks_traded_away": 0,
+      "picks_by_round": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1
+      },
+      "picks_by_round_detail": {
+        "1": [
+          "15"
+        ],
+        "2": [
+          "47"
+        ],
+        "3": [
+          "79"
+        ],
+        "4": [
+          "115"
+        ],
+        "5": [
+          "152"
+        ],
+        "6": [
+          "195"
+        ],
+        "7": [
+          "236"
+        ]
+      },
+      "acquired": [],
+      "traded_away": [],
+      "day_1_2_notes": [],
+      "rich_hill_total": 543.0,
+      "jimmy_johnson_total": 1783.6,
+      "capital_rank_rich_hill": 13,
+      "capital_rank_jimmy_johnson": 13
+    }
+  }
+}

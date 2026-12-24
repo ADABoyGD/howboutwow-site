@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DraftCaster: The Ultimate NFL Draft Simulator</title>
+<link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#061527;color:#eef4ff}
 header{padding:14px 16px;background:linear-gradient(90deg,#04101f,#0a2a52);border-bottom:3px solid #c8a84b;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -611,35 +612,60 @@ html,body{overflow-x:hidden;max-width:100%}
  body.phone-draft.board-open .bestscroll{overflow:visible;max-height:none!important;height:auto}
 }
 
-/* Setup box Dec 22 2026: Team, Rounds, Speed, trades, and sliders stay visible */
+/* Setup box Dec 23 2026: compact dark navy war-room card, Start Draft above the fold */
 #settingsBtn,#speedSeg,#start{display:none!important}
-.settingsheet{display:block;background:#fffefa;border:1px solid #dbe1e3;border-radius:10px;padding:12px;margin:0 0 8px}
-.settingsheet label,.settingsheet label:first-child,.settingsheet .setupteam,.settingsheet .setupchart{grid-column:auto}
-.settingsheet .setupteam{display:block;margin:0 0 10px;color:#536578;font-size:12px;font-weight:800}
-.settingsheet .setupteam select{margin-top:4px;width:100%;background:#fff;color:#10283e;border:1px solid #dbe1e3}
-.setupgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
-.setupcol{display:flex;flex-direction:column;gap:8px;min-width:0}
-.setupcol label{color:#536578;font-size:12px;font-weight:800}
-.setupcol select{margin-top:4px;width:100%;background:#fff;color:#10283e;border:1px solid #dbe1e3}
-.setupcol button{width:100%;min-height:42px;background:#17365c;color:#fff;border:0;border-radius:9px;font-weight:800}
-.setupsliders{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.setupsliders label{color:#536578;font-size:12px;font-weight:800}
-.setupsliders input[type=range]{width:100%;margin-top:6px}
-.setupchart{display:block;margin-top:10px;color:#536578;font-size:12px;font-weight:800}
-.setupchart select{margin-top:4px;width:100%;background:#fff;color:#10283e;border:1px solid #dbe1e3}
-.setupactions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
-.setupactions #startSettings{font-size:18px;padding:12px 22px}
-#phoneBackToDraft{display:none;width:100%;margin-top:10px;min-height:44px;background:#071c31;color:#fffefa;border:0;border-radius:9px;font-weight:800}
+.dc-toptabs{display:flex;gap:8px;flex-wrap:nowrap;padding:8px 14px;background:#071324;border-bottom:1px solid #1e3b5c}
+.dc-toptabs button{background:#0e2540;color:#dbe7f5;border:1px solid #1e3b5c;border-radius:8px;padding:8px 14px;font-weight:800;min-height:36px;letter-spacing:.04em}
+.dc-toptabs button.sel{background:#d3b56b;color:#071c31;border-color:#d3b56b}
+.dc-toptabs button:focus-visible{outline:2px solid #e8c766;outline-offset:1px}
+.settingsheet{display:block;background:linear-gradient(180deg,#0e2540,#0a1d33);border:1px solid #1e3b5c;border-radius:12px;padding:12px;margin:0 0 8px;color:#fff;box-shadow:0 10px 28px #0005}
+.settingsheet label,.settingsheet label:first-child,.settingsheet .setupteam,.settingsheet .setupchart,.settingsheet .setupfield{grid-column:auto}
+.settingsheet .setuplbl,.settingsheet .setupteam,.settingsheet .setupfield,.settingsheet .setupsliders label,.settingsheet .setupchart{color:#9fb6cf;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.settingsheet .setupteam,.settingsheet .setupfield{display:flex;flex-direction:column;gap:3px;margin:0;min-width:0}
+.settingsheet .setupteam{margin:0 0 8px}
+.settingsheet select{appearance:none;-webkit-appearance:none;width:100%;height:40px;min-height:40px;padding:0 32px 0 10px;border-radius:8px;border:1px solid #244568;background-color:#071526;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23d3b56b' d='M1 1l5 5 5-5'/></svg>");background-repeat:no-repeat;background-position:right 10px center;background-size:12px 8px;color:#fff;font-weight:700;color-scheme:dark}
+.settingsheet select:focus-visible{outline:2px solid #d3b56b;outline-offset:1px}
+.setupgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.setupgrid .setupfield select{margin:0}
+.setupgrid button{width:100%;height:40px;min-height:40px;padding:0 8px;background:#0e2540;color:#fff;border:1px solid #1e3b5c;border-radius:8px;font-weight:800;font-size:13px;align-self:end}
+.setupgrid button:hover,.setupgrid button:focus-visible{border-color:#d3b56b;color:#e8c766}
+.setupsliders{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.setupsliders label{display:flex;flex-direction:column;gap:2px;min-width:0}
+.setupsliders label span{color:#e8c766;font-variant-numeric:tabular-nums}
+.setupsliders input[type=range]{width:100%;height:18px;margin:2px 0 0;accent-color:#d3b56b;background:transparent}
+.setupactions{display:flex;gap:8px;align-items:center;margin-top:8px}
+.setupactions #startSettings{width:100%;min-height:44px;padding:10px 16px;background:#d3b56b;color:#071c31;border:0;border-radius:8px;font-size:16px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.setupactions #startSettings:hover,.setupactions #startSettings:focus-visible{background:#e8c766}
+.setupchart{display:flex;align-items:center;gap:8px;margin-top:8px}
+.setupchart .setuplbl{flex:none;white-space:nowrap}
+.setupchart select{flex:1;height:36px;min-height:36px}
+.setuphelp{display:block;margin:8px 0 0;color:#9fb6cf;font-size:12px;line-height:1.35}
+.setuperror{margin:8px 0 0;color:#ffb4b4;font-size:12px;font-weight:800;line-height:1.35}
+.setuperror[hidden]{display:none}
+#phoneBackToDraft{display:none;width:100%;margin-top:10px;min-height:44px;background:#0e2540;color:#fff;border:1px solid #1e3b5c;border-radius:8px;font-weight:800}
 @media(max-width:900px){
  .settingsheet{padding:10px;margin-top:0}
- .setupgrid,.setupsliders{grid-template-columns:1fr 1fr;gap:8px}
- .setupcol button{min-height:44px;font-size:13px;padding:8px 6px}
- .setupactions #startSettings{width:100%;font-size:16px}
+ .setupgrid,.setupsliders{grid-template-columns:1fr 1fr;gap:6px}
+ .setupgrid button{font-size:12px;padding:0 6px}
+}
+@media(max-width:768px){
+ html,body{background:#061527}
+ body:not(.phone-draft):not(.news-open){background:#061527;color:#eef4ff}
+ .settingsheet{padding:10px;margin:0}
+ .settingsheet select{height:38px;min-height:38px;font-size:16px}
+ .setupgrid button{height:38px;min-height:38px}
+ .setupchart select{height:36px;min-height:36px}
+ .setuphelp{display:none}
+ .setupactions{margin-top:8px}
+ .setupactions #startSettings{min-height:44px;font-size:15px}
+ body.phone-draft.phone-settings .settingsheet{background:linear-gradient(180deg,#0e2540,#0a1d33);border-color:#1e3b5c;color:#fff}
+}
+@media(min-width:901px){
+ .settingsheet{max-width:680px}
 }
 @media(max-width:390px){
  .setupgrid,.setupsliders{gap:6px}
- .setupcol select,.settingsheet .setupteam select,.setupchart select{padding:8px 6px;font-size:14px}
- .setupcol button{font-size:12px;padding:8px 4px}
+ .setupgrid button{font-size:12px;padding:0 4px}
 }
 
 /* DraftCaster audit upgrade Dec 23 2026: one Start/Speed, status badges, readable desk, mobile chips */
@@ -657,7 +683,7 @@ body.draft-done #speedSeg{display:flex!important}
 .statuspill{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:900;letter-spacing:.02em;vertical-align:middle;line-height:1.45;white-space:nowrap}
 .statuspill.pending{background:#9a3412;color:#fff}
 .statuspill.out{background:#334155;color:#fff}
-.setupopt{display:flex;align-items:center;gap:8px;margin-top:10px;color:#536578;font-size:12px;font-weight:800}
+.setupopt{display:flex;align-items:center;gap:8px;margin-top:10px;color:#dbe7f5;font-size:12px;font-weight:800}
 .setupopt input{width:auto}
 .poschipwrap{position:relative}
 .poschipwrap .chipfade{display:none}
@@ -738,26 +764,23 @@ body.draft-done #speedSeg{display:flex!important}
 <div class="wrap">
 <section id="newsCentral" aria-label="NFL Draft News Central"></section>
 <section class="settingsheet" id="settingsSheet" aria-label="Draft setup">
-<label class="setupteam">Your team<select id="team" aria-label="Your team"><option value="ARI">Arizona Cardinals</option><option value="ATL">Atlanta Falcons</option><option value="BAL">Baltimore Ravens</option><option value="BUF">Buffalo Bills</option><option value="CAR">Carolina Panthers</option><option value="CHI">Chicago Bears</option><option value="CIN">Cincinnati Bengals</option><option value="CLE">Cleveland Browns</option><option value="DAL" selected>Dallas Cowboys</option><option value="DEN">Denver Broncos</option><option value="DET">Detroit Lions</option><option value="GB">Green Bay Packers</option><option value="HOU">Houston Texans</option><option value="IND">Indianapolis Colts</option><option value="JAX">Jacksonville Jaguars</option><option value="KC">Kansas City Chiefs</option><option value="LV">Las Vegas Raiders</option><option value="LAC">Los Angeles Chargers</option><option value="LAR">Los Angeles Rams</option><option value="MIA">Miami Dolphins</option><option value="MIN">Minnesota Vikings</option><option value="NE">New England Patriots</option><option value="NO">New Orleans Saints</option><option value="NYG">New York Giants</option><option value="NYJ">New York Jets</option><option value="PHI">Philadelphia Eagles</option><option value="PIT">Pittsburgh Steelers</option><option value="SF">San Francisco 49ers</option><option value="SEA">Seattle Seahawks</option><option value="TB">Tampa Bay Buccaneers</option><option value="TEN">Tennessee Titans</option><option value="WAS">Washington Commanders</option></select></label>
+<label class="setupteam"><span class="setuplbl">Your team</span><select id="team" aria-label="Your team"><option value="ARI">Arizona Cardinals</option><option value="ATL">Atlanta Falcons</option><option value="BAL">Baltimore Ravens</option><option value="BUF">Buffalo Bills</option><option value="CAR">Carolina Panthers</option><option value="CHI">Chicago Bears</option><option value="CIN">Cincinnati Bengals</option><option value="CLE">Cleveland Browns</option><option value="DAL" selected>Dallas Cowboys</option><option value="DEN">Denver Broncos</option><option value="DET">Detroit Lions</option><option value="GB">Green Bay Packers</option><option value="HOU">Houston Texans</option><option value="IND">Indianapolis Colts</option><option value="JAX">Jacksonville Jaguars</option><option value="KC">Kansas City Chiefs</option><option value="LV">Las Vegas Raiders</option><option value="LAC">Los Angeles Chargers</option><option value="LAR">Los Angeles Rams</option><option value="MIA">Miami Dolphins</option><option value="MIN">Minnesota Vikings</option><option value="NE">New England Patriots</option><option value="NO">New Orleans Saints</option><option value="NYG">New York Giants</option><option value="NYJ">New York Jets</option><option value="PHI">Philadelphia Eagles</option><option value="PIT">Pittsburgh Steelers</option><option value="SF">San Francisco 49ers</option><option value="SEA">Seattle Seahawks</option><option value="TB">Tampa Bay Buccaneers</option><option value="TEN">Tennessee Titans</option><option value="WAS">Washington Commanders</option></select></label>
 <div class="setupgrid">
-<div class="setupcol">
-<label>Rounds<select id="rounds" aria-label="Rounds"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option></select></label>
-<label>Speed<select id="speed" aria-label="Speed"><option value="3100">Slow</option><option value="1650" selected>Medium</option><option value="0">Fast</option></select></label>
-</div>
-<div class="setupcol">
+<label class="setupfield"><span class="setuplbl">Rounds</span><select id="rounds" aria-label="Rounds"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option></select></label>
 <button type="button" id="proposeBtn">Propose trade</button>
+<label class="setupfield"><span class="setuplbl">Speed</span><select id="speed" aria-label="Speed"><option value="3100">Slow</option><option value="1650" selected>Medium</option><option value="0">Fast</option></select></label>
 <button type="button" id="offersBtn">Trade offers <span id="offerCount"></span></button>
-</div>
 </div>
 <div class="setupsliders">
 <label>Need vs BPA <span id="needVal">50</span><input id="needW" type="range" min="0" max="100" value="50"></label>
 <label>Chaos <span id="chaosVal">45</span><input id="chaos" type="range" min="0" max="100" value="45"></label>
 </div>
-<label class="setupchart">Trade chart<select id="chart" aria-label="Trade chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
+<div class="setupactions"><button type="button" class="primary" id="startSettings" disabled>Start Draft</button></div>
+<p class="setuperror" id="setupError" hidden></p>
+<label class="setupchart"><span class="setuplbl">Trade chart</span><select id="chart" aria-label="Trade chart"><option value="rich_hill">Rich Hill</option><option value="jimmy_johnson">Jimmy Johnson</option><option value="otc_fitzgerald_spielberger">OTC</option></select></label>
 <label class="setupopt"><input type="checkbox" id="includeOut"> Include returning-to-school and transfer-portal prospects</label>
-<div class="setupactions"><button type="button" class="primary" id="startSettings" disabled>Start Draft</button><span class="small" style="color:#536578">Pick your team, rounds and speed, then hit Start Draft.</span></div>
 <button type="button" id="phoneBackToDraft">Back to draft</button>
-<p class="small" style="color:#536578">2027 consensus board: 300 skill prospects plus late-round kickers and punters. Returning-to-school and transfer-portal players stay off the board unless you opt in. GM tendencies, real trade charts, historical comps. Updated Dec 23, 2026.</p>
+<p class="setuphelp">Pick your team, rounds and speed, then hit Start Draft. 2027 consensus board: 300 skill prospects plus late-round kickers and punters. Returning-to-school and transfer-portal players stay off the board unless you opt in. GM tendencies, real trade charts, historical comps. Updated Dec 23, 2026.</p>
 </section>
 <section class="toolbar" aria-label="Draft toolbar">
 <button type="button" id="settingsBtn" hidden>Draft settings</button>
@@ -776,7 +799,7 @@ body.draft-done #speedSeg{display:flex!important}
 <div class="controls"><label>Search<input id="q" placeholder="Search prospects"></label><label>Position<select id="pos"><option value="">All</option></select></label></div><div class="poschipwrap"><div class="poschips" id="posChips"></div><span class="chipfade" aria-hidden="true"></span></div>
 <div class="scroll bestscroll"><table><thead><tr><th>Rk</th><th>Player</th><th>Pos</th><th>School</th><th>Draft Range</th><th>Need</th><th></th></tr></thead><tbody id="board"></tbody></table><div class="bestcards" id="boardCards"></div></div></section><div class="rightrail"><section class="panel haulpanel"><h2>YOUR HAUL</h2><div class="gradecard"><div><div class="small">DRAFT GRADE</div><div class="big" id="gradeBig">-</div></div><div id="grade" class="gold"></div></div><div class="haulmeta"><div class="small" style="margin:4px 0">REMAINING PICKS</div><div class="remaining" id="remaining"></div><div id="haul" class="stripscroll">No picks yet.</div></div></section>
 <section class="panel tradepanel" id="tradeDesk"><h2>TRADE DESK</h2><div id="offers" aria-live="polite"><p class="small">Trade-down offers appear here when you are on the clock, with chart value and historical comps in the review.</p></div></section></div></div>
-<p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: How Bout Wow consensus board, team needs, GM tendencies, trade pricing in ADABoyGD/howboutwow-sim-machine.</p>
+<p class="small">DraftCaster is an unofficial fan simulator. Projected 2027 order and compensatory picks are projections, not official. Data: How Bout Wow consensus board, team needs, GM tendencies, trade pricing in pipelines/draftcaster.</p>
 </div>
 <dialog id="card"></dialog>
 <dialog id="recapModal" aria-label="Draft recap card"><h2>Draft Recap Card</h2><canvas id="recapCanvas" width="1200" height="675"></canvas><div class="recapbtns"><button type="button" id="downloadRecapPng">Download PNG</button><button type="button" class="ghost" id="closeRecapModal">Close</button></div></dialog>
@@ -784,7 +807,7 @@ body.draft-done #speedSeg{display:flex!important}
 <script>
 let D,state=null,timer=null,audioCtx=null,soundOn=localStorage.getItem('draftcasterSound')!='off',lastLitPick=null,lastClockChimePick=null,boardRound='live',boardFollow=true,clockArrivedPick=null,clockTimer=null,litTimer=null,boardAutoScrollUntil=0,boardPaintKey='';
 const $=id=>document.getElementById(id);
-fetch('data.json?v=20261223a',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}).then(d=>{D=d;init()}).catch(e=>{console.error(e);let s=$('status');if(s)s.textContent='DraftCaster data failed to load. Hard refresh the page and try again.';let b=$('start');if(b)b.textContent='Data failed to load';});
+fetch('data.json?v=20261224a',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json()}).then(d=>{D=d;init()}).catch(e=>{console.error(e);let msg='DraftCaster data failed to load. Hard refresh the page and try again.';let s=$('status');if(s)s.textContent=msg;let b=$('start');if(b)b.textContent='Data failed to load';let ss=$('startSettings');if(ss){ss.disabled=true;ss.textContent='Data failed to load'}let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}});
 function init(){
  let curTeam=$('team').value||'DAL';$('team').innerHTML=Object.entries(D.teams).sort((x,y)=>x[1].name.localeCompare(y[1].name)).map(([a,t])=>`<option value="${a}" ${a==curTeam?'selected':''}>${t.name}</option>`).join('');
  [...new Set(D.prospects.map(p=>p.position))].sort().forEach(p=>$('pos').innerHTML+=`<option>${p}</option>`);
@@ -807,7 +830,7 @@ function showRoom(name){let panel=$('v2');if(!panel)return;let opening=panel.cla
 function intel(){let t=D.teams[$('team').value];$('intel').innerHTML=`<span class="needslabel">Needs:</span> ${t.needs.map(n=>`<span class="badge ${(n.weight??n.w)>75?'crit':''}">${n.pos} ${n.weight??n.w}</span>`).join(' ')}`}
 $('team').onchange=()=>{if(!D)return;intel();renderBoard();renderDraftBoard()};
 function resetBoardLiveView(){boardRound='live';boardFollow=true;window.__tab='order';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab=='order'));syncRoundTabs();let db=boardScroller();if(db){boardAutoScrollUntil=Date.now()+120;db.scrollTop=0}}
-function start(){if(!D){$('status').textContent='DraftCaster is still loading. One second, then hit Start Draft.';return}let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
+function start(){if(!D){let msg='DraftCaster is still loading. One second, then hit Start Draft.';$('status').textContent=msg;let err=$('setupError');if(err){err.hidden=false;err.textContent=msg}return}let sh=$('settingsSheet');if(sh)sh.classList.remove('roomhidden');let dc=$('draftComplete');if(dc)dc.classList.add('roomhidden');initAudio();lastLitPick=null;lastClockChimePick=null;clockArrivedPick=null;clearTimeout(litTimer);clearTimeout(clockTimer);resetBoardLiveView();
  let rounds=+$('rounds').value;
  state={team:$('team').value,picks:D.picks.filter(p=>p.r<=rounds).map(p=>({...p})),idx:0,taken:new Set(),log:[],haul:[],paused:false,done:false,grades:[],seed:(Math.random()*4294967296)>>>0,cpuTrades:[],userTrades:[],offOwner:{},cpuFutureSent:[],userFutureSent:[],counter:null};
  closeCounterModal();

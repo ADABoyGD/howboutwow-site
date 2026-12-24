@@ -1,0 +1,193 @@
+team,abbr,current_pick,need_rank,position,weight,tier,sources_listing,role_note,source_detail,in_consensus_top_3
+Miami Dolphins,MIA,1,1,QB,100,Critical,4,Drafttek role labels: QB,NFL.com #1; PFM #1 (High Priority); MDDB #1; Drafttek QB: High starter need,True
+Miami Dolphins,MIA,1,2,EDGE,82,Critical,4,"Drafttek role labels: EDGE, OLB",NFL.com #2; PFM #2 (Moderate Priority); MDDB #2; Drafttek EDGE: High starter need; Drafttek OLB: Depth fill,True
+Miami Dolphins,MIA,1,3,WR,47,Moderate,3,"Drafttek role labels: WR, WRS",PFM #3 (Secondary Need); MDDB #3; Drafttek WR: High starter need; Drafttek WRS: Medium starter need,True
+Miami Dolphins,MIA,1,4,OT,43,Moderate,3,Drafttek role labels: OT,NFL.com #3; MDDB #4; Drafttek OT: Medium starter need,False
+Miami Dolphins,MIA,1,5,S,36,Depth,2,Drafttek role labels: SFTY,NFL.com #5; Drafttek SFTY: High starter need,False
+Miami Dolphins,MIA,1,6,CB,32,Depth,2,"Drafttek role labels: CB, CBN",NFL.com #4; Drafttek CB: Medium starter need; Drafttek CBN: Medium starter need,False
+Los Angeles Chargers,LAC,2,1,EDGE,100,Critical,4,"Drafttek role labels: EDGE, OLB",NFL.com #2; PFM #1 (High Priority); MDDB #2; Drafttek EDGE: High starter need; Drafttek OLB: Medium starter need,True
+Los Angeles Chargers,LAC,2,2,WR,79,High,3,"Drafttek role labels: WR, WRS",NFL.com #1; MDDB #1; Drafttek WR: Medium starter need; Drafttek WRS: Depth fill,True
+Los Angeles Chargers,LAC,2,3,IOL,65,High,3,"Drafttek role labels: OG, OC",NFL.com #3; MDDB #3; Drafttek OG: High starter need; Drafttek OC: Medium starter need,True
+Los Angeles Chargers,LAC,2,4,DT,51,Moderate,3,"Drafttek role labels: DL3T, NT, DL5T",NFL.com #4; PFM #2 (Moderate Priority); Drafttek DL3T: Medium starter need; Drafttek NT: High mid-round fill; Drafttek DL5T: Depth fill,False
+Los Angeles Chargers,LAC,2,5,OT,34,Depth,1,Drafttek role labels: OT,Drafttek OT: High starter need,False
+Los Angeles Chargers,LAC,2,6,CB,31,Depth,4,"Drafttek role labels: CB, CBN",NFL.com #5; PFM #3 (Secondary Need); MDDB #4; Drafttek CB: High mid-round fill; Drafttek CBN: Depth fill,False
+Tennessee Titans,TEN,3,1,DT,100,Critical,4,"Drafttek role labels: DL3T, NT, DL5T",NFL.com #2; PFM #3 (Secondary Need); MDDB #3; Drafttek DL3T: High starter need; Drafttek NT: High mid-round fill; Drafttek DL5T: Depth fill,True
+Tennessee Titans,TEN,3,2,WR,92,Critical,3,"Drafttek role labels: WR, WRS",PFM #1 (High Priority); MDDB #2; Drafttek WR: High starter need; Drafttek WRS: High mid-round fill,True
+Tennessee Titans,TEN,3,3,EDGE,74,High,3,"Drafttek role labels: EDGE, OLB",NFL.com #4; MDDB #1; Drafttek EDGE: Medium starter need; Drafttek OLB: High mid-round fill,True
+Tennessee Titans,TEN,3,4,OT,64,High,3,Drafttek role labels: OT,NFL.com #1; MDDB #4; Drafttek OT: High mid-round fill,False
+Tennessee Titans,TEN,3,5,RB,54,Moderate,2,Drafttek role labels: RB,NFL.com #3; Drafttek RB: Medium starter need,False
+Tennessee Titans,TEN,3,6,S,51,Moderate,2,Drafttek role labels: SFTY,NFL.com #5; Drafttek SFTY: High starter need,False
+New Orleans Saints,NO,4,1,EDGE,100,Critical,4,"Drafttek role labels: EDGE, OLB",NFL.com #4; PFM #2 (Moderate Priority); MDDB #2; Drafttek EDGE: Medium starter need; Drafttek OLB: Depth fill,True
+New Orleans Saints,NO,4,2,DT,99,Critical,3,"Drafttek role labels: NT, DL3T, DL5T",NFL.com #1; MDDB #3; Drafttek NT: Medium starter need; Drafttek DL3T: Medium starter need; Drafttek DL5T: Late-round fill,True
+New Orleans Saints,NO,4,3,CB,93,Critical,3,"Drafttek role labels: CB, CBN",NFL.com #5; MDDB #1; Drafttek CB: High starter need; Drafttek CBN: High mid-round fill,True
+New Orleans Saints,NO,4,4,S,81,Critical,3,Drafttek role labels: SFTY,NFL.com #2; MDDB #4; Drafttek SFTY: Medium starter need,False
+New Orleans Saints,NO,4,5,IOL,66,High,2,"Drafttek role labels: OG, OC",PFM #1 (High Priority); Drafttek OG: Medium starter need; Drafttek OC: Late-round fill,False
+New Orleans Saints,NO,4,6,RB,46,Moderate,2,Drafttek role labels: RB,NFL.com #3; Drafttek RB: High mid-round fill,False
+Atlanta Falcons,ATL,5,1,OT,100,Critical,4,Drafttek role labels: OT,NFL.com #1; PFM #1 (High Priority); MDDB #2; Drafttek OT: High starter need,True
+Atlanta Falcons,ATL,5,2,QB,78,High,3,Drafttek role labels: QB,NFL.com #2; MDDB #1; Drafttek QB: High starter need,True
+Atlanta Falcons,ATL,5,3,IOL,58,Moderate,3,"Drafttek role labels: OC, OG",NFL.com #3; PFM #3 (Secondary Need); Drafttek OC: High starter need; Drafttek OG: Depth fill,True
+Atlanta Falcons,ATL,5,4,S,39,Depth,3,Drafttek role labels: SFTY,NFL.com #4; MDDB #4; Drafttek SFTY: Medium starter need,False
+Atlanta Falcons,ATL,5,5,CB,35,Depth,2,"Drafttek role labels: CB, CBN",PFM #2 (Moderate Priority); Drafttek CB: Medium starter need; Drafttek CBN: High mid-round fill,False
+Atlanta Falcons,ATL,5,6,WR,32,Depth,2,"Drafttek role labels: WR, WRS",MDDB #3; Drafttek WR: Medium starter need; Drafttek WRS: High mid-round fill,False
+Philadelphia Eagles,PHI,6,1,OT,100,Critical,4,Drafttek role labels: OT,NFL.com #1; PFM #1 (High Priority); MDDB #1; Drafttek OT: Depth fill,True
+Philadelphia Eagles,PHI,6,2,DT,71,High,3,"Drafttek role labels: NT, DL3T, DL5T",NFL.com #3; MDDB #4; Drafttek NT: High starter need; Drafttek DL3T: High mid-round fill; Drafttek DL5T: Depth fill,True
+Philadelphia Eagles,PHI,6,3,CB,56,Moderate,2,"Drafttek role labels: CB, CBN",NFL.com #4; Drafttek CB: High starter need; Drafttek CBN: High mid-round fill,False
+Philadelphia Eagles,PHI,6,4,IOL,48,Moderate,3,"Drafttek role labels: OG, OC",NFL.com #5; MDDB #3; Drafttek OG: Medium starter need; Drafttek OC: High mid-round fill,False
+Philadelphia Eagles,PHI,6,5,EDGE,47,Moderate,2,"Drafttek role labels: EDGE, OLB",MDDB #2; Drafttek EDGE: Medium starter need; Drafttek OLB: Late-round fill,True
+Philadelphia Eagles,PHI,6,6,QB,45,Moderate,2,Drafttek role labels: QB,NFL.com #2; Drafttek QB: High mid-round fill,False
+New York Jets,NYJ,7,1,QB,100,Critical,4,Drafttek role labels: QB,NFL.com #1; PFM #1 (High Priority); MDDB #1; Drafttek QB: High starter need,True
+New York Jets,NYJ,7,2,DT,64,High,3,"Drafttek role labels: DL3T, DL5T",NFL.com #2; MDDB #3; Drafttek DL3T: High starter need; Drafttek DL5T: Depth fill,True
+New York Jets,NYJ,7,3,CB,58,Moderate,3,"Drafttek role labels: CB, CBN",PFM #2 (Moderate Priority); MDDB #2; Drafttek CB: High starter need; Drafttek CBN: Depth fill,True
+New York Jets,NYJ,7,4,LB,37,Depth,3,Drafttek role labels: ILB,NFL.com #4; MDDB #4; Drafttek ILB: Medium starter need,False
+New York Jets,NYJ,7,5,IOL,23,Depth,2,"Drafttek role labels: OG, OC",NFL.com #3; Drafttek OG: Depth fill; Drafttek OC: Late-round fill,False
+New York Jets,NYJ,7,6,EDGE,12,Depth,2,"Drafttek role labels: EDGE, OLB",PFM #3 (Secondary Need); Drafttek EDGE: Depth fill; Drafttek OLB: Late-round fill,False
+Baltimore Ravens,BAL,8,1,CB,100,Critical,3,"Drafttek role labels: CB, CBN",NFL.com #1; MDDB #2; Drafttek CB: High starter need; Drafttek CBN: Medium starter need,True
+Baltimore Ravens,BAL,8,2,DT,72,High,3,"Drafttek role labels: NT, DL3T, DL5T",NFL.com #2; MDDB #3; Drafttek NT: Medium starter need; Drafttek DL3T: Medium starter need; Drafttek DL5T: Medium starter need,True
+Baltimore Ravens,BAL,8,3,OT,69,High,3,Drafttek role labels: OT,NFL.com #4; MDDB #1; Drafttek OT: Medium starter need,True
+Baltimore Ravens,BAL,8,4,EDGE,68,High,4,"Drafttek role labels: EDGE, OLB",NFL.com #5; PFM #1 (High Priority); MDDB #4; Drafttek EDGE: Medium starter need; Drafttek OLB: Medium starter need,False
+Baltimore Ravens,BAL,8,5,RB,51,Moderate,2,Drafttek role labels: RB,NFL.com #3; Drafttek RB: Medium starter need,False
+Baltimore Ravens,BAL,8,6,IOL,36,Depth,2,"Drafttek role labels: OG, OC",PFM #3 (Secondary Need); Drafttek OG: Medium starter need; Drafttek OC: Late-round fill,False
+Arizona Cardinals,ARI,10,1,QB,100,Critical,4,Drafttek role labels: QB,NFL.com #3; PFM #1 (High Priority); MDDB #1; Drafttek QB: High starter need,True
+Arizona Cardinals,ARI,10,2,WR,93,Critical,4,"Drafttek role labels: WR, WRS",NFL.com #1; PFM #3 (Secondary Need); MDDB #2; Drafttek WR: High starter need; Drafttek WRS: High mid-round fill,True
+Arizona Cardinals,ARI,10,3,EDGE,73,High,3,"Drafttek role labels: EDGE, OLB",NFL.com #2; MDDB #3; Drafttek EDGE: High starter need; Drafttek OLB: Depth fill,True
+Arizona Cardinals,ARI,10,4,OT,57,Moderate,4,Drafttek role labels: OT,NFL.com #4; PFM #2 (Moderate Priority); MDDB #4; Drafttek OT: Medium starter need,False
+Arizona Cardinals,ARI,10,5,CB,30,Depth,2,"Drafttek role labels: CB, CBN",NFL.com #5; Drafttek CB: Medium starter need; Drafttek CBN: Medium starter need,False
+Arizona Cardinals,ARI,10,6,IOL,11,Depth,1,"Drafttek role labels: OG, OC",Drafttek OG: High mid-round fill; Drafttek OC: Depth fill,False
+Houston Texans,HOU,11,1,OT,100,Critical,4,Drafttek role labels: OT,NFL.com #1; PFM #1 (High Priority); MDDB #1; Drafttek OT: High starter need,True
+Houston Texans,HOU,11,2,IOL,60,High,4,"Drafttek role labels: OC, OG",NFL.com #4; PFM #2 (Moderate Priority); MDDB #4; Drafttek OC: High starter need; Drafttek OG: Depth fill,False
+Houston Texans,HOU,11,3,RB,59,Moderate,3,Drafttek role labels: RB,NFL.com #2; MDDB #2; Drafttek RB: Medium starter need,True
+Houston Texans,HOU,11,4,DT,55,Moderate,4,"Drafttek role labels: DL3T, NT, DL5T",NFL.com #3; PFM #3 (Secondary Need); MDDB #3; Drafttek DL3T: Medium starter need; Drafttek NT: Late-round fill; Drafttek DL5T: Late-round fill,True
+Houston Texans,HOU,11,5,EDGE,26,Depth,2,"Drafttek role labels: OLB, EDGE",NFL.com #5; Drafttek OLB: Medium starter need; Drafttek EDGE: Depth fill,False
+Houston Texans,HOU,11,6,S,20,Depth,1,Drafttek role labels: SFTY,Drafttek SFTY: Medium starter need,False
+Tampa Bay Buccaneers,TB,13,1,DT,100,Critical,4,"Drafttek role labels: DL5T, DL3T, NT",NFL.com #2; PFM #2 (Moderate Priority); MDDB #3; Drafttek DL5T: High starter need; Drafttek DL3T: Medium starter need; Drafttek NT: High mid-round fill,True
+Tampa Bay Buccaneers,TB,13,2,WR,78,High,3,"Drafttek role labels: WR, WRS",NFL.com #1; MDDB #1; Drafttek WR: High mid-round fill; Drafttek WRS: Depth fill,True
+Tampa Bay Buccaneers,TB,13,3,IOL,62,High,2,"Drafttek role labels: OG, OC",NFL.com #3; Drafttek OG: High starter need; Drafttek OC: Depth fill,True
+Tampa Bay Buccaneers,TB,13,4,EDGE,61,High,3,"Drafttek role labels: EDGE, OLB",NFL.com #4; MDDB #2; Drafttek EDGE: Medium starter need; Drafttek OLB: Medium starter need,False
+Tampa Bay Buccaneers,TB,13,5,QB,39,Depth,2,Drafttek role labels: QB,PFM #1 (High Priority); Drafttek QB: High mid-round fill,False
+Tampa Bay Buccaneers,TB,13,6,RB,26,Depth,1,Drafttek role labels: RB,Drafttek RB: Medium starter need,False
+Las Vegas Raiders,LV,14,1,WR,100,Critical,4,"Drafttek role labels: WR, WRS",NFL.com #1; PFM #2 (Moderate Priority); MDDB #1; Drafttek WR: High starter need; Drafttek WRS: Late-round fill,True
+Las Vegas Raiders,LV,14,2,CB,64,High,4,"Drafttek role labels: CB, CBN",NFL.com #3; PFM #3 (Secondary Need); MDDB #4; Drafttek CB: High starter need; Drafttek CBN: High mid-round fill,True
+Las Vegas Raiders,LV,14,3,DT,63,High,3,"Drafttek role labels: NT, DL3T, DL5T",NFL.com #2; MDDB #2; Drafttek NT: Medium starter need; Drafttek DL3T: High mid-round fill; Drafttek DL5T: Depth fill,True
+Las Vegas Raiders,LV,14,4,OT,43,Moderate,2,Drafttek role labels: OT,MDDB #3; Drafttek OT: High starter need,False
+Las Vegas Raiders,LV,14,5,EDGE,28,Depth,2,"Drafttek role labels: EDGE, OLB",NFL.com #5; Drafttek EDGE: Medium starter need; Drafttek OLB: High mid-round fill,False
+Las Vegas Raiders,LV,14,6,QB,21,Depth,1,,PFM #1 (High Priority),False
+Washington Commanders,WAS,15,1,CB,100,Critical,4,"Drafttek role labels: CB, CBN",NFL.com #3; PFM #1 (High Priority); MDDB #1; Drafttek CB: High starter need; Drafttek CBN: Depth fill,True
+Washington Commanders,WAS,15,2,WR,85,Critical,3,"Drafttek role labels: WR, WRS",NFL.com #1; MDDB #2; Drafttek WR: High starter need; Drafttek WRS: Depth fill,True
+Washington Commanders,WAS,15,3,EDGE,80,Critical,4,"Drafttek role labels: EDGE, OLB",NFL.com #2; PFM #3 (Secondary Need); MDDB #3; Drafttek EDGE: High starter need; Drafttek OLB: Depth fill,True
+Washington Commanders,WAS,15,4,IOL,50,Moderate,4,"Drafttek role labels: OG, OC",NFL.com #5; PFM #2 (Moderate Priority); MDDB #4; Drafttek OG: Medium starter need; Drafttek OC: Medium starter need,False
+Washington Commanders,WAS,15,5,DT,36,Depth,2,"Drafttek role labels: NT, DL3T, DL5T",NFL.com #4; Drafttek NT: Medium starter need; Drafttek DL3T: Medium starter need; Drafttek DL5T: Depth fill,False
+Washington Commanders,WAS,15,6,RB,34,Depth,1,Drafttek role labels: RB,Drafttek RB: High starter need,False
+Dallas Cowboys,DAL,16,1,CB,100,Critical,3,"Drafttek role labels: CB, CBN",NFL.com #2; MDDB #1; Drafttek CB: High starter need; Drafttek CBN: High starter need,True
+Dallas Cowboys,DAL,16,2,EDGE,82,Critical,4,"Drafttek role labels: EDGE, OLB",NFL.com #5; PFM #1 (High Priority); MDDB #4; Drafttek EDGE: High starter need; Drafttek OLB: Late-round fill,True
+Dallas Cowboys,DAL,16,3,LB,79,High,3,Drafttek role labels: ILB,PFM #2 (Moderate Priority); MDDB #2; Drafttek ILB: High starter need,True
+Dallas Cowboys,DAL,16,4,WR,68,High,2,"Drafttek role labels: WR, WRS",NFL.com #1; Drafttek WR: Medium starter need; Drafttek WRS: Late-round fill,False
+Dallas Cowboys,DAL,16,5,DT,65,High,3,"Drafttek role labels: NT, DL5T, DL3T",NFL.com #3; MDDB #3; Drafttek NT: Medium starter need; Drafttek DL5T: Medium starter need; Drafttek DL3T: Late-round fill,False
+Dallas Cowboys,DAL,16,6,S,43,Moderate,2,Drafttek role labels: SFTY,NFL.com #4; Drafttek SFTY: Medium starter need,False
+Cleveland Browns,CLE,17,1,QB,100,Critical,4,Drafttek role labels: QB,NFL.com #1; PFM #1 (High Priority); MDDB #2; Drafttek QB: High mid-round fill,True
+Cleveland Browns,CLE,17,2,EDGE,99,Critical,3,"Drafttek role labels: EDGE, OLB",NFL.com #2; MDDB #1; Drafttek EDGE: High starter need; Drafttek OLB: High mid-round fill,True
+Cleveland Browns,CLE,17,3,OT,66,High,4,Drafttek role labels: OT,NFL.com #3; PFM #3 (Secondary Need); MDDB #4; Drafttek OT: Medium starter need,True
+Cleveland Browns,CLE,17,4,CB,53,Moderate,2,"Drafttek role labels: CB, CBN",MDDB #3; Drafttek CB: High starter need; Drafttek CBN: High starter need,False
+Cleveland Browns,CLE,17,5,WR,44,Moderate,2,"Drafttek role labels: WR, WRS",PFM #2 (Moderate Priority); Drafttek WR: Medium starter need; Drafttek WRS: Late-round fill,False
+Cleveland Browns,CLE,17,6,IOL,27,Depth,1,"Drafttek role labels: OG, OC",Drafttek OG: Medium starter need; Drafttek OC: Late-round fill,False
+New England Patriots,NE,18,1,S,100,Critical,3,Drafttek role labels: SFTY,NFL.com #2; MDDB #2; Drafttek SFTY: High starter need,True
+New England Patriots,NE,18,2,IOL,90,Critical,3,"Drafttek role labels: OG, OC",NFL.com #4; PFM #1 (High Priority); Drafttek OG: High starter need; Drafttek OC: Late-round fill,True
+New England Patriots,NE,18,3,WR,84,Critical,3,"Drafttek role labels: WR, WRS",NFL.com #3; MDDB #1; Drafttek WR: Medium starter need; Drafttek WRS: Medium starter need,True
+New England Patriots,NE,18,4,LB,80,Critical,3,Drafttek role labels: ILB,NFL.com #1; MDDB #4; Drafttek ILB: Medium starter need,False
+New England Patriots,NE,18,5,EDGE,53,Moderate,2,"Drafttek role labels: EDGE, OLB",PFM #3 (Secondary Need); Drafttek EDGE: High starter need; Drafttek OLB: Depth fill,False
+New England Patriots,NE,18,6,OT,48,Moderate,2,Drafttek role labels: OT,PFM #2 (Moderate Priority); Drafttek OT: Medium starter need,False
+Carolina Panthers,CAR,19,1,OT,100,Critical,4,Drafttek role labels: OT,NFL.com #1; PFM #1 (High Priority); MDDB #1; Drafttek OT: High starter need,True
+Carolina Panthers,CAR,19,2,CB,58,Moderate,3,"Drafttek role labels: CB, CBN",PFM #2 (Moderate Priority); MDDB #2; Drafttek CB: High starter need; Drafttek CBN: Depth fill,True
+Carolina Panthers,CAR,19,3,IOL,47,Moderate,3,"Drafttek role labels: OC, OG",NFL.com #4; MDDB #4; Drafttek OC: High starter need; Drafttek OG: Medium starter need,False
+Carolina Panthers,CAR,19,4,EDGE,45,Moderate,3,"Drafttek role labels: EDGE, OLB",NFL.com #3; PFM #3 (Secondary Need); Drafttek EDGE: Medium starter need; Drafttek OLB: Late-round fill,False
+Carolina Panthers,CAR,19,5,TE,39,Depth,3,Drafttek role labels: TE,NFL.com #2; MDDB #3; Drafttek TE: Depth fill,True
+Carolina Panthers,CAR,19,6,LB,26,Depth,2,Drafttek role labels: ILB,NFL.com #5; Drafttek ILB: Medium starter need,False
+New York Giants,NYG,20,1,DT,100,Critical,4,"Drafttek role labels: DL3T, NT, DL5T",NFL.com #1; PFM #3 (Secondary Need); MDDB #1; Drafttek DL3T: High starter need; Drafttek NT: High mid-round fill; Drafttek DL5T: Depth fill,True
+New York Giants,NYG,20,2,CB,62,High,2,"Drafttek role labels: CB, CBN",NFL.com #2; Drafttek CB: High starter need; Drafttek CBN: Depth fill,True
+New York Giants,NYG,20,3,IOL,58,Moderate,4,"Drafttek role labels: OG, OC",NFL.com #4; PFM #2 (Moderate Priority); MDDB #2; Drafttek OG: High mid-round fill; Drafttek OC: Depth fill,True
+New York Giants,NYG,20,4,WR,50,Moderate,3,"Drafttek role labels: WR, WRS",NFL.com #3; MDDB #4; Drafttek WR: Medium starter need; Drafttek WRS: Late-round fill,False
+New York Giants,NYG,20,5,RB,30,Depth,3,Drafttek role labels: RB,NFL.com #5; MDDB #3; Drafttek RB: High mid-round fill,False
+New York Giants,NYG,20,6,QB,23,Depth,1,,PFM #1 (High Priority),False
+Pittsburgh Steelers,PIT,22,1,QB,100,Critical,4,Drafttek role labels: QB,NFL.com #1; PFM #1 (High Priority); MDDB #1; Drafttek QB: High starter need,True
+Pittsburgh Steelers,PIT,22,2,CB,61,High,4,"Drafttek role labels: CB, CBN",NFL.com #3; PFM #2 (Moderate Priority); MDDB #3; Drafttek CB: Medium starter need; Drafttek CBN: High mid-round fill,True
+Pittsburgh Steelers,PIT,22,3,S,59,Moderate,3,Drafttek role labels: SFTY,NFL.com #2; MDDB #4; Drafttek SFTY: High starter need,True
+Pittsburgh Steelers,PIT,22,4,WR,47,Moderate,3,"Drafttek role labels: WR, WRS",NFL.com #4; MDDB #2; Drafttek WR: Medium starter need; Drafttek WRS: Late-round fill,False
+Pittsburgh Steelers,PIT,22,5,IOL,30,Depth,1,"Drafttek role labels: OG, OC",Drafttek OG: High starter need; Drafttek OC: High mid-round fill,False
+Pittsburgh Steelers,PIT,22,6,DT,16,Depth,2,"Drafttek role labels: DL3T, NT, DL5T",NFL.com #5; Drafttek DL3T: High mid-round fill; Drafttek NT: Depth fill; Drafttek DL5T: Depth fill,False
+Seattle Seahawks,SEA,23,1,EDGE,100,Critical,4,"Drafttek role labels: EDGE, OLB",NFL.com #1; PFM #1 (High Priority); MDDB #2; Drafttek EDGE: High starter need; Drafttek OLB: Depth fill,True
+Seattle Seahawks,SEA,23,2,IOL,81,Critical,4,"Drafttek role labels: OG, OC",NFL.com #2; PFM #2 (Moderate Priority); MDDB #3; Drafttek OG: High starter need; Drafttek OC: Depth fill,True
+Seattle Seahawks,SEA,23,3,WR,61,High,3,"Drafttek role labels: WR, WRS",NFL.com #3; MDDB #1; Drafttek WR: Medium starter need; Drafttek WRS: Late-round fill,True
+Seattle Seahawks,SEA,23,4,CB,44,Moderate,2,"Drafttek role labels: CB, CBN",NFL.com #4; Drafttek CB: High starter need; Drafttek CBN: Late-round fill,False
+Seattle Seahawks,SEA,23,5,OT,34,Depth,3,Drafttek role labels: OT,NFL.com #5; PFM #3 (Secondary Need); Drafttek OT: Medium starter need,False
+Seattle Seahawks,SEA,23,6,QB,32,Depth,1,Drafttek role labels: QB,Drafttek QB: High starter need,False
+Kansas City Chiefs,KC,24,1,OT,100,Critical,4,Drafttek role labels: OT,NFL.com #2; PFM #2 (Moderate Priority); MDDB #2; Drafttek OT: High starter need,True
+Kansas City Chiefs,KC,24,2,WR,85,Critical,3,"Drafttek role labels: WR, WRS",NFL.com #1; MDDB #1; Drafttek WR: Medium starter need; Drafttek WRS: Depth fill,True
+Kansas City Chiefs,KC,24,3,TE,83,Critical,4,Drafttek role labels: TE,NFL.com #3; PFM #1 (High Priority); MDDB #3; Drafttek TE: Medium starter need,True
+Kansas City Chiefs,KC,24,4,EDGE,52,Moderate,3,"Drafttek role labels: EDGE, OLB",NFL.com #5; PFM #3 (Secondary Need); Drafttek EDGE: High starter need; Drafttek OLB: Medium starter need,False
+Kansas City Chiefs,KC,24,5,S,43,Moderate,2,Drafttek role labels: SFTY,MDDB #4; Drafttek SFTY: High starter need,False
+Kansas City Chiefs,KC,24,6,IOL,24,Depth,1,"Drafttek role labels: OG, OC",Drafttek OG: Medium starter need; Drafttek OC: Late-round fill,False
+Cincinnati Bengals,CIN,25,1,CB,100,Critical,3,"Drafttek role labels: CB, CBN",NFL.com #1; MDDB #3; Drafttek CB: High starter need; Drafttek CBN: Depth fill,True
+Cincinnati Bengals,CIN,25,2,S,84,Critical,3,Drafttek role labels: SFTY,NFL.com #2; MDDB #2; Drafttek SFTY: Medium starter need,True
+Cincinnati Bengals,CIN,25,3,EDGE,71,High,2,"Drafttek role labels: OLB, EDGE",PFM #1 (High Priority); Drafttek OLB: High starter need; Drafttek EDGE: Medium starter need,True
+Cincinnati Bengals,CIN,25,4,RB,69,High,3,Drafttek role labels: RB,NFL.com #3; MDDB #1; Drafttek RB: High mid-round fill,False
+Cincinnati Bengals,CIN,25,5,IOL,51,Moderate,2,"Drafttek role labels: OG, OC",NFL.com #5; Drafttek OG: High starter need; Drafttek OC: Depth fill,False
+Cincinnati Bengals,CIN,25,6,LB,48,Moderate,4,Drafttek role labels: ILB,NFL.com #4; PFM #3 (Secondary Need); MDDB #4; Drafttek ILB: High mid-round fill,False
+Detroit Lions,DET,27,1,CB,100,Critical,4,"Drafttek role labels: CB, CBN",NFL.com #1; PFM #1 (High Priority); MDDB #1; Drafttek CB: High starter need; Drafttek CBN: Depth fill,True
+Detroit Lions,DET,27,2,EDGE,61,High,4,"Drafttek role labels: EDGE, OLB",NFL.com #3; PFM #2 (Moderate Priority); MDDB #3; Drafttek EDGE: Medium starter need; Drafttek OLB: Medium starter need,True
+Detroit Lions,DET,27,3,S,59,Moderate,3,Drafttek role labels: SFTY,NFL.com #2; MDDB #4; Drafttek SFTY: High starter need,False
+Detroit Lions,DET,27,4,LB,51,Moderate,3,Drafttek role labels: ILB,NFL.com #5; MDDB #2; Drafttek ILB: High starter need,True
+Detroit Lions,DET,27,5,IOL,32,Depth,2,"Drafttek role labels: OG, OC",NFL.com #4; Drafttek OG: Medium starter need; Drafttek OC: Depth fill,False
+Detroit Lions,DET,27,6,DT,10,Depth,1,"Drafttek role labels: DL3T, NT, DL5T",Drafttek DL3T: High mid-round fill; Drafttek NT: Depth fill; Drafttek DL5T: Depth fill,False
+Minnesota Vikings,MIN,28,1,QB,100,Critical,4,Drafttek role labels: QB,NFL.com #1; PFM #2 (Moderate Priority); MDDB #1; Drafttek QB: High mid-round fill,True
+Minnesota Vikings,MIN,28,2,RB,78,High,3,Drafttek role labels: RB,NFL.com #4; MDDB #2; Drafttek RB: High starter need,True
+Minnesota Vikings,MIN,28,3,DT,55,Moderate,2,"Drafttek role labels: NT, DL3T, DL5T",PFM #1 (High Priority); Drafttek NT: Medium starter need; Drafttek DL3T: High mid-round fill; Drafttek DL5T: High mid-round fill,True
+Minnesota Vikings,MIN,28,4,S,53,Moderate,3,Drafttek role labels: SFTY,NFL.com #2; MDDB #3; Drafttek SFTY: Depth fill,False
+Minnesota Vikings,MIN,28,5,CB,50,Moderate,2,"Drafttek role labels: CB, CBN",PFM #3 (Secondary Need); Drafttek CB: High starter need; Drafttek CBN: High mid-round fill,False
+Minnesota Vikings,MIN,28,6,EDGE,35,Depth,2,"Drafttek role labels: EDGE, OLB",NFL.com #5; Drafttek EDGE: Medium starter need; Drafttek OLB: Late-round fill,False
+Denver Broncos,DEN,29,1,TE,100,Critical,4,Drafttek role labels: TE,NFL.com #1; PFM #3 (Secondary Need); MDDB #1; Drafttek TE: High starter need,True
+Denver Broncos,DEN,29,2,LB,71,High,4,Drafttek role labels: ILB,NFL.com #3; PFM #2 (Moderate Priority); MDDB #3; Drafttek ILB: Medium starter need,True
+Denver Broncos,DEN,29,3,WR,54,Moderate,3,"Drafttek role labels: WR, WRS",NFL.com #4; MDDB #4; Drafttek WR: High starter need; Drafttek WRS: Late-round fill,False
+Denver Broncos,DEN,29,4,S,51,Moderate,2,Drafttek role labels: SFTY,NFL.com #2; Drafttek SFTY: Medium starter need,False
+Denver Broncos,DEN,29,5,DT,46,Moderate,2,"Drafttek role labels: DL5T, NT",PFM #1 (High Priority); Drafttek DL5T: Medium starter need; Drafttek NT: High mid-round fill,True
+Denver Broncos,DEN,29,6,IOL,42,Moderate,2,"Drafttek role labels: OG, OC",NFL.com #5; Drafttek OG: High starter need; Drafttek OC: Late-round fill,False
+Buffalo Bills,BUF,31,1,CB,100,Critical,3,"Drafttek role labels: CB, CBN",NFL.com #3; PFM #1 (High Priority); Drafttek CB: High starter need; Drafttek CBN: Depth fill,True
+Buffalo Bills,BUF,31,2,LB,94,Critical,3,Drafttek role labels: ILB,NFL.com #2; MDDB #3; Drafttek ILB: High starter need,True
+Buffalo Bills,BUF,31,3,WR,82,Critical,3,"Drafttek role labels: WR, WRS",NFL.com #5; MDDB #1; Drafttek WR: High starter need; Drafttek WRS: Depth fill,True
+Buffalo Bills,BUF,31,4,DT,81,Critical,3,"Drafttek role labels: NT, DL5T, DL3T",NFL.com #4; PFM #2 (Moderate Priority); Drafttek NT: High starter need; Drafttek DL5T: Medium starter need; Drafttek DL3T: Depth fill,False
+Buffalo Bills,BUF,31,5,IOL,81,Critical,3,"Drafttek role labels: OG, OC",NFL.com #1; MDDB #4; Drafttek OG: Medium starter need; Drafttek OC: Depth fill,False
+Buffalo Bills,BUF,31,6,EDGE,54,Moderate,2,"Drafttek role labels: EDGE, OLB",PFM #3 (Secondary Need); Drafttek EDGE: High starter need; Drafttek OLB: Depth fill,False
+San Francisco 49ers,SF,32,1,OT,100,Critical,4,Drafttek role labels: OT,NFL.com #2; PFM #1 (High Priority); MDDB #1; Drafttek OT: High mid-round fill,True
+San Francisco 49ers,SF,32,2,EDGE,78,High,3,"Drafttek role labels: EDGE, OLB",NFL.com #3; MDDB #3; Drafttek EDGE: High starter need; Drafttek OLB: Late-round fill,True
+San Francisco 49ers,SF,32,3,IOL,77,High,3,"Drafttek role labels: OG, OC",NFL.com #1; PFM #3 (Secondary Need); Drafttek OG: Medium starter need; Drafttek OC: Medium starter need,True
+San Francisco 49ers,SF,32,4,WR,43,Moderate,3,"Drafttek role labels: WR, WRS",NFL.com #4; MDDB #2; Drafttek WR: Depth fill; Drafttek WRS: Depth fill,False
+San Francisco 49ers,SF,32,5,CB,25,Depth,2,"Drafttek role labels: CB, CBN",PFM #2 (Moderate Priority); Drafttek CB: Depth fill; Drafttek CBN: Late-round fill,False
+San Francisco 49ers,SF,32,6,DT,22,Depth,2,"Drafttek role labels: DL3T, DL5T, NT",NFL.com #5; Drafttek DL3T: High mid-round fill; Drafttek DL5T: High mid-round fill; Drafttek NT: Late-round fill,False
+Chicago Bears,CHI,,1,EDGE,100,Critical,4,"Drafttek role labels: EDGE, OLB",NFL.com #2; PFM #1 (High Priority); MDDB #1; Drafttek EDGE: Medium starter need; Drafttek OLB: Medium starter need,True
+Chicago Bears,CHI,,2,CB,83,Critical,3,"Drafttek role labels: CB, CBN",NFL.com #1; MDDB #3; Drafttek CB: High starter need; Drafttek CBN: Depth fill,True
+Chicago Bears,CHI,,3,OT,49,Moderate,4,Drafttek role labels: OT,NFL.com #3; PFM #2 (Moderate Priority); MDDB #4; Drafttek OT: Depth fill,True
+Chicago Bears,CHI,,4,DT,49,Moderate,3,"Drafttek role labels: DL5T, NT, DL3T",NFL.com #5; MDDB #2; Drafttek DL5T: Medium starter need; Drafttek NT: Depth fill; Drafttek DL3T: Depth fill,False
+Chicago Bears,CHI,,5,IOL,32,Depth,2,"Drafttek role labels: OG, OC",PFM #3 (Secondary Need); Drafttek OG: Medium starter need; Drafttek OC: Medium starter need,False
+Chicago Bears,CHI,,6,LB,24,Depth,1,Drafttek role labels: ILB,Drafttek ILB: Medium starter need,False
+Green Bay Packers,GB,,1,CB,100,Critical,4,"Drafttek role labels: CB, CBN",NFL.com #3; PFM #2 (Moderate Priority); MDDB #2; Drafttek CB: High starter need; Drafttek CBN: Late-round fill,True
+Green Bay Packers,GB,,2,IOL,92,Critical,3,"Drafttek role labels: OG, OC",NFL.com #1; MDDB #1; Drafttek OG: Medium starter need; Drafttek OC: Late-round fill,True
+Green Bay Packers,GB,,3,OT,79,High,4,Drafttek role labels: OT,NFL.com #2; PFM #3 (Secondary Need); MDDB #3; Drafttek OT: Medium starter need,True
+Green Bay Packers,GB,,4,DT,59,Moderate,3,"Drafttek role labels: NT, DL3T, DL5T",PFM #1 (High Priority); MDDB #4; Drafttek NT: Medium starter need; Drafttek DL3T: Medium starter need; Drafttek DL5T: Depth fill,False
+Green Bay Packers,GB,,5,RB,34,Depth,2,Drafttek role labels: RB,NFL.com #5; Drafttek RB: Medium starter need,False
+Green Bay Packers,GB,,6,EDGE,29,Depth,2,"Drafttek role labels: OLB, EDGE",NFL.com #4; Drafttek OLB: High mid-round fill; Drafttek EDGE: Depth fill,False
+Indianapolis Colts,IND,,1,QB,100,Critical,4,Drafttek role labels: QB,NFL.com #1; PFM #1 (High Priority); MDDB #1; Drafttek QB: High starter need,True
+Indianapolis Colts,IND,,2,WR,76,High,4,"Drafttek role labels: WR, WRS",NFL.com #3; PFM #2 (Moderate Priority); MDDB #2; Drafttek WR: High starter need; Drafttek WRS: High starter need,True
+Indianapolis Colts,IND,,3,DT,66,High,4,"Drafttek role labels: NT, DL3T, DL5T",NFL.com #2; PFM #3 (Secondary Need); MDDB #4; Drafttek NT: High starter need; Drafttek DL3T: High starter need; Drafttek DL5T: High starter need,True
+Indianapolis Colts,IND,,4,EDGE,52,Moderate,3,"Drafttek role labels: EDGE, OLB",NFL.com #4; MDDB #3; Drafttek EDGE: High starter need; Drafttek OLB: Medium starter need,False
+Indianapolis Colts,IND,,5,IOL,36,Depth,2,"Drafttek role labels: OG, OC",NFL.com #5; Drafttek OG: High starter need; Drafttek OC: Depth fill,False
+Indianapolis Colts,IND,,6,CB,30,Depth,1,"Drafttek role labels: CBN, CB",Drafttek CBN: High starter need; Drafttek CB: Depth fill,False
+Jacksonville Jaguars,JAX,,1,OT,100,Critical,3,Drafttek role labels: OT,PFM #1 (High Priority); MDDB #1; Drafttek OT: High starter need,True
+Jacksonville Jaguars,JAX,,2,DT,77,High,2,"Drafttek role labels: DL3T, NT, DL5T",NFL.com #2; Drafttek DL3T: High starter need; Drafttek NT: High mid-round fill; Drafttek DL5T: Late-round fill,True
+Jacksonville Jaguars,JAX,,3,RB,71,High,3,Drafttek role labels: RB,NFL.com #1; MDDB #2; Drafttek RB: Depth fill,True
+Jacksonville Jaguars,JAX,,4,LB,50,Moderate,2,Drafttek role labels: ILB,MDDB #4; Drafttek ILB: High starter need,False
+Jacksonville Jaguars,JAX,,5,S,48,Moderate,4,Drafttek role labels: SFTY,NFL.com #4; PFM #3 (Secondary Need); MDDB #3; Drafttek SFTY: Depth fill,False
+Jacksonville Jaguars,JAX,,6,CB,48,Moderate,2,"Drafttek role labels: CB, CBN",PFM #2 (Moderate Priority); Drafttek CB: Medium starter need; Drafttek CBN: Late-round fill,False
+Los Angeles Rams,LAR,,1,WR,100,Critical,3,"Drafttek role labels: WR, WRS",NFL.com #1; MDDB #1; Drafttek WR: High starter need; Drafttek WRS: High mid-round fill,True
+Los Angeles Rams,LAR,,2,LB,65,High,3,Drafttek role labels: ILB,PFM #3 (Secondary Need); MDDB #2; Drafttek ILB: High starter need,True
+Los Angeles Rams,LAR,,3,OT,63,High,4,Drafttek role labels: OT,NFL.com #4; PFM #2 (Moderate Priority); MDDB #4; Drafttek OT: Medium starter need,False
+Los Angeles Rams,LAR,,4,DT,55,Moderate,2,"Drafttek role labels: DL5T, NT, DL3T",NFL.com #2; Drafttek DL5T: Medium starter need; Drafttek NT: High mid-round fill; Drafttek DL3T: High mid-round fill,False
+Los Angeles Rams,LAR,,5,IOL,48,Moderate,3,"Drafttek role labels: OG, OC",NFL.com #3; MDDB #3; Drafttek OG: High mid-round fill; Drafttek OC: High mid-round fill,False
+Los Angeles Rams,LAR,,6,QB,28,Depth,2,Drafttek role labels: QB,PFM #1 (High Priority); Drafttek QB: Late-round fill,True

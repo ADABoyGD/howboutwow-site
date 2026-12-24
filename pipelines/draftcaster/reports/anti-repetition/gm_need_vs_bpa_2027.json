@@ -1,0 +1,2367 @@
+{
+ "title": "2027 Draftcaster GM Need vs BPA Profiles (bpa_vs_need_bias: 0 = pure BPA, 100 = pure Need)",
+ "built": "2026-12-20 (America/Chicago)",
+ "replaces": "bpa_vs_need_bias = 50 + trade_up_vs_down_bias (a trade-direction proxy, not a draft-philosophy measurement)",
+ "methodology": {
+  "window": "2020-2026 NFL Drafts, Rounds 1-3 (picks 1 to about 105 each year). Need alignment uses 2021-2026 because the 2020 NFL.com needs page did not expose team labels in a parseable way.",
+  "inputs": [
+   "Every pick (team, round, player, position) from Wikipedia 2020-2026 NFL draft pages (profiler raw/gm/picks_enriched.json)",
+   "ESPN pre-draft big board overall rank (Kiper, Miller, Reid board; OVR RK attribute) for every R1-R3 pick, pulled from ESPN core API sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/{year}/draft",
+   "NFL.com post free agency \"first-round order and top needs for all 32 teams\" articles 2021-2026 (top 3 listed needs per team)",
+   "GM career histories from Wikipedia past_executive infobox fields (prior stops, prior GM jobs)"
+  ],
+  "signals": {
+   "need3_rate": "share of R1-R3 picks at a position NFL.com listed as a top-3 need (R1 weight 2, R2 1.5, R3 1). DL maps to EDGE and DT, OL to OT and IOL, DB to CB and S.",
+   "need_reach_rate": "share of picks that were both a top-3 need and a reach (ESPN rank at least 1.3x pick + 5)",
+   "nonneed_value_rate": "share of picks outside the listed top-5 needs where the player went later than his ESPN board slot (log gap over 0.15): the classic BPA tell",
+   "redundancy": "share of picks at a position group where the team spent a R1-R2 pick in the prior two drafts or an earlier R1-R3 pick in the same draft"
+  },
+  "formula": "score = clamp(50 + 14*z(need3_rate) + 5*z(need_reach_rate) - 7*z(nonneed_value_rate) - 4*z(redundancy), 12, 88), z-scores across the 32 teams",
+  "evidence_basis_rule": "Per Gavin Dawson: GMs with 0-2 drafts with the franchise use the franchise historic trend unless they have a proven draft track record as a GM or lead personnel decision maker elsewhere. All eight recent hires (ATL, IND, JAX, LV, MIA, MIN, NYJ, TEN) were verified to have no prior NFL GM job, so all eight use franchise_historic_trend. 3-draft GMs (CAR, LAC, NE, WAS) use their tenure blended with the franchise trend (tenure weight n/(n+12) picks). 4+ draft GMs use their own tenure.",
+  "stated_philosophy_note": "Nearly every GM publicly says \"best player available\", so press quotes are logged as context links but do not move the score. The score is built only from verified pick behavior.",
+  "limitations": [
+   "ESPN board is one outlet, not a multi-outlet consensus; used consistently across all teams and years so relative comparisons hold.",
+   "NFL.com needs are one outlet per year; positional groupings are coarse (DL, OL, DB).",
+   "Sample sizes are 15 to 25 R1-R3 picks per decision window."
+  ]
+ },
+ "league_averages": {
+  "need3_rate": 0.6,
+  "need_reach_rate": 0.156,
+  "nonneed_value_rate": 0.093,
+  "redundancy": 0.279,
+  "reach_index": 0.1,
+  "need5_rate": 0.722
+ },
+ "teams": [
+  {
+   "team": "ARI",
+   "team_name": "Arizona Cardinals",
+   "decision_maker": "Monti Ossenfort",
+   "title": "General Manager",
+   "hired": "2023-01-16",
+   "drafts_with_team_through_2026": 4,
+   "prior_stops": "* Minnesota Vikings (2001) Intern * Houston Texans (2002) Pro personnel intern * New England Patriots (2003) Personnel assistant * Houston Texans (2004) Scouting assistant * Houston Texans (2005) Scout * New England Patriots (2006-2010) Scout * New England Patriots (2011-2013) Assistant director of college scouting * New England Patriots (2014-2019) Director of college scouting * Tennessee Titans (2020-2022) Director of player personnel * Arizona Cardinals (2023-present) General manager",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Monti_Ossenfort",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 49,
+   "label": "Balanced",
+   "old_proxy_bpa_vs_need_bias": 22,
+   "change": 27,
+   "metrics": {
+    "need3_rate": 0.542,
+    "need_reach_rate": 0.176,
+    "nonneed_value_rate": 0.0,
+    "redundancy": 0.353,
+    "reach_index": 0.06,
+    "need5_rate": 0.765
+   },
+   "sample_r1_r3_picks_with_need_list": 17,
+   "rationale": "Balanced. Round 1-3 picks matched an NFL.com pre-draft top-3 need 54% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 18% (league 16%); non-need value picks that slid past board slot 0% (league 9%); doubling up at a recently invested position 35% (league 28%). Current GM ran 4 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2023 R1 #6 Paris Johnson Jr. (OT), ESPN board #12.0 | listed needs: DL, CB, OL",
+     "2024 R1 #4 Marvin Harrison Jr. (WR), ESPN board #2.0 | listed needs: WR, CB, Edge",
+     "2024 R1 #27 Darius Robinson (EDGE), ESPN board #30.0 | listed needs: WR, CB, Edge",
+     "2024 R2 #43 Max Melton (CB), ESPN board #53.0 | listed needs: WR, CB, Edge"
+    ],
+    "non_need_picks_r1_r2": [
+     "2023 R2 #41 BJ Ojulari (LB), ESPN board #46.0 | listed needs: DL, CB, OL",
+     "2026 R1 #3 Jeremiyah Love (RB), ESPN board #4.0 | listed needs: QB, OL, Edge, DL, LB"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2024 R3 #71 Isaiah Adams (IOL), ESPN board #156.0",
+     "2023 R3 #72 Garrett Williams (CB), ESPN board #145.0",
+     "2026 R3 #65 Carson Beck (QB), ESPN board #113.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2025 R2 #47 Will Johnson (CB), ESPN board #10.0",
+     "2024 R1 #4 Marvin Harrison Jr. (WR), ESPN board #2.0",
+     "2025 R3 #78 Jordan Burch (EDGE), ESPN board #49.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Cardinals NFL Draft Tracker: Every Pick, Trade, and Instant Grade",
+     "url": "https://www.si.com/nfl/cardinals/onsi/arizona-cardinals-2026-nfl-draft-tracker-every-pick-trade-instant-grade"
+    },
+    {
+     "title": "Answering big NFL draft questions for teams with top-10 picks - ESPN",
+     "url": "http://www.espn.com/nfl/draft2023/story/_/id/35748715/answering-big-nfl-draft-questions-teams-top-10-picks-needs-qb-which-teams-target-defenders-receivers"
+    },
+    {
+     "title": "Cardinals enter pivotal draft with Ossenfort, LaFleur shaping roster’s future",
+     "url": "https://cronkitenews.azpbs.org/2026/04/17/arizona-cardinals-nfl-draft-ossenfort-lafleur/"
+    },
+    {
+     "title": "2024 NFL Draft: Cardinals GM Monti Ossenfort talks philosophy",
+     "url": "https://arizonasports.com/nfl/arizona-cardinals/2024-nfl-draft-cardinals-gm-monti-ossenfort-philosophy"
+    }
+   ]
+  },
+  {
+   "team": "ATL",
+   "team_name": "Atlanta Falcons",
+   "decision_maker": "Ian Cunningham",
+   "title": "General Manager",
+   "hired": "2026-01-29",
+   "drafts_with_team_through_2026": 1,
+   "prior_stops": "* Baltimore Ravens (2008-2016) ** Personnel assistant (2008-2012) ** Area scout (2013-2016) * Philadelphia Eagles (2017-2021) ** Director of college scouting (2017-2018) ** Assistant director of player personnel (2019-2020) ** Director of player personnel (2021) * Chicago Bears (2022-2025) Assistant general manager * Atlanta Falcons (2026-present) General manager",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Ian_Cunningham",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "franchise_historic_trend",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 27,
+   "label": "Strong BPA",
+   "old_proxy_bpa_vs_need_bias": 75,
+   "change": -48,
+   "metrics": {
+    "need3_rate": 0.464,
+    "need_reach_rate": 0.105,
+    "nonneed_value_rate": 0.158,
+    "redundancy": 0.182,
+    "reach_index": -0.019,
+    "need5_rate": 0.737
+   },
+   "sample_r1_r3_picks_with_need_list": 19,
+   "rationale": "Strong BPA. Round 1-3 picks matched an NFL.com pre-draft top-3 need 46% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 11% (league 16%); non-need value picks that slid past board slot 16% (league 9%); doubling up at a recently invested position 18% (league 28%). Recent GM change (1 draft with the team through 2026) and no prior NFL GM track record elsewhere (verified via career history), so the score uses the franchise's 2020-2026 draft trend across regimes.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2022 R1 #8 Drake London (WR), ESPN board #11.0 | listed needs: QB, Edge, WR",
+     "2022 R2 #38 Arnold Ebiketie (EDGE), ESPN board #34.0 | listed needs: QB, Edge, WR",
+     "2024 R2 #35 Ruke Orhorhoro (DT), ESPN board #68.0 | listed needs: Edge, CB, DT",
+     "2025 R1 #26 James Pearce Jr. (EDGE), ESPN board #16.0 | listed needs: Edge, DL, CB"
+    ],
+    "non_need_picks_r1_r2": [
+     "2021 R1 #4 Kyle Pitts (TE), ESPN board #2.0 | listed needs: EDGE, CB, OL, S, QB",
+     "2022 R2 #58 Troy Andersen (LB), ESPN board #92.0 | listed needs: QB, Edge, WR",
+     "2023 R1 #8 Bijan Robinson (RB), ESPN board #2.0 | listed needs: Edge, CB, WR",
+     "2023 R2 #38 Matthew Bergeron (IOL), ESPN board #52.0 | listed needs: Edge, CB, WR"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2024 R1 #8 Michael Penix Jr. (QB), ESPN board #43.0",
+     "2020 R1 #16 A. J. Terrell (CB), ESPN board #51.0",
+     "2024 R2 #35 Ruke Orhorhoro (DT), ESPN board #68.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2023 R1 #8 Bijan Robinson (RB), ESPN board #2.0",
+     "2025 R1 #15 Jalon Walker (LB), ESPN board #4.0",
+     "2026 R2 #48 Avieon Terrell (CB), ESPN board #22.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Ian Cunningham’s draft approach shaped by Baltimore background: ‘I’m a firm believer in best player available’",
+     "url": "https://www.atlantafalcons.com/news/ian-cunningham-draft-baltimore-best-player-available"
+    },
+    {
+     "title": "Ian Cunningham on 2026 draft class strengths, depth, positional cliffs",
+     "url": "https://www.atlantafalcons.com/news/ian-cunningham-2026-draft-class-strengths-depth-positional-cliffs"
+    },
+    {
+     "title": "Ian Cunningham has already shown his hand for Falcons' entire draft strategy",
+     "url": "https://bloggingdirty.com/ian-cunningham-has-already-shown-his-hand-for-falcons-entire-draft-strategy-01kgmhce1y93"
+    },
+    {
+     "title": "Ian Cunningham’s Remarks Offer Clues to Falcons’ Draft Plans",
+     "url": "https://www.si.com/nfl/falcons/onsi/ian-cunningham-s-remarks-offer-clues-to-falcons-draft-plans"
+    }
+   ]
+  },
+  {
+   "team": "BAL",
+   "team_name": "Baltimore Ravens",
+   "decision_maker": "Eric DeCosta",
+   "title": "Executive Vice President & General Manager",
+   "hired": "2019-01-11",
+   "drafts_with_team_through_2026": 8,
+   "prior_stops": "* Baltimore Ravens (1996-present) ** Player personnel assistant (1996-1997) ** Area scout (1998-2002) ** Director of college scouting (2003-2008) ** Director of player personnel (2009-2011) ** Assistant general manager (2012-2018) ** Executive vice president & general manager (2019-present)",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Eric_DeCosta",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 27,
+   "label": "Strong BPA",
+   "old_proxy_bpa_vs_need_bias": 33,
+   "change": -6,
+   "metrics": {
+    "need3_rate": 0.586,
+    "need_reach_rate": 0.105,
+    "nonneed_value_rate": 0.316,
+    "redundancy": 0.2,
+    "reach_index": -0.087,
+    "need5_rate": 0.632
+   },
+   "sample_r1_r3_picks_with_need_list": 19,
+   "rationale": "Strong BPA. Round 1-3 picks matched an NFL.com pre-draft top-3 need 59% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 11% (league 16%); non-need value picks that slid past board slot 32% (league 9%); doubling up at a recently invested position 20% (league 28%). Current GM ran 7 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R1 #31 Odafe Oweh (EDGE), ESPN board #38.0 | listed needs: EDGE, OL, DL",
+     "2022 R1 #25 Tyler Linderbaum (IOL), ESPN board #29.0 | listed needs: Edge, CB, OL",
+     "2023 R1 #22 Zay Flowers (WR), ESPN board #22.0 | listed needs: CB, WR, DL",
+     "2024 R2 #62 Roger Rosengarten (OT), ESPN board #62.0 | listed needs: IOL, OT, Edge"
+    ],
+    "non_need_picks_r1_r2": [
+     "2022 R1 #14 Kyle Hamilton (S), ESPN board #9.0 | listed needs: Edge, CB, OL",
+     "2022 R2 #45 David Ojabo (LB), ESPN board #35.0 | listed needs: Edge, CB, OL",
+     "2024 R1 #30 Nate Wiggins (CB), ESPN board #25.0 | listed needs: IOL, OT, Edge, WR, S",
+     "2025 R2 #59 Mike Green (LB), ESPN board #20.0 | listed needs: OL, CB, S, DL, Edge"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2021 R3 #104 Brandon Stephens (CB), ESPN board #236.0",
+     "2020 R3 #106 Tyre Phillips (IOL), ESPN board #235.0",
+     "2025 R3 #91 Emery Jones Jr. (OT), ESPN board #143.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2025 R2 #59 Mike Green (LB), ESPN board #20.0",
+     "2020 R2 #55 J. K. Dobbins (RB), ESPN board #27.0",
+     "2022 R3 #76 Travis Jones (DT), ESPN board #42.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Ravens GM Eric DeCosta explained his draft strategy: 'Best available player every single time' | Sporting News",
+     "url": "https://www.sportingnews.com/us/nfl/baltimore-ravens/news/ravens-gm-eric-decosta-explained-draft-strategy/158a08a22d24a6710c9899d0"
+    },
+    {
+     "title": "Eric DeCosta's 2026 NFL Scouting Combine Press Conference | Baltimore Ravens",
+     "url": "https://www.youtube.com/watch?v=fsKlu7879fs"
+    },
+    {
+     "title": "Best Player Available Strategy Explained",
+     "url": "https://russellstreetreport.com/2015/03/30/nfl-draft/best-player-available-strategy-explained/"
+    },
+    {
+     "title": "Baltimore Ravens sticking to the plan of best available in NFL Draft, GM says - CBS Baltimore",
+     "url": "https://www.cbsnews.com/baltimore/news/baltimore-ravens-nfl-draft-eric-decosta-justin-tucker-maryland/"
+    }
+   ]
+  },
+  {
+   "team": "BUF",
+   "team_name": "Buffalo Bills",
+   "decision_maker": "Brandon Beane",
+   "title": "President of Football Operations & General Manager",
+   "hired": "2017-05-09",
+   "drafts_with_team_through_2026": 9,
+   "prior_stops": "* Carolina Panthers (1998-2016) ** Personnel (1998-2007) ** Director of Football operations (2008-2014) ** Assistant General Manager (2015-2016) * Buffalo Bills (2017-present) ** General Manager (2017-2025) ** President of Football Operations and General Manager (2026-present)",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Brandon_Beane",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 62,
+   "label": "Need-leaning",
+   "old_proxy_bpa_vs_need_bias": 29,
+   "change": 33,
+   "metrics": {
+    "need3_rate": 0.66,
+    "need_reach_rate": 0.176,
+    "nonneed_value_rate": 0.118,
+    "redundancy": 0.158,
+    "reach_index": -0.012,
+    "need5_rate": 0.824
+   },
+   "sample_r1_r3_picks_with_need_list": 17,
+   "rationale": "Need-leaning. Round 1-3 picks matched an NFL.com pre-draft top-3 need 66% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 18% (league 16%); non-need value picks that slid past board slot 12% (league 9%); doubling up at a recently invested position 16% (league 28%). Current GM ran 7 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R1 #30 Gregory Rousseau (EDGE), ESPN board #48.0 | listed needs: EDGE, CB, TE",
+     "2021 R2 #61 Boogie Basham (EDGE), ESPN board #43.0 | listed needs: EDGE, CB, TE",
+     "2022 R1 #23 Kaiir Elam (CB), ESPN board #32.0 | listed needs: CB, WR, RB",
+     "2022 R2 #63 James Cook (RB), ESPN board #86.0 | listed needs: CB, WR, RB"
+    ],
+    "non_need_picks_r1_r2": [
+     "2023 R1 #25 Dalton Kincaid (TE), ESPN board #14.0 | listed needs: WR, DT, LB",
+     "2023 R2 #59 O'Cyrus Torrence (IOL), ESPN board #42.0 | listed needs: WR, DT, LB"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2022 R3 #89 Terrel Bernard (LB), ESPN board #145.0",
+     "2021 R1 #30 Gregory Rousseau (EDGE), ESPN board #48.0",
+     "2023 R3 #91 Dorian Williams (LB), ESPN board #139.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2023 R1 #25 Dalton Kincaid (TE), ESPN board #14.0",
+     "2020 R2 #54 A. J. Epenesa (EDGE), ESPN board #32.0",
+     "2025 R1 #30 Maxwell Hairston (CB), ESPN board #18.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "What we’ve learned about Brandon Beane and the NFL Draft in 4 years as Bills GM",
+     "url": "https://www.nytimes.com/athletic/2605453/2021/05/24/what-weve-learned-about-brandon-beane-and-the-nfl-draft-in-4-years-as-bills-gm/"
+    },
+    {
+     "title": "‘The film is the most important thing’: Bills GM breaks down the scouting process behind every draft pick",
+     "url": "https://www.nytimes.com/athletic/959262/2019/05/02/the-film-is-the-most-important-thing-bills-gm-breaks-down-the-scouting-process-behind-every-draft-pick/"
+    },
+    {
+     "title": "Beane reiterates Bills won't draft for need",
+     "url": "https://www.audacy.com/wgr550/articles/news/beane-reiterates-bills-wont-draft-need"
+    },
+    {
+     "title": "Offensive needs in a defense-heavy draft? How the 2019 draft could test Beane's 'best player available' approach",
+     "url": "https://www.nytimes.com/athletic/772971/2019/01/17/offensive-needs-in-a-defense-heavy-draft-how-the-2019-draft-could-test-beanes-best-player-available-approach/"
+    }
+   ]
+  },
+  {
+   "team": "CAR",
+   "team_name": "Carolina Panthers",
+   "decision_maker": "Dan Morgan",
+   "title": "President of Football Operations/General Manager",
+   "hired": "2024-01-22",
+   "drafts_with_team_through_2026": 3,
+   "prior_stops": "* Seattle Seahawks (2010) **Scout (2010) **Assistant director of pro personnel (2011-2014) **Director of pro personnel (2015-2017) * Buffalo Bills (2018-2020) Director of player personnel * Carolina Panthers (2021-present) **Assistant general manager (2021-2023) **President of football operations/general manager (2024-present)",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Dan_Morgan",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 53,
+   "label": "Balanced",
+   "old_proxy_bpa_vs_need_bias": 58,
+   "change": -5,
+   "metrics": {
+    "need3_rate": 0.637,
+    "need_reach_rate": 0.032,
+    "nonneed_value_rate": 0.0,
+    "redundancy": 0.327,
+    "reach_index": -0.008,
+    "need5_rate": 0.81
+   },
+   "sample_r1_r3_picks_with_need_list": 9,
+   "rationale": "Balanced. Round 1-3 picks matched an NFL.com pre-draft top-3 need 64% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 3% (league 16%); non-need value picks that slid past board slot 0% (league 9%); doubling up at a recently invested position 33% (league 28%). Current GM has 3 drafts with the team; tenure metrics are blended with the franchise 2020-2026 trend (weight n/(n+12)) to steady a small sample.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2024 R1 #32 Xavier Legette (WR), ESPN board #28.0 | listed needs: WR, TE, CB",
+     "2025 R2 #51 Nic Scourton (EDGE), ESPN board #64.0 | listed needs: Edge, S, CB",
+     "2026 R1 #19 Monroe Freeling (OT), ESPN board #14.0 | listed needs: OL, S, WR"
+    ],
+    "non_need_picks_r1_r2": [
+     "2024 R2 #46 Jonathon Brooks (RB), ESPN board #42.0 | listed needs: WR, TE, CB, Edge, DT"
+    ],
+    "biggest_reaches_vs_espn_board": [],
+    "biggest_value_slides_vs_espn_board": [
+     "2026 R3 #83 Chris Brazzell II (WR), ESPN board #42.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Dan Morgan talks about NFL Scouting Combine strategy and draft priorities | Carolina Panthers",
+     "url": "https://www.youtube.com/watch?v=8N5pxm6IqMI"
+    },
+    {
+     "title": "Dan Morgan postseason press conference transcript",
+     "url": "https://www.panthers.com/news/dan-morgan-postseason-press-conference-transcript"
+    },
+    {
+     "title": "Six takeaways from GM Dan Morgan's pre-draft presser, including getting to know prospects at a human level",
+     "url": "https://www.panthers.com/news/six-takeaways-from-gm-dan-morgan-getting-to-know-prospects-at-a-human-level-wide-receiver"
+    },
+    {
+     "title": "Ask The Old Guy: Trending up heading into 2026",
+     "url": "https://www.panthers.com/news/ask-the-old-guy-trending-up-luke-kuechly-hall-of-fame-tetairoa-mcmillan-free-agency-draft-bad-bunny"
+    }
+   ]
+  },
+  {
+   "team": "CHI",
+   "team_name": "Chicago Bears",
+   "decision_maker": "Ryan Poles",
+   "title": "General Manager",
+   "hired": "2022-01-25",
+   "drafts_with_team_through_2026": 5,
+   "prior_stops": "* Kansas City Chiefs (2009-2021) ** Scouting assistant (2009) ** College scouting coordinator (2010-2015) ** Director of college scouting (2016-2018) ** Assistant director of player personnel (2019-2020) ** Executive director of player personnel (2021) * Chicago Bears (2022-present) General manager",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Ryan_Poles",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 65,
+   "label": "Need-driven",
+   "old_proxy_bpa_vs_need_bias": 29,
+   "change": 36,
+   "metrics": {
+    "need3_rate": 0.704,
+    "need_reach_rate": 0.222,
+    "nonneed_value_rate": 0.0,
+    "redundancy": 0.556,
+    "reach_index": 0.111,
+    "need5_rate": 0.833
+   },
+   "sample_r1_r3_picks_with_need_list": 18,
+   "rationale": "Need-driven. Round 1-3 picks matched an NFL.com pre-draft top-3 need 70% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 22% (league 16%); non-need value picks that slid past board slot 0% (league 9%); doubling up at a recently invested position 56% (league 28%). Current GM ran 5 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2022 R2 #39 Kyler Gordon (CB), ESPN board #36.0 | listed needs: OL, CB, WR",
+     "2023 R1 #10 Darnell Wright (OT), ESPN board #18.0 | listed needs: DL, OL, CB",
+     "2023 R2 #53 Gervon Dexter (DT), ESPN board #74.0 | listed needs: DL, OL, CB",
+     "2023 R2 #56 Tyrique Stevenson (CB), ESPN board #41.0 | listed needs: DL, OL, CB"
+    ],
+    "non_need_picks_r1_r2": [
+     "2022 R2 #48 Jaquan Brisker (S), ESPN board #65.0 | listed needs: OL, CB, WR",
+     "2025 R2 #39 Luther Burden III (WR), ESPN board #45.0 | listed needs: OL, DL, RB, S, TE"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2026 R3 #89 Zavion Thomas (WR), ESPN board #222.0",
+     "2023 R1 #10 Darnell Wright (OT), ESPN board #18.0",
+     "2026 R2 #57 Logan Jones (IOL), ESPN board #99.0"
+    ],
+    "biggest_value_slides_vs_espn_board": []
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "What Does the Bears' Best Player Available Philosophy Mean For Their Draft Plans?",
+     "url": "https://www.si.com/nfl/bears/onsi/draft/what-does-the-bears-best-player-available-philosophy-mean-for-their-draft-plans-"
+    },
+    {
+     "title": "Chalk Talk: What is Ryan Poles' draft philosophy?",
+     "url": "https://www.chicagobears.com/news/chalktalk/chalk-talk-what-is-ryan-poles-draft-philosophy-compensatory-picks-free-agency"
+    },
+    {
+     "title": "Understanding Ryan Poles' Draft Philosophy - Bears Insider",
+     "url": "https://www.bearsinsider.com/understanding-ryan-poles-draft-philosophy/"
+    },
+    {
+     "title": "Best Player Over Need for Bears",
+     "url": "https://www.si.com/nfl/bears/onsi/news/best-player-available-or-meeting-need-for-bears"
+    }
+   ]
+  },
+  {
+   "team": "CIN",
+   "team_name": "Cincinnati Bengals",
+   "decision_maker": "Duke Tobin",
+   "title": "Director of Player Personnel (Bengals do not use a GM title)",
+   "hired": "2002",
+   "drafts_with_team_through_2026": 25,
+   "prior_stops": "* Cincinnati Bengals (1999-present) Director of Player Personnel",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Duke_Tobin",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 62,
+   "label": "Need-leaning",
+   "old_proxy_bpa_vs_need_bias": 43,
+   "change": 19,
+   "metrics": {
+    "need3_rate": 0.673,
+    "need_reach_rate": 0.222,
+    "nonneed_value_rate": 0.111,
+    "redundancy": 0.286,
+    "reach_index": 0.107,
+    "need5_rate": 0.778
+   },
+   "sample_r1_r3_picks_with_need_list": 18,
+   "rationale": "Need-leaning. Round 1-3 picks matched an NFL.com pre-draft top-3 need 67% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 22% (league 16%); non-need value picks that slid past board slot 11% (league 9%); doubling up at a recently invested position 29% (league 28%). Current GM ran 7 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R1 #5 Ja'Marr Chase (WR), ESPN board #3.0 | listed needs: OL, EDGE, WR",
+     "2021 R2 #46 Jackson Carman (OT), ESPN board #78.0 | listed needs: OL, EDGE, WR",
+     "2022 R2 #60 Cam Taylor-Britt (CB), ESPN board #71.0 | listed needs: CB, DL, TE",
+     "2024 R1 #18 Amarius Mims (OT), ESPN board #22.0 | listed needs: OT, DT, CB"
+    ],
+    "non_need_picks_r1_r2": [
+     "2022 R1 #31 Daxton Hill (S), ESPN board #18.0 | listed needs: CB, DL, TE",
+     "2023 R1 #28 Myles Murphy (EDGE), ESPN board #24.0 | listed needs: OT, TE, RB",
+     "2023 R2 #60 D. J. Turner (CB), ESPN board #56.0 | listed needs: OT, TE, RB"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2024 R3 #97 McKinnley Jackson (DT), ESPN board #195.0",
+     "2025 R2 #49 Demetrius Knight (LB), ESPN board #94.0",
+     "2024 R3 #80 Jermaine Burton (WR), ESPN board #150.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2022 R1 #31 Daxton Hill (S), ESPN board #18.0",
+     "2021 R1 #5 Ja'Marr Chase (WR), ESPN board #3.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Duke Tobin Makes It Clear Bengals Will Take Best Player Available in First Round of 2023 NFL Draft",
+     "url": "https://www.si.com/nfl/bengals/onsi/allbengals-insiders-plus/duke-tobin-bengals-best-player-available-first-round-2023-nfl-draft"
+    },
+    {
+     "title": "Duke Tobin talks Bengals contract extensions, Jonah Williams, draft strategy - The Athletic",
+     "url": "https://www.nytimes.com/athletic/4434634/2023/04/20/duke-tobin-bengals-burrow-higgins-draft/"
+    },
+    {
+     "title": "5 takeaways from what Bengals coaches, Tobin said at NFL Scouting Combine",
+     "url": "https://local12.com/sports/bengals/5-takeaways-from-what-bengals-coaches-tobin-said-at-nfl-scouting-combine"
+    },
+    {
+     "title": "Bengals Notes ,  Tobin talks offseason strategy, the need at wide receiver and the No. 1 pick",
+     "url": "https://www.si.com/nfl/bengals/onsi/gm-report/bengals-philosophy-free-agency-nfl-draft"
+    }
+   ]
+  },
+  {
+   "team": "CLE",
+   "team_name": "Cleveland Browns",
+   "decision_maker": "Andrew Berry",
+   "title": "Executive Vice President, Football Operations & General Manager",
+   "hired": "2020-01-28",
+   "drafts_with_team_through_2026": 7,
+   "prior_stops": "* Indianapolis Colts (2009-2015) ** Scouting assistant (2009-2010) ** Pro scout (2011) ** Pro scouting coordinator (2012-2015) * Cleveland Browns (2016-2018) Vice president of player personnel * Philadelphia Eagles (2019) Vice president of football operations * Cleveland Browns (2020-present) General manager & executive vice president of football operations",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Andrew_Berry_%28American_football%29",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 41,
+   "label": "BPA-leaning",
+   "old_proxy_bpa_vs_need_bias": 31,
+   "change": 10,
+   "metrics": {
+    "need3_rate": 0.537,
+    "need_reach_rate": 0.15,
+    "nonneed_value_rate": 0.15,
+    "redundancy": 0.167,
+    "reach_index": -0.009,
+    "need5_rate": 0.55
+   },
+   "sample_r1_r3_picks_with_need_list": 20,
+   "rationale": "BPA-leaning. Round 1-3 picks matched an NFL.com pre-draft top-3 need 54% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 15% (league 16%); non-need value picks that slid past board slot 15% (league 9%); doubling up at a recently invested position 17% (league 28%). Current GM ran 7 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R1 #26 Greg Newsome II (CB), ESPN board #24.0 | listed needs: EDGE, CB, LB",
+     "2021 R2 #52 Jeremiah Owusu-Koramoah (LB), ESPN board #12.0 | listed needs: EDGE, CB, LB",
+     "2024 R2 #54 Mike Hall Jr. (DT), ESPN board #65.0 | listed needs: OT, LB, DT",
+     "2026 R1 #9 Spencer Fano (OT), ESPN board #19.0 | listed needs: QB, OL, WR"
+    ],
+    "non_need_picks_r1_r2": [
+     "2025 R1 #5 Mason Graham (DT), ESPN board #5.0 | listed needs: QB, OL, Edge, RB, WR",
+     "2025 R2 #33 Carson Schwesinger (LB), ESPN board #53.0 | listed needs: QB, OL, Edge, RB, WR",
+     "2026 R2 #58 Emmanuel McNeil-Warren (S), ESPN board #21.0 | listed needs: QB, OL, WR, CB, Edge"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2025 R3 #94 Dillon Gabriel (QB), ESPN board #217.0",
+     "2026 R1 #9 Spencer Fano (OT), ESPN board #19.0",
+     "2022 R3 #68 Martin Emerson (CB), ESPN board #112.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2021 R2 #52 Jeremiah Owusu-Koramoah (LB), ESPN board #12.0",
+     "2026 R2 #58 Emmanuel McNeil-Warren (S), ESPN board #21.0",
+     "2020 R3 #88 Jordan Elliott (DT), ESPN board #41.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Executive Vice President, Football Operations & General Manager, Andrew Berry (4.17.25) - Browns",
+     "url": "https://browns.1rmg.com/transcripts/executive-vice-president-football-operations-general-manager-andrew-berry-4-17-25/"
+    },
+    {
+     "title": "What we Learned About How the Browns Value Prospects: Part II",
+     "url": "https://fscivittaro42.medium.com/what-we-learned-about-how-the-browns-value-prospects-part-ii-b7244df369ff"
+    },
+    {
+     "title": "Why being ‘aggressive’ has multiple meanings for Browns’ Andrew Berry",
+     "url": "https://www.clevelandbrowns.com/news/why-being-aggressive-has-multiple-meanings-for-browns-andrew-berry"
+    },
+    {
+     "title": "Andrew Berry Views Draft As \"Christmas Come Early\"",
+     "url": "https://www.brownsnation.com/andrew-berry-views-draft-as-christmas-come-early/"
+    }
+   ]
+  },
+  {
+   "team": "DAL",
+   "team_name": "Dallas Cowboys",
+   "decision_maker": "Jerry Jones",
+   "title": "Owner / President / General Manager",
+   "hired": "1989-02-25",
+   "drafts_with_team_through_2026": 38,
+   "prior_stops": "* Anaheim Piranhas (AFL Year|1997) Director of player personnel * Grand Rapids Rampage (AFL Year|1998) Director of player personnel * Orlando Rage (2001) Director of player personnel * Jacksonville Jaguars (2001) Assistant director of pro scouting * Dallas Cowboys (2002-2008) Pro scout * Dallas Cowboys (2009-2010) Pro scouting coordinator * Dallas Cowboys (2011-2013) Director of football research * Dallas Cowboys (2014) Assistant director of player personnel * Dallas Cowboys (2015-2016) Senior director of pro/college scouting * Dallas Cowboys (2017-present) Vice president of player personnel",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Will_McClay",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 45,
+   "label": "Balanced",
+   "old_proxy_bpa_vs_need_bias": 50,
+   "change": -5,
+   "metrics": {
+    "need3_rate": 0.574,
+    "need_reach_rate": 0.19,
+    "nonneed_value_rate": 0.095,
+    "redundancy": 0.375,
+    "reach_index": 0.155,
+    "need5_rate": 0.762
+   },
+   "sample_r1_r3_picks_with_need_list": 21,
+   "rationale": "Balanced. Round 1-3 picks matched an NFL.com pre-draft top-3 need 57% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 19% (league 16%); non-need value picks that slid past board slot 10% (league 9%); doubling up at a recently invested position 38% (league 28%). Current GM ran 7 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R2 #44 Kelvin Joseph (CB), ESPN board #64.0 | listed needs: CB, OL, S",
+     "2022 R1 #24 Tyler Smith (OT), ESPN board #33.0 | listed needs: OL, Edge, WR",
+     "2022 R2 #56 Sam Williams (EDGE), ESPN board #99.0 | listed needs: OL, Edge, WR",
+     "2023 R1 #26 Mazi Smith (DT), ESPN board #38.0 | listed needs: DL, OL, TE"
+    ],
+    "non_need_picks_r1_r2": [
+     "2024 R2 #56 Marshawn Kneeland (EDGE), ESPN board #39.0 | listed needs: OT, RB, IOL, DT, WR",
+     "2025 R1 #12 Tyler Booker (IOL), ESPN board #51.0 | listed needs: WR, RB, CB, LB, DL",
+     "2026 R1 #11 Caleb Downs (S), ESPN board #6.0 | listed needs: Edge, LB, CB, DL, OL"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2025 R1 #12 Tyler Booker (IOL), ESPN board #51.0",
+     "2021 R3 #99 Nahshon Wright (CB), ESPN board #272.0",
+     "2026 R1 #23 Malachi Lawrence (EDGE), ESPN board #54.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2025 R3 #76 Shavon Revel (CB), ESPN board #31.0",
+     "2026 R1 #11 Caleb Downs (S), ESPN board #6.0",
+     "2020 R1 #17 CeeDee Lamb (WR), ESPN board #10.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Cowboys VP Will McClay on their draft picks: ‘I feel good about our process’",
+     "url": "https://www.nytimes.com/athletic/4482918/2023/05/03/cowboys-nfl-draft-picks-analysis/"
+    },
+    {
+     "title": "Cowboys Player Personnel Man Will McClay: “We’re Looking For Speed.” | Blogging The Boys",
+     "url": "https://www.bloggingtheboys.com/2014/2/18/5423618/cowboys-player-personell-man-will-mcclay-were-looking-for-speed"
+    },
+    {
+     "title": "Will McClay on Cowboys’ 2020 draft MVP and how an impressive class came together",
+     "url": "https://www.nytimes.com/athletic/1783018/2020/04/29/will-mcclay-on-cowboys-2020-draft-mvp-and-how-an-impressive-class-came-together/"
+    },
+    {
+     "title": "Cowboys’ long-proven ‘BPA’ strategy could show up in Round 1 | Fort Worth Star-Telegram",
+     "url": "https://www.star-telegram.com/sports/nfl/dallas-cowboys/article315487422.html"
+    }
+   ]
+  },
+  {
+   "team": "DEN",
+   "team_name": "Denver Broncos",
+   "decision_maker": "George Paton",
+   "title": "General Manager",
+   "hired": "2021-01-13",
+   "drafts_with_team_through_2026": 6,
+   "prior_stops": "* Chicago Bears (1997-2000) ** Scouting intern (1997) ** Pro scout (1998-1999) ** Assistant director of pro personnel (2000) * Miami Dolphins (2001-2006) Director of pro personnel * Minnesota Vikings (2007-2020) ** Director of player personnel (2007-2011) ** Assistant general manager (2012-2014) ** Assistant general manager & vice president of player personnel (2015-2020) * Denver Broncos (2021-present) General manager",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/George_Paton_%28American_football_executive%29",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 59,
+   "label": "Need-leaning",
+   "old_proxy_bpa_vs_need_bias": 41,
+   "change": 18,
+   "metrics": {
+    "need3_rate": 0.571,
+    "need_reach_rate": 0.25,
+    "nonneed_value_rate": 0.062,
+    "redundancy": 0.188,
+    "reach_index": 0.116,
+    "need5_rate": 0.75
+   },
+   "sample_r1_r3_picks_with_need_list": 16,
+   "rationale": "Need-leaning. Round 1-3 picks matched an NFL.com pre-draft top-3 need 57% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 25% (league 16%); non-need value picks that slid past board slot 6% (league 9%); doubling up at a recently invested position 19% (league 28%). Current GM ran 6 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2022 R2 #64 Nik Bonitto (LB), ESPN board #64.0 | listed needs: TE, DB, LB",
+     "2024 R1 #12 Bo Nix (QB), ESPN board #32.0 | listed needs: QB, CB, DT",
+     "2025 R1 #20 Jahdae Barron (CB), ESPN board #11.0 | listed needs: RB, WR, CB",
+     "2025 R2 #60 RJ Harvey (RB), ESPN board #119.0 | listed needs: RB, WR, CB"
+    ],
+    "non_need_picks_r1_r2": [
+     "2021 R1 #9 Patrick Surtain II (CB), ESPN board #10.0 | listed needs: QB, OL, LB, DL, RB",
+     "2023 R2 #63 Marvin Mims (WR), ESPN board #60.0 | listed needs: C, Edge, RB"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2024 R1 #12 Bo Nix (QB), ESPN board #32.0",
+     "2025 R3 #74 Pat Bryant (WR), ESPN board #163.0",
+     "2025 R2 #60 RJ Harvey (RB), ESPN board #119.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2025 R1 #20 Jahdae Barron (CB), ESPN board #11.0",
+     "2021 R3 #98 Quinn Meinerz (IOL), ESPN board #61.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "'We have experience with this': Broncos enter familiar scenario in 2026 NFL Draft with unchanged high expectations",
+     "url": "https://www.denverbroncos.com/news/we-have-experience-with-this-broncos-enter-familiar-scenario-in-2026-nfl-draft-with-unchanged-high-expectations"
+    },
+    {
+     "title": "Denver Broncos GM George Paton discusses the 2021 NFL Draft | 9news.com",
+     "url": "https://www.9news.com/article/sports/nfl/denver-broncos/denver-broncos-gm-george-paton-2021-draft-grade/73-c2f9c62e-7083-4610-aed8-e3c5b545bbef"
+    },
+    {
+     "title": "HC Sean Payton, GM George Paton address media ahead of 2026 NFL Draft",
+     "url": "https://www.youtube.com/watch?v=jOSAg5X8GnM"
+    },
+    {
+     "title": "‘It’s hard to stand pat’: Paton, Broncos entertaining all options despite late draft start",
+     "url": "https://www.denverbroncos.com/news/it-s-hard-to-stand-pat-paton-broncos-entertaining-all-options-despite-late-draft&ved=2ahukewiug-le2ar3ahvymewkhbnkdegqxfqbegqibhac&usg=aovvaw2jsa3f53s_empjbfwbagrk"
+    }
+   ]
+  },
+  {
+   "team": "DET",
+   "team_name": "Detroit Lions",
+   "decision_maker": "Brad Holmes",
+   "title": "Executive Vice President & General Manager",
+   "hired": "2021-01-14",
+   "drafts_with_team_through_2026": 6,
+   "prior_stops": "* St. Louis Rams (2003-2012) Scout * St. Louis / Los Angeles Rams (2013-2020) Director of college scouting * Detroit Lions (2021-present) Executive vice president & general manager",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Brad_Holmes",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 33,
+   "label": "Strong BPA",
+   "old_proxy_bpa_vs_need_bias": 71,
+   "change": -38,
+   "metrics": {
+    "need3_rate": 0.492,
+    "need_reach_rate": 0.095,
+    "nonneed_value_rate": 0.095,
+    "redundancy": 0.238,
+    "reach_index": 0.125,
+    "need5_rate": 0.667
+   },
+   "sample_r1_r3_picks_with_need_list": 21,
+   "rationale": "Strong BPA. Round 1-3 picks matched an NFL.com pre-draft top-3 need 49% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 10% (league 16%); non-need value picks that slid past board slot 10% (league 9%); doubling up at a recently invested position 24% (league 28%). Current GM ran 6 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2022 R1 #2 Aidan Hutchinson (EDGE), ESPN board #1.0 | listed needs: QB, Edge, CB",
+     "2022 R2 #46 Josh Paschal (EDGE), ESPN board #52.0 | listed needs: QB, Edge, CB",
+     "2023 R2 #34 Sam LaPorta (TE), ESPN board #43.0 | listed needs: DL, DB, TE",
+     "2023 R2 #45 Brian Branch (S), ESPN board #30.0 | listed needs: DL, DB, TE"
+    ],
+    "non_need_picks_r1_r2": [
+     "2021 R2 #41 Levi Onwuzurike (DT), ESPN board #42.0 | listed needs: WR, LB, S, CB, OL",
+     "2022 R1 #12 Jameson Williams (WR), ESPN board #13.0 | listed needs: QB, Edge, CB",
+     "2023 R1 #12 Jahmyr Gibbs (RB), ESPN board #28.0 | listed needs: DL, DB, TE",
+     "2023 R1 #18 Jack Campbell (LB), ESPN board #58.0 | listed needs: DL, DB, TE"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2023 R1 #18 Jack Campbell (LB), ESPN board #58.0",
+     "2026 R1 #17 Blake Miller (OT), ESPN board #52.0",
+     "2023 R1 #12 Jahmyr Gibbs (RB), ESPN board #28.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2024 R1 #24 Terrion Arnold (CB), ESPN board #11.0",
+     "2023 R3 #68 Hendon Hooker (QB), ESPN board #33.0",
+     "2022 R1 #2 Aidan Hutchinson (EDGE), ESPN board #1.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "How does Detroit Lions GM Brad Holmes feel about the 2026 NFL Draft class heading into next week?",
+     "url": "https://www.detroitlions.com/news/key-questions-how-does-holmes-feel-about-the-2026-nfl-draft-class-heading-into-next-week"
+    },
+    {
+     "title": "Lions’ Brad Holmes explains best player available approach vs. drafting for needs - mlive.com",
+     "url": "https://www.mlive.com/lions/2026/04/lions-brad-holmes-explains-best-player-available-approach-vs-drafting-for-needs.html"
+    },
+    {
+     "title": "Lions GM Brad Holmes on draft approach: 'You can get in trouble chasing needs' | Latest NFL News, Analysis & Updates | NFL.com",
+     "url": "https://www.nfl.com/news/lions-gm-brad-holmes-on-draft-approach-you-can-get-in-trouble-chasing-needs"
+    },
+    {
+     "title": "Lions' Brad Holmes on balancing best available, vs. NFL draft need",
+     "url": "https://lionswire.usatoday.com/story/sports/nfl/lions/2026/04/14/brad-holmes-lions-pre-draft-press-conference-reaching-for-need/89603333007/"
+    }
+   ]
+  },
+  {
+   "team": "GB",
+   "team_name": "Green Bay Packers",
+   "decision_maker": "Brian Gutekunst",
+   "title": "General Manager",
+   "hired": "2018-01-08",
+   "drafts_with_team_through_2026": 9,
+   "prior_stops": "* Kansas City Chiefs (1998) Scout * Green Bay Packers (1999-present) **Scout (1999-2011) **Director of college scouting (2012-2015) **Director of player personnel (2016-2017) **General manager (2018-present)",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Brian_Gutekunst",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 53,
+   "label": "Balanced",
+   "old_proxy_bpa_vs_need_bias": 62,
+   "change": -9,
+   "metrics": {
+    "need3_rate": 0.597,
+    "need_reach_rate": 0.238,
+    "nonneed_value_rate": 0.095,
+    "redundancy": 0.333,
+    "reach_index": 0.166,
+    "need5_rate": 0.81
+   },
+   "sample_r1_r3_picks_with_need_list": 21,
+   "rationale": "Balanced. Round 1-3 picks matched an NFL.com pre-draft top-3 need 60% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 24% (league 16%); non-need value picks that slid past board slot 10% (league 9%); doubling up at a recently invested position 33% (league 28%). Current GM ran 7 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R1 #29 Eric Stokes (CB), ESPN board #71.0 | listed needs: CB, DL, OL",
+     "2021 R2 #62 Josh Myers (IOL), ESPN board #106.0 | listed needs: CB, DL, OL",
+     "2022 R2 #34 Christian Watson (WR), ESPN board #39.0 | listed needs: WR, Edge, OL",
+     "2023 R2 #42 Luke Musgrave (TE), ESPN board #31.0 | listed needs: S, TE, WR"
+    ],
+    "non_need_picks_r1_r2": [
+     "2022 R1 #22 Quay Walker (LB), ESPN board #31.0 | listed needs: WR, Edge, OL",
+     "2022 R1 #28 Devonte Wyatt (DT), ESPN board #23.0 | listed needs: WR, Edge, OL",
+     "2023 R1 #13 Lukas Van Ness (EDGE), ESPN board #15.0 | listed needs: S, TE, WR"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2020 R3 #94 Josiah Deguara (TE), ESPN board #unranked",
+     "2021 R1 #29 Eric Stokes (CB), ESPN board #71.0",
+     "2024 R3 #91 Ty'Ron Hopper (LB), ESPN board #191.0"
+    ],
+    "biggest_value_slides_vs_espn_board": []
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Draft is wide open for Gutekunst",
+     "url": "https://www.packers.com/news/draft-is-wide-open-for-gutekunst"
+    },
+    {
+     "title": "New GM talks NFL Draft, draft philosophy",
+     "url": "https://www.nbc26.com/sports/nfl/green-bay-packers/new-packers-gm-brian-gutekunst-talks-nfl-draft-draft-philosophy"
+    },
+    {
+     "title": "NFL draft guide: Each GM's best pick, top value pick, tendencies | Latest NFL News, Analysis & Updates | NFL.com",
+     "url": "https://www.nfl.com/news/nfl-draft-guide-each-gm-s-best-pick-top-value-pick-tendencies-0ap3000001108562"
+    },
+    {
+     "title": "Talent-rich Packers feeling free to trade up or pick best player available",
+     "url": "https://packerswire.usatoday.com/story/sports/nfl/packers/2021/04/26/talent-rich-packers-feeling-free-to-trade-up-or-pick-best-player-available/79864446007/"
+    }
+   ]
+  },
+  {
+   "team": "HOU",
+   "team_name": "Houston Texans",
+   "decision_maker": "Nick Caserio",
+   "title": "Executive Vice President and General Manager",
+   "hired": "2021-01-07",
+   "drafts_with_team_through_2026": 6,
+   "prior_stops": "* New England Patriots (2001) Personnel assistant * New England Patriots (2003-2006) ** Scout (2003) ** Director of pro personnel (2004-2006) * New England Patriots (2008-2020) Director of player personnel * Houston Texans (2021-present) ** General manager (2021-2022) ** Executive vice president and general manager (2023-present)",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Nick_Caserio",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 42,
+   "label": "BPA-leaning",
+   "old_proxy_bpa_vs_need_bias": 69,
+   "change": -27,
+   "metrics": {
+    "need3_rate": 0.557,
+    "need_reach_rate": 0.095,
+    "nonneed_value_rate": 0.048,
+    "redundancy": 0.333,
+    "reach_index": 0.316,
+    "need5_rate": 0.571
+   },
+   "sample_r1_r3_picks_with_need_list": 21,
+   "rationale": "BPA-leaning. Round 1-3 picks matched an NFL.com pre-draft top-3 need 56% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 10% (league 16%); non-need value picks that slid past board slot 5% (league 9%); doubling up at a recently invested position 33% (league 28%). Current GM ran 6 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2022 R1 #3 Derek Stingley Jr. (CB), ESPN board #8.0 | listed needs: Edge, CB, OL",
+     "2022 R1 #15 Kenyon Green (IOL), ESPN board #26.0 | listed needs: Edge, CB, OL",
+     "2023 R1 #2 C. J. Stroud (QB), ESPN board #5.0 | listed needs: QB, WR, Edge",
+     "2024 R2 #42 Kamari Lassiter (CB), ESPN board #45.0 | listed needs: CB, TE, LB"
+    ],
+    "non_need_picks_r1_r2": [
+     "2022 R2 #37 Jalen Pitre (S), ESPN board #49.0 | listed needs: Edge, CB, OL",
+     "2022 R2 #44 John Metchie III (WR), ESPN board #55.0 | listed needs: Edge, CB, OL",
+     "2023 R1 #3 Will Anderson Jr. (LB), ESPN board #3.0 | listed needs: QB, WR, Edge",
+     "2023 R2 #62 Juice Scruggs (IOL), ESPN board #90.0 | listed needs: QB, WR, Edge"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2026 R2 #59 Marlin Klein (TE), ESPN board #176.0",
+     "2025 R3 #97 Jaylin Smith (CB), ESPN board #267.0",
+     "2026 R1 #26 Keylan Rutledge (IOL), ESPN board #58.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2025 R3 #79 Jaylin Noel (WR), ESPN board #48.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "What Does 'Best Player Available' Mean Practically? Texans GM Nick Caserio Answers.",
+     "url": "https://www.youtube.com/watch?v=a0WYVED65Cc"
+    },
+    {
+     "title": "Caserio on BPA Philosophy, C.J. Stroud & 2026 Draft Strategy",
+     "url": "https://www.houstontexans.com/podcasts/caserio-on-bpa-philosophy-c-j-stroud-2026-draft-strategy"
+    },
+    {
+     "title": "Without giving away who Houston will select later this spring, the Nick Caserio explained the Texans philosophy when it comes to picking in the NFL Draft.",
+     "url": "https://www.houstontexans.com/news/nick-caserio-discusses-texans-draft-strategy-daily-brew"
+    },
+    {
+     "title": "Draft philosophy of need vs. best available | 'Good Morning Football'",
+     "url": "https://www.nfl.com/videos/draft-philosophy-of-need-vs-best-available-gmfb"
+    }
+   ]
+  },
+  {
+   "team": "IND",
+   "team_name": "Indianapolis Colts",
+   "decision_maker": "Ed Dodds (interim personnel chief)",
+   "title": "Assistant General Manager, overseeing the personnel department for the rest of the season",
+   "hired": "2026-10-19",
+   "drafts_with_team_through_2026": 0,
+   "prior_stops": "* Oakland Raiders (2003-2006) Intern * Seattle Seahawks (2007-2016) ** Pro scout (2007) ** Area scout (2008-2013) ** National scout (2014) ** Senior personnel executive (2015-2016) * Indianapolis Colts (2017-present) **Vice president of player personnel (2017) ** Assistant general manager (2018-2026) ** Interim general manager (2026-present)",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Ed_Dodds",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "franchise_historic_trend",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 41,
+   "label": "BPA-leaning",
+   "old_proxy_bpa_vs_need_bias": 25,
+   "change": 16,
+   "metrics": {
+    "need3_rate": 0.646,
+    "need_reach_rate": 0.059,
+    "nonneed_value_rate": 0.176,
+    "redundancy": 0.3,
+    "reach_index": 0.014,
+    "need5_rate": 0.647
+   },
+   "sample_r1_r3_picks_with_need_list": 17,
+   "rationale": "BPA-leaning. Round 1-3 picks matched an NFL.com pre-draft top-3 need 65% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 6% (league 16%); non-need value picks that slid past board slot 18% (league 9%); doubling up at a recently invested position 30% (league 28%). Recent GM change (0 drafts with the team through 2026) and no prior NFL GM track record elsewhere (verified via career history), so the score uses the franchise's 2020-2026 draft trend across regimes.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R1 #21 Kwity Paye (EDGE), ESPN board #18.0 | listed needs: OL, EDGE, TE",
+     "2021 R2 #54 Dayo Odeyingbo (EDGE), ESPN board #109.0 | listed needs: OL, EDGE, TE",
+     "2022 R2 #53 Alec Pierce (WR), ESPN board #61.0 | listed needs: OL, WR, CB",
+     "2023 R1 #4 Anthony Richardson (QB), ESPN board #10.0 | listed needs: QB, CB, OL"
+    ],
+    "non_need_picks_r1_r2": [
+     "2024 R1 #15 Laiatu Latu (EDGE), ESPN board #12.0 | listed needs: CB, WR, RB, IOL, S"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2025 R3 #80 Justin Walley (CB), ESPN board #194.0",
+     "2020 R3 #85 Julian Blackmon (S), ESPN board #193.0",
+     "2021 R2 #54 Dayo Odeyingbo (EDGE), ESPN board #109.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2025 R1 #14 Tyler Warren (TE), ESPN board #6.0",
+     "2024 R2 #52 Adonai Mitchell (WR), ESPN board #29.0",
+     "2022 R3 #77 Bernhard Raimann (OT), ESPN board #51.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Colts GM Chris Ballard on NFL Draft Strategy: ‘We will always take the best player’",
+     "url": "https://horseshoeheroes.com/2017/03/27/chris-ballard-nfl-draft-strategy-will-always-take-best-player/"
+    },
+    {
+     "title": "Reggie Wayne On Chris Ballard’s Mind With Draft Week Here",
+     "url": "https://www.colts.com/news/reggie-wayne-on-chris-ballard-s-mind-with-draft-week-here-18751198"
+    },
+    {
+     "title": "Colts Mailbag: Questions on taking RB Jonathan Taylor, Parris Campbell's role and more",
+     "url": "https://www.colts.com/news/jonathan-taylor-parris-campbell-jadeveon-clowney-mailbag-2020-nfl-draft"
+    },
+    {
+     "title": "Ballard Discusses Needs vs. Best Player Available",
+     "url": "https://www.colts.com/video/ballard-discusses-needs-vs-best-player-available-18752826"
+    }
+   ]
+  },
+  {
+   "team": "JAX",
+   "team_name": "Jacksonville Jaguars",
+   "decision_maker": "James Gladstone",
+   "title": "General Manager",
+   "hired": "2025-02-21",
+   "drafts_with_team_through_2026": 2,
+   "prior_stops": "* Los Angeles Rams (2016-2017) Senior assistant to general manager * Los Angeles Rams (2018) Senior assistant to general manager & player personnel coordinator * Los Angeles Rams (2019-2020) Director of scouting strategy * Los Angeles Rams (2021) Director of scouting * Los Angeles Rams (2022-2024) Director of scouting strategy * Jacksonville Jaguars (2025-present) General manager",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/James_Gladstone_%28American_football%29",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "franchise_historic_trend",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 37,
+   "label": "BPA-leaning",
+   "old_proxy_bpa_vs_need_bias": 71,
+   "change": -34,
+   "metrics": {
+    "need3_rate": 0.429,
+    "need_reach_rate": 0.227,
+    "nonneed_value_rate": 0.045,
+    "redundancy": 0.269,
+    "reach_index": 0.25,
+    "need5_rate": 0.636
+   },
+   "sample_r1_r3_picks_with_need_list": 22,
+   "rationale": "BPA-leaning. Round 1-3 picks matched an NFL.com pre-draft top-3 need 43% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 23% (league 16%); non-need value picks that slid past board slot 5% (league 9%); doubling up at a recently invested position 27% (league 28%). Recent GM change (2 drafts with the team through 2026) and no prior NFL GM track record elsewhere (verified via career history), so the score uses the franchise's 2020-2026 draft trend across regimes.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R1 #1 Trevor Lawrence (QB), ESPN board #1.0 | listed needs: QB, TE, DL",
+     "2022 R1 #1 Travon Walker (EDGE), ESPN board #2.0 | listed needs: Edge, OL, WR",
+     "2023 R1 #27 Anton Harrison (OT), ESPN board #55.0 | listed needs: CB, OT, DE",
+     "2024 R2 #48 Maason Smith (DT), ESPN board #49.0 | listed needs: CB, DT, OT"
+    ],
+    "non_need_picks_r1_r2": [
+     "2021 R1 #25 Travis Etienne (RB), ESPN board #22.0 | listed needs: QB, TE, DL, S, OL",
+     "2021 R2 #33 Tyson Campbell (CB), ESPN board #41.0 | listed needs: QB, TE, DL, S, OL",
+     "2022 R1 #27 Devin Lloyd (LB), ESPN board #20.0 | listed needs: Edge, OL, WR",
+     "2023 R2 #61 Brenton Strange (TE), ESPN board #68.0 | listed needs: CB, OT, DE"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2026 R2 #56 Nate Boerkircher (TE), ESPN board #159.0",
+     "2024 R3 #96 Jarrian Jones (CB), ESPN board #235.0",
+     "2026 R3 #100 Jalen Huskey (S), ESPN board #228.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2026 R3 #88 Emmanuel Pregnon (IOL), ESPN board #47.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Gladstone & Coen Preview Jags '26 Draft Strategy | Jacksonville Jaguars",
+     "url": "https://www.youtube.com/watch?v=xLGcbtQWfDg"
+    },
+    {
+     "title": "Jaguars 2026 NFL Draft: “Strategically Bold…”",
+     "url": "https://www.jaguars.com/news/k000623-jaguars-2026-nfl-draft-strategically-bold"
+    },
+    {
+     "title": "Wrapping up the 2026 NFL Draft",
+     "url": "https://www.jaguars.com/news/james-gladstone-details-the-jaguars-2026-draft-process-on-the-o-zone-podcast"
+    },
+    {
+     "title": "Jaguars Searching for ‘Intangibly Rich’ Players in the 2025 NFL Draft",
+     "url": "https://www.jaguars.com/news/k000233-jaguars-leaders-aiming-for-intangibly-rich-players-in-the-2025-nfl-draft"
+    }
+   ]
+  },
+  {
+   "team": "KC",
+   "team_name": "Kansas City Chiefs",
+   "decision_maker": "Brett Veach",
+   "title": "General Manager",
+   "hired": "2017-07-10",
+   "drafts_with_team_through_2026": 9,
+   "prior_stops": "* Philadelphia Eagles (2004-2007) Coaching intern * Philadelphia Eagles (2008-2009) Coaches' assistant * Philadelphia Eagles (2010-2012) Scout * Kansas City Chiefs (2013-2014) Pro and college personnel analyst * Kansas City Chiefs (2015-2016) Co-director of player personnel * Kansas City Chiefs (2017-present) General manager",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Brett_Veach",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 67,
+   "label": "Need-driven",
+   "old_proxy_bpa_vs_need_bias": 76,
+   "change": -9,
+   "metrics": {
+    "need3_rate": 0.767,
+    "need_reach_rate": 0.158,
+    "nonneed_value_rate": 0.105,
+    "redundancy": 0.364,
+    "reach_index": 0.089,
+    "need5_rate": 0.789
+   },
+   "sample_r1_r3_picks_with_need_list": 19,
+   "rationale": "Need-driven. Round 1-3 picks matched an NFL.com pre-draft top-3 need 77% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 16% (league 16%); non-need value picks that slid past board slot 11% (league 9%); doubling up at a recently invested position 36% (league 28%). Current GM ran 7 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R2 #63 Creed Humphrey (IOL), ESPN board #55.0 | listed needs: EDGE, CB, OL",
+     "2022 R1 #21 Trent McDuffie (CB), ESPN board #16.0 | listed needs: WR, Edge, CB",
+     "2022 R1 #30 George Karlaftis (EDGE), ESPN board #37.0 | listed needs: WR, Edge, CB",
+     "2022 R2 #54 Skyy Moore (WR), ESPN board #40.0 | listed needs: WR, Edge, CB"
+    ],
+    "non_need_picks_r1_r2": [
+     "2021 R2 #58 Nick Bolton (LB), ESPN board #40.0 | listed needs: EDGE, CB, OL, WR, TE",
+     "2022 R2 #62 Bryan Cook (S), ESPN board #105.0 | listed needs: WR, Edge, CB"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2020 R2 #63 Willie Gay (LB), ESPN board #163.0",
+     "2023 R2 #55 Rashee Rice (WR), ESPN board #124.0",
+     "2022 R2 #62 Bryan Cook (S), ESPN board #105.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2022 R3 #103 Leo Chenal (LB), ESPN board #67.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Chiefs GM Brett Veach Speaks to the Media | APRIL 16, 2026",
+     "url": "https://www.youtube.com/watch?v=o2sujXcJ_Hk"
+    },
+    {
+     "title": "Brett Veach says that mock drafts are helpful",
+     "url": "https://chiefswire.usatoday.com/story/sports/nfl/chiefs/2018/04/21/brett-veach-says-that-mock-drafts-are-helpful/80208109007/"
+    },
+    {
+     "title": "Five Things We Learned from GM Brett Veach on Thursday",
+     "url": "https://www.chiefs.com/news/five-things-we-learned-from-gm-brett-veach-on-thursday"
+    },
+    {
+     "title": "Kansas City Chiefs GM Brett Veach’s big pre-draft update: 10 takeaways | Arrowhead Pride",
+     "url": "https://www.arrowheadpride.com/2018/4/20/17263606/brett-veachs-big-pre-draft-update-10-takeaways"
+    }
+   ]
+  },
+  {
+   "team": "LAC",
+   "team_name": "Los Angeles Chargers",
+   "decision_maker": "Joe Hortiz",
+   "title": "General Manager",
+   "hired": "2024-01-30",
+   "drafts_with_team_through_2026": 3,
+   "prior_stops": "* Baltimore Ravens (1998-2023) ** Personnel assistant (1998-2000) ** Scout (2001-2008) ** Director of college scouting (2009-2018) ** Director of player personnel (2019-2023) * Los Angeles Chargers (2024-present) General manager",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Joe_Hortiz",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 51,
+   "label": "Balanced",
+   "old_proxy_bpa_vs_need_bias": 57,
+   "change": -6,
+   "metrics": {
+    "need3_rate": 0.616,
+    "need_reach_rate": 0.121,
+    "nonneed_value_rate": 0.085,
+    "redundancy": 0.276,
+    "reach_index": 0.065,
+    "need5_rate": 0.774
+   },
+   "sample_r1_r3_picks_with_need_list": 8,
+   "rationale": "Balanced. Round 1-3 picks matched an NFL.com pre-draft top-3 need 62% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 12% (league 16%); non-need value picks that slid past board slot 9% (league 9%); doubling up at a recently invested position 28% (league 28%). Current GM has 3 drafts with the team; tenure metrics are blended with the franchise 2020-2026 trend (weight n/(n+12)) to steady a small sample.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2024 R2 #34 Ladd McConkey (WR), ESPN board #31.0 | listed needs: WR, CB, IOL",
+     "2025 R2 #55 Tre Harris (WR), ESPN board #44.0 | listed needs: TE, WR, DL",
+     "2026 R1 #22 Akheem Mesidor (EDGE), ESPN board #18.0 | listed needs: OL, Edge, DL",
+     "2026 R2 #63 Jake Slaughter (IOL), ESPN board #79.0 | listed needs: OL, Edge, DL"
+    ],
+    "non_need_picks_r1_r2": [],
+    "biggest_reaches_vs_espn_board": [
+     "2025 R3 #86 Jamaree Caldwell (DT), ESPN board #210.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2024 R3 #69 Junior Colson (LB), ESPN board #44.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Chargers GM Joe Hortiz: Los Angeles positioned to take 'best player available' during 2025 NFL Draft | Latest NFL News, Analysis & Updates | NFL.com",
+     "url": "https://www.nfl.com/news/chargers-gm-joe-hortiz-positioned-to-take-best-player-available-during-draft"
+    },
+    {
+     "title": "Top Quotes | Joe Hortiz Full Transcript: Introductory Press Conference",
+     "url": "https://www.chargers.com/news/chargers-gm-joe-hortiz-transcript-introductory-press-conference"
+    },
+    {
+     "title": "Chargers News: GM Joe Hortiz Breaks Down NFL Draft Strategy",
+     "url": "https://www.si.com/nfl/chargers/onsi/gm-joe-hortiz-breaks-down-nfl-draft-strategy-eg2001"
+    },
+    {
+     "title": "Chargers GM Joe Hortiz plans to pick 'best player available' with No. 5 overall selection",
+     "url": "https://chargerswire.usatoday.com/story/sports/nfl/chargers/2024/02/27/chargers-joe-hortiz-malik-nabers-joe-alt/79284110007/"
+    }
+   ]
+  },
+  {
+   "team": "LAR",
+   "team_name": "Los Angeles Rams",
+   "decision_maker": "Les Snead",
+   "title": "General Manager",
+   "hired": "2012-02-14",
+   "drafts_with_team_through_2026": 15,
+   "prior_stops": "* Auburn (1993-1994) Graduate assistant * Jacksonville Jaguars (1995-1997) Pro scout * Atlanta Falcons (1998-2011) ** Pro scout (1998-2008) ** Director of player personnel (2009-2011) * St. Louis / Los Angeles Rams (2012-present) General manager",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Les_Snead",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 19,
+   "label": "Strong BPA",
+   "old_proxy_bpa_vs_need_bias": 47,
+   "change": -28,
+   "metrics": {
+    "need3_rate": 0.385,
+    "need_reach_rate": 0.2,
+    "nonneed_value_rate": 0.2,
+    "redundancy": 0.158,
+    "reach_index": 0.157,
+    "need5_rate": 0.533
+   },
+   "sample_r1_r3_picks_with_need_list": 15,
+   "rationale": "Strong BPA. Round 1-3 picks matched an NFL.com pre-draft top-3 need 38% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 20% (league 16%); non-need value picks that slid past board slot 20% (league 9%); doubling up at a recently invested position 16% (league 28%). Current GM ran 7 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2024 R1 #19 Jared Verse (EDGE), ESPN board #16.0 | listed needs: DT, Edge, CB",
+     "2024 R2 #39 Braden Fiske (DT), ESPN board #38.0 | listed needs: DT, Edge, CB"
+    ],
+    "non_need_picks_r1_r2": [
+     "2021 R2 #57 Tutu Atwell (WR), ESPN board #44.0 | listed needs: OL, CB, EDGE, DL, LB",
+     "2023 R2 #36 Steve Avila (IOL), ESPN board #34.0 | listed needs: Edge, CB, DL",
+     "2026 R1 #13 Ty Simpson (QB), ESPN board #37.0 | listed needs: WR, OL, LB, Edge, DB",
+     "2026 R2 #61 Max Klare (TE), ESPN board #64.0 | listed needs: WR, OL, LB, Edge, DB"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2026 R1 #13 Ty Simpson (QB), ESPN board #37.0",
+     "2020 R2 #57 Van Jefferson (WR), ESPN board #113.0",
+     "2023 R3 #89 Kobie Turner (DT), ESPN board #168.0"
+    ],
+    "biggest_value_slides_vs_espn_board": []
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "TRANSCRIPT: Les Snead and Sean McVay Pre-Draft Press Conference",
+     "url": "https://www.therams.com/news/transcript-les-snead-and-sean-mcvay-pre-draft-press-conference-18774604"
+    },
+    {
+     "title": "Les Snead prefers modified 'best player available' strategy in draft",
+     "url": "https://theramswire.usatoday.com/2019/03/08/nfl-rams-les-snead-draft-best-player-available/"
+    },
+    {
+     "title": "Best available or team needs? Rams GM Les Snead answers | AM 570 LA Sports",
+     "url": "https://am570lasports.iheart.com/content/2017-04-25-best-available-or-team-needs-rams-gm-les-snead-answers/"
+    },
+    {
+     "title": "Sean McVay & Les Snead On First-Round Pick Scenarios, Jimmy Garoppolo's Future & Secondary Depth",
+     "url": "https://www.youtube.com/watch?v=HH8lReFNyWI"
+    }
+   ]
+  },
+  {
+   "team": "LV",
+   "team_name": "Las Vegas Raiders",
+   "decision_maker": "John Spytek",
+   "title": "General Manager",
+   "hired": "2025-01-24",
+   "drafts_with_team_through_2026": 2,
+   "prior_stops": "* Detroit Lions (2004) Operations intern * Philadelphia Eagles (2005-2009) ** Intern (2005) ** College scouting assistant (2006) ** College/pro scout (2007-2009) * Cleveland Browns (2010-2012) Director of college scouting * Denver Broncos (2013-2015) ** Southwest area scout (2013) ** National scout (2014-2015) * Tampa Bay Buccaneers (2016-2024) ** Director of player personnel (2016-2020) ** Vice president of player personnel (2021-2022) ** Assistant general manager (2023-2024) * Las Vegas Raiders (2025-present) General manager",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/John_Spytek",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "franchise_historic_trend",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 61,
+   "label": "Need-leaning",
+   "old_proxy_bpa_vs_need_bias": 38,
+   "change": 23,
+   "metrics": {
+    "need3_rate": 0.596,
+    "need_reach_rate": 0.19,
+    "nonneed_value_rate": 0.048,
+    "redundancy": 0.154,
+    "reach_index": 0.231,
+    "need5_rate": 0.762
+   },
+   "sample_r1_r3_picks_with_need_list": 21,
+   "rationale": "Need-leaning. Round 1-3 picks matched an NFL.com pre-draft top-3 need 60% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 19% (league 16%); non-need value picks that slid past board slot 5% (league 9%); doubling up at a recently invested position 15% (league 28%). Recent GM change (2 drafts with the team through 2026) and no prior NFL GM track record elsewhere (verified via career history), so the score uses the franchise's 2020-2026 draft trend across regimes.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R1 #17 Alex Leatherwood (OT), ESPN board #60.0 | listed needs: OL, S, LB",
+     "2021 R2 #43 Trevon Moehrig (S), ESPN board #17.0 | listed needs: OL, S, LB",
+     "2023 R1 #7 Tyree Wilson (EDGE), ESPN board #4.0 | listed needs: CB, OL, DL",
+     "2025 R1 #6 Ashton Jeanty (RB), ESPN board #3.0 | listed needs: RB, WR, CB"
+    ],
+    "non_need_picks_r1_r2": [
+     "2023 R2 #35 Michael Mayer (TE), ESPN board #19.0 | listed needs: CB, OL, DL",
+     "2024 R1 #13 Brock Bowers (TE), ESPN board #13.0 | listed needs: QB, CB, OT, WR, IOL",
+     "2026 R2 #38 Treydan Stukes (S), ESPN board #69.0 | listed needs: QB, WR, OL, DL, CB"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2021 R1 #17 Alex Leatherwood (OT), ESPN board #60.0",
+     "2020 R1 #19 Damon Arnette (CB), ESPN board #58.0",
+     "2024 R3 #77 DJ Glaze (OT), ESPN board #226.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2021 R2 #43 Trevon Moehrig (S), ESPN board #17.0",
+     "2025 R1 #6 Ashton Jeanty (RB), ESPN board #3.0",
+     "2023 R2 #35 Michael Mayer (TE), ESPN board #19.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Raiders are 'open to all options' as they prioritize assembling a complete draft class",
+     "url": "https://www.raiders.com/news/raiders-open-to-all-options-john-spytek-raiders-gm-brian-stark-2026-nfl-draft"
+    },
+    {
+     "title": "Raiders Mailbag: Best player available or position of need?",
+     "url": "https://www.raiders.com/news/raiders-mailbag-best-player-available-or-position-of-need-2025-nfl-draft"
+    },
+    {
+     "title": "Pete Carroll, John Spytek remain 'open-minded' ahead of working first NFL Draft together",
+     "url": "https://www.raiders.com/news/pete-carroll-john-spytek-remain-open-minded-ahead-of-working-first-nfl-draft-together"
+    },
+    {
+     "title": "John Spytek Clarifies Raiders' Approach to the NFL Draft",
+     "url": "https://www.si.com/nfl/raiders/onsi/draft-brock-bowers-john-spytek-las-vegas-boise-state-broncos"
+    }
+   ]
+  },
+  {
+   "team": "MIA",
+   "team_name": "Miami Dolphins",
+   "decision_maker": "Jon-Eric Sullivan",
+   "title": "General Manager",
+   "hired": "2026-01-09",
+   "drafts_with_team_through_2026": 1,
+   "prior_stops": "* Green Bay Packers (2004-2025) ** Football operations assistant (2004-2007) ** Scout (2008-2015) ** Director of college scouting (2016-2017) ** Co-director of player personnel (2018-2021) ** Vice president of player personnel (2022-2025) * Miami Dolphins (2026-present) General manager",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Jon-Eric_Sullivan",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "franchise_historic_trend",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 66,
+   "label": "Need-driven",
+   "old_proxy_bpa_vs_need_bias": 43,
+   "change": 23,
+   "metrics": {
+    "need3_rate": 0.611,
+    "need_reach_rate": 0.222,
+    "nonneed_value_rate": 0.056,
+    "redundancy": 0.125,
+    "reach_index": 0.35,
+    "need5_rate": 0.722
+   },
+   "sample_r1_r3_picks_with_need_list": 18,
+   "rationale": "Need-driven. Round 1-3 picks matched an NFL.com pre-draft top-3 need 61% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 22% (league 16%); non-need value picks that slid past board slot 6% (league 9%); doubling up at a recently invested position 12% (league 28%). Recent GM change (1 draft with the team through 2026) and no prior NFL GM track record elsewhere (verified via career history), so the score uses the franchise's 2020-2026 draft trend across regimes.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R1 #6 Jaylen Waddle (WR), ESPN board #7.0 | listed needs: WR, EDGE, OL",
+     "2021 R1 #18 Jaelan Phillips (EDGE), ESPN board #21.0 | listed needs: WR, EDGE, OL",
+     "2021 R2 #42 Liam Eichenberg (OT), ESPN board #33.0 | listed needs: WR, EDGE, OL",
+     "2024 R2 #55 Patrick Paul (OT), ESPN board #132.0 | listed needs: IOL, DT, OT"
+    ],
+    "non_need_picks_r1_r2": [
+     "2021 R2 #36 Jevon Holland (S), ESPN board #56.0 | listed needs: WR, EDGE, OL, RB, LB",
+     "2023 R2 #51 Cam Smith (CB), ESPN board #80.0 | listed needs: OL, RB, TE",
+     "2026 R2 #43 Jacob Rodriguez (LB), ESPN board #46.0 | listed needs: WR, CB, Edge, OL, S"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2020 R1 #18 Austin Jackson (OT), ESPN board #48.0",
+     "2026 R3 #75 Caleb Douglas (WR), ESPN board #191.0",
+     "2024 R2 #55 Patrick Paul (OT), ESPN board #132.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2021 R3 #81 Hunter Long (TE), ESPN board #52.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Dolphins GM Jon-Eric Sullivan re-emphasizes draft philosophy | Miami Herald",
+     "url": "https://www.miamiherald.com/sports/nfl/miami-dolphins/article318381216.html"
+    },
+    {
+     "title": "Jon-Eric Sullivan Reveals Dolphins' NFL Draft Philosophy",
+     "url": "https://dolphinstalk.com/2026/12/jon-eric-sullivan-dolphins-nfl-draft-philosophy/"
+    },
+    {
+     "title": "Jon-Eric Sullivan Outlines Vision, Team-Building Philosophies",
+     "url": "https://www.miamidolphins.com/news/jon-eric-sullivan-outlines-vision-team-building-philosophies"
+    },
+    {
+     "title": "What to Make of Jon-Eric Sullivan’s Senior Bowl Draft Comments",
+     "url": "https://www.si.com/nfl/dolphins/onsi/what-to-make-of-jon-eric-sullivan-s-senior-bowl-draft-comments-01m8y70g9mv9"
+    }
+   ]
+  },
+  {
+   "team": "MIN",
+   "team_name": "Minnesota Vikings",
+   "decision_maker": "Nolan Teasley",
+   "title": "General Manager",
+   "hired": "2026-06-01",
+   "drafts_with_team_through_2026": 0,
+   "prior_stops": "*Seattle Seahawks (2013-2025) **Intern (2013) **Pro scout (2014-2016) **Assistant director of pro personnel (2017) **Director of pro personnel (2018-2022) **Assistant general manager (2023-2025) * Minnesota Vikings (2026-present) General manager",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Nolan_Teasley",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "franchise_historic_trend",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 69,
+   "label": "Need-driven",
+   "old_proxy_bpa_vs_need_bias": 47,
+   "change": 22,
+   "metrics": {
+    "need3_rate": 0.684,
+    "need_reach_rate": 0.2,
+    "nonneed_value_rate": 0.05,
+    "redundancy": 0.25,
+    "reach_index": 0.024,
+    "need5_rate": 0.75
+   },
+   "sample_r1_r3_picks_with_need_list": 20,
+   "rationale": "Need-driven. Round 1-3 picks matched an NFL.com pre-draft top-3 need 68% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 20% (league 16%); non-need value picks that slid past board slot 5% (league 9%); doubling up at a recently invested position 25% (league 28%). Recent GM change (0 drafts with the team through 2026) and no prior NFL GM track record elsewhere (verified via career history), so the score uses the franchise's 2020-2026 draft trend across regimes.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R1 #23 Christian Darrisaw (OT), ESPN board #20.0 | listed needs: OL, EDGE, S",
+     "2022 R2 #42 Andrew Booth Jr. (CB), ESPN board #27.0 | listed needs: DL, CB, TE",
+     "2023 R1 #23 Jordan Addison (WR), ESPN board #26.0 | listed needs: CB, DL, WR",
+     "2024 R1 #10 J. J. McCarthy (QB), ESPN board #9.0 | listed needs: QB, IOL, Edge"
+    ],
+    "non_need_picks_r1_r2": [
+     "2022 R1 #32 Lewis Cine (S), ESPN board #41.0 | listed needs: DL, CB, TE",
+     "2022 R2 #59 Ed Ingram (IOL), ESPN board #133.0 | listed needs: DL, CB, TE",
+     "2026 R2 #51 Jake Golday (LB), ESPN board #55.0 | listed needs: DL, OL, S, WR, CB"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2025 R1 #24 Donovan Jackson (IOL), ESPN board #55.0",
+     "2022 R2 #59 Ed Ingram (IOL), ESPN board #133.0",
+     "2023 R3 #102 Mekhi Blackmon (CB), ESPN board #223.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2020 R2 #58 Ezra Cleveland (OT), ESPN board #22.0",
+     "2024 R1 #17 Dallas Turner (EDGE), ESPN board #7.0",
+     "2020 R1 #22 Justin Jefferson (WR), ESPN board #14.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Vikings' GM Explains the Delicate Balance of Drafting for Need vs. BPA",
+     "url": "https://www.si.com/nfl/vikings/onsi/vikings-gm-explains-delicate-balance-drafting-for-need-vs-bpa"
+    },
+    {
+     "title": "Mark Wilf & Rob Brzezinski Share Focus on Draft Before Vikings Approach New GM Hiring Process",
+     "url": "https://www.vikings.com/news/mark-wilf-rob-brzezinski-nfl-draft-general-manager-hiring-process"
+    },
+    {
+     "title": "Vikings GM Reveals His 2026 Draft Strategy",
+     "url": "https://vikingsterritory.com/2026/news/top_news/vikings-draft-strategy-2026"
+    },
+    {
+     "title": "In Unique Draft Year & Role, Rob Brzezinski Authentically Helping Build Vikings Board",
+     "url": "https://www.vikings.com/news/rob-brzezinski-role-2026-nfl-draft-board-preparation"
+    }
+   ]
+  },
+  {
+   "team": "NE",
+   "team_name": "New England Patriots",
+   "decision_maker": "Eliot Wolf",
+   "title": "Executive Vice President of Player Personnel (de facto GM)",
+   "hired": "2024-05-11",
+   "drafts_with_team_through_2026": 3,
+   "prior_stops": "* Green Bay Packers (2004-2017) ** Pro personnel assistant (2004-2008) ** Assistant director of pro personnel (2008-2011) ** Assistant director of player personnel (2011-2012) ** Director of pro personnel (2012-2015) ** Director of player personnel (2015-2016) ** Director of football operations (2016-2017) * Cleveland Browns (2018-2019) Assistant general manager * New England Patriots (2020-present) ** Consultant (2020-2021) ** Director of scouting (2022-2023) ** Executive Vice President of Player Personnel (2024-present)",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Eliot_Wolf",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 71,
+   "label": "Need-driven",
+   "old_proxy_bpa_vs_need_bias": 33,
+   "change": 38,
+   "metrics": {
+    "need3_rate": 0.67,
+    "need_reach_rate": 0.177,
+    "nonneed_value_rate": 0.0,
+    "redundancy": 0.25,
+    "reach_index": 0.23,
+    "need5_rate": 0.914
+   },
+   "sample_r1_r3_picks_with_need_list": 10,
+   "rationale": "Need-driven. Round 1-3 picks matched an NFL.com pre-draft top-3 need 67% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 18% (league 16%); non-need value picks that slid past board slot 0% (league 9%); doubling up at a recently invested position 25% (league 28%). Current GM has 3 drafts with the team; tenure metrics are blended with the franchise 2020-2026 trend (weight n/(n+12)) to steady a small sample.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2024 R1 #3 Drake Maye (QB), ESPN board #6.0 | listed needs: QB, OT, CB",
+     "2025 R1 #4 Will Campbell (OT), ESPN board #14.0 | listed needs: OL, DL, WR",
+     "2026 R1 #28 Caleb Lomu (OT), ESPN board #28.0 | listed needs: Edge, OL, DL",
+     "2026 R2 #55 Gabe Jacas (EDGE), ESPN board #44.0 | listed needs: Edge, OL, DL"
+    ],
+    "non_need_picks_r1_r2": [],
+    "biggest_reaches_vs_espn_board": [
+     "2025 R1 #4 Will Campbell (OT), ESPN board #14.0",
+     "2024 R3 #68 Caedan Wallace (OT), ESPN board #124.0",
+     "2024 R2 #37 Ja'Lynn Polk (WR), ESPN board #60.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2025 R3 #95 Jared Wilson (IOL), ESPN board #42.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Patriots' Eliot Wolf aims to take 'best player available' in 2025 NFL Draft | Latest NFL News, Analysis & Updates | NFL.com",
+     "url": "https://www.nfl.com/news/patriots-eliot-wolf-aims-to-take-best-player-available-in-2025-nfl-draft"
+    },
+    {
+     "title": "Eliot Wolf Discusses the Upcoming Offseason with Patriots.com at the NFL Combine",
+     "url": "https://www.patriots.com/news/eliot-wolf-discusses-the-upcoming-offseason-with-patriots-com-at-the-nfl-combine"
+    },
+    {
+     "title": "Eliot Wolf provides a peek behind the curtain into New England Patriots' thought process in first round of 2026 NFL Draft",
+     "url": "https://atozsports.com/nfl/eliot-wolf-peek-behind-curtain-new-england-patriots-thought-process-first-round-2026-nfl-draft/"
+    },
+    {
+     "title": "Transcript: Eliot Wolf Press Conference 4/13",
+     "url": "https://www.patriots.com/news/transcript-eliot-wolf-press-conference-4-13"
+    }
+   ]
+  },
+  {
+   "team": "NO",
+   "team_name": "New Orleans Saints",
+   "decision_maker": "Mickey Loomis",
+   "title": "Executive Vice President / General Manager",
+   "hired": "2002-05-13",
+   "drafts_with_team_through_2026": 24,
+   "prior_stops": "* Seattle Seahawks (1983-1998) ** Business manager (1983-1989) ** Vice president of finance (1990-1991) ** Executive vice president (1992-1998) * New Orleans Saints (2000-present) ** Director of football administration (2000-2001) ** General manager (2002-2012) ** Executive vice president/general manager (2013-present) * New Orleans Pelicans (2012-2019) Executive vice president of basketball operations",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Mickey_Loomis",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 81,
+   "label": "Need-driven",
+   "old_proxy_bpa_vs_need_bias": 90,
+   "change": -9,
+   "metrics": {
+    "need3_rate": 0.696,
+    "need_reach_rate": 0.278,
+    "nonneed_value_rate": 0.0,
+    "redundancy": 0.238,
+    "reach_index": 0.338,
+    "need5_rate": 0.778
+   },
+   "sample_r1_r3_picks_with_need_list": 18,
+   "rationale": "Need-driven. Round 1-3 picks matched an NFL.com pre-draft top-3 need 70% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 28% (league 16%); non-need value picks that slid past board slot 0% (league 9%); doubling up at a recently invested position 24% (league 28%). Current GM ran 7 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R1 #28 Payton Turner (EDGE), ESPN board #73.0 | listed needs: CB, WR, DL",
+     "2022 R1 #11 Chris Olave (WR), ESPN board #15.0 | listed needs: WR, OT, DL",
+     "2022 R1 #19 Trevor Penning (OT), ESPN board #17.0 | listed needs: WR, OT, DL",
+     "2023 R1 #29 Bryan Bresee (DT), ESPN board #36.0 | listed needs: DL, TE, OL"
+    ],
+    "non_need_picks_r1_r2": [
+     "2022 R2 #49 Alontae Taylor (CB), ESPN board #109.0 | listed needs: WR, OT, DL"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2025 R1 #9 Kelvin Banks Jr. (OT), ESPN board #26.0",
+     "2021 R1 #28 Payton Turner (EDGE), ESPN board #73.0",
+     "2022 R2 #49 Alontae Taylor (CB), ESPN board #109.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2020 R3 #74 Zack Baun (LB), ESPN board #36.0",
+     "2020 R3 #105 Adam Trautman (TE), ESPN board #63.0",
+     "2024 R2 #41 Kool-Aid McKinstry (CB), ESPN board #27.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Transcript: New Orleans Saints Executive Vice President/General Manager Mickey Loomis Pre-Draft Press Conference - April 22, 2019",
+     "url": "https://www.neworleanssaints.com/news/transcript-new-orleans-saints-executive-vice-president-general-manager-mickey-lo"
+    },
+    {
+     "title": "Saints GM Mickey Loomis explains heavy trade-up philosophy | Saints | nola.com",
+     "url": "https://www.nola.com/sports/saints/saints-mickey-loomis-draft-trades/article_c87a8d30-01bc-11ef-8f3b-8b6d451b6d5b.html"
+    },
+    {
+     "title": "5 things GM Mickey Loomis said ahead of NFL draft: Saints not 'one player away'",
+     "url": "https://www.audacy.com/wwl/local-sports/saints/mickey-loomis-on-nfl-draft"
+    },
+    {
+     "title": "'Let’s get somebody we love' - Saints General Manager Mickey Loomis meets with media prior to 2023 NFL Draft",
+     "url": "https://www.neworleanssaints.com/news/let-s-get-somebody-we-love-saints-general-manager-mickey-loomis-meets-with-media"
+    }
+   ]
+  },
+  {
+   "team": "NYG",
+   "team_name": "New York Giants",
+   "decision_maker": "Joe Schoen",
+   "title": "Senior Vice President and General Manager",
+   "hired": "2022-01-21",
+   "drafts_with_team_through_2026": 5,
+   "prior_stops": "",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Joe_Schoen",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 63,
+   "label": "Need-leaning",
+   "old_proxy_bpa_vs_need_bias": 62,
+   "change": 1,
+   "metrics": {
+    "need3_rate": 0.714,
+    "need_reach_rate": 0.056,
+    "nonneed_value_rate": 0.0,
+    "redundancy": 0.389,
+    "reach_index": -0.261,
+    "need5_rate": 0.833
+   },
+   "sample_r1_r3_picks_with_need_list": 18,
+   "rationale": "Need-leaning. Round 1-3 picks matched an NFL.com pre-draft top-3 need 71% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 6% (league 16%); non-need value picks that slid past board slot 0% (league 9%); doubling up at a recently invested position 39% (league 28%). Current GM ran 5 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2022 R1 #5 Kayvon Thibodeaux (EDGE), ESPN board #7.0 | listed needs: OT, Edge, TE",
+     "2022 R1 #7 Evan Neal (OT), ESPN board #4.0 | listed needs: OT, Edge, TE",
+     "2023 R1 #24 Deonte Banks (CB), ESPN board #27.0 | listed needs: WR, OL, CB",
+     "2023 R2 #57 John Michael Schmitz (IOL), ESPN board #48.0 | listed needs: WR, OL, CB"
+    ],
+    "non_need_picks_r1_r2": [
+     "2022 R2 #43 Wan'Dale Robinson (WR), ESPN board #80.0 | listed needs: OT, Edge, TE"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2022 R3 #67 Joshua Ezeudu (IOL), ESPN board #151.0",
+     "2022 R2 #43 Wan'Dale Robinson (WR), ESPN board #80.0",
+     "2025 R1 #25 Jaxson Dart (QB), ESPN board #39.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2026 R1 #5 Arvell Reese (LB), ESPN board #1.0",
+     "2025 R1 #3 Abdul Carter (EDGE), ESPN board #1.0",
+     "2025 R3 #65 Darius Alexander (DT), ESPN board #29.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Quotes (4/14): GM Joe Schoen",
+     "url": "https://www.giants.com/news/quotes-4-14-general-manager-joe-schoen-2026-nfl-draft"
+    },
+    {
+     "title": "Giants willing to select best player available in 2022 NFL draft",
+     "url": "https://giantswire.usatoday.com/story/sports/nfl/giants/2022/03/29/new-york-giants-willing-select-best-player-available-2022-nfl-draft/79890105007/"
+    },
+    {
+     "title": "GM Joe Schoen's Pre-Draft Press Conference | New York Giants",
+     "url": "https://www.youtube.com/watch?v=OHQ2go6mszQ"
+    },
+    {
+     "title": "1-on-1: GM Joe Schoen talks free agency moves & their draft impact",
+     "url": "https://www.giants.com/news/joe-schoen-general-manager-interview-nfl-free-agency-draft-2025-russell-wilson-jameis-winston"
+    }
+   ]
+  },
+  {
+   "team": "NYJ",
+   "team_name": "New York Jets",
+   "decision_maker": "Darren Mougey",
+   "title": "General Manager",
+   "hired": "2025-01-25",
+   "drafts_with_team_through_2026": 2,
+   "prior_stops": "* Denver Broncos (2012-2024) ** Scouting intern (2012) ** Personnel & scouting assistant (2013) ** Area scout (2014-2019) ** Assistant director of college scouting (2020) ** Director of player personnel (2021) ** Assistant general manager (2022-2024) * New York Jets (2025-present) General manager",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Darren_Mougey",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "franchise_historic_trend",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 33,
+   "label": "Strong BPA",
+   "old_proxy_bpa_vs_need_bias": 86,
+   "change": -53,
+   "metrics": {
+    "need3_rate": 0.615,
+    "need_reach_rate": 0.053,
+    "nonneed_value_rate": 0.211,
+    "redundancy": 0.304,
+    "reach_index": 0.018,
+    "need5_rate": 0.632
+   },
+   "sample_r1_r3_picks_with_need_list": 19,
+   "rationale": "Strong BPA. Round 1-3 picks matched an NFL.com pre-draft top-3 need 62% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 5% (league 16%); non-need value picks that slid past board slot 21% (league 9%); doubling up at a recently invested position 30% (league 28%). Recent GM change (2 drafts with the team through 2026) and no prior NFL GM track record elsewhere (verified via career history), so the score uses the franchise's 2020-2026 draft trend across regimes.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R1 #2 Zach Wilson (QB), ESPN board #4.0 | listed needs: QB, CB, OL",
+     "2021 R1 #14 Alijah Vera-Tucker (IOL), ESPN board #13.0 | listed needs: QB, CB, OL",
+     "2022 R1 #4 Sauce<!--WP:COMMONNAME; no valid reason to use Ahmad here--> Gardner (CB), ESPN board #5.0 | listed needs: Edge, WR, CB",
+     "2022 R1 #10 Garrett Wilson (WR), ESPN board #6.0 | listed needs: Edge, WR, CB"
+    ],
+    "non_need_picks_r1_r2": [
+     "2021 R2 #34 Elijah Moore (WR), ESPN board #23.0 | listed needs: QB, CB, OL, EDGE, TE",
+     "2022 R2 #36 Breece Hall (RB), ESPN board #30.0 | listed needs: Edge, WR, CB",
+     "2023 R1 #15 Will McDonald IV (EDGE), ESPN board #25.0 | listed needs: OL, DT, S",
+     "2024 R1 #11 Olu Fashanu (OT), ESPN board #17.0 | listed needs: TE, S, WR, LB, CB"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2023 R1 #15 Will McDonald IV (EDGE), ESPN board #25.0",
+     "2024 R3 #65 Malachi Corley (WR), ESPN board #96.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2022 R1 #26 Jermaine Johnson II (EDGE), ESPN board #14.0",
+     "2022 R1 #10 Garrett Wilson (WR), ESPN board #6.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "2025 Jets Draft Preview",
+     "url": "https://www.newyorkjets.com/news/2025-jets-draft-preview-darren-mougey-aaron-glenn"
+    },
+    {
+     "title": "Draft Day Always Intrigues Aaron Glenn: 'You Never Know What's Going to Happen'",
+     "url": "https://www.newyorkjets.com/news/jets-aaron-glenn-darren-mougey-making-final-draft-preparations"
+    },
+    {
+     "title": "What could Jets GM Darren Mougey accomplish in first draft?",
+     "url": "https://www.espn.co.uk/nfl/story/_/id/44804447/new-york-jets-2025-nfl-draft-darren-mougey"
+    },
+    {
+     "title": "What is the Jets' Landscape at No. 2 Overall?",
+     "url": "https://www.newyorkjets.com/news/what-is-the-jets-landscape-at-no-2-overall-david-bailey-arvell-reese-04-17-2026"
+    }
+   ]
+  },
+  {
+   "team": "PHI",
+   "team_name": "Philadelphia Eagles",
+   "decision_maker": "Howie Roseman",
+   "title": "Executive Vice President/General Manager",
+   "hired": "2015-12-30",
+   "drafts_with_team_through_2026": 11,
+   "prior_stops": "* Philadelphia Eagles (2000-present) ** Front office intern (2000) ** Salary cap staff counsel (2001-2002) ** Director of football administration (2003-2005) ** Vice president of football administration (2006-2007) ** Vice president of player personnel (2008-2009) ** General manager (2010-2014) ** Executive vice president of football operations (2015) ** Executive vice president/de facto general manager (2016-2018) ** Executive vice president/general manager (2019-present)",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Howie_Roseman",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 27,
+   "label": "Strong BPA",
+   "old_proxy_bpa_vs_need_bias": 33,
+   "change": -6,
+   "metrics": {
+    "need3_rate": 0.527,
+    "need_reach_rate": 0.111,
+    "nonneed_value_rate": 0.222,
+    "redundancy": 0.238,
+    "reach_index": -0.156,
+    "need5_rate": 0.667
+   },
+   "sample_r1_r3_picks_with_need_list": 18,
+   "rationale": "Strong BPA. Round 1-3 picks matched an NFL.com pre-draft top-3 need 53% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 11% (league 16%); non-need value picks that slid past board slot 22% (league 9%); doubling up at a recently invested position 24% (league 28%). Current GM ran 7 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R1 #10 DeVonta Smith (WR), ESPN board #6.0 | listed needs: WR, CB, OL",
+     "2021 R2 #37 Landon Dickerson (IOL), ESPN board #45.0 | listed needs: WR, CB, OL",
+     "2022 R1 #13 Jordan Davis (DT), ESPN board #12.0 | listed needs: DL, WR, DB",
+     "2023 R1 #9 Jalen Carter (DT), ESPN board #6.0 | listed needs: S, DL, RB"
+    ],
+    "non_need_picks_r1_r2": [
+     "2022 R2 #51 Cam Jurgens (IOL), ESPN board #62.0 | listed needs: DL, WR, DB",
+     "2023 R1 #30 Nolan Smith (LB), ESPN board #16.0 | listed needs: S, DL, RB",
+     "2025 R1 #31 Jihaad Campbell (LB), ESPN board #19.0 | listed needs: S, DL, CB, Edge, OL"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2026 R3 #68 Markel Bell (OT), ESPN board #186.0",
+     "2020 R1 #21 Jalen Reagor (WR), ESPN board #53.0",
+     "2020 R2 #53 Jalen Hurts (QB), ESPN board #94.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2022 R3 #83 Nakobe Dean (LB), ESPN board #19.0",
+     "2024 R1 #22 Quinyon Mitchell (CB), ESPN board #10.0",
+     "2024 R2 #40 Cooper DeJean (CB), ESPN board #19.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Howie Roseman: Eagles don't change our draft evaluations based on need - NBC Sports",
+     "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/howie-roseman-eagles-dont-change-our-draft-evaluations-based-on-need"
+    },
+    {
+     "title": "2014 NFL Draft: Howie Roseman Talks Draft Strategy and Team Building | Bleeding Green Nation",
+     "url": "https://www.bleedinggreennation.com/eagles-nfl-draft-2014/2014/2/20/5430044/2014-nfl-draft-howie-roseman-talks-draft-strategy-team-building"
+    },
+    {
+     "title": "The Danger of Drafting for Need: Why Howie Roseman Plays The Long Game With The Eagles",
+     "url": "https://www.si.com/nfl/eagles/onsi/the-danger-of-drafting-for-need-why-howie-roseman-plays-the-long-game-with-the-eagles-01kpty7xy10q"
+    },
+    {
+     "title": "Expect Eagles to take best shot in NFL draft",
+     "url": "https://www.inquirer.com/philly/sports/eagles/246869691.html"
+    }
+   ]
+  },
+  {
+   "team": "PIT",
+   "team_name": "Pittsburgh Steelers",
+   "decision_maker": "Omar Khan",
+   "title": "General Manager",
+   "hired": "2022-05-25",
+   "drafts_with_team_through_2026": 4,
+   "prior_stops": "* New Orleans Saints (1997-2001) Football operations * Pittsburgh Steelers (2001-present) ** Football administration coordinator (2001-2011) ** Director of football administration (2011-2016) ** Vice president of football & business administration (2016-2021) ** General manager (2022-present)",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Omar_Khan_%28American_football%29",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 74,
+   "label": "Need-driven",
+   "old_proxy_bpa_vs_need_bias": 43,
+   "change": 31,
+   "metrics": {
+    "need3_rate": 0.857,
+    "need_reach_rate": 0.133,
+    "nonneed_value_rate": 0.133,
+    "redundancy": 0.4,
+    "reach_index": -0.123,
+    "need5_rate": 0.8
+   },
+   "sample_r1_r3_picks_with_need_list": 15,
+   "rationale": "Need-driven. Round 1-3 picks matched an NFL.com pre-draft top-3 need 86% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 13% (league 16%); non-need value picks that slid past board slot 13% (league 9%); doubling up at a recently invested position 40% (league 28%). Current GM ran 4 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2023 R1 #14 Broderick Jones (OT), ESPN board #13.0 | listed needs: OL, CB, DL",
+     "2023 R2 #32 Joey Porter Jr. (CB), ESPN board #23.0 | listed needs: OL, CB, DL",
+     "2023 R2 #49 Keeanu Benton (DT), ESPN board #35.0 | listed needs: OL, CB, DL",
+     "2024 R1 #20 Troy Fautanu (OT), ESPN board #15.0 | listed needs: OT, IOL, WR"
+    ],
+    "non_need_picks_r1_r2": [],
+    "biggest_reaches_vs_espn_board": [
+     "2026 R1 #21 Max Iheanachor (OT), ESPN board #41.0",
+     "2026 R3 #76 Drew Allar (QB), ESPN board #129.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2023 R3 #93 Darnell Washington (TE), ESPN board #39.0",
+     "2024 R3 #98 Payton Wilson (LB), ESPN board #48.0",
+     "2026 R3 #96 Gennings Dunker (OT), ESPN board #51.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Transcript: Omar Khan, Mike Tomlin preview this week's NFL Draft for the Steelers",
+     "url": "https://www.dkpittsburghsports.com/2024/04/22/transcript-omar-khan-mike-tomlin-preview-this-weeks-nfl-draft-for-steelers-press-conference-analysis-cdc"
+    },
+    {
+     "title": "Position Coach",
+     "url": "https://nyc3.digitaloceanspaces.com/sportsarchive-documents/prod/681be4c339227/2022%20Draft%20Book.pdf"
+    },
+    {
+     "title": "Busy Steelers offseason ratchets up pressure for NFL draft - Pittsburgh Post-Gazette",
+     "url": "https://www.post-gazette.com/sports/jason-mackey/2024/04/22/steelers-nfl-draft-omar-khan-mike-tomlin/stories/202404150150/"
+    },
+    {
+     "title": "Steelers GM Omar Khan: We always want to approach the draft not needing any one position",
+     "url": "https://sports.yahoo.com/article/steelers-gm-omar-khan-always-085749310.html"
+    }
+   ]
+  },
+  {
+   "team": "SEA",
+   "team_name": "Seattle Seahawks",
+   "decision_maker": "John Schneider",
+   "title": "President of Football Operations/General Manager",
+   "hired": "2010-01-19",
+   "drafts_with_team_through_2026": 17,
+   "prior_stops": "* Green Bay Packers (1993-1996) Scout * Kansas City Chiefs (1997-1999) Director of pro personnel * Seattle Seahawks (2000) Director of player personnel * Washington Redskins (2001) Vice president of player personnel * Green Bay Packers (2002-2009) ** Top personnel aide to general manager (2002-2007) ** Director of football operations (2008-2009) * Seattle Seahawks (2010-present) ** General manager and executive vice president (2010-2023) ** General manager and president of football operations (2024-present)",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/John_Schneider_%28American_football_executive%29",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 45,
+   "label": "Balanced",
+   "old_proxy_bpa_vs_need_bias": 36,
+   "change": 9,
+   "metrics": {
+    "need3_rate": 0.518,
+    "need_reach_rate": 0.167,
+    "nonneed_value_rate": 0.056,
+    "redundancy": 0.238,
+    "reach_index": 0.194,
+    "need5_rate": 0.611
+   },
+   "sample_r1_r3_picks_with_need_list": 18,
+   "rationale": "Balanced. Round 1-3 picks matched an NFL.com pre-draft top-3 need 52% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 17% (league 16%); non-need value picks that slid past board slot 6% (league 9%); doubling up at a recently invested position 24% (league 28%). Current GM ran 7 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2022 R1 #9 Charles Cross (OT), ESPN board #10.0 | listed needs: QB, OT, CB",
+     "2023 R1 #20 Jaxon Smith-Njigba (WR), ESPN board #17.0 | listed needs: DL, WR, OL",
+     "2024 R1 #16 Byron Murphy II (DT), ESPN board #14.0 | listed needs: DT, LB, IOL",
+     "2025 R1 #18 Grey Zabel (IOL), ESPN board #33.0 | listed needs: OL, WR, CB"
+    ],
+    "non_need_picks_r1_r2": [
+     "2022 R2 #40 Boye Mafe (EDGE), ESPN board #38.0 | listed needs: QB, OT, CB",
+     "2022 R2 #41 Kenneth Walker III (RB), ESPN board #44.0 | listed needs: QB, OT, CB",
+     "2023 R1 #5 Devon Witherspoon (CB), ESPN board #7.0 | listed needs: DL, WR, OL",
+     "2023 R2 #37 Derick Hall (LB), ESPN board #66.0 | listed needs: DL, WR, OL"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2020 R1 #27 Jordyn Brooks (LB), ESPN board #92.0",
+     "2025 R1 #18 Grey Zabel (IOL), ESPN board #33.0",
+     "2023 R2 #37 Derick Hall (LB), ESPN board #66.0"
+    ],
+    "biggest_value_slides_vs_espn_board": []
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Need or best available? Seattle Seahawks GM talks draft approach",
+     "url": "https://sports.mynorthwest.com/nfl/seattle-seahawks/seattle-seahawks-gm-nfl-draft-approach-need-best-available"
+    },
+    {
+     "title": "Seahawks Pre-Draft Mailbag: Trading Back, Need vs. Best Player & More",
+     "url": "https://www.seahawks.com/news/seahawks-pre-draft-mailbag-trading-back-need-vs-best-player-more"
+    },
+    {
+     "title": "#Seahawks Draft Process 1 Week Out + Impact of Seattle's Equipment Staff | John Schneider Show",
+     "url": "https://www.youtube.com/watch?v=BDPYaByPtXQ"
+    },
+    {
+     "title": "As GM sees ‘lazy narrative,’ cautionary tales of Seahawks drafting need over best player",
+     "url": "https://www.tri-cityherald.com/sports/article304718891.html"
+    }
+   ]
+  },
+  {
+   "team": "SF",
+   "team_name": "San Francisco 49ers",
+   "decision_maker": "John Lynch",
+   "title": "President of Football Operations/General Manager",
+   "hired": "2017-01-29",
+   "drafts_with_team_through_2026": 10,
+   "prior_stops": "* San Francisco 49ers (2017-2022) General manager * San Francisco 49ers (2023-present) President of football operations/general manager | stat_label1 = Tackles | stat_value1 = 1,058 | stat_label2 = Sacks | stat_value2 = 13 | stat_label3 = Interceptions | stat_value3 = 26 | stat_label4 = Forced fumbles | stat_value4 = 16",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/John_Lynch_%28American_football%29",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 59,
+   "label": "Need-leaning",
+   "old_proxy_bpa_vs_need_bias": 43,
+   "change": 16,
+   "metrics": {
+    "need3_rate": 0.531,
+    "need_reach_rate": 0.316,
+    "nonneed_value_rate": 0.053,
+    "redundancy": 0.19,
+    "reach_index": 0.332,
+    "need5_rate": 0.632
+   },
+   "sample_r1_r3_picks_with_need_list": 19,
+   "rationale": "Need-leaning. Round 1-3 picks matched an NFL.com pre-draft top-3 need 53% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 32% (league 16%); non-need value picks that slid past board slot 5% (league 9%); doubling up at a recently invested position 19% (league 28%). Current GM ran 7 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R1 #3 Trey Lance (QB), ESPN board #9.0 | listed needs: QB, CB, DL",
+     "2022 R2 #61 Drake Jackson (EDGE), ESPN board #53.0 | listed needs: CB, Edge, OL",
+     "2024 R2 #64 Renardo Green (CB), ESPN board #106.0 | listed needs: CB, OT, IOL",
+     "2025 R1 #11 Mykel Williams (EDGE), ESPN board #12.0 | listed needs: DL, Edge, OL"
+    ],
+    "non_need_picks_r1_r2": [],
+    "biggest_reaches_vs_espn_board": [
+     "2021 R1 #3 Trey Lance (QB), ESPN board #9.0",
+     "2025 R3 #75 Nick Martin (LB), ESPN board #185.0",
+     "2026 R3 #90 Kaelon Black (RB), ESPN board #213.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2020 R1 #14 Javon Kinlaw (DT), ESPN board #9.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "John Lynch says 49ers will take the best player regardless of position at No. 2 - NBC Sports",
+     "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/john-lynch-says-49ers-will-take-the-best-player-regardless-of-position-at-no-2"
+    },
+    {
+     "title": "Lynch, Shanahan Break Down 2026 Draft Strategy",
+     "url": "https://www.49ers.com/news/lynch-shanahan-break-down-2026-draft-strategy"
+    },
+    {
+     "title": "Transcript: 49ers GM John Lynch speaks ahead of 2026 NFL Draft | 49ers Webzone",
+     "url": "https://www.49erswebzone.com/articles/200308-transcript-49ers-lynch-speaks-nfl/"
+    },
+    {
+     "title": "John Lynch and Kyle Shanahan Recap Final Day of the 2022 NFL Draft",
+     "url": "https://www.49ers.com/news/john-lynch-and-kyle-shanahan-recap-final-day-of-the-2022-nfl-draft"
+    }
+   ]
+  },
+  {
+   "team": "TB",
+   "team_name": "Tampa Bay Buccaneers",
+   "decision_maker": "Jason Licht",
+   "title": "General Manager",
+   "hired": "2014-01-21",
+   "drafts_with_team_through_2026": 13,
+   "prior_stops": "* Miami Dolphins (1995) Scouting assistant * Carolina Panthers (1998) Scout * New England Patriots (1999-2002) ** College scout (1999-2000) ** National scout (2001) ** Assistant director of player personnel (2002) * Philadelphia Eagles (2003-2007) ** Assistant director of player personnel (2003-2005) ** Vice president of player personnel (2006-2007) * Arizona Cardinals (2008) Personnel executive * New England Patriots (2009-2011) Director of player personnel * Arizona Cardinals (2012-2013) ** Director of player personnel (2012) ** Vice president of player personnel (2013) * Tampa Bay Buccaneer",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Jason_Licht",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 46,
+   "label": "Balanced",
+   "old_proxy_bpa_vs_need_bias": 70,
+   "change": -24,
+   "metrics": {
+    "need3_rate": 0.673,
+    "need_reach_rate": 0.053,
+    "nonneed_value_rate": 0.105,
+    "redundancy": 0.409,
+    "reach_index": 0.087,
+    "need5_rate": 0.737
+   },
+   "sample_r1_r3_picks_with_need_list": 19,
+   "rationale": "Balanced. Round 1-3 picks matched an NFL.com pre-draft top-3 need 67% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 5% (league 16%); non-need value picks that slid past board slot 11% (league 9%); doubling up at a recently invested position 41% (league 28%). Current GM ran 7 drafts with the team in the 2020-2026 window, so the score uses his own tenure.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R1 #32 Joe Tryon-Shoyinka (EDGE), ESPN board #37.0 | listed needs: EDGE, OL, DL",
+     "2022 R2 #33 Logan Hall (EDGE), ESPN board #45.0 | listed needs: OG, DL, TE",
+     "2023 R1 #19 Calijah Kancey (DT), ESPN board #20.0 | listed needs: OL, S, DL",
+     "2023 R2 #48 Cody Mauch (IOL), ESPN board #53.0 | listed needs: OL, S, DL"
+    ],
+    "non_need_picks_r1_r2": [
+     "2022 R2 #57 Luke Goedeke (OT), ESPN board #72.0 | listed needs: OG, DL, TE",
+     "2025 R1 #19 Emeka Egbuka (WR), ESPN board #40.0 | listed needs: LB, CB, Edge, S, OL"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2025 R1 #19 Emeka Egbuka (WR), ESPN board #40.0",
+     "2021 R3 #95 Robert Hainsey (OT), ESPN board #175.0",
+     "2022 R3 #91 Rachaad White (RB), ESPN board #135.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2026 R1 #15 Rueben Bain Jr. (EDGE), ESPN board #9.0",
+     "2020 R2 #45 Antoine Winfield Jr. (S), ESPN board #29.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Takeaways from Jason Licht's Press Conference | Bucs Blitz",
+     "url": "https://www.buccaneers.com/news/takeaways-jason-licht-pre-draft-press-conference-bucs-blitz"
+    },
+    {
+     "title": "Jason Licht on the Draft: We Have to Trust Our Board",
+     "url": "https://www.buccaneers.com/news/bucs-jason-licht-2022-nfl-draft-positional-needs-interview-follow-up"
+    },
+    {
+     "title": "Jason Licht: Bucs Draft By \"Identifying The Right People\"",
+     "url": "https://www.pewterreport.com/jason-licht-bucs-draft-by-identifying-people/"
+    },
+    {
+     "title": "Quotes: Lovie Smith, Jason Licht",
+     "url": "https://www.buccaneers.com/news/quotes-lovie-smith-jason-licht-15229551"
+    }
+   ]
+  },
+  {
+   "team": "TEN",
+   "team_name": "Tennessee Titans",
+   "decision_maker": "Mike Borgonzi",
+   "title": "General Manager",
+   "hired": "2025-01-17",
+   "drafts_with_team_through_2026": 2,
+   "prior_stops": "* Boston College (2007-2008) Assistant recruiting coordinator * Kansas City Chiefs (2009-2024) ** Administrator of college scouting (2009) ** Manager of football operations (2010) ** Pro scout (2011-2012) ** Assistant director of pro scouting (2013-2014) ** Director of player personnel (2015-2017) ** Director of football operations (2018-2020) ** Assistant general manager (2021-2024) * Tennessee Titans (2025-present) General manager",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Mike_Borgonzi",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "franchise_historic_trend",
+   "evidence_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 61,
+   "label": "Need-leaning",
+   "old_proxy_bpa_vs_need_bias": 67,
+   "change": -6,
+   "metrics": {
+    "need3_rate": 0.707,
+    "need_reach_rate": 0.211,
+    "nonneed_value_rate": 0.105,
+    "redundancy": 0.409,
+    "reach_index": 0.169,
+    "need5_rate": 0.737
+   },
+   "sample_r1_r3_picks_with_need_list": 19,
+   "rationale": "Need-leaning. Round 1-3 picks matched an NFL.com pre-draft top-3 need 71% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 21% (league 16%); non-need value picks that slid past board slot 11% (league 9%); doubling up at a recently invested position 41% (league 28%). Recent GM change (2 drafts with the team through 2026) and no prior NFL GM track record elsewhere (verified via career history), so the score uses the franchise's 2020-2026 draft trend across regimes.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2021 R1 #22 Caleb Farley (CB), ESPN board #19.0 | listed needs: OL, WR, CB",
+     "2021 R2 #53 Dillon Radunz (OT), ESPN board #39.0 | listed needs: OL, WR, CB",
+     "2022 R1 #18 Treylon Burks (WR), ESPN board #24.0 | listed needs: OL, WR, RB",
+     "2023 R1 #11 Peter Skoronski (OT), ESPN board #9.0 | listed needs: OL, WR, DB"
+    ],
+    "non_need_picks_r1_r2": [
+     "2022 R2 #35 Roger McCreary (CB), ESPN board #48.0 | listed needs: OL, WR, RB",
+     "2023 R2 #33 Will Levis (QB), ESPN board #11.0 | listed needs: OL, WR, DB"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2025 R1 #1 Cam Ward (QB), ESPN board #8.0",
+     "2024 R1 #7 JC Latham (OT), ESPN board #23.0",
+     "2026 R1 #4 Carnell Tate (WR), ESPN board #13.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2022 R3 #86 Malik Willis (QB), ESPN board #21.0",
+     "2023 R2 #33 Will Levis (QB), ESPN board #11.0",
+     "2021 R3 #100 Elijah Molden (CB), ESPN board #49.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Titans 2026 Pre-Draft Press Conference Transcript",
+     "url": "https://www.tennesseetitans.com/news/titans-2026-pre-draft-press-conference-transcript"
+    },
+    {
+     "title": "From the NFL Owners Meetings: Titans GM Mike Borgonzi Talks NFL Draft, QB Cam Ward's Health, Interior O-Line Plans, Draft Prospects and More",
+     "url": "https://www.tennesseetitans.com/news/from-the-nfl-owners-meetings-titans-gm-mike-borgonzi-talks-nfl-draft-qb-cam-ward-s-health-interior-o-line-plans-draft-prospects-and-more"
+    },
+    {
+     "title": "Titans GM Mike Borgonzi: With our roster construction, we're taking the best available player - NBC Sports",
+     "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/titans-gm-mike-borgonzi-with-our-roster-construction-were-taking-the-best-available-player"
+    },
+    {
+     "title": "GM Mike Borgonzi Draft Recap Press Conference Transcript",
+     "url": "https://www.tennesseetitans.com/news/gm-mike-borgonzi-draft-recap-press-conference-transcript"
+    }
+   ]
+  },
+  {
+   "team": "WAS",
+   "team_name": "Washington Commanders",
+   "decision_maker": "Adam Peters",
+   "title": "General Manager",
+   "hired": "2024-01-15",
+   "drafts_with_team_through_2026": 3,
+   "prior_stops": "* UCLA Bruins (2002) ** Football operations assistant * New England Patriots (2003-2008) ** Scouting assistant (2003-2004) ** Pro scout (2005) ** Area scout (2006-2008) * Denver Broncos (2009-2016) ** Regional scout (2009-2010) ** National scout (2011-2013) ** Assistant director of college scouting (2014-2015) ** Director of college scouting (2016) * San Francisco 49ers (2017-2023) ** Vice president of player personnel (2017-2020) ** Assistant general manager (2021-2023) * Washington Commanders (2024-present) ** General manager",
+   "prior_stops_source": "https://en.wikipedia.org/wiki/Adam_Peters",
+   "prior_nfl_gm_elsewhere": false,
+   "evidence_basis": "current_gm_tenure",
+   "evidence_years": [
+    2024,
+    2025,
+    2026
+   ],
+   "bpa_vs_need_bias": 12,
+   "label": "Strong BPA",
+   "old_proxy_bpa_vs_need_bias": 33,
+   "change": -21,
+   "metrics": {
+    "need3_rate": 0.361,
+    "need_reach_rate": 0.0,
+    "nonneed_value_rate": 0.073,
+    "redundancy": 0.281,
+    "reach_index": 0.162,
+    "need5_rate": 0.664
+   },
+   "sample_r1_r3_picks_with_need_list": 10,
+   "rationale": "Strong BPA. Round 1-3 picks matched an NFL.com pre-draft top-3 need 36% of the time (league avg 60%, R1 weighted 2x, R2 1.5x); need-position reaches 0% (league 16%); non-need value picks that slid past board slot 7% (league 9%); doubling up at a recently invested position 28% (league 28%). Current GM has 3 drafts with the team; tenure metrics are blended with the franchise 2020-2026 trend (weight n/(n+12)) to steady a small sample.",
+   "evidence": {
+    "need_hits_r1_r2": [
+     "2024 R1 #2 Jayden Daniels (QB), ESPN board #5.0 | listed needs: QB, OT, Edge",
+     "2025 R2 #61 Trey Amos (CB), ESPN board #37.0 | listed needs: Edge, CB, WR"
+    ],
+    "non_need_picks_r1_r2": [
+     "2024 R2 #36 Jer'Zhan Newton (DT), ESPN board #21.0 | listed needs: QB, OT, Edge, CB, WR",
+     "2024 R2 #53 Ben Sinnott (TE), ESPN board #93.0 | listed needs: QB, OT, Edge, CB, WR"
+    ],
+    "biggest_reaches_vs_espn_board": [
+     "2024 R2 #53 Ben Sinnott (TE), ESPN board #93.0",
+     "2024 R2 #50 Mike Sainristil (CB), ESPN board #75.0",
+     "2024 R3 #100 Luke McCaffrey (WR), ESPN board #148.0"
+    ],
+    "biggest_value_slides_vs_espn_board": [
+     "2024 R2 #36 Jer'Zhan Newton (DT), ESPN board #21.0",
+     "2025 R2 #61 Trey Amos (CB), ESPN board #37.0"
+    ]
+   },
+   "stated_philosophy_reporting": [
+    {
+     "title": "Adam Peters reveals Commanders' 'best player available' draft strategy | wusa9.com",
+     "url": "https://www.wusa9.com/article/sports/nfl/washington-commanders/washington-commanders-2026-nfl-draft-adam-peters-trade-pick-strategy/65-4ebb76aa-7cb7-4d1a-bb0f-10ff836a7915"
+    },
+    {
+     "title": "Adam Peters: free agency, draft, bringing right people into building | Hogs Haven",
+     "url": "https://www.hogshaven.com/2025/4/22/24414166/adam-peters-and-lance-newmark-talk-about-free-agency-nfl-draft-bringing-right-people-into-building"
+    },
+    {
+     "title": "Adam Peters | 'It was a great night for us'",
+     "url": "https://www.commanders.com/news/adam-peters-it-was-a-great-night-for-us"
+    },
+    {
+     "title": "Transcripts | Adam Peters 2026 NFL Draft Night 1",
+     "url": "https://www.commanders.com/news/transcripts-adam-peters-2026-nfl-draft-night-1"
+    }
+   ]
+  }
+ ]
+}
