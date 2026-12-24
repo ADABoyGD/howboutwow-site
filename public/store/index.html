@@ -3,8 +3,19 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZVR6LL5JE"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-7ZVR6LL5JE');</script>
-<title>Shop</title>
-<meta name="description" content="Shop">
+<title>How Bout Wow Store | Original Cowboys Podcast Merch</title>
+<meta name="description" content="Shop original How Bout Wow merch: tees, hoodies, polos, hats, pint glasses and decals. Printed to order for the Dallas Cowboys podcast crew.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://howboutwow.com/store/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="How Bout Wow">
+<meta property="og:title" content="How Bout Wow Store | Original Cowboys Podcast Merch">
+<meta property="og:description" content="Shop original How Bout Wow merch: tees, hoodies, polos, hats, pint glasses and decals. Printed to order for the Dallas Cowboys podcast crew.">
+<meta property="og:url" content="https://howboutwow.com/store/">
+<meta property="og:image" content="https://howboutwow.com/img/og/store.png"><meta property="og:image:alt" content="How Bout Wow Store">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How Bout Wow Store | Original Cowboys Podcast Merch">
+<meta name="twitter:description" content="Shop original How Bout Wow merch: tees, hoodies, polos, hats, pint glasses and decals.">
+<meta name="twitter:image" content="https://howboutwow.com/img/og/store.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"How Bout Wow Store","url":"https://howboutwow.com/store/","image":"https://howboutwow.com/img/og/store.png","description":"Original How Bout Wow merch, printed to order.","publisher":{"@type":"Organization","name":"How Bout Wow","url":"https://howboutwow.com/"}}</script>
 <link rel="stylesheet" href="/store/store.css">
 </head>
 <body>
@@ -16,7 +27,13 @@
     <a href="/store/" data-shop-home>Shop</a>
   </nav>
 </header>
-<main id="shop"><p>Loading...</p></main>
+<main>
+  <header class="hero">
+    <h1>How Bout Wow Store</h1>
+    <p>Original game day gear for the How Bout Wow crew. Printed to order and shipped to your door.</p>
+  </header>
+  <div id="shop"><p>Loading...</p></div>
+</main>
 <footer class="site-foot">
   <p id="tagline"></p>
 </footer>
@@ -58,7 +75,7 @@ function render(data, shop) {
   const leftover = [...new Set(products.map(key))].filter(c => !named.some(s => s.collection === c));
   const order = [...named, ...leftover.map(c => ({ title: c, collection: c }))];
   const headline = data.store?.headline
-    ? `<section class="hero"><h1>${esc(data.store.headline)}</h1>${data.store.subhead ? `<p>${esc(data.store.subhead)}</p>` : ''}</section>` : '';
+    ? `<section class="hero"><h2>${esc(data.store.headline)}</h2>${data.store.subhead ? `<p>${esc(data.store.subhead)}</p>` : ''}</section>` : '';
   shop.innerHTML = headline + (order.map((s, i) => {
     const items = products.filter(p => key(p) === s.collection);
     if (!items.length) return '';
@@ -69,7 +86,7 @@ function render(data, shop) {
 }
 
 fetch(BASE + '/api/catalog' + brandQ).then(r => r.json()).then(data => {
-  if (data.store && data.store.name) document.title = data.store.name;
+  if (data.store && data.store.name) document.title = data.store.name + ' Store | How Bout Wow';
   const logo = document.querySelector('.site-logo');
   if (logo && data.store) logo.textContent = data.store.name;
   const tag = document.getElementById('tagline');

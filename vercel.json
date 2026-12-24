@@ -40,7 +40,17 @@
     },
     {
       "source": "/contact-us",
-      "destination": "/contact/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/about/",
       "permanent": true
     }
   ],
@@ -175,6 +185,26 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/mike-irvin-punchout/game.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/howbout-runner/game.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/howbout-word/game.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/player-genie/game.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/mock-draft/game.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {
       "source": "/data/:path*",

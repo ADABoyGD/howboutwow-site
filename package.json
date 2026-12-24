@@ -8,7 +8,9 @@
   },
   "scripts": {
     "build": "node tools/build-site.js",
-    "check": "node tools/check-store.js && node tools/check-draftcaster.js",
+    "check": "node tools/check-store.js && node tools/check-draftcaster.js && node tools/check-seo.js",
+    "check:seo": "node tools/check-seo.js",
+    "check:seo-browser": "node tools/check-seo-browser.js",
     "test": "STORE_DIR=test/fixtures/store ORDER_PREFIX=FP STORE_PUBLIC_BASE=https://www.fruitypuppy.com/store node --test test/*.test.js",
     "dev": "node tools/dev.js",
     "factory": "node tools/merch-factory.js"
