@@ -10,5 +10,7 @@
 .hbw-video figcaption{padding:8px 10px;color:#dbe7f5;font-size:.9rem}
 .hbw-tweet{background:#071324;border:1px solid #183b56;border-radius:12px;padding:10px}
 .hbw-tweet .twitter-tweet{margin:0 auto!important}
+.hbw-tweet iframe{width:100%!important;max-width:100%!important;min-width:0!important}
+.hbw-embeds,.hbw-tweet{min-width:0;max-width:100%}
 .hbw-tweet-fallback a{display:grid;gap:4px;padding:12px;border-radius:10px;background:#102b46;color:#eef4ff;text-decoration:none}
 .hbw-tweet-fallback span{color:#bcd0ea;font-size:.9rem}
