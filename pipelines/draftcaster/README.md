@@ -1,8 +1,8 @@
 # Draftcaster pipeline
 
-This is the Draftcaster Python pipeline. It now lives in `ADABoyGD/howboutwow-site` at `pipelines/draftcaster/`.
+This is the Draftcaster Python pipeline. Historical copies live in `ADABoyGD/howboutwow-site` at `pipelines/draftcaster/`.
 
-The live Draftcaster frontend stays in `public/mock-draft/`. Do not copy an older simulator frontend over those live files. Runtime board data for the site is `public/mock-draft/data.json` and `public/mock-draft/scouting.json`.
+The live DraftCaster simulator is maintained solely in `ADABoyGD/nfldraftcaster` and is hosted at https://nfldraftcaster.com/. howboutwow.com links out in a new tab and 301-redirects `/draftcaster/` and `/mock-draft/` there. Do not treat `public/mock-draft/` in this repo as the live frontend.
 
 Run pipeline scripts from `pipelines/draftcaster/`. Internal `scripts/`, `data/`, and `reports/` paths resolve from this folder.
 
@@ -10,7 +10,7 @@ Source snapshot: public GitHub repo `ADABoyGD/howboutwow-sim-machine` branch `ma
 
 # Draftcaster. The Ultimate NFL Draft Simulator.
 
-Data and reports for Draftcaster. The Ultimate NFL Draft Simulator. A How Bout Wow product hosted on howboutwow.com. The project folder keeps its original name, pipelines/draftcaster/.
+Data and reports for Draftcaster. The Ultimate NFL Draft Simulator. A How Bout Wow product hosted at https://nfldraftcaster.com/. The project folder keeps its original name, pipelines/draftcaster/.
 
 Durable data and reports for Gavin Dawson's 2027 NFL Draft coverage. Initial build: Saturday, Dec 19, 2026. Expanded to 300 prospects on Dec 19, 2026 at Gavin's request.
 

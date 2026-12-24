@@ -52,6 +52,41 @@
       "source": "/contact/",
       "destination": "/about/",
       "permanent": true
+    },
+    {
+      "source": "/draftcaster",
+      "destination": "https://nfldraftcaster.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/draftcaster/",
+      "destination": "https://nfldraftcaster.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/draftcaster/:path*",
+      "destination": "https://nfldraftcaster.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mock-draft",
+      "destination": "https://nfldraftcaster.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mock-draft/",
+      "destination": "https://nfldraftcaster.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mock-draft/index.html",
+      "destination": "https://nfldraftcaster.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mock-draft/game.html",
+      "destination": "https://nfldraftcaster.com/",
+      "statusCode": 301
     }
   ],
   "rewrites": [
@@ -200,10 +235,6 @@
     },
     {
       "source": "/player-genie/game.html",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
-    },
-    {
-      "source": "/mock-draft/game.html",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {
