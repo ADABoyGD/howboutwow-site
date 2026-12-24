@@ -1,0 +1,98 @@
+:root {
+  --navy: #0e1a2c;
+  --navy-2: #13243d;
+  --cowboys: #003594;
+  --cowboys-bright: #0b4ec4;
+  --silver: #c5ced6;
+  --silver-dim: #8e9bab;
+  --paper: #f4f7fb;
+  --ink: #e8eef7;
+  --gold: #d4b46a;
+  --danger: #ffb4a8;
+  --ok: #b7f0c8;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(0, 53, 148, 0.55), transparent 55%),
+    var(--navy);
+  color: var(--ink);
+  font-family: var(--font-body), "Source Sans 3", sans-serif;
+}
+a { color: inherit; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+.site-header, .site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 20px;
+}
+.site-header {
+  border-bottom: 1px solid rgba(197, 206, 214, 0.25);
+}
+.brand {
+  font-family: var(--font-display), Oswald, sans-serif;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  font-size: 22px;
+}
+.nav { display: flex; gap: 14px; align-items: center; }
+.nav a {
+  color: var(--silver);
+  text-decoration: none;
+  font-weight: 700;
+}
+.nav a[aria-current="page"] { color: white; }
+
+.home {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+.kicker {
+  color: var(--gold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+h1, h2, h3 { font-family: var(--font-display), Oswald, sans-serif; font-weight: 600; letter-spacing: 0.02em; }
+.home h1 { font-size: clamp(48px, 10vw, 84px); line-height: 0.92; margin: 0 0 12px; }
+.lede { font-size: 20px; max-width: 38rem; color: var(--silver); }
+.play-link {
+  display: inline-flex;
+  margin-top: 22px;
+  background: var(--cowboys);
+  color: white;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 16px 28px;
+  font-weight: 700;
+  min-height: 52px;
+  align-items: center;
+}
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 36px;
+}
+.home-grid article, .panel {
+  border: 1px solid rgba(197, 206, 214, 0.35);
+  background: rgba(8, 16, 30, 0.72);
+  border-radius: 18px;
+  padding: 16px;
+}
+.site-footer {
+  color: var(--silver-dim);
+  font-size: 13px;
+  border-top: 1px solid rgba(197, 206, 214, 0.2);
+}
+.site-footer p { margin: 0; max-width: 70rem; }
