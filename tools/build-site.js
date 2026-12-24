@@ -472,14 +472,13 @@ write('howbout-runner/index.html', page({
   bodyClass: 'howbout-runner',
   og: 'https://howboutwow.com/img/howbout-runner.svg',
   extraHead: `<style>
-body.howbout-runner{background:#070d1a;overscroll-behavior:none}
-body.howbout-runner .top,body.howbout-runner .ribbon,body.howbout-runner .sky{display:none!important}
-body.howbout-runner main{max-width:none;margin:0;padding:0}
+html,body.howbout-runner{height:100%;height:100dvh;overflow:hidden;background:#070d1a;overscroll-behavior:none}
+body.howbout-runner .top,body.howbout-runner .ribbon,body.howbout-runner .sky,body.howbout-runner footer.bottom,body.howbout-runner .skip,body.howbout-runner .runner-below{display:none!important}
+body.howbout-runner main{max-width:none;margin:0;padding:0;height:100dvh}
 .runner-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.runner-frame{display:block;width:100%;height:100vh;height:100svh;height:100dvh;border:0;background:#07142e}
+.runner-frame{display:block;width:100%;height:100%;height:100dvh;border:0;background:#07142e}
 .runner-below{padding:14px 18px 22px;text-align:center;color:var(--muted);font-size:.92rem}
 .runner-below a{font-weight:700}
-@media(min-width:700px){.runner-frame{max-width:820px;height:min(920px,100dvh);margin:0 auto}}
 </style>`,
   fine: `© ${new Date().getFullYear()} How Bout Wow. HOWBOUT RUNNER is an unofficial fan game, not affiliated with or endorsed by the Dallas Cowboys or the NFL.`,
   body: `<h1 class="runner-sr">HOWBOUT RUNNER. Dodge NFC East tacklers and score every 100 yards.</h1>
