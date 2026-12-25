@@ -34,6 +34,12 @@ button.key.blue{background:#2563eb;color:#fff}
 button.key.gold{background:#d9a514;color:#071326}
 button.key.grey{background:#475569;color:#e2e8f0}
 #share{display:none;margin:4px 0 8px;border:0;border-radius:999px;background:#f5c542;color:#071326;font-weight:900;padding:11px 22px;font-size:15px;cursor:pointer}
+#arcade-end{display:none;width:100%;max-width:500px;margin:0 0 8px}
+#arcade-end .arcade-save{padding:10px;gap:8px}
+#arcade-end .arcade-save h3,#arcade-end .arcade-save p{font-size:13px}
+#arcade-end input{font-size:14px;padding:8px 10px}
+body.word-done #kb,body.word-done .how{display:none}
+body.word-done main{overflow:auto}
 .how{color:#94a3b8;font-size:12px;text-align:center;margin-top:7px}
 @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
 @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
@@ -49,11 +55,14 @@ button.key.grey{background:#475569;color:#e2e8f0}
 <div id="board" aria-label="HOWBOUT WORD board"></div>
 <div id="msg" role="status" aria-live="polite"></div>
 <button id="share" type="button">Share result</button>
+<div id="arcade-end" data-arcade-save-root="compact"></div>
 <div id="stats"></div>
 <div id="kb" aria-label="Keyboard"></div>
 <div class="how">Blue: right letter, right spot. Gold: right letter, wrong spot. Grey: not in the word. New word every day.</div>
 </main>
+<link rel="stylesheet" href="/css/arcade.css">
 <script src="/howbout-word/engine.js"></script>
+<script src="/js/arcade.js"></script>
 <script>
 const HW=globalThis.HowboutWord;
 const todayKey=HW.chicagoDay();
@@ -134,7 +143,13 @@ function finish(won){
   }
   msg.textContent=won?("Got it in "+guesses.length+" of 6. New word tomorrow."):("The word was "+answer.word+". New word tomorrow.");
   shareBtn.style.display="block";
+  document.body.classList.add("word-done");
+  const arcadeEnd=document.getElementById("arcade-end");
+  if(arcadeEnd)arcadeEnd.style.display="block";
   showStats();saveBoard();
+  if(window.HBWArcade){
+    HBWArcade.report("word",{day:todayKey,won:!!won,guesses:guesses.length,streak:s.streak,best:s.best,played:s.played,wins:s.wins},"word-"+todayKey);
+  }
 }
 function saveBoard(){
   try{localStorage.setItem("howbout-word-board",JSON.stringify({day:todayKey,guesses,done}));}catch(e){}
@@ -217,6 +232,9 @@ function restoreBoard(){
         done=true;
         msg.textContent=guesses.includes(answer.word)?("Got it in "+guesses.length+" of 6. New word tomorrow."):("The word was "+answer.word+". New word tomorrow.");
         shareBtn.style.display="block";
+        document.body.classList.add("word-done");
+        const arcadeEnd=document.getElementById("arcade-end");
+        if(arcadeEnd)arcadeEnd.style.display="block";
       }
     }
   }catch(e){}

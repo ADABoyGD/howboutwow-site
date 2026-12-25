@@ -1,0 +1,41 @@
+/* Shared Arcade leaderboard and optional save panel. Stadium navy, silver, gold. */
+.arcade-board, .arcade-save { min-width: 0; max-width: 100%; }
+.arcade-board { display: grid; gap: 16px; }
+.arcade-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.arcade-tabs button, .arcade-save button, .arcade-actions a, .arcade-actions button {
+  min-height: 44px; border-radius: 10px; border: 1px solid #35527f; background: #102a52; color: #fff;
+  font: 700 .92rem var(--display, Oswald, "Arial Narrow", sans-serif); letter-spacing: .04em; text-transform: uppercase; padding: 8px 12px; cursor: pointer;
+}
+.arcade-tabs button[aria-selected="true"] { background: var(--blue, #3b82f6); border-color: #9cc3ff; }
+.arcade-note, .arcade-save p, .arcade-empty { color: var(--silver, #d9e2ee); margin: 0; overflow-wrap: anywhere; white-space: normal; }
+.arcade-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.arcade-list li {
+  display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 8px; align-items: center;
+  background: rgba(16,42,82,.55); border: 1px solid var(--line, #1d2d47); border-left: 4px solid var(--blue, #3b82f6);
+  border-radius: 10px; padding: 10px 12px; min-width: 0;
+}
+.arcade-list .rk { color: var(--led, #ffd34d); font: 700 1.1rem var(--display, Oswald, sans-serif); }
+.arcade-list .who { min-width: 0; overflow-wrap: anywhere; font-weight: 700; color: #f4f7fb; }
+.arcade-list .pts { text-align: right; color: var(--led, #ffd34d); font-weight: 800; white-space: nowrap; }
+.arcade-list .sub { display: block; color: var(--muted, #9fb0c8); font-weight: 600; font-size: .85rem; }
+.arcade-save {
+  display: grid; gap: 10px; padding: 16px; border: 1px solid #26406b; border-left: 4px solid var(--led, #ffd34d);
+  border-radius: 16px; background: linear-gradient(180deg, rgba(16,42,82,.78), rgba(7,18,38,.9)); color: #f4f7fb;
+}
+.arcade-save h2, .arcade-save h3 { margin: 0; color: #fff; }
+.arcade-save label { display: grid; gap: 4px; font-weight: 700; }
+.arcade-save input {
+  width: 100%; max-width: 100%; min-width: 0; font: inherit; color: #f4f7fb; background: #071226; border: 1px solid #2a3f63; border-radius: 10px; padding: 11px 13px;
+}
+.arcade-save .row { display: grid; gap: 8px; }
+.arcade-save .msg { min-height: 1.3em; color: var(--led, #ffd34d); }
+.arcade-actions { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; max-width: 100%; }
+.arcade-actions a, .arcade-actions button { max-width: 100%; }
+.arcade-actions a { display: inline-flex; align-items: center; text-decoration: none; }
+.arcade-hub-tools { display: grid; gap: 16px; margin: 8px 0 22px; }
+#save { scroll-margin-top: 120px; }
+@media (max-width: 420px) {
+  .arcade-list li { grid-template-columns: 34px minmax(0, 1fr); }
+  .arcade-list .pts { grid-column: 2; text-align: left; white-space: normal; }
+  .arcade-tabs button { flex: 1 1 calc(50% - 8px); }
+}
