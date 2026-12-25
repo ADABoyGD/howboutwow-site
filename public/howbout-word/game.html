@@ -58,7 +58,7 @@ body.word-done .how{display:none}
 <button id="share" type="button">Share result</button>
 <div id="arcade-end" data-arcade-save-root="compact"></div>
 <div id="stats"></div>
-<form id="guess-form" autocomplete="off"><input id="guess" type="text" maxlength="5" placeholder="TYPE GUESS" aria-label="Type your 5-letter guess" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" inputmode="text"><button id="enter" type="submit">ENTER</button></form>
+<form id="guess-form" autocomplete="off" novalidate><input id="guess" type="text" maxlength="5" placeholder="TYPE GUESS" aria-label="Type your 5-letter guess" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="enter" inputmode="text"><button id="enter" type="button">ENTER</button></form>
 <div class="how">Blue: right letter, right spot. Gold: right letter, wrong spot. Grey: not in the word. New word every day.</div>
 </main>
 <link rel="stylesheet" href="/css/arcade.css">
@@ -72,7 +72,7 @@ const answer=HW.pickAnswer(todayKey);
 document.getElementById("cat").textContent="Today's category: "+answer.cat;
 
 const board=document.getElementById("board"),msg=document.getElementById("msg"),statsEl=document.getElementById("stats"),shareBtn=document.getElementById("share"),guessInput=document.getElementById("guess"),guessForm=document.getElementById("guess-form");
-let guesses=[],current="",done=false,busy=false,dictReady=false,allowed=HW.buildAllowed([]);
+let guesses=[],current="",done=false,busy=false,dictReady=false,dictFailed=false,pendingSubmit=false,lastSubmitAt=0,lastSubmitGuess="",allowed=HW.buildAllowed([]);
 const tiles=[];
 const rows=[];
 for(let r=0;r<6;r++){
@@ -173,12 +173,22 @@ function revealGuess(guess,sc,won){
     else if(guesses.length>=6)finish(false);
   }, 4*step+flipMs+(won?(reduce?0:420):0));
 }
+function syncCurrentFromInput(){
+  const next=String(guessInput.value||"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,5);
+  if(next!==current){current=next;render();}
+  if(guessInput.value!==current)guessInput.value=current;
+  return current;
+}
 function submit(){
   if(done||busy)return;
-  if(!dictReady){msg.textContent="Loading word list";return;}
+  syncCurrentFromInput();
+  const now=Date.now();
+  if(current===lastSubmitGuess&&now-lastSubmitAt<500)return;
+  lastSubmitAt=now;lastSubmitGuess=current;
+  if(!dictReady){pendingSubmit=true;msg.textContent="Loading word list";return;}
   if(current.length<5){msg.textContent="Not enough letters";shakeRow(guesses.length);return;}
-  if(!HW.isAllowed(current,allowed)){msg.textContent="Not in word list";shakeRow(guesses.length);return;}
-  const guess=current;
+  if(!dictFailed&&!HW.isAllowed(current,allowed)){msg.textContent="Not in word list";shakeRow(guesses.length);return;}
+  const guess=current;msg.textContent="";
   const won=guess===answer.word;
   const sc=HW.score(guess,answer.word);
   guesses.push(guess);
@@ -186,11 +196,21 @@ function submit(){
   saveBoard();
   revealGuess(guess,sc,won);
 }
-guessForm.addEventListener("submit",e=>{e.preventDefault();submit();guessInput.focus();});
-guessInput.addEventListener("input",()=>{
-  if(done||busy){guessInput.value=current;return;}
-  current=guessInput.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,5);
-  guessInput.value=current;msg.textContent="";render();
+function submitAndRefocus(){submit();if(!done)guessInput.focus({preventScroll:true});}
+guessForm.addEventListener("submit",e=>{e.preventDefault();submitAndRefocus();});
+document.getElementById("enter").addEventListener("click",e=>{e.preventDefault();submitAndRefocus();});
+guessInput.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.keyCode===13){e.preventDefault();submitAndRefocus();}
+});
+guessInput.addEventListener("compositionend",()=>{syncCurrentFromInput();});
+guessInput.addEventListener("input",e=>{
+  if(done||busy){if(guessInput.value!==current)guessInput.value=current;return;}
+  const next=guessInput.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,5);
+  current=next;
+  // Do not rewrite the field while Android/Samsung keyboard composition is active;
+  // doing so can drop the final letter or swallow the Enter action.
+  if(!e.isComposing&&guessInput.value!==current)guessInput.value=current;
+  msg.textContent="";render();
 });
 guessInput.addEventListener("focus",()=>{document.body.classList.add("kb-open");setTimeout(()=>guessForm.scrollIntoView({block:"nearest"}),80);});
 guessInput.addEventListener("blur",()=>document.body.classList.remove("kb-open"));
@@ -235,14 +255,21 @@ function restoreBoard(){
   }catch(e){}
 }
 async function loadDictionary(){
-  try{
-    const res=await fetch("/howbout-word/words.txt");
-    if(!res.ok)throw new Error("words");
-    allowed=HW.buildAllowed(HW.parseWords(await res.text()));
-  }catch(e){
-    allowed=HW.buildAllowed([]);
+  for(let attempt=0;attempt<2;attempt++){
+    try{
+      const res=await fetch("/howbout-word/words.txt",{cache:attempt?"reload":"default"});
+      if(!res.ok)throw new Error("words");
+      const words=HW.parseWords(await res.text());
+      if(words.length<1000)throw new Error("words");
+      allowed=HW.buildAllowed(words);
+      dictFailed=false;
+      break;
+    }catch(e){
+      if(attempt===1){allowed=HW.buildAllowed([]);dictFailed=true;}
+    }
   }
   dictReady=true;
+  if(pendingSubmit){pendingSubmit=false;lastSubmitAt=0;lastSubmitGuess="";submit();}
 }
 restoreBoard();
 render();showStats();
