@@ -135,6 +135,8 @@ for (const file of htmlFiles) {
   if (canonical && canonical.includes('www.howboutwow.com')) fail(`${rel} canonical still uses www`);
   if (!ogTitle) fail(`${rel} missing og:title`);
   if (!ogDesc) fail(`${rel} missing og:description`);
+  if (title && ogTitle && ogTitle !== title) fail(`${rel} og:title does not match <title>`);
+  if (desc && ogDesc && ogDesc !== desc) fail(`${rel} og:description does not match meta description`);
   if (!ogImage) fail(`${rel} missing og:image`);
   if (twCard !== 'summary_large_image') fail(`${rel} twitter:card must be summary_large_image`);
   if (!/<h1[\s>]/i.test(html)) fail(`${rel} missing <h1>`);
@@ -164,6 +166,59 @@ for (const file of htmlFiles) {
   for (const b of blocks) {
     try { JSON.parse(b[1]); } catch (e) { fail(`${rel} JSON-LD parse failed: ${e.message}`); }
   }
+}
+
+const warnings = [];
+const warn = m => warnings.push(m);
+const postsDir = join(root, 'content', 'posts');
+const postFiles = existsSync(postsDir) ? readdirSync(postsDir).filter(f => f.endsWith('.md')) : [];
+const frontmatterValue = (block, key) => {
+  const line = block.split('\n').find(l => l.startsWith(key + ':'));
+  if (!line) return '';
+  let v = line.slice(key.length + 1).trim();
+  try { v = JSON.parse(v); } catch { v = v.replace(/^["']|["']$/g, ''); }
+  return String(v ?? '').trim();
+};
+
+for (const name of postFiles) {
+  const text = readFileSync(join(postsDir, name), 'utf8');
+  const fm = text.match(/^---\n([\s\S]*?)\n---/);
+  if (!fm) {
+    fail(`content/posts/${name} missing frontmatter`);
+    continue;
+  }
+  const draft = frontmatterValue(fm[1], 'draft');
+  if (draft === 'true') continue;
+  const postTitle = frontmatterValue(fm[1], 'title');
+  const summary = frontmatterValue(fm[1], 'summary');
+  if (!postTitle) fail(`content/posts/${name} missing title`);
+  if (!summary) fail(`content/posts/${name} missing summary (used as meta description)`);
+  const fullTitle = postTitle ? `${postTitle} | How Bout Wow` : '';
+  if (fullTitle && fullTitle.length > 60) warn(`content/posts/${name} <title> is ${fullTitle.length} chars (aim for about 60): ${fullTitle}`);
+  if (summary && (summary.length < 120 || summary.length > 155)) warn(`content/posts/${name} summary is ${summary.length} chars (aim for 120 to 155)`);
+}
+
+for (const file of htmlFiles) {
+  if (iframeTargets.has(file)) continue;
+  if (file.includes(`${join(PUB, 'mock-draft')}/`) || file.includes('\\mock-draft\\')) continue;
+  if (file.endsWith('/store/admin/index.html')) continue;
+  const html = readFileSync(file, 'utf8');
+  const rel = file.slice(PUB.length) || file;
+  const robotsMeta = attr(html, /<meta name="robots" content="([^"]*)"/i);
+  if (/noindex/.test(robotsMeta || '')) continue;
+  const title = attr(html, /<title>([^<]+)<\/title>/i);
+  const desc = attr(html, /<meta name="description" content="([^"]*)"/i);
+  if (rel.startsWith('/blog/') && rel !== '/blog/index.html') continue;
+  if (title && title.length > 60) warn(`${rel} <title> is ${title.length} chars (aim for about 60)`);
+  if (desc && (desc.length < 120 || desc.length > 155)) {
+    warn(`${rel} meta description is ${desc.length} chars (aim for 120 to 155)`);
+  }
+}
+
+if (warnings.length) {
+  console.log(`warn  seo: ${warnings.length} title or description length note(s). New posts should follow the SEO mission in AGENTS.md.`);
+  for (const w of warnings.slice(0, 3)) console.log('WARN seo:', w);
+  if (warnings.length > 3) console.log(`WARN seo: ${warnings.length - 3} more length note(s) omitted`);
 }
 
 if (errors.length) {
