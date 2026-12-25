@@ -119,15 +119,26 @@ canvas{display:block;width:100%;height:100%;touch-action:none;background:#07142e
   const stage = document.getElementById('stage');
   const $ = id => document.getElementById(id);
 
-  const VH = 420;
-  const GROUND = 334;
+  const BASE_VH = 420;
+  const MIN_VW = 440;
+  const GROUND_RATIO = 334 / 420;
   const GRAVITY = 2350;
   const JUMP_V = -820;
   const FAST_FALL = 980;
   const COYOTE = 0.09;
   const BUFFER = 0.12;
-  const SLIDE_TIME = 0.58;
+  const SLIDE_TIME = 0.54;
+  const START_LOOKAHEAD = 1.5;
+  const SPEED_CAP = 2.12;
+  const RAMP_TIME = 105;
+  const GAP_START = 1.58;
+  const GAP_MIN = 1.02;
+  const GAP_SWITCH = 0.15;
+  const DIVE_WARMUP = 60;
+  const DIVE_INTRO = 150;
 
+  let VH = BASE_VH;
+  let GROUND = Math.round(BASE_VH * GROUND_RATIO);
   let VW = 720;
   let cssW = 360;
   let cssH = 420;
@@ -140,6 +151,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none;background:#07142e
   let stars = 0;
   let tds = 0;
   let speed = 260;
+  let runTime = 0;
+  let lastDive = null;
   let y = 0;
   let vy = 0;
   let onGround = true;
@@ -234,16 +247,52 @@ canvas{display:block;width:100%;height:100%;touch-action:none;background:#07142e
     canvas.style.height = cssH + 'px';
     canvas.width = Math.max(1, Math.round(cssW * dpr));
     canvas.height = Math.max(1, Math.round(cssH * dpr));
+    const aspect = cssW / cssH;
+    VW = BASE_VH * aspect;
+    VH = BASE_VH;
+    if (VW < MIN_VW) {
+      VW = MIN_VW;
+      VH = VW / aspect;
+    }
+    GROUND = VH * GROUND_RATIO;
     scale = cssH / VH;
-    VW = VH * (cssW / cssH);
     ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
+  }
+
+  function lookaheadPx() {
+    return (VW + 50) - VW * 0.18;
+  }
+  function baseSpeed() {
+    return lookaheadPx() / START_LOOKAHEAD;
+  }
+  function capSpeed() {
+    return baseSpeed() * SPEED_CAP;
+  }
+  function smoothstep(u) {
+    const x = Math.max(0, Math.min(1, u));
+    return x * x * (3 - 2 * x);
+  }
+  function rampSpeed() {
+    const u = smoothstep(runTime / RAMP_TIME);
+    return baseSpeed() * (1 + (SPEED_CAP - 1) * u);
+  }
+  function diveChance() {
+    if (dist < DIVE_WARMUP) return 0;
+    if (dist < DIVE_INTRO) return 0.2 * ((dist - DIVE_WARMUP) / (DIVE_INTRO - DIVE_WARMUP));
+    const u = Math.min(1, (dist - DIVE_INTRO) / 150);
+    return 0.2 + 0.18 * smoothstep(u);
+  }
+  function obstacleGap() {
+    const span = Math.max(0.001, capSpeed() - baseSpeed());
+    const u = Math.max(0, Math.min(1, (speed - baseSpeed()) / span));
+    return GAP_START + (GAP_MIN - GAP_START) * smoothstep(u);
   }
 
   function playerBox() {
     const px = VW * 0.18;
-    if (sliding) return { x: px + 4, y: GROUND - y - 34, w: 62, h: 30, px, visW: 78, visH: 40 };
-    if (y > 8) return { x: px + 8, y: GROUND - y - 70, w: 30, h: 64, px, visW: 46, visH: 78 };
-    return { x: px + 8, y: GROUND - y - 72, w: 30, h: 68, px, visW: 44, visH: 80 };
+    if (sliding) return { x: px + 10, y: GROUND - y - 30, w: 46, h: 26, px, visW: 78, visH: 40 };
+    if (y > 8) return { x: px + 12, y: GROUND - y - 64, w: 24, h: 56, px, visW: 46, visH: 78 };
+    return { x: px + 12, y: GROUND - y - 66, w: 24, h: 60, px, visW: 44, visH: 80 };
   }
 
   function showStart() {
@@ -263,11 +312,12 @@ canvas{display:block;width:100%;height:100%;touch-action:none;background:#07142e
 
   function reset() {
     run = true; over = false; dist = 0; stars = 0; tds = 0;
-    speed = Math.max(240, VW * 0.42);
+    runTime = 0; lastDive = null;
+    speed = baseSpeed();
     y = 0; vy = 0; onGround = true; coyote = 0; jumpBuf = 0;
     slideT = 0; sliding = false; t = 0; bannerT = 0; shake = 0; newBest = false;
     obs.length = 0; pick.length = 0; dust.length = 0; sparks.length = 0; pops.length = 0; confetti.length = 0;
-    nextObs = 1.15; nextStar = 1.4;
+    nextObs = 1.55; nextStar = 1.4;
     $('overlayStart').classList.add('hidden');
     $('overlayOver').classList.add('hidden');
     $('tdBanner').classList.remove('show');
@@ -306,11 +356,12 @@ canvas{display:block;width:100%;height:100%;touch-action:none;background:#07142e
   }
 
   function spawnObs() {
-    const dive = Math.random() < 0.4;
+    const dive = Math.random() < diveChance();
     const team = teams[Math.floor(Math.random() * teams.length)];
     obs.push({ x: VW + 50, dive, team, wob: Math.random() * 6 });
-    const gap = Math.max(0.78, 1.18 - dist / 900);
-    nextObs = gap + Math.random() * 0.45;
+    const switched = lastDive !== null && lastDive !== dive;
+    lastDive = dive;
+    nextObs = obstacleGap() + (switched ? GAP_SWITCH : 0) + Math.random() * 0.22;
   }
   function spawnStar() {
     const high = Math.random() < 0.45;
@@ -322,8 +373,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none;background:#07142e
     return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
   }
   function obsBox(o) {
-    if (o.dive) return { x: o.x + 8, y: GROUND - 86, w: 70, h: 40 };
-    return { x: o.x + 8, y: GROUND - 58, w: 36, h: 54 };
+    if (o.dive) return { x: o.x + 18, y: GROUND - 82, w: 56, h: 30 };
+    return { x: o.x + 14, y: GROUND - 50, w: 26, h: 44 };
   }
 
   function roundRect(x, y, w, h, r) {
@@ -370,11 +421,12 @@ canvas{display:block;width:100%;height:100%;touch-action:none;background:#07142e
     ctx.fillRect(0, 0, VW, GROUND);
 
     ctx.fillStyle = 'rgba(255,255,255,.7)';
+    const starBand = Math.max(78, GROUND * 0.26);
     for (let i = 0; i < 22; i++) {
       const sx = ((i * 97 + t * 6) % (VW + 40)) - 20;
       ctx.globalAlpha = 0.22 + (i % 3) * 0.14;
       ctx.beginPath();
-      ctx.arc(sx, 16 + (i * 17) % 78, 1.1, 0, Math.PI * 2);
+      ctx.arc(sx, 16 + (i * 17) % starBand, 1.1, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -660,13 +712,14 @@ canvas{display:block;width:100%;height:100%;touch-action:none;background:#07142e
     t += dt;
 
     if (run) {
+      runTime += dt;
       dist += speed * dt * 0.085;
-      speed = Math.max(240, VW * 0.42) + dist * 1.15;
+      speed = rampSpeed();
       if (jumpBuf > 0) jumpBuf -= dt;
       if (!onGround) coyote = 0;
       else coyote = COYOTE;
 
-      if (jumpBuf > 0 && (onGround || coyote > 0) && !sliding) doJump();
+      if (jumpBuf > 0 && (onGround || coyote > 0)) doJump();
       if (sliding && onGround) {
         slideT -= dt;
         if (slideT <= 0) sliding = false;
@@ -820,10 +873,17 @@ canvas{display:block;width:100%;height:100%;touch-action:none;background:#07142e
     state() {
       const r = canvas.getBoundingClientRect();
       return {
-        run, over, dist, stars, tds, best, muted, VW, VH, cssW, cssH, dpr,
+        run, over, dist, stars, tds, best, muted, VW, VH, GROUND, cssW, cssH, dpr,
         canvasCss: { w: r.width, h: r.height },
         canvasBuf: { w: canvas.width, h: canvas.height },
-        sliding, y
+        sliding, y, speed, runTime, jumpBuf,
+        baseSpeed: baseSpeed(), capSpeed: capSpeed(),
+        lookahead: lookaheadPx(),
+        react: lookaheadPx() / Math.max(1, speed),
+        diveChance: diveChance(),
+        gap: obstacleGap(),
+        obstacles: obs.map(o => ({ x: o.x, dive: o.dive })),
+        player: playerBox()
       };
     },
     start: reset,
