@@ -32,8 +32,18 @@
 .arcade-actions { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; max-width: 100%; }
 .arcade-actions a, .arcade-actions button { max-width: 100%; }
 .arcade-actions a { display: inline-flex; align-items: center; text-decoration: none; }
-.arcade-hub-tools { display: grid; gap: 16px; margin: 8px 0 22px; }
-#save { scroll-margin-top: 120px; }
+.arcade-hub-tools {
+  display: grid; gap: 18px; min-width: 0; max-width: 100%;
+  margin-top: clamp(36px, 6vw, 64px); margin-bottom: 0; padding-bottom: 4px;
+}
+.arcade-hub-tools .band-head { margin-bottom: 0; }
+.arcade-hub-tools > p { color: var(--muted, #9fb0c8); margin: 0; max-width: 68ch; }
+.arcade-hub-tools .arcade-save { margin-top: 4px; }
+#leaderboard, #save { scroll-margin-top: 120px; }
+@media (max-width: 700px) {
+  .arcade-hub-tools { gap: 14px; margin-top: 32px; }
+  .arcade-hub-tools .band-head { align-items: flex-start; }
+}
 @media (max-width: 420px) {
   .arcade-list li { grid-template-columns: 34px minmax(0, 1fr); }
   .arcade-list .pts { grid-column: 2; text-align: left; white-space: normal; }

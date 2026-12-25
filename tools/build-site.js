@@ -440,10 +440,6 @@ write('arcade/index.html', page({
   schema: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'How Bout Wow Arcade', url: ORIGIN + '/arcade/', description: 'Free Dallas Cowboys fan games from How Bout Wow.' },
   body: `
 <header class="page-head"><p class="kicker">How Bout Wow Arcade</p><h1>Pick your game.</h1><p>Six games, one tab. Fight thru the villains with Mike Irvin, draft a perfect season, stump Jerry Genie, run DraftCaster, run thru the NFC East, or keep your daily word streak alive.</p></header>
-<section class="band arcade-hub-tools">
-  <p><a class="btn" href="/arcade/leaderboard/">Open the Arcade leaderboard</a></p>
-  <div data-arcade-save-root></div>
-</section>
 <section class="band game-band"><a class="game-promo" href="/mike-irvin-punchout/" aria-label="Play Mike Irvin's Punchout">
   <img src="/img/mike-irvin-punchout.webp" alt="Coach Jimmy cartoon art" width="240" height="305" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Mike Irvin's Punchout. Fight thru historic Cowboys villains all the way to the final boss.</strong><span>Play as 88 against 13 Cowboys rivals with Coach Jimmy in your corner, then face Jerry Jones for the title.</span><span class="btn">Play Punchout</span></span>
@@ -467,7 +463,13 @@ write('arcade/index.html', page({
 <section class="band game-band"><a class="game-promo" href="/howbout-word/" aria-label="Play HOWBOUT WORD">
   <img src="/img/howbout-word.svg" alt="HOWBOUT WORD letter tiles" width="240" height="240" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Daily game</span><strong>HOWBOUT WORD. One Cowboys word. Six guesses.</strong><span>A new 5-letter Cowboys word every day, with a category clue. Blue means right spot, gold means wrong spot.</span><span class="btn">Play today</span></span>
-</a></section>`,
+</a></section>
+<section class="band arcade-hub-tools" id="leaderboard">
+  <div class="band-head"><h2>Arcade leaderboard</h2><a class="more" href="/arcade/leaderboard/">Full board</a></div>
+  <p>Overall rating adds every hosted game. Each game is capped at 400 so one title cannot run away with the board. Public rows show display names and scores only.</p>
+  <div data-arcade-board></div>
+  <div data-arcade-save-root id="save"></div>
+</section>`,
 }));
 
 write('arcade/leaderboard/index.html', page({
