@@ -15,7 +15,7 @@ h1 span{color:#f5c542}
 .cat{background:#f5c542;color:#071326;font-weight:800;border-radius:999px;padding:6px 14px;font-size:14px;margin-bottom:10px}
 #board{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(92vw,320px,calc((var(--vvh,100dvh) - 285px)*.833));min-width:190px;flex:0 0 auto;cursor:text}
 .row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.row.shake{animation:shake .45s ease}
+.row.shake,#guess-form.shake{animation:shake .45s ease}
 .tile{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:2px solid #35527f;border-radius:8px;background:rgba(255,255,255,.04);font-size:clamp(24px,7vw,34px);font-weight:900;text-transform:uppercase;transform-style:preserve-3d}
 .tile.filled{border-color:#8fb3e8}
 .tile.pop{animation:pop .12s ease}
@@ -24,7 +24,7 @@ h1 span{color:#f5c542}
 .tile.gold{background:#d9a514;border-color:#d9a514;color:#071326}
 .tile.grey{background:#334155;border-color:#334155;color:#cbd5e1}
 .tile.bounce{animation:bounce .6s ease}
-#msg{min-height:22px;margin:8px 0 2px;font-weight:700;text-align:center;color:#dbeafe}
+#msg{min-height:22px;margin:8px 0 2px;font-weight:800;text-align:center;color:#dbeafe;border-radius:8px;padding:2px 10px}#msg.show{background:#7f1d1d;color:#fff;border:1px solid #fca5a5}
 #stats{color:#c7d2e6;font-size:13px;margin-bottom:8px;text-align:center}
 #guess-form{margin-top:auto;width:100%;max-width:420px;display:flex;gap:8px;position:sticky;bottom:8px;padding-top:8px}
 #guess{flex:1;min-width:0;height:56px;border:2px solid #8fb3e8;border-radius:10px;background:#fff;color:#071326;font-size:24px;font-weight:900;letter-spacing:6px;text-align:center;text-transform:uppercase;outline:none}
@@ -62,7 +62,7 @@ body.word-done .how{display:none}
 <div class="how">Blue: right letter, right spot. Gold: right letter, wrong spot. Grey: not in the word. New word every day.</div>
 </main>
 <link rel="stylesheet" href="/css/arcade.css">
-<script src="/howbout-word/engine.js"></script>
+<script src="/howbout-word/engine.js?v=20261224-deion"></script>
 <script src="/js/arcade.js"></script>
 <script>
 const HW=globalThis.HowboutWord;
@@ -173,6 +173,11 @@ function revealGuess(guess,sc,won){
     else if(guesses.length>=6)finish(false);
   }, 4*step+flipMs+(won?(reduce?0:420):0));
 }
+function showMsg(text,bad){
+  msg.textContent=text||"";
+  msg.classList.toggle("show",!!(text&&bad));
+  if(text&&bad){guessForm.classList.remove("shake");void guessForm.offsetWidth;guessForm.classList.add("shake");setTimeout(()=>guessForm.classList.remove("shake"),500);}
+}
 function syncCurrentFromInput(){
   const next=String(guessInput.value||"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,5);
   if(next!==current){current=next;render();}
@@ -185,10 +190,10 @@ function submit(){
   const now=Date.now();
   if(current===lastSubmitGuess&&now-lastSubmitAt<500)return;
   lastSubmitAt=now;lastSubmitGuess=current;
-  if(!dictReady){pendingSubmit=true;msg.textContent="Loading word list";return;}
-  if(current.length<5){msg.textContent="Not enough letters";shakeRow(guesses.length);return;}
-  if(!dictFailed&&!HW.isAllowed(current,allowed)){msg.textContent="Not in word list";shakeRow(guesses.length);return;}
-  const guess=current;msg.textContent="";
+  if(!dictReady){pendingSubmit=true;showMsg("Loading word list");return;}
+  if(current.length<5){showMsg("Enter all 5 letters first.",true);shakeRow(guesses.length);return;}
+  if(!dictFailed&&!HW.isAllowed(current,allowed)){showMsg("\""+current+"\" is not in the word list. Try another word.",true);shakeRow(guesses.length);guessInput.select();return;}
+  const guess=current;showMsg("");
   const won=guess===answer.word;
   const sc=HW.score(guess,answer.word);
   guesses.push(guess);
@@ -210,7 +215,7 @@ guessInput.addEventListener("input",e=>{
   // Do not rewrite the field while Android/Samsung keyboard composition is active;
   // doing so can drop the final letter or swallow the Enter action.
   if(!e.isComposing&&guessInput.value!==current)guessInput.value=current;
-  msg.textContent="";render();
+  showMsg("");render();
 });
 guessInput.addEventListener("focus",()=>{document.body.classList.add("kb-open");setTimeout(()=>guessForm.scrollIntoView({block:"nearest"}),80);});
 guessInput.addEventListener("blur",()=>document.body.classList.remove("kb-open"));

@@ -573,7 +573,7 @@ body.howbout-word main{max-width:none;margin:0;padding:0}
   fine: `© ${new Date().getFullYear()} How Bout Wow. HOWBOUT WORD is an unofficial fan game, not affiliated with or endorsed by the Dallas Cowboys or the NFL.`,
   body: `<h1 class="word-sr sr-only">HOWBOUT WORD. Guess the daily 5-letter Cowboys word in six tries.</h1>
 <p class="word-sr sr-only">HOWBOUT WORD is a free daily browser game from How Bout Wow. One 5-letter Cowboys word, six guesses, and a category clue.</p>
-<iframe class="word-frame" title="How Bout Wow HOWBOUT WORD daily game" src="/howbout-word/game.html" loading="eager"></iframe>
+<iframe class="word-frame" title="How Bout Wow HOWBOUT WORD daily game" src="/howbout-word/game.html?v=20261224-deion" loading="eager"></iframe>
 <div class="word-below"><a href="/">Back to How Bout Wow</a><p>One 5-letter Cowboys word a day, six guesses, and a category clue to get you started. Unofficial fan game, not affiliated with or endorsed by the Dallas Cowboys or the NFL.</p></div>`,
 }));
 
