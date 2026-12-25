@@ -5,7 +5,7 @@ How the store is built: `STORE.md`. The site, video wall and daily content: `REA
 
 Muse, Lil Webby, and every other agent or collaborator working on howboutwow.com must follow the SEO and Click-Through (Google Search) Mission below on every blog post, news story, and game page.
 
-DraftCaster is maintained solely in `ADABoyGD/nfldraftcaster` and is live at https://nfldraftcaster.com/. howboutwow.com links out in a new tab and 301-redirects `/draftcaster/` and `/mock-draft/` there. Do not host or edit a duplicate DraftCaster game in this repo. Newbair draft stories mixed into the howboutwow.com news feed still use `public/mock-draft/news_hub_feed.json`.
+DraftCaster is maintained solely in `ADABoyGD/nfldraftcaster` and is live at https://nfldraftcaster.com/. howboutwow.com links out in a new tab to `https://nfldraftcaster.com/?from=howboutwow` (`target="_blank" rel="noopener"`, no `noreferrer`) and 301-redirects `/draftcaster/` and `/mock-draft/` there. Do not host or edit a duplicate DraftCaster game in this repo. Newbair draft stories mixed into the howboutwow.com news feed still use `public/mock-draft/news_hub_feed.json`.
 
 ## SEO and Click-Through (Google Search) Mission
 

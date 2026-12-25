@@ -13,18 +13,18 @@
     const t = new Date(time(v));
     return isNaN(t) ? '' : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' });
   };
-  const href = id => 'https://nfldraftcaster.com/#news/' + encodeURIComponent(id);
+  const href = id => 'https://nfldraftcaster.com/?from=howboutwow#news/' + encodeURIComponent(id);
   const avatar = '/mock-draft/newbair-avatar.jpg';
   const face = `<span class="newbair-face"><img src="${avatar}" alt="" width="22" height="22"></span>`;
 
   const homeItem = story => `<li class="newbair-head" data-news-kind="newbair" data-date="${esc(story.published)}">
     <span class="tag">${esc(story.category || 'Draft News')}</span>
-    <a href="${esc(href(story.id))}" target="_blank" rel="noopener noreferrer"><strong>${esc(story.title)}</strong></a>
+    <a href="${esc(href(story.id))}" target="_blank" rel="noopener"><strong>${esc(story.title)}</strong></a>
     <p class="newbair-attr">${face} By Newbair <span class="ai-pill">AI REPORTER</span></p>
     <p>${esc((story.blurb || '').slice(0, 90))}</p>
   </li>`;
 
-  const cardItem = story => `<li class="card newbair-card" data-news-kind="newbair" data-date="${esc(story.published)}"><a href="${esc(href(story.id))}" target="_blank" rel="noopener noreferrer">
+  const cardItem = story => `<li class="card newbair-card" data-news-kind="newbair" data-date="${esc(story.published)}"><a href="${esc(href(story.id))}" target="_blank" rel="noopener">
     <img src="${avatar}" alt="Newbair" loading="lazy" width="512" height="288">
     <span class="card-cat">Draft News</span>
     <span class="card-title">${esc(story.title)}</span>

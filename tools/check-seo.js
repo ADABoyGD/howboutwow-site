@@ -71,7 +71,7 @@ for (const source of draftcasterRedirects) {
   const hit = (vercel.redirects || []).find(r => r.source === source);
   if (!hit) fail(`vercel.json missing 301 redirect for ${source}`);
   else {
-    if (hit.destination !== 'https://nfldraftcaster.com/') fail(`vercel.json ${source} does not 301 to https://nfldraftcaster.com/`);
+    if (hit.destination !== 'https://nfldraftcaster.com/?from=howboutwow') fail(`vercel.json ${source} does not 301 to https://nfldraftcaster.com/?from=howboutwow`);
     if (hit.statusCode !== 301 && hit.permanent !== true) fail(`vercel.json ${source} is not a permanent redirect`);
   }
 }
@@ -81,20 +81,33 @@ const assertDraftcasterLinks = (file, html) => {
   const rel = file.slice(PUB.length) || file;
   if (/href="\/draftcaster\/?"/.test(html) || /href="\/mock-draft\/?"/.test(html)) fail(`${rel} still links to a howboutwow.com DraftCaster route`);
   const links = html.match(draftcasterLinkRe) || [];
-  if ((rel === '/index.html' || rel === '/arcade/index.html') && !links.length) fail(`${rel} missing DraftCaster link to https://nfldraftcaster.com/`);
+  if ((rel === '/index.html' || rel === '/arcade/index.html') && !links.length) fail(`${rel} missing DraftCaster link to https://nfldraftcaster.com/?from=howboutwow`);
   if (rel === '/index.html') {
-    if (!/<nav id="nav">[\s\S]*href="https:\/\/nfldraftcaster\.com\/"[^>]*>DraftCaster<\/a>/.test(html)) fail('/index.html nav missing a top-level DraftCaster slot');
-    if (!/class="feed-tab feed-tab-link"[^>]*href="https:\/\/nfldraftcaster\.com\/"/.test(html) && !/href="https:\/\/nfldraftcaster\.com\/"[^>]*class="feed-tab feed-tab-link"/.test(html)) fail('/index.html homepage tabs missing DraftCaster');
+    if (!/<nav id="nav">[\s\S]*href="https:\/\/nfldraftcaster\.com\/\?from=howboutwow"[^>]*>DraftCaster<\/a>/.test(html)) fail('/index.html nav missing a top-level DraftCaster slot');
+    if (!/class="feed-tab feed-tab-link"[^>]*href="https:\/\/nfldraftcaster\.com\/\?from=howboutwow"/.test(html) && !/href="https:\/\/nfldraftcaster\.com\/\?from=howboutwow"[^>]*class="feed-tab feed-tab-link"/.test(html)) fail('/index.html homepage tabs missing DraftCaster');
   }
   if (rel === '/arcade/index.html') {
     const main = (html.match(/<main[\s\S]*<\/main>/) || [''])[0];
     if (/nfldraftcaster\.com/.test(main) || /DraftCaster/.test(main)) fail('/arcade/index.html still lists DraftCaster inside Arcade');
   }
   for (const tag of links) {
+    const href = (tag.match(/\bhref="([^"]+)"/) || [])[1] || '';
+    if (!/[?&]from=howboutwow(?:&|#|$)/.test(href)) fail(`${rel} DraftCaster link missing ?from=howboutwow: ${tag}`);
     if (!/\btarget="_blank"/.test(tag)) fail(`${rel} DraftCaster link missing target="_blank": ${tag}`);
-    if (!/\brel="noopener noreferrer"/.test(tag)) fail(`${rel} DraftCaster link missing rel="noopener noreferrer": ${tag}`);
+    if (!/\brel="noopener"/.test(tag)) fail(`${rel} DraftCaster link missing rel="noopener": ${tag}`);
+    if (/\bnoreferrer\b/.test(tag)) fail(`${rel} DraftCaster link must not use noreferrer: ${tag}`);
   }
 };
+
+const newbairMixPath = join(PUB, 'js', 'newbair-mix.js');
+if (!existsSync(newbairMixPath)) fail('public/js/newbair-mix.js is missing');
+else {
+  const mix = readFileSync(newbairMixPath, 'utf8');
+  if (!mix.includes('https://nfldraftcaster.com/?from=howboutwow#news/')) fail('public/js/newbair-mix.js DraftCaster story links missing ?from=howboutwow');
+  if (/https:\/\/nfldraftcaster\.com\/#news\//.test(mix)) fail('public/js/newbair-mix.js still links to nfldraftcaster.com without ?from=howboutwow');
+  if (!/target="_blank" rel="noopener"/.test(mix)) fail('public/js/newbair-mix.js DraftCaster links missing target="_blank" rel="noopener"');
+  if (/\bnoreferrer\b/.test(mix)) fail('public/js/newbair-mix.js DraftCaster links must not use noreferrer');
+}
 
 const walk = dir => readdirSync(dir).flatMap(name => {
   const f = join(dir, name);
