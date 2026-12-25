@@ -46,11 +46,25 @@ h2 { font-size: clamp(1.4rem, 3vw, 2.1rem); line-height: 1.1; margin: 0; }
   .top { padding-top: 6px; padding-bottom: 6px; }
   .top .brand img { width: 64px; height: 64px; }
   .menu { display: block; }
-  .top nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--night); padding: 10px; border-bottom: 1px solid var(--line); }
-  .top nav.open { display: flex; } .top nav a { padding: 12px; font-size: 1.15rem; } .top nav a.sub { margin: 6px 0 0; text-align: center; }
+  .top nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; flex-wrap: nowrap; align-items: stretch; background: var(--night); padding: 10px; border-bottom: 1px solid var(--line); }
+  .top nav.open {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    max-height: calc(100vh - 100%);
+    max-height: calc(100dvh - 100%);
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+  .top nav a { padding: 12px; font-size: 1.15rem; } .top nav a.sub { margin: 6px 0 0; text-align: center; }
   .game-nav { display: flex; align-items: center; justify-content: space-between; }
   .top nav a.game-nav-logo { position: static; transform: none; width: 36px; height: 36px; padding: 0; margin-right: 8px; flex: 0 0 36px; }
 }
+body.nav-open { overflow: hidden; overscroll-behavior: none; }
 
 /* LED ribbon board: static, full header width edge to edge, links spread across, no sideways scroll */
 .ribbon { overflow: hidden; width: 100%; margin: 0; background: #000; border-block: 2px solid #1a1a1a; box-shadow: inset 0 0 18px rgba(255,211,77,.18); }
@@ -213,17 +227,20 @@ input:focus, textarea:focus { outline: 2px solid var(--blue); border-color: tran
 .hero-news .heads p{font-size:.85rem;line-height:1.35}
 .hero-news .kicker{margin-bottom:8px}
 .hero-news{min-width:0;overflow-x:hidden}
-.feed-tabs{container-type:inline-size;display:flex;flex-wrap:nowrap;align-items:stretch;gap:4px;width:100%;margin:0 0 10px;padding:4px;background:rgba(5,12,24,.78);border:1px solid #26406b;border-radius:12px}
+.feed-tabbar{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px;width:100%;margin:0 0 10px;padding:4px;background:rgba(5,12,24,.78);border:1px solid #26406b;border-radius:12px}
+.feed-tabs{container-type:inline-size;display:flex;flex:1 1 220px;flex-wrap:nowrap;align-items:stretch;gap:4px;min-width:0}
 .feed-tab{flex:1 1 0;min-width:0;margin:0;padding:9px 4px;border:0;border-radius:9px;background:transparent;color:var(--silver);font:700 clamp(.66rem,4cqi,.95rem)/1.15 var(--display);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
 .feed-tab:hover{color:#fff}
 .feed-tab[aria-selected="true"]{background:linear-gradient(180deg,#1a3d73,#102a52);color:var(--led);box-shadow:inset 0 -3px 0 var(--led)}
 .feed-tab:focus-visible{outline:2px solid var(--led);outline-offset:-2px}
+.feed-tab-link{flex:1 1 7.5rem;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--led);background:rgba(16,42,82,.7);box-shadow:inset 0 0 0 1px #c8a84b}
+.feed-tab-link:hover{color:#fff;background:linear-gradient(180deg,#1a3d73,#102a52)}
 .feed-panel[hidden]{display:none !important}
 .feed-panel .btn{margin-top:10px}
 .feed-scroll{max-height:min(560px,68vh);overflow-x:hidden;overflow-y:auto;padding-right:4px;scrollbar-width:thin}
 .feed-status{margin:8px 0 0;color:var(--muted);font-size:.9rem}
 .feed-status[hidden]{display:none !important}
-@media (max-width:400px){.feed-tabs{gap:2px;padding:3px}.feed-tab{letter-spacing:0;padding:8px 2px}}
+@media (max-width:400px){.feed-tabbar{gap:2px;padding:3px}.feed-tabs{gap:2px}.feed-tab{letter-spacing:0;padding:8px 2px}}
 .top10-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
 @media(max-width:760px){.top10-list{grid-template-columns:minmax(0,1fr)}.top10-scroll{padding:8px 10px}.top10-head{padding:14px 12px}}
 @media(max-width:700px){

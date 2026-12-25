@@ -63,7 +63,17 @@
 
   // mobile menu
   const menu = document.querySelector('.menu'), nav = document.getElementById('nav');
-  menu?.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', open); });
+  const setMenu = open => {
+    if (!menu || !nav) return;
+    nav.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('nav-open', open);
+    if (open) nav.scrollTop = 0;
+  };
+  menu?.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav?.classList.contains('open')) setMenu(false); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 900 && nav?.classList.contains('open')) setMenu(false); });
 
   // Click to play. The visitor's own tap starts YouTube's embedded player, which is what counts the view
   // on the How Bout Wow channel. Nothing autoplays, nothing is re-uploaded.

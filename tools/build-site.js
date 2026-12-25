@@ -143,7 +143,12 @@ if (!videos.episodes.length) videos.episodes = JSON.parse(read(C('videos.json'))
 const latest = videos.episodes[0];
 
 // ---------- layout ----------
-const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/blog/', 'Blog'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/arcade/', 'Arcade'], ['/store/', 'Store'], ['/talent/', 'Talent'], ['/howbouthoward/', 'Howard Boutwow']];
+const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/blog/', 'Blog'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/arcade/', 'Arcade'], [DRAFTCASTER_URL, 'DraftCaster', true], ['/store/', 'Store'], ['/talent/', 'Talent'], ['/howbouthoward/', 'Howard Boutwow']];
+const navLink = (path, [h, t, ext]) => {
+  const current = !ext && path.startsWith(h) ? ' aria-current="page"' : '';
+  const extra = ext ? DRAFTCASTER_EXT : '';
+  return `<a href="${h}"${current}${extra}>${t}</a>`;
+};
 const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's headlines"><div class="ribbon-track">${
   items.map(h => `<a href="${esc(h.link || '/headlines/')}"><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
 }</div></div>` : '';
@@ -185,7 +190,7 @@ function page({ title, desc, path, body, og, icon, bodyClass = '', extraHead = '
   const imageAlt = ogAlt || full;
   return `<!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZVR6LL5JE"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-7ZVR6LL5JE');</script>
 <!-- AdSense auto ads OFF Dec 17, 2026 per Gavin until traffic reaches thousands of visitors per day. ads.txt stays. Do not re-enable without Gavin approval. -->
@@ -212,7 +217,7 @@ ${schema ? ld(schema) : ''}
 <header class="top">
   <a class="brand" href="/" aria-label="How Bout Wow home"><img src="${esc(site.logo)}" alt="How Bout Wow" width="92" height="92"></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav">${NAV.map(([h, t]) => `<a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
+  <nav id="nav">${NAV.map(item => navLink(path, item)).join('')}
   <a class="sub" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe</a></nav>
 </header>
 ${ticker([{tag:'RSS',title:'Podcast RSS',link:site.podcast?.rss||'/feed.xml'},{tag:'♪ TikTok',title:'@howboutwowcowboys',link:'https://www.tiktok.com/@howboutwowcowboys'},{tag:'𝕏',title:'@howboutwow',link:'https://x.com/howboutwow'}])}
@@ -311,9 +316,12 @@ write('index.html', page({
     <h1 class="now">${esc(latest?.title || 'How Bout Wow')}</h1><p><a class="btn" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe on YouTube</a></p></div>
     <div class="legs" aria-hidden="true"></div></div>
   <div class="hero-copy hero-news" data-feed-tabs>
-    <div class="feed-tabs" role="tablist" aria-label="News feeds" aria-orientation="horizontal">
-      <button type="button" class="feed-tab" role="tab" id="tab-cowboys" data-feed="cowboys" aria-selected="true" aria-controls="panel-cowboys" tabindex="0">Cowboys News Feed</button>
-      <button type="button" class="feed-tab" role="tab" id="tab-draft" data-feed="draft" aria-selected="false" aria-controls="panel-draft" tabindex="-1">NFL Draft Central</button>
+    <div class="feed-tabbar">
+      <div class="feed-tabs" role="tablist" aria-label="News feeds" aria-orientation="horizontal">
+        <button type="button" class="feed-tab" role="tab" id="tab-cowboys" data-feed="cowboys" aria-selected="true" aria-controls="panel-cowboys" tabindex="0">Cowboys News Feed</button>
+        <button type="button" class="feed-tab" role="tab" id="tab-draft" data-feed="draft" aria-selected="false" aria-controls="panel-draft" tabindex="-1">NFL Draft Central</button>
+      </div>
+      <a class="feed-tab feed-tab-link" href="${DRAFTCASTER_URL}"${DRAFTCASTER_EXT}>DraftCaster</a>
     </div>
     <div class="feed-panel" role="tabpanel" id="panel-cowboys" aria-labelledby="tab-cowboys">
       <ul class="heads feed-scroll">${news.slice(0,5).map(h=>`<li data-news-kind="site" data-date="${esc(h.published || h.date)}"><span class="tag">News</span><a href="/blog/${h.slug}/"><strong>${esc(h.title)}</strong></a><p>${esc((h.summary||'').slice(0,90))}</p></li>`).join('')}</ul>
@@ -434,12 +442,12 @@ write('82-0-leaderboard/index.html', page({ title: '82-0 Leaderboard', path: '/8
 write('arcade/index.html', page({
   title: 'Cowboys Arcade Games',
   path: '/arcade/',
-  desc: 'The How Bout Wow Arcade. Mike Irvin Punchout, HOWBOUT 20-0, Jerry Genie, DraftCaster NFL Draft Simulator, HOWBOUT RUNNER, and HOWBOUT WORD, all in one place.',
+  desc: 'The How Bout Wow Arcade: Mike Irvin Punchout, HOWBOUT 20-0, Jerry Genie, HOWBOUT RUNNER, and HOWBOUT WORD, with one shared leaderboard.',
   og: '/img/hbw-og.png',
   extraHead: '<link rel="stylesheet" href="/css/arcade.css"><script src="/js/arcade.js" defer></script>',
   schema: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'How Bout Wow Arcade', url: ORIGIN + '/arcade/', description: 'Free Dallas Cowboys fan games from How Bout Wow.' },
   body: `
-<header class="page-head"><p class="kicker">How Bout Wow Arcade</p><h1>Pick your game.</h1><p>Six games, one tab. Fight thru the villains with Mike Irvin, draft a perfect season, stump Jerry Genie, run DraftCaster, run thru the NFC East, or keep your daily word streak alive.</p></header>
+<header class="page-head"><p class="kicker">How Bout Wow Arcade</p><h1>Pick your game.</h1><p>Five games, one tab. Fight thru the villains with Mike Irvin, draft a perfect season, stump Jerry Genie, run thru the NFC East, or keep your daily word streak alive.</p></header>
 <section class="band game-band"><a class="game-promo" href="/mike-irvin-punchout/" aria-label="Play Mike Irvin's Punchout">
   <img src="/img/mike-irvin-punchout.webp" alt="Coach Jimmy cartoon art" width="240" height="305" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Mike Irvin's Punchout. Fight thru historic Cowboys villains all the way to the final boss.</strong><span>Play as 88 against 13 Cowboys rivals with Coach Jimmy in your corner, then face Jerry Jones for the title.</span><span class="btn">Play Punchout</span></span>
@@ -451,10 +459,6 @@ write('arcade/index.html', page({
 <section class="band game-band"><a class="game-promo" href="/jerry-genie/" aria-label="Play Jerry Genie">
   <img src="/img/jerry-genie.webp" alt="Jerry Genie cartoon art" width="240" height="300" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Play the game</span><strong>Think of a Cowboy. Jerry Genie will guess him.</strong><span>Answer a few questions and see if Jerry Genie can name your player from 826 Cowboys starters going back to 1960, or try Deep Cut with all 1,300 Cowboys who ever played a game.</span><span class="btn">Play Jerry Genie</span></span>
-</a></section>
-<section class="band game-band"><a class="game-promo" href="${DRAFTCASTER_URL}"${DRAFTCASTER_EXT} aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator">
-  <img class="wide-art" src="/img/draftcaster-card.jpg" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1200" height="500" loading="lazy">
-  <span class="game-promo-copy"><span class="kicker">DraftCaster</span><strong>DraftCaster: The Ultimate NFL Draft Simulator. Be the GM.</strong><span>300 prospects, team needs, GM tendencies, trade offers with real chart math and historical comps, grades and shareable results.</span><span class="btn">Start DraftCaster</span></span>
 </a></section>
 <section class="band game-band"><a class="game-promo" href="/howbout-runner/" aria-label="Play HOWBOUT RUNNER">
   <img src="/img/howbout-runner.svg" alt="HOWBOUT RUNNER art" width="240" height="240" loading="lazy">
