@@ -117,7 +117,10 @@ try {
           href: a.getAttribute('href'),
           target: a.getAttribute('target'),
           rel: a.getAttribute('rel')
-        }))
+        })),
+        arcadeHasDraftcaster: /DraftCaster|nfldraftcaster\\.com/.test(document.querySelector('main')?.innerHTML || ''),
+        homeNavDraftcaster: !!document.querySelector('#nav a[href="https://nfldraftcaster.com/"]'),
+        homeTabDraftcaster: !!document.querySelector('.feed-tab-link[href="https://nfldraftcaster.com/"]')
       })`,
       returnByValue: true,
     });
@@ -146,6 +149,11 @@ try {
         if (link.target !== '_blank') errors.push(`${spec.path} DraftCaster link missing target="_blank": ${link.href}`);
         if (link.rel !== 'noopener noreferrer') errors.push(`${spec.path} DraftCaster link missing rel="noopener noreferrer": ${link.href}`);
       }
+    }
+    if (spec.path === '/arcade/' && metrics.arcadeHasDraftcaster) errors.push('/arcade/ still lists DraftCaster inside Arcade');
+    if (spec.path === '/') {
+      if (!metrics.homeNavDraftcaster) errors.push('/ missing top-level DraftCaster nav slot');
+      if (!metrics.homeTabDraftcaster) errors.push('/ missing DraftCaster homepage tab');
     }
     console.log(`${spec.path} title="${metrics.title}" h1=${metrics.h1} scroll=${metrics.scrollHeight}/${metrics.innerHeight} errors=${noisy.length} draftcaster=${(metrics.draftcaster || []).length}`);
     page.close();

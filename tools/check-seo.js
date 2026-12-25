@@ -82,6 +82,14 @@ const assertDraftcasterLinks = (file, html) => {
   if (/href="\/draftcaster\/?"/.test(html) || /href="\/mock-draft\/?"/.test(html)) fail(`${rel} still links to a howboutwow.com DraftCaster route`);
   const links = html.match(draftcasterLinkRe) || [];
   if ((rel === '/index.html' || rel === '/arcade/index.html') && !links.length) fail(`${rel} missing DraftCaster link to https://nfldraftcaster.com/`);
+  if (rel === '/index.html') {
+    if (!/<nav id="nav">[\s\S]*href="https:\/\/nfldraftcaster\.com\/"[^>]*>DraftCaster<\/a>/.test(html)) fail('/index.html nav missing a top-level DraftCaster slot');
+    if (!/class="feed-tab feed-tab-link"[^>]*href="https:\/\/nfldraftcaster\.com\/"/.test(html) && !/href="https:\/\/nfldraftcaster\.com\/"[^>]*class="feed-tab feed-tab-link"/.test(html)) fail('/index.html homepage tabs missing DraftCaster');
+  }
+  if (rel === '/arcade/index.html') {
+    const main = (html.match(/<main[\s\S]*<\/main>/) || [''])[0];
+    if (/nfldraftcaster\.com/.test(main) || /DraftCaster/.test(main)) fail('/arcade/index.html still lists DraftCaster inside Arcade');
+  }
   for (const tag of links) {
     if (!/\btarget="_blank"/.test(tag)) fail(`${rel} DraftCaster link missing target="_blank": ${tag}`);
     if (!/\brel="noopener noreferrer"/.test(tag)) fail(`${rel} DraftCaster link missing rel="noopener noreferrer": ${tag}`);
