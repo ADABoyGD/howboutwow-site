@@ -13,6 +13,34 @@ The new home of How Bout Wow: a stadium-style site with the video wall, the blog
 - **DraftCaster** lives at [https://nfldraftcaster.com/](https://nfldraftcaster.com/). howboutwow.com links out in a new tab and 301-redirects `/draftcaster/` and `/mock-draft/` there. The simulator is maintained solely in `ADABoyGD/nfldraftcaster`.
 - **Talent, About and Team Up pages**, the newsletter signup in the footer, an RSS feed at `/feed.xml` and a sitemap.
 
+## SEO and Click-Through (Google Search) Mission
+
+Gavin Dawson standing rule, Dec 25, 2026. Muse, Lil Webby, and every other agent or contributor working on howboutwow.com must follow this on every blog post, news story, and game page. The full bot instructions live in `AGENTS.md`. Muse also has the daily version in `MUSE.md`.
+
+howboutwow.com Cowboys stories already rank on Google page 1 (average position about 7.0, several posts at positions 3 to 6), but click-through is low (about 1.1%). Ranking is not enough. Headlines, `<title>` tags, and meta descriptions have to earn the click.
+
+The build turns frontmatter into the live tags. `title` in `content/posts/*.md` becomes the on-page headline and `<title>{title} | How Bout Wow</title>`. `summary` becomes `<meta name="description">`. `tools/build-site.js` copies those into matching `og:title` and `og:description`. Canonical URLs always use `https://howboutwow.com/...` with no `www`.
+
+- Lead with the player, team, or concrete Cowboys hook in the `<title>` tag. Keep the full `<title>` sharp and under about 60 characters so Google Search does not truncate it. That leaves about 40 to 45 characters for the frontmatter `title` before ` | How Bout Wow`. Skip flat wire-style headlines.
+- Write a compelling, plain-English `<meta name="description">` (roughly 120 to 155 characters) for every blog post, news story, and game page. Give a clear reason to click. No clickbait, no fluff, no invented quotes or stats.
+- Keep `og:title` and `og:description` aligned with the title and meta description. Canonical URLs always use `https://howboutwow.com/...` (non-`www`).
+
+Before and after:
+
+1. Flat: `Cowboys injury update`
+   Sharp title: `CeeDee Lamb Fined Over $200K` (full `<title>`: `CeeDee Lamb Fined Over $200K | How Bout Wow`)
+   Meta: `CeeDee Lamb says the NFL fined him in every game this season, totaling well over $200,000 for cleats, socks, blocks, and celebrations.`
+
+2. Flat: `Practice report`
+   Sharp title: `Jake Ferguson Back at Cowboys Practice` (full `<title>`: `Jake Ferguson Back at Cowboys Practice | How Bout Wow`)
+   Meta: `Jake Ferguson is back at Cowboys practice after the bye, while KaVontae Turpin and Otito Ogbonnia sat out with injuries.`
+
+3. Flat: `Jerry Jones comments`
+   Sharp title: `Cowboys Not Interested in Belichick` (full `<title>`: `Cowboys Not Interested in Belichick | How Bout Wow`)
+   Meta: `A report says Dallas is not interested in Bill Belichick. Gavin wanted him as the easy button. Newbear asks who else can make fans believe.`
+
+`npm run check` fails if a built page is missing a `<title>` or meta description, and fails if a published post is missing `title` or `summary`.
+
 ## The daily content
 
 Muse does the daily work. `MUSE.md` is the prompt: paste it into Muse each morning (or set it as a daily task). Muse writes three files and commits them to this repo:
@@ -35,7 +63,7 @@ Every day a new episode drops, do all of this, in this order, without waiting to
 2. **Turn the episode into text.** Get the full transcript with timestamps and work from the words they actually said. Never invent a quote, a stat, or a take. Keep who said what straight: Gavin's takes are Gavin's, Newbear's takes are Newbear's.
 3. **Make 3 to 5 reels.** Pick the best moments: a hot take, an argument, a laugh, a mic drop. Each one 20 to 60 seconds, starting right on the hook. Cut each one vertical 9:16 with big burned-in captions that match the words exactly. Record the picks in `content/reels/YYYY-MM-DD.json` with start and end seconds.
 4. **Repost every reel to YouTube as a Short.** Same day, no approval wait. Title, description, and caption are keyword-rich and built to convert: name the player, coach, or topic fans are searching for, put Dallas Cowboys / Cowboys in the phrasing naturally, open with the fight or the curiosity gap, and end with a question that makes fans argue in the comments plus a call to watch the full episode and subscribe. Hashtags include #HowBoutWow and #DallasCowboys. Check each Short is live on the channel and keep the link.
-5. **Write staff show blogs.** Gavin rule Dec 16, 2026: do not credit anything to Newbear's timeline (Newbear's Den) that he did not personally write, ever. No Newbear-authored blog unless Newbear personally writes it. Show blogs use `author: "How Bout Wow Staff"`, open with "This blog is a recap of the recent episode of How Bout Wow.", summarize Gavin and Newbear viewpoints separately, embed the episode, and land in Blog after every show. Newbear's Den only lists his personally written non-episode posts.
+5. **Write staff show blogs.** Gavin rule Dec 16, 2026: do not credit anything to Newbear's timeline (Newbear's Den) that he did not personally write, ever. No Newbear-authored blog unless Newbear personally writes it. Show blogs use `author: "How Bout Wow Staff"`, open with "This blog is a recap of the recent episode of How Bout Wow.", summarize Gavin and Newbear viewpoints separately, embed the episode, and land in Blog after every show. Newbear's Den only lists his personally written non-episode posts. Follow the SEO and Click-Through (Google Search) Mission above: sharp `title`, 120 to 155 character `summary`, player or Cowboys hook first.
 6. **Post each blog immediately.** Commit both posts, the reels file, and the day's headlines (`content/headlines/YYYY-MM-DD.json`, five headlines for the ribbon board) to `main` the same day. No drafts folder, no waiting for approval. Then open the live site and verify both blog posts and the episode are actually up, and report the live links.
 
 Rules that never bend: only ever cut clips from HowBoutWow's own episodes. Never claim anything is posted until you have seen it live and can show the link. If an upload, a commit, or a deploy fails, say what failed and what you tried, in plain words, and bring the next option. Do not touch the store, merch, money, or account settings unless Gavin or Newbear brings that job to you directly; `STORE.md` and `GAVIN-MERCH.md` cover that side.
@@ -65,7 +93,7 @@ No dependencies. Node 20 or newer.
 ```
 npm run build   # builds the pages into public/
 npm test        # store tests
-npm run check   # store catalog check
+npm run check   # store catalog, DraftCaster redirects, and SEO tags
 ```
 
 Content lives in `content/`: `site.json` has the hosts, socials, About text and sponsor; `videos.json` is a backup video list used only if YouTube can't be reached during a build. The stadium look is `public/css/site.css`, and the page templates are in `tools/build-site.js`.
