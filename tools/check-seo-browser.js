@@ -119,8 +119,8 @@ try {
           rel: a.getAttribute('rel')
         })),
         arcadeHasDraftcaster: /DraftCaster|nfldraftcaster\\.com/.test(document.querySelector('main')?.innerHTML || ''),
-        homeNavDraftcaster: !!document.querySelector('#nav a[href="https://nfldraftcaster.com/"]'),
-        homeTabDraftcaster: !!document.querySelector('.feed-tab-link[href="https://nfldraftcaster.com/"]')
+        homeNavDraftcaster: !!document.querySelector('#nav a[href="https://nfldraftcaster.com/?from=howboutwow"]'),
+        homeTabDraftcaster: !!document.querySelector('.feed-tab-link[href="https://nfldraftcaster.com/?from=howboutwow"]')
       })`,
       returnByValue: true,
     });
@@ -146,8 +146,12 @@ try {
         if (!/^https:\/\/nfldraftcaster\.com\//.test(link.href || '')) {
           errors.push(`${spec.path} DraftCaster link is not https://nfldraftcaster.com/: ${link.href}`);
         }
+        if (!/[?&]from=howboutwow(?:&|#|$)/.test(link.href || '')) {
+          errors.push(`${spec.path} DraftCaster link missing ?from=howboutwow: ${link.href}`);
+        }
         if (link.target !== '_blank') errors.push(`${spec.path} DraftCaster link missing target="_blank": ${link.href}`);
-        if (link.rel !== 'noopener noreferrer') errors.push(`${spec.path} DraftCaster link missing rel="noopener noreferrer": ${link.href}`);
+        if (link.rel !== 'noopener') errors.push(`${spec.path} DraftCaster link missing rel="noopener": ${link.href}`);
+        if (/\bnoreferrer\b/.test(link.rel || '')) errors.push(`${spec.path} DraftCaster link must not use noreferrer: ${link.href}`);
       }
     }
     if (spec.path === '/arcade/' && metrics.arcadeHasDraftcaster) errors.push('/arcade/ still lists DraftCaster inside Arcade');

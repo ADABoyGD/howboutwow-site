@@ -2,7 +2,7 @@
 
 This is the Draftcaster Python pipeline. Historical copies live in `ADABoyGD/howboutwow-site` at `pipelines/draftcaster/`.
 
-The live DraftCaster simulator is maintained solely in `ADABoyGD/nfldraftcaster` and is hosted at https://nfldraftcaster.com/. howboutwow.com links out in a new tab and 301-redirects `/draftcaster/` and `/mock-draft/` there. Do not treat `public/mock-draft/` in this repo as the live frontend.
+The live DraftCaster simulator is maintained solely in `ADABoyGD/nfldraftcaster` and is hosted at https://nfldraftcaster.com/. howboutwow.com links out in a new tab to `https://nfldraftcaster.com/?from=howboutwow` and 301-redirects `/draftcaster/` and `/mock-draft/` there. Do not treat `public/mock-draft/` in this repo as the live frontend.
 
 Run pipeline scripts from `pipelines/draftcaster/`. Internal `scripts/`, `data/`, and `reports/` paths resolve from this folder.
 

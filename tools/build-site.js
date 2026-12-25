@@ -26,9 +26,9 @@ const fmtDate = d => {
 const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const absUrl = u => !u ? u : /^https?:\/\//.test(u) ? u : site.url.replace(/\/$/, '') + (u.startsWith('/') ? u : '/' + u);
 const ORIGIN = site.url.replace(/\/$/, '');
-const DRAFTCASTER_URL = 'https://nfldraftcaster.com/';
-const DRAFTCASTER_NEWS = 'https://nfldraftcaster.com/#news';
-const DRAFTCASTER_EXT = ' target="_blank" rel="noopener noreferrer"';
+const DRAFTCASTER_URL = 'https://nfldraftcaster.com/?from=howboutwow';
+const DRAFTCASTER_NEWS = 'https://nfldraftcaster.com/?from=howboutwow#news';
+const DRAFTCASTER_EXT = ' target="_blank" rel="noopener"';
 const brandOg = site.og_image ? absUrl(site.og_image) : ORIGIN + '/img/hbw-og.png';
 const localOgPath = u => {
   if (!u) return '';

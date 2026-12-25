@@ -44,7 +44,7 @@ Before and after:
 2. Flat: `Practice report`. Sharp title: `Jake Ferguson Back at Cowboys Practice`. Meta: `Jake Ferguson is back at Cowboys practice after the bye, while KaVontae Turpin and Otito Ogbonnia sat out with injuries.`
 3. Flat: `Jerry Jones comments`. Sharp title: `Cowboys Not Interested in Belichick`. Meta: `A report says Dallas is not interested in Bill Belichick. Gavin wanted him as the easy button. Newbear asks who else can make fans believe.`
 
-**DraftCaster is not hosted in this repo.** It is maintained solely in `ADABoyGD/nfldraftcaster` at https://nfldraftcaster.com/. howboutwow.com links out in a new tab and 301-redirects `/draftcaster/` and `/mock-draft/` there. Do not edit a duplicate DraftCaster game here. Newbair draft stories mixed into the news feed still go in `public/mock-draft/news_hub_feed.json`.
+**DraftCaster is not hosted in this repo.** It is maintained solely in `ADABoyGD/nfldraftcaster` at https://nfldraftcaster.com/. howboutwow.com links out in a new tab to `https://nfldraftcaster.com/?from=howboutwow` (`target="_blank" rel="noopener"`, no `noreferrer`) and 301-redirects `/draftcaster/` and `/mock-draft/` there. Do not edit a duplicate DraftCaster game here. Newbair draft stories mixed into the news feed still go in `public/mock-draft/news_hub_feed.json`.
 
 Make it feel like game day every day.
 

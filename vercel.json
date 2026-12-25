@@ -58,37 +58,37 @@
     },
     {
       "source": "/draftcaster",
-      "destination": "https://nfldraftcaster.com/",
+      "destination": "https://nfldraftcaster.com/?from=howboutwow",
       "statusCode": 301
     },
     {
       "source": "/draftcaster/",
-      "destination": "https://nfldraftcaster.com/",
+      "destination": "https://nfldraftcaster.com/?from=howboutwow",
       "statusCode": 301
     },
     {
       "source": "/draftcaster/:path*",
-      "destination": "https://nfldraftcaster.com/",
+      "destination": "https://nfldraftcaster.com/?from=howboutwow",
       "statusCode": 301
     },
     {
       "source": "/mock-draft",
-      "destination": "https://nfldraftcaster.com/",
+      "destination": "https://nfldraftcaster.com/?from=howboutwow",
       "statusCode": 301
     },
     {
       "source": "/mock-draft/",
-      "destination": "https://nfldraftcaster.com/",
+      "destination": "https://nfldraftcaster.com/?from=howboutwow",
       "statusCode": 301
     },
     {
       "source": "/mock-draft/index.html",
-      "destination": "https://nfldraftcaster.com/",
+      "destination": "https://nfldraftcaster.com/?from=howboutwow",
       "statusCode": 301
     },
     {
       "source": "/mock-draft/game.html",
-      "destination": "https://nfldraftcaster.com/",
+      "destination": "https://nfldraftcaster.com/?from=howboutwow",
       "statusCode": 301
     }
   ],
