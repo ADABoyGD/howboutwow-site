@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T00:29:53-06:00",
+  "updated": "2026-12-26T11:46:04-06:00",
   "tweets": [
     {
       "rank": 1,
@@ -7,7 +7,7 @@
       "name": "Ed Werder",
       "text": "A reminder: the #Cowboys have the worst defense in the NFL since trading Micah Parsons, and they rank 32nd against the run since acquiring starting DT Quinnen Williams and Kenny Clark.",
       "url": "https://x.com/WerderEdNFL/status/2136546633722855537",
-      "engagement": 950,
+      "engagement": 1099,
       "created_at": "2026-12-25T19:36:27.000Z"
     },
     {
@@ -16,7 +16,7 @@
       "name": "Todd Archer",
       "text": "It’s easy to pile on the Cowboys during a season like this, I get it.\n\nBut here’s an FYI on the updates the Cowboys made in the offseason to help players recovery/regeneration/strength and conditioning since it seems Christmas became Festivus and the airing of grievances:\n\nThree",
       "url": "https://x.com/toddarcher/status/2136581945882800567",
-      "engagement": 528,
+      "engagement": 642,
       "created_at": "2026-12-25T21:56:46.000Z"
     },
     {
@@ -25,7 +25,7 @@
       "name": "Nick Harris",
       "text": "Cowboys HC Brian Schottenheimer says on a conference call with reporters that Mike Pettine will call the defense from the coaching box on Sunday against the Jaguars.",
       "url": "https://x.com/NickHarrisFWST/status/2136582978381942941",
-      "engagement": 375,
+      "engagement": 417,
       "created_at": "2026-12-25T22:00:52.000Z"
     },
     {
@@ -34,7 +34,7 @@
       "name": "Bobby Belt",
       "text": "Michael Irvin looks like he maxed out his 2k attributes and spent the leftover VC buying up all the wardrobe options. https://t.co/22QUdhUOVZ",
       "url": "https://x.com/BobbyBeltTX/status/2136546082721247699",
-      "engagement": 207,
+      "engagement": 219,
       "created_at": "2026-12-25T19:34:15.000Z"
     },
     {
@@ -43,20 +43,29 @@
       "name": "Ed Werder",
       "text": "The Cowboys have the Packers’ 2027 first round pick, owing their own to the Jets. https://t.co/NSX3xIojc6",
       "url": "https://x.com/WerderEdNFL/status/2136582252914233749",
-      "engagement": 138,
+      "engagement": 171,
       "created_at": "2026-12-25T21:57:59.000Z"
     },
     {
       "rank": 6,
+      "handle": "WerderEdNFL",
+      "name": "Ed Werder",
+      "text": "The most surprising thing to me about the Micah Parsons trade is that at this point it has failed to create success for either of the teams involved. The Cowboys have the worst defense in the league and the Packers are going to finish last in the NFC North — although Parsons",
+      "url": "https://x.com/WerderEdNFL/status/2136879135024992369",
+      "engagement": 12,
+      "created_at": "2026-12-26T17:37:41.000Z"
+    },
+    {
+      "rank": 7,
       "handle": "toddarcher",
       "name": "Todd Archer",
       "text": "Cobie Durant clears concussion protocol. Shavon Revel Jr. will play five days after finger surgery. https://t.co/JAHfSXzafK",
       "url": "https://x.com/toddarcher/status/2136621442313707842",
-      "engagement": 73,
+      "engagement": 96,
       "created_at": "2026-12-26T00:33:43.000Z"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "handle": "clarencehilljr",
       "name": "Clarence Hill Jr",
       "text": "Cowboys left their game plan on the benches.  Come on man https://t.co/xrfiJPttx9",
@@ -65,31 +74,22 @@
       "created_at": "2026-12-24T23:38:56.000Z"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "handle": "tommy_yarrish",
       "name": "Tommy Yarrish",
       "text": "Final Cowboys-Jaguars practice report \n\nWR Camden Brown is out with a collarbone injury. RB Tyler Goodson (knee) and DT Otito Ogbonnia (ankle) are questionable. CBs Cobie Durant (concussion) and Shavon Revel (finger/ribs) have no game status designation. CB Travis Hunter (thumb) https://t.co/55p56Yw8Oh",
       "url": "https://x.com/tommy_yarrish/status/2136613824698417470",
-      "engagement": 39,
+      "engagement": 47,
       "created_at": "2026-12-26T00:03:26.000Z"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "handle": "BryanBroaddus",
       "name": "BryanBroaddus",
       "text": "Happy Holidays! \nJerry Jones Might Actually Bring Brian Schottenheimer Back | Doin’ Alright https://t.co/qFFS0pbeZj via @YouTube",
       "url": "https://x.com/BryanBroaddus/status/2136260726885138705",
-      "engagement": 102,
+      "engagement": 108,
       "created_at": "2026-12-25T00:40:21.000Z"
-    },
-    {
-      "rank": 10,
-      "handle": "JoeJHoyt",
-      "name": "Joseph Hoyt",
-      "text": "We still have three more games, y’all. \n\nBreathe. https://t.co/0l3KEUme2X",
-      "url": "https://x.com/JoeJHoyt/status/2136265071856865414",
-      "engagement": 49,
-      "created_at": "2026-12-25T00:57:37.000Z"
     }
   ]
 }
