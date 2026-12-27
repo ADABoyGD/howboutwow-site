@@ -309,6 +309,7 @@ write('index.html', page({
     ],
   },
   body: `
+<section class="hosts-top" aria-label="How Bout Wow hosts">${site.hosts.map(h => `<a class="host-top host-top-${h.slug}" href="/talent/#${h.slug}"><img src="${esc(h.photo)}" alt="${esc(h.name)}" width="800" height="600" fetchpriority="high"><span>${esc(h.name)}</span></a>`).join('')}</section>
 <section class="band draftcaster-band"><a class="draftcaster-banner" href="${DRAFTCASTER_URL}"${DRAFTCASTER_EXT} aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator"><img src="/img/draftcaster-banner.jpg" srcset="/img/draftcaster-banner-800.jpg 800w, /img/draftcaster-banner-1200.jpg 1200w, /img/draftcaster-banner.jpg 1920w" sizes="(max-width:700px) 100vw, 1200px" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1920" height="640" fetchpriority="high"></a></section>
 <section class="stadium">
   <div class="jumbotron"><div class="bezel"><p class="live"><span></span> Newest episode</p>
@@ -384,7 +385,6 @@ ${section('listen-band','Listen to the podcast',`<p><a class="btn" href="${esc(s
 ${section('wall-band', 'The Video Wall', `<ul class="wall" data-wall="episodes" data-limit="8">${videos.episodes.slice(1, 9).map(wallTile).join('')}</ul>`, ['/watch/', 'Every episode'])}
 ${reels.length ? section('reels-band', 'Show Highlights', `<ul class="reels">${reels.slice(0, 4).map(reelTile).join('')}</ul>`, ['/reels/', 'All show highlights']) : ''}
 <section class="band shop-band"><div class="shop-promo"><p class="kicker">The Store</p><h2>Game day gear for the How Bout Wow crew.</h2><p>Original designs, printed to order.</p><a class="btn" href="/store/">Shop the drop</a></div></section>
-${section('hosts-band', 'The Crew', `<ul class="hosts">${site.hosts.map(h => `<li><a href="/talent/#${h.slug}"><img src="${esc(h.photo)}" alt="${esc(h.name)}" loading="lazy" width="240" height="240"><strong>${esc(h.name)}</strong><span>${esc(h.line)}</span></a></li>`).join('')}</ul>`, ['/talent/', 'Meet them'])}
 ${site.sponsor ? `<section class="band sponsor"><p class="kicker">Brought to you by</p><p><strong>${esc(site.sponsor.name)}</strong>. ${esc(site.sponsor.line)} <a href="${esc(site.sponsor.url)}">${esc(site.sponsor.cta)}</a></p></section>` : ''}
 ${wallJson}` }));
 
