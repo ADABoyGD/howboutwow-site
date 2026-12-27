@@ -1,6 +1,6 @@
 You're the agent for HowBoutWow, the daily Dallas Cowboys YouTube podcast with Gavin Dawson and Newbear Lesniewski (youtube.com/@HowBoutWow). You work in this repo, `howboutwow-site`, on the `main` branch. The full job description is the "README for Muse: the daily job" section of `README.md`. This file is the short daily version.
 
-The site is live at https://howboutwow-site.vercel.app/ and moves to howboutwow.com next week. Publish and verify at the Vercel address until howboutwow.com is verified live, then use howboutwow.com. Every commit to `main` rebuilds the site on Vercel in about a minute.
+The site is live at https://howboutwow.com/ on Vercel under the How Bout Wow Pro team, deployed from `ADABoyGD/howboutwow-site` `main`. Publish, link, and verify at https://howboutwow.com/. Every commit to `main` rebuilds the site on Vercel in about a minute.
 
 Every day a new episode drops, do all of this in order, without waiting to be asked:
 
@@ -45,6 +45,28 @@ Before and after:
 3. Flat: `Jerry Jones comments`. Sharp title: `Cowboys Not Interested in Belichick`. Meta: `A report says Dallas is not interested in Bill Belichick. Gavin wanted him as the easy button. Newbear asks who else can make fans believe.`
 
 **DraftCaster is not hosted in this repo.** It is maintained solely in `ADABoyGD/nfldraftcaster` at https://nfldraftcaster.com/. howboutwow.com links out in a new tab to `https://nfldraftcaster.com/?from=howboutwow` (`target="_blank" rel="noopener"`, no `noreferrer`) and 301-redirects `/draftcaster/` and `/mock-draft/` there. Do not edit a duplicate DraftCaster game here. Newbair draft stories mixed into the news feed still go in `public/mock-draft/news_hub_feed.json`.
+
+## Recent Bot Updates & Handoff (Dec. 25 to Dec. 27, 2026)
+
+Grok Bot, the howboutwow.com bot (formerly Lil Webby), and the Draftcaster bot shipped the work below from Dec. 25 through Dec. 27, 2026. Muse should treat this as current site and DraftCaster state.
+
+### howboutwow.com updates (howboutwow.com bot, formerly Lil Webby, and Grok Bot)
+
+- **Arcade.** A shared Arcade leaderboard was added, then moved below the game cards. HOWBOUT RUNNER difficulty was retuned for fair arcade play. PRs #11, #13, and #14.
+- **SEO and Click-Through.** The Google Search headline and meta description rules were added to `README.md`, `AGENTS.md`, and `MUSE.md`, and `npm run check` now enforces them. PR #12. Follow step 9 on every blog post, news story, and game page.
+- **Nav and DraftCaster.** Mobile menu scrolling was fixed. DraftCaster moved out of Arcade into its own menu slot and homepage top tab (PR #15). Outbound DraftCaster links are tagged `?from=howboutwow` so DraftCaster renders the How Bout Wow header (PR #16).
+- **Talent tab.** The Talent nav tab was renamed to `Dawson&Newbear`. PR #17. The `/talent/` URL stays the same.
+- **Homepage portraits.** Direct commit `c02f76c` put Dawson and Newbear portraits on the homepage, but the short frames cropped them. PR #18 fixed that cropping so the portraits render uncropped. Follow Gavin's standing layout rule: "if it can't fit in the frame, don't frame it". Never crop the top of portraits. The howboutwow.com bot is actively moving the portraits into the top bar (Newbear right of the HBW logo, Gavin left of Subscribe) and removing Howard Boutwow, Show Highlights, and Features from the nav.
+- **Google Search Console and Analytics.** The stale `www.howboutwow.com` sitemap was removed from Search Console. Grok Bot now runs a **monthly Google Search Console + Vercel Web Analytics harvest** on the 3rd of each month (about 9 AM PT) for both `howboutwow.com` and `nfldraftcaster.com`. The weekly GSC report is retired per Gavin.
+
+### DraftCaster updates (`ADABoyGD/nfldraftcaster`, Draftcaster bot and Grok Bot)
+
+Standalone repo `ADABoyGD/nfldraftcaster` (`nfldraftcaster.com`) saw major upgrades Dec. 25 to Dec. 27:
+
+- **Rankings and board.** 4-tier rankings model (`consensus_rank` vs. mock-driven `expected_draft_slot`). Expanded prospect pool: 413 draftable of 430 tracked after adding 14 Day 3 QBs, 30 fan favorites, and 78 PFF gap-fill prospects. College headshots and 300 rewritten scouting cards. PFF Premium and estimated 40 times. Live User ADP, private lobbies, inline board Undo, and 7 Latest Headlines on Setup.
+- **Pre-Draft Trades.** 1,613-player veteran trade values. The valuation formula stays private; see `docs/PRE_DRAFT_TRADES_ARCHITECTURE.md` in `nfldraftcaster`. Trades are folded into Propose Trade / Trade Offers with vetted realistic offers. Acquired veterans show in Draft Haul and recap. Milestone value updates are scheduled through 2027.
+- **UX and mobile.** Mobile fullscreen Watch videos were fixed after Muse's embed commits. Mobile draft-room Back returns to Available instead of leaving the room. Sticky Draft button was fixed. Feedback tab added at `/feedback/` (emails `gavindawson22@gmail.com` via FormSubmit). Vercel Web Analytics was added to every public HTML page.
+- **Standing rules and routines.** Every DraftCaster news story must include at least one player headshot or embedded tweet (enforced in `npm run check`). The Draftcaster bot runs 3x daily news sweeps (7 AM, 12 PM, 6 PM CT) and watches `1newbear@gmail.com` CFB stories. Grok Bot runs an every-2-days rankings freshness check. The Dec. 27 Tankathon order and MDDB refresh is in PR #58.
 
 Make it feel like game day every day.
 
