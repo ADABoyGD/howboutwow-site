@@ -149,9 +149,18 @@ const navLink = (path, [h, t, ext]) => {
   const extra = ext ? DRAFTCASTER_EXT : '';
   return `<a href="${h}"${current}${extra}>${esc(t)}</a>`;
 };
-const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's headlines"><div class="ribbon-track">${
-  items.map(h => `<a href="${esc(h.link || '/headlines/')}"><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
-}</div></div>` : '';
+const ticker = items => {
+  if (!items.length) return '';
+  const star = '<span class="dot" aria-hidden="true">★</span>';
+  const unit = items.map(h => `<a href="${esc(h.link || '/headlines/')}"><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join(star);
+  const copies = 6;
+  const sets = Array.from({ length: copies }, (_, i) => {
+    if (i === 0) return `<span class="ribbon-set">${unit}</span>`;
+    const dup = unit.replaceAll('<a ', '<a tabindex="-1" aria-hidden="true" ');
+    return `<span class="ribbon-set" aria-hidden="true">${dup}</span>`;
+  });
+  return `<div class="ribbon" aria-label="How Bout Wow social links"><div class="ribbon-track">${sets.join(star)}</div></div>`;
+};
 
 // Howard, the HowBoutHoward voice agent (ElevenLabs). Set voice_agent.agent_id in content/site.json; remove it to turn Howard off.
 // The talk panel is ours (public/js/howard.js): one Talk to Howard button, a status line, a transcript and a typing box.
@@ -312,7 +321,6 @@ write('index.html', page({
     ],
   },
   body: `
-<section class="band draftcaster-band"><a class="draftcaster-banner" href="${DRAFTCASTER_URL}"${DRAFTCASTER_EXT} aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator"><img src="/img/draftcaster-banner.jpg" srcset="/img/draftcaster-banner-800.jpg 800w, /img/draftcaster-banner-1200.jpg 1200w, /img/draftcaster-banner.jpg 1920w" sizes="(max-width:700px) 100vw, 1200px" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1920" height="640" fetchpriority="high"></a></section>
 <section class="stadium">
   <div class="jumbotron"><div class="bezel"><p class="live"><span></span> Newest episode</p>
     ${latest ? player(latest, { big: true }) : ''}
@@ -356,6 +364,7 @@ write('index.html', page({
     </script>
   </div>
 </section>
+<section class="band draftcaster-band"><a class="draftcaster-banner" href="${DRAFTCASTER_URL}"${DRAFTCASTER_EXT} aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator"><img src="/img/draftcaster-banner.jpg" srcset="/img/draftcaster-banner-800.jpg 800w, /img/draftcaster-banner-1200.jpg 1200w, /img/draftcaster-banner.jpg 1920w" sizes="(max-width:700px) 100vw, 1200px" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1920" height="640" fetchpriority="high"></a></section>
 ${top10.length ? `<section class="band"><aside class="top10-box" aria-label="Cowboys Twitter Top 10"><div class="top10-head"><h2>Cowboys Twitter Live Top 10</h2></div><div class="top10-scroll"><ol class="top10-list">${top10.map(t=>`<li><span class="top10-rank">${t.rank}</span>${tweetEmbed(t.url,t.text)}<div class="top10-meta">@${esc(t.handle)} · ${t.engagement} engagement</div></li>`).join('')}</ol></div></aside></section>` : ''}
 ${section('cards-band', "Newbear's Den", `<ul class="cards">${posts.filter(p=>p.author==='Newbear Lesniewski' && p.category!=='episode').slice(0,6).map(postCard).join('')}</ul>${newbearHighlights.length ? `<div class="band-head"><h3>Newbear top moments</h3><a class="more" href="/reels/">All show highlights</a></div><ul class="reels">${newbearHighlights.slice(0,4).map(reelTile).join('')}</ul>` : ''}`, ['/features/', 'All features'])}
 ${section('cards-band', 'Blog', `<ul class="cards">${ep.slice(0,6).map(postCard).join('')}</ul>`, ['/blog/', 'All show blogs'])}
