@@ -192,7 +192,7 @@ ${howardPanel('hp-dock-input')}
 const howardScript = HOWARD_ID ? '<script src="/js/howard.js" defer></script>' : '';
 
 function page({ title, desc, path, body, og, icon, bodyClass = '', extraHead = '', fine, voice = false, robots = 'index, follow', canonical, ogType = 'website', ogAlt, schema }) {
-  const full = title ? `${title} | How Bout Wow` : 'How Bout Wow | Dallas Cowboys Podcast with Gavin Dawson';
+  const full = title ? `${title} | How Bout Wow` : 'How Bout Wow | Dallas Cowboys Podcast with Gavin Dawson and Newbear Lesniewski';
   const url = canonical || (ORIGIN + path);
   const description = desc || site.tagline;
   const ogImage = safeOg(og || brandOg);
@@ -317,7 +317,7 @@ write('index.html', page({
     '@graph': [
       orgLd,
       { '@type': 'WebSite', '@id': ORIGIN + '/#website', name: 'How Bout Wow', url: ORIGIN + '/', description: site.tagline, publisher: { '@id': ORIGIN + '/#organization' } },
-      { '@type': 'PodcastSeries', '@id': ORIGIN + '/#podcast', name: 'How Bout Wow', url: ORIGIN + '/', description: 'Dallas Cowboys podcast hosted by Gavin Dawson.', author: { '@type': 'Person', name: 'Gavin Dawson' }, publisher: { '@id': ORIGIN + '/#organization' }, webFeed: ORIGIN + '/feed.xml' },
+      { '@type': 'PodcastSeries', '@id': ORIGIN + '/#podcast', name: 'How Bout Wow', url: ORIGIN + '/', description: 'Dallas Cowboys podcast hosted by Gavin Dawson and Newbear Lesniewski.', author: [{ '@type': 'Person', name: 'Gavin Dawson' }, { '@type': 'Person', name: 'Newbear Lesniewski' }], publisher: { '@id': ORIGIN + '/#organization' }, webFeed: ORIGIN + '/feed.xml' },
     ],
   },
   body: `
