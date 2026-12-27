@@ -143,11 +143,11 @@ if (!videos.episodes.length) videos.episodes = JSON.parse(read(C('videos.json'))
 const latest = videos.episodes[0];
 
 // ---------- layout ----------
-const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/blog/', 'Blog'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/arcade/', 'Arcade'], [DRAFTCASTER_URL, 'DraftCaster', true], ['/store/', 'Store'], ['/talent/', 'Talent'], ['/howbouthoward/', 'Howard Boutwow']];
+const NAV = [['/watch/', 'Watch'], ['/news/', 'News'], ['/features/', 'Features'], ['/blog/', 'Blog'], ['/reels/', 'Show Highlights'], ['/shorts/', 'Shorts'], ['/arcade/', 'Arcade'], [DRAFTCASTER_URL, 'DraftCaster', true], ['/store/', 'Store'], ['/talent/', 'Dawson&Newbear'], ['/howbouthoward/', 'Howard Boutwow']];
 const navLink = (path, [h, t, ext]) => {
   const current = !ext && path.startsWith(h) ? ' aria-current="page"' : '';
   const extra = ext ? DRAFTCASTER_EXT : '';
-  return `<a href="${h}"${current}${extra}>${t}</a>`;
+  return `<a href="${h}"${current}${extra}>${esc(t)}</a>`;
 };
 const ticker = items => items.length ? `<div class="ribbon" aria-label="Today's headlines"><div class="ribbon-track">${
   items.map(h => `<a href="${esc(h.link || '/headlines/')}"><b>${esc(h.tag || 'Wow')}</b> ${esc(h.title)}</a>`).join('<span class="dot" aria-hidden="true">★</span>')
