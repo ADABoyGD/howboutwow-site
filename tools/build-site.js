@@ -216,6 +216,7 @@ ${schema ? ld(schema) : ''}
 <div class="sky" aria-hidden="true"><span class="beam b1"></span><span class="beam b2"></span><span class="beam b3"></span><span class="beam b4"></span></div>
 <header class="top">
   <a class="brand" href="/" aria-label="How Bout Wow home"><img src="${esc(site.logo)}" alt="How Bout Wow" width="92" height="92"></a>
+  ${bodyClass === 'home' ? `<div class="host-header-pair"><a href="/talent/#gavin-dawson"><img src="/img/hosts/gavin-dawson-lane.jpg" alt="Gavin Dawson" width="72" height="90"></a><a href="/talent/#newbear-lesniewski"><img src="/img/hosts/newbear-lesniewski-lane.webp" alt="Newbear Lesniewski" width="72" height="90"></a></div>` : ''}
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav">${NAV.map(item => navLink(path, item)).join('')}
   <a class="sub" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe</a></nav>
@@ -309,7 +310,11 @@ write('index.html', page({
     ],
   },
   body: `
-<section class="hosts-top" aria-label="How Bout Wow hosts">${site.hosts.map(h => `<a class="host-top host-top-${h.slug}" href="/talent/#${h.slug}"><img src="${esc(h.photo)}" alt="${esc(h.name)}" width="800" height="600" fetchpriority="high"><span>${esc(h.name)}</span></a>`).join('')}</section>
+<div class="home-stage">
+<div class="host-flanks">
+  <a class="host-flank host-flank-gavin" href="/talent/#gavin-dawson"><img src="/img/hosts/gavin-dawson-lane.jpg" alt="Gavin Dawson" width="600" height="800" fetchpriority="high"><span>Dawson</span></a>
+  <a class="host-flank host-flank-newbear" href="/talent/#newbear-lesniewski"><img src="/img/hosts/newbear-lesniewski-lane.webp" alt="Newbear Lesniewski" width="600" height="800" fetchpriority="high"><span>Newbear</span></a>
+</div>
 <section class="band draftcaster-band"><a class="draftcaster-banner" href="${DRAFTCASTER_URL}"${DRAFTCASTER_EXT} aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator"><img src="/img/draftcaster-banner.jpg" srcset="/img/draftcaster-banner-800.jpg 800w, /img/draftcaster-banner-1200.jpg 1200w, /img/draftcaster-banner.jpg 1920w" sizes="(max-width:700px) 100vw, 1200px" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1920" height="640" fetchpriority="high"></a></section>
 <section class="stadium">
   <div class="jumbotron"><div class="bezel"><p class="live"><span></span> Newest episode</p>
@@ -354,6 +359,7 @@ write('index.html', page({
     </script>
   </div>
 </section>
+</div>
 ${top10.length ? `<section class="band"><aside class="top10-box" aria-label="Cowboys Twitter Top 10"><div class="top10-head"><h2>Cowboys Twitter Live Top 10</h2></div><div class="top10-scroll"><ol class="top10-list">${top10.map(t=>`<li><span class="top10-rank">${t.rank}</span>${tweetEmbed(t.url,t.text)}<div class="top10-meta">@${esc(t.handle)} · ${t.engagement} engagement</div></li>`).join('')}</ol></div></aside></section>` : ''}
 ${section('cards-band', "Newbear's Den", `<ul class="cards">${posts.filter(p=>p.author==='Newbear Lesniewski' && p.category!=='episode').slice(0,6).map(postCard).join('')}</ul>${newbearHighlights.length ? `<div class="band-head"><h3>Newbear top moments</h3><a class="more" href="/reels/">All show highlights</a></div><ul class="reels">${newbearHighlights.slice(0,4).map(reelTile).join('')}</ul>` : ''}`, ['/features/', 'All features'])}
 ${section('cards-band', 'Blog', `<ul class="cards">${ep.slice(0,6).map(postCard).join('')}</ul>`, ['/blog/', 'All show blogs'])}
