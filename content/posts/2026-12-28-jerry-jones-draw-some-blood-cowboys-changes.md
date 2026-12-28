@@ -17,8 +17,12 @@ Draw some blood. That is not the language of a tweak. That is not a depth chart 
 
 What Jones would not do is name them. Clarence Hill Jr. of DLLS reported Jones remains mum on head coach Brian Schottenheimer, and Jones has already said there will be no changes before the end of the season. He also admitted the changes Dallas made last offseason are not working and said the Cowboys have to go back to the drawing board.
 
+Jones also left the coaching door open. Asked what he would say to fans who want a big-name, experienced head coach, he replied, "I would say that they might have a great idea. Really. I certainly wouldn't ignore them. But they might have a great idea." Jones named no candidate and repeated there will be no in-season change. He also pointed to his past success with coaches who won big in college before reaching the NFL.
+
 Here is the honest part, and it needs no embellishment. The man promising to draw blood is the same man who built the roster, hired the staff, and approved every one of those offseason changes. Accountability that stops at everybody else's desk is not accountability. It is theatre with better lighting.
 
 Two games remain. Then the substantive part begins, and Jones has now told us, in his own words, to expect blood. Hold him to the standard he just set.
 
 Source: Jon Machota, https://x.com/jonmachota/status/2137547886204526647
+
+Source: NBC Sports Pro Football Talk, https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jerry-jones-fans-who-think-i-should-get-a-big-name-coach-might-have-a-great-idea
