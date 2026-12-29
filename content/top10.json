@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T13:14:40-06:00",
+  "updated": "2026-12-29T14:15:43-06:00",
   "tweets": [
     {
       "rank": 1,
@@ -7,7 +7,7 @@
       "name": "Ian Rapoport",
       "text": "#Giants QB JJ McCarthy has a fractured thumb that will sideline him and could require surgery, sources tell ESPN and NFL Network. \n\nMedical evaluations are still ongoing, but it’s Jameis Winston vs the #Cowboys and moving forward. https://t.co/dd7kFJeBlU",
       "url": "https://x.com/RapSheet/status/2137947951427383536",
-      "engagement": 3113,
+      "engagement": 3217,
       "created_at": "2026-12-29T16:24:47.000Z"
     },
     {
@@ -16,7 +16,7 @@
       "name": "Adam Schefter",
       "text": "Jameis Winston knows it’s possible he could be starting Sunday in Dallas in place of the injured J.J. McCarthy. “Whatever’s required for this team to do what we set out to do at the very beginning of the year. That time is now,” Winston said. “Any opportunity that I get to be the https://t.co/UiPiTxI5JK",
       "url": "https://x.com/AdamSchefter/status/2137888960252723357",
-      "engagement": 6027,
+      "engagement": 6250,
       "created_at": "2026-12-29T12:30:22.000Z"
     },
     {
@@ -25,11 +25,38 @@
       "name": "Jon Machota",
       "text": "Cowboys owner Jerry Jones on @1053thefan: \"There will be some changes made (this offseason) and that's as far as I'm going to go with it. But where I am right now, we do need to make changes.\"",
       "url": "https://x.com/jonmachota/status/2137921907332690393",
-      "engagement": 994,
+      "engagement": 1037,
       "created_at": "2026-12-29T14:41:18.000Z"
     },
     {
       "rank": 4,
+      "handle": "BryanBroaddus",
+      "name": "BryanBroaddus",
+      "text": "Everything went well. Going to be out a couple of days. Thanks for all the best wishes. Appreciate you guys! https://t.co/P8ZIi6nvd2",
+      "url": "https://x.com/BryanBroaddus/status/2137637794675560468",
+      "engagement": 2502,
+      "created_at": "2026-12-28T19:52:20.000Z"
+    },
+    {
+      "rank": 5,
+      "handle": "NickHarrisFWST",
+      "name": "Nick Harris",
+      "text": "Quinnen Williams has 21 tackles for loss, an NFL-leading total.",
+      "url": "https://x.com/NickHarrisFWST/status/2137370992573829148",
+      "engagement": 2144,
+      "created_at": "2026-12-28T02:12:09.000Z"
+    },
+    {
+      "rank": 6,
+      "handle": "JoeJHoyt",
+      "name": "Joseph Hoyt",
+      "text": "Cowboys WR George Pickens declined to speak with reporters again. He hasn’t spoken to reporters in over a month. \n\nHe said that we have to be like squirrels looking for nuts and be more persistent as we try to get him to do an interview.",
+      "url": "https://x.com/JoeJHoyt/status/2137418783270559847",
+      "engagement": 1550,
+      "created_at": "2026-12-28T05:22:03.000Z"
+    },
+    {
+      "rank": 7,
       "handle": "1053thefan",
       "name": "105.3 The FAN",
       "text": "Cowboys owner Jerry Jones on those who want him to hire a head coach similar in stature to Bill Parcells https://t.co/c3XIqv1DrE",
@@ -38,49 +65,22 @@
       "created_at": "2026-12-28T05:22:14.000Z"
     },
     {
-      "rank": 5,
-      "handle": "JoeJHoyt",
-      "name": "Joseph Hoyt",
-      "text": "Cowboys WR George Pickens declined to speak with reporters again. He hasn’t spoken to reporters in over a month. \n\nHe said that we have to be like squirrels looking for nuts and be more persistent as we try to get him to do an interview.",
-      "url": "https://x.com/JoeJHoyt/status/2137418783270559847",
-      "engagement": 1549,
-      "created_at": "2026-12-28T05:22:03.000Z"
-    },
-    {
-      "rank": 6,
-      "handle": "NickHarrisFWST",
-      "name": "Nick Harris",
-      "text": "Quinnen Williams has 21 tackles for loss, an NFL-leading total.",
-      "url": "https://x.com/NickHarrisFWST/status/2137370992573829148",
-      "engagement": 2118,
-      "created_at": "2026-12-28T02:12:09.000Z"
-    },
-    {
-      "rank": 7,
-      "handle": "BryanBroaddus",
-      "name": "BryanBroaddus",
-      "text": "Everything went well. Going to be out a couple of days. Thanks for all the best wishes. Appreciate you guys! https://t.co/P8ZIi6nvd2",
-      "url": "https://x.com/BryanBroaddus/status/2137637794675560468",
-      "engagement": 2481,
-      "created_at": "2026-12-28T19:52:20.000Z"
-    },
-    {
       "rank": 8,
+      "handle": "jonmachota",
+      "name": "Jon Machota",
+      "text": "Cowboys CB Shavon Revel has a fractured ankle. He will have surgery tomorrow",
+      "url": "https://x.com/jonmachota/status/2137677489447051754",
+      "engagement": 319,
+      "created_at": "2026-12-28T22:30:04.000Z"
+    },
+    {
+      "rank": 9,
       "handle": "jonmachota",
       "name": "Jon Machota",
       "text": "Jerry Jones: “It’s the same thing every week as mistakes are killing this team. … We’ve got to address it. We’ll correct it, and we’ll correct it in ways that really are substantive. And we’ll draw some blood as we’re making some changes here.”\nhttps://t.co/5miItD1VS1",
       "url": "https://x.com/jonmachota/status/2137547886204526647",
       "engagement": 432,
       "created_at": "2026-12-28T13:55:04.000Z"
-    },
-    {
-      "rank": 9,
-      "handle": "jonmachota",
-      "name": "Jon Machota",
-      "text": "Cowboys CB Shavon Revel has a fractured ankle. He will have surgery tomorrow",
-      "url": "https://x.com/jonmachota/status/2137677489447051754",
-      "engagement": 318,
-      "created_at": "2026-12-28T22:30:04.000Z"
     },
     {
       "rank": 10,
