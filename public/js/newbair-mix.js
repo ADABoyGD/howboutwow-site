@@ -1,4 +1,4 @@
-/* Newbair draft stories from /mock-draft/news_hub_feed.json.
+/* Draft stories from /mock-draft/news_hub_feed.json.
    Homepage NFL Draft Central tab lists every draft story on its own.
    The Cowboys News Feed tab stays Cowboys-only.
    The /news/ archive still mixes both feeds. */
@@ -20,15 +20,14 @@
   const homeItem = story => `<li class="newbair-head" data-news-kind="newbair" data-date="${esc(story.published)}">
     <span class="tag">${esc(story.category || 'Draft News')}</span>
     <a href="${esc(href(story.id))}" target="_blank" rel="noopener"><strong>${esc(story.title)}</strong></a>
-    <p class="newbair-attr">${face} By Newbair <span class="ai-pill">AI REPORTER</span></p>
     <p>${esc((story.blurb || '').slice(0, 90))}</p>
   </li>`;
 
   const cardItem = story => `<li class="card newbair-card" data-news-kind="newbair" data-date="${esc(story.published)}"><a href="${esc(href(story.id))}" target="_blank" rel="noopener">
-    <img src="${avatar}" alt="Newbair" loading="lazy" width="512" height="288">
+    <img src="${avatar}" alt="NFL Draft News" loading="lazy" width="512" height="288">
     <span class="card-cat">Draft News</span>
     <span class="card-title">${esc(story.title)}</span>
-    <span class="card-meta newbair-attr">${face} By Newbair <span class="ai-pill">AI REPORTER</span> · ${esc(fmt(story.published))}</span>
+    <span class="card-meta">${esc(fmt(story.published))}</span>
   </a></li>`;
 
   function mix() {

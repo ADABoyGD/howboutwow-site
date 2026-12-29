@@ -84,11 +84,11 @@
   function cardHtml(b){
     const take = b.newbear_take_ref && takeById(b.newbear_take_ref);
     return `<article class="nc-card" id="story-${esc(b.id)}" data-id="${esc(b.id)}">
-      <div class="nc-meta"><span class="nc-cat">${esc(b.category)}</span><span class="nc-ai" title="${esc(feed.disclosure || '')}">AI REPORTER</span></div>
+      <div class="nc-meta"><span class="nc-cat">${esc(b.category)}</span></div>
       <h3>${esc(b.headline)}</h3>
-      <div class="nc-meta">${esc(b.byline || feed.byline_format)} · ${esc(b.source)} · ${esc(fmtCT(b.published))}</div>
+      <div class="nc-meta">${(b.byline && /Newbear Lesniewski/.test(b.byline)) ? esc(b.byline) + ' · ' : ''}${esc(b.source)} · ${esc(fmtCT(b.published))}</div>
       <p class="nc-brief">${esc(b.brief)}</p>
-      <div class="nc-context"><b>Newbair Context</b>${esc(b.newbair_context)}</div>
+      <div class="nc-context"><b>Draft Context</b>${esc(b.newbair_context)}</div>
       ${embedsHtml(b.embeds)}
       ${prospectHtml(b.prospect_links)}
       ${take ? `<button type="button" class="nc-takebtn" data-take="${esc(b.id)}" aria-expanded="${openTake === b.id ? 'true' : 'false'}">Newbear Take</button>
@@ -100,10 +100,10 @@
   function blogListHtml(){
     const blogs = feed.blogs || [];
     if (!blogs.length) return '';
-    return `<section class="nc-cols"><h2>Newbair Columns</h2>${blogs.map(b => `
+    return `<section class="nc-cols"><h2>Columns</h2>${blogs.map(b => `
       <button type="button" class="nc-col" data-blog="${esc(b.id)}">
         <strong>${esc(b.title)}</strong>
-        <span class="nc-meta">${esc(b.byline || feed.byline_format)} · ${esc(fmtCT(b.published))} · ${esc(b.word_count || '')} words</span>
+        <span class="nc-meta">${(b.byline && /Newbear Lesniewski/.test(b.byline)) ? esc(b.byline) + ' · ' : ''}${esc(fmtCT(b.published))} · ${esc(b.word_count || '')} words</span>
         <span class="nc-meta">${(b.tags || []).map(t => `<span class="nc-cat">${esc(t)}</span>`).join(' ')}</span>
       </button>`).join('')}</section>`;
   }
@@ -116,9 +116,9 @@
     }).join('');
     return `<article class="nc-reader open" id="blog-reader">
       <button type="button" class="nc-back ghost" data-close-blog>Back to News Central</button>
-      <div class="nc-meta"><span class="nc-ai" title="${esc(feed.disclosure || '')}">AI REPORTER</span></div>
+      <div class="nc-meta"></div>
       <h2>${esc(blog.title)}</h2>
-      <p class="nc-meta">${esc(blog.byline || feed.byline_format)} · ${esc(fmtCT(blog.published))} · ${esc(blog.word_count || '')} words</p>
+      <p class="nc-meta">${(blog.byline && /Newbear Lesniewski/.test(blog.byline)) ? esc(blog.byline) + ' · ' : ''}${esc(fmtCT(blog.published))} · ${esc(blog.word_count || '')} words</p>
       <div class="nc-body">${md(blog.body_markdown)}</div>
       ${embedsHtml(blog.embeds)}
       ${prospectHtml(blog.prospect_links)}
@@ -134,13 +134,13 @@
     return `<section class="nc-bio">
       <div class="nc-avatar-wrap">
         <span class="nc-avatar-frame">
-          <img class="nc-avatar" src="${esc(feed.avatar || AVATAR)}" alt="Newbair, AI reporter for NFL Draft News Central" width="88" height="88">
+          <img class="nc-avatar" src="${esc(feed.avatar || AVATAR)}" alt="NFL Draft News Central" width="88" height="88">
         </span>
-        <span class="nc-ai" title="${esc(feed.disclosure || '')}">AI REPORTER</span>
+        
       </div>
       <div>
-        <h2>${esc(feed.reporter || 'Newbair')}</h2>
-        <div class="nc-meta"><span>${esc(feed.hub || 'NFL Draft News Central')}</span><span class="nc-ai">AI REPORTER</span></div>
+        <h2>${esc(feed.hub || 'NFL Draft News Central')}</h2>
+        <div class="nc-meta"><span>${esc(feed.hub || 'NFL Draft News Central')}</span></div>
         <p>${esc(feed.bio || '')}</p>
         <p class="nc-disclosure">${esc(feed.disclosure || '')}</p>
       </div>
@@ -296,7 +296,7 @@
     const a = document.createElement('a');
     a.href = '#news';
     a.dataset.ncPulse = '1';
-    a.textContent = 'Latest from Newbair';
+    a.textContent = 'Latest Draft News';
     a.style.marginLeft = '8px';
     a.addEventListener('click', e => { e.preventDefault(); openNews(); });
     el.appendChild(document.createTextNode(' · '));

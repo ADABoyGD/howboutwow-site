@@ -68,7 +68,7 @@ Every day a new episode drops, do all of this, in this order, without waiting to
 
 Rules that never bend: only ever cut clips from HowBoutWow's own episodes. Never claim anything is posted until you have seen it live and can show the link. If an upload, a commit, or a deploy fails, say what failed and what you tried, in plain words, and bring the next option. Do not touch the store, merch, money, or account settings unless Gavin or Newbear brings that job to you directly; `STORE.md` and `GAVIN-MERCH.md` cover that side.
 
-**DraftCaster lives in another repo.** Muse and every other contributor: DraftCaster is maintained solely in `ADABoyGD/nfldraftcaster` and is live at https://nfldraftcaster.com/. Do not rebuild, host, or edit a duplicate DraftCaster game in this repo. howboutwow.com links out to https://nfldraftcaster.com/?from=howboutwow in a new tab (`target="_blank" rel="noopener"`) and 301-redirects `/draftcaster/`, `/mock-draft/`, and the old wrapper routes there. Drop `noreferrer` on those DraftCaster links so the browser also sends the howboutwow.com referrer. Newbair draft stories mixed into the howboutwow.com news feed still read `public/mock-draft/news_hub_feed.json` in this repo, and those story links open News Central on nfldraftcaster.com with `?from=howboutwow`.
+**DraftCaster lives in another repo.** Muse and every other contributor: DraftCaster is maintained solely in `ADABoyGD/nfldraftcaster` and is live at https://nfldraftcaster.com/. Do not rebuild, host, or edit a duplicate DraftCaster game in this repo. howboutwow.com links out to https://nfldraftcaster.com/?from=howboutwow in a new tab (`target="_blank" rel="noopener"`) and 301-redirects `/draftcaster/`, `/mock-draft/`, and the old wrapper routes there. Drop `noreferrer` on those DraftCaster links so the browser also sends the howboutwow.com referrer. draft stories mixed into the howboutwow.com news feed still read `public/mock-draft/news_hub_feed.json` in this repo, and those story links open News Central on nfldraftcaster.com with `?from=howboutwow`.
 
 ## Turning things on
 
@@ -102,7 +102,7 @@ Content lives in `content/`: `site.json` has the hosts, socials, About text and 
 
 This repo is the canonical How Bout Wow home.
 
-- `public/`: the live site. DraftCaster is not hosted here. Old `/draftcaster/` and `/mock-draft/` page routes 301 to https://nfldraftcaster.com/?from=howboutwow. `public/mock-draft/news_hub_feed.json` still feeds Newbair draft stories into the howboutwow.com news mix.
+- `public/`: the live site. DraftCaster is not hosted here. Old `/draftcaster/` and `/mock-draft/` page routes 301 to https://nfldraftcaster.com/?from=howboutwow. `public/mock-draft/news_hub_feed.json` still feeds draft stories into the howboutwow.com news mix.
 - `tools/`: site build, store checks, and local preview
 - `pipelines/draftcaster/`: historical DraftCaster pipeline notes. Live DraftCaster work belongs in `ADABoyGD/nfldraftcaster`.
 - `pipelines/shorts/`: shorts clipping, edit, QA scripts, assets, and playbook
@@ -114,9 +114,9 @@ Independent fan show, not affiliated with the Dallas Cowboys or the NFL. All art
 
 ## News Feed Production Elements (Embedded Tweets and Highlight Videos)
 
-Gavin Dawson standing rule, Dec 21, 2026. The full agent instructions live in `AGENTS.md`. Muse and every other contributor must follow that section on every regular news story and every Newbair draft story.
+Gavin Dawson standing rule, Dec 21, 2026. The full agent instructions live in `AGENTS.md`. Muse and every other contributor must follow that section on every regular news story and every draft story.
 
-All regular stories on the howboutwow.com news feed and all Newbair draft stories should include real, verified embedded X/Twitter posts (`embeds.tweets`) and YouTube highlight videos (`embeds.videos`) as production elements whenever relevant public ones exist. Never fabricate tweet URLs or YouTube video IDs. Verify each URL before adding it. Zero em-dashes (`\u2014`) anywhere in copy. All draft stories mixed into the news feed are attributed to **Newbair**, written words only, with no audio or voice.
+All regular stories on the howboutwow.com news feed and all draft stories should include real, verified embedded X/Twitter posts (`embeds.tweets`) and YouTube highlight videos (`embeds.videos`) as production elements whenever relevant public ones exist. Never fabricate tweet URLs or YouTube video IDs. Verify each URL before adding it. Zero em-dashes (`\u2014`) anywhere in copy. Draft stories mixed into the news feed carry no byline unless written by actual Newbear Lesniewski.
 
 Regular news story frontmatter uses one JSON line:
 
@@ -124,7 +124,7 @@ Regular news story frontmatter uses one JSON line:
 embeds: {"tweets":[{"url":"https://x.com/HANDLE/status/POST_ID","author":"@HANDLE","caption":"Short written caption for the verified post."}],"videos":[{"youtube_id":"YOUTUBE_ID","title":"Highlight video title","channel":"Channel name"}]}
 ```
 
-Newbair `briefs[]` and `blogs[]` in `public/mock-draft/news_hub_feed.json` use the same `embeds` object. The shared renderer is `public/js/embeds.js`.
+Draft `briefs[]` and `blogs[]` in `public/mock-draft/news_hub_feed.json` use the same `embeds` object. The shared renderer is `public/js/embeds.js`.
 
 ## Cowboys News Feed: breaking news protocol
 
@@ -806,3 +806,7 @@ The Dec 23 work is two merged pull requests on `main`: PR #26 (cues, strategy, a
 - Keep the `PG` / `UNCUT` Irvin audio toggle working cleanly.
 - Edit `public/mike-irvin-punchout/game.html` for game changes. Change the generated `/mike-irvin-punchout/` page only through `tools/build-site.js`, then rebuild with `npm run build`.
 - After a game change, play Fight #1 and Fight #2, confirm an `HBW88-` code still round-trips, and check the live page at https://howboutwow.com/mike-irvin-punchout/.
+
+## Draft news byline rule (Gavin, Dec 28, 2026)
+
+No byline on any draft news unless it was written by actual Newbear Lesniewski. Do not use Newbair, NewbAIr, or DraftCaster Staff as a byline or author. The Newbair name is being repurposed and must not be used as an author. HBW Staff and Howard Boutwow bylines on How Bout Wow Cowboys news are unchanged.
