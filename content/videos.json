@@ -2,6 +2,12 @@
   "note": "Fallback list, refreshed by the daily content check. The live site pulls the newest uploads from YouTube on its own; this only shows if YouTube can't be reached. Keep the newest full episode first.",
   "videos": [
     {
+      "id": "-wKlTtY0a50",
+      "title": "Why NFL Executives Are Suddenly Talking About Dak Prescott",
+      "published": "2026-12-28T19:30:09Z",
+      "kind": "episode"
+    },
+    {
       "id": "jFP0GRw20Yc",
       "title": "The Cowboys Just Made Jerry's Decision Much Easier",
       "published": "2026-12-21T16:30:00Z",
