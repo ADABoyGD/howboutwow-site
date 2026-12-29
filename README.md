@@ -1,5 +1,20 @@
 # How Bout Wow
 
+## Gavin standing rules (Dec 27-28, 2026, supersede older instructions)
+
+- Canonical repos only: How Bout Wow is `ADABoyGD/howboutwow-site` main; standalone DraftCaster is `ADABoyGD/nfldraftcaster` main. `ozone503-maker/howboutwow-site` and `ADABoyGD/howboutwow-sim-machine` are dormant: never write, commit, or sync from them. If a canonical write fails, report the blocker; no fallback repo.
+- Clutter rule: optimize every build for removing clutter. No footer, nav, disclaimer, duplicate label, or explanatory paragraph above or inside a working tool, game, or draft view. Controls and the actual task first, fully visible on phone and desktop; scrollable panels need mouse-wheel scroll with visible scrollbars. Verify the started/active state, not just the landing page. When in doubt, cut it.
+- Approval gates: nothing public, posted, sent, paid, or irreversible without Gavin approval for that exact batch/copy, except clear breaking Cowboys News Feed items and pre-approved scheduled series under their stated rules. Shorts and long-form episode blogs need Gavin batch approval before upload/publish. Tier B news asks Gavin first.
+- Cowboys News Feed: no daily story limit, no padding, dedupe. No live game-flow stories: no score, drive, halftime, momentum, or stat-line stories while a game is in progress, not even as Tier B asks. During games only breaking injury, roster, or concrete breaking news; postgame consequences after the final.
+- Two-post story format on all channels: main post is the hottest quote or angle as a cliffhanger tease, not a headline label, no link in main, no byline or Howard name, ends "Link in replies." Reply carries the link. Independent @nfldraftcaster live draft-order event tweets are the single-post exception (graphic plus link).
+- Buffer routing, separate accounts, never mix: @howboutwow X via its own Buffer account; @gbagnation X via its own Buffer account; @nfldraftcaster X via its own Buffer account; How Bout Wow YouTube/TikTok via the How Bout Wow Buffer account. Do as much Twitter posting via Buffer as possible (stories, promos, standalone insights, raw shorts if upload works). Replies to other accounts stay direct X only and are 403-blocked unless @howboutwow is mentioned or is the author. @gavindawson has no Buffer channel: retweets, quotes, and his DraftCaster promo stay direct.
+- @gavindawson retweets Cowboys News Feed story mains max one per CT day: the strongest story, evening pick. Shorts and promo retweets are unchanged and do not count. No @gavindawson retweet of @howboutwow account-commenting replies or standalone insights.
+- Draft news byline: no byline on any draft news unless written by actual Newbear Lesniewski. Newbair/NewbAIr is repurposed and is never an author; DraftCaster Staff is not a byline either. HBW Staff and Howard Boutwow, Site Host And News Reporter, remain the How Bout Wow Cowboys news bylines.
+- Standalone nfldraftcaster.com is neutral all-32, credit Built by 32Nation, no How Bout Wow branding, header, nav, Howard, or Dallas default, including via ?from=howboutwow, referrer, or session. Our Verdict only.
+- Draft order and pick numbers come from Tankathon only, rechecked every run. Never carry a stale pick number; if Tankathon and the site disagree, use a non-pick angle and report the mismatch.
+- No em dashes or emojis in How Bout Wow copy. Verify live/posted/sent state before reporting it.
+
+
 The new home of How Bout Wow: a stadium-style site with the video wall, the blog, daily headlines, reels and the merch store, all in one place. Built as a gift for Gavin.
 
 ## What's in it
@@ -10,7 +25,7 @@ The new home of How Bout Wow: a stadium-style site with the video wall, the blog
 - **Reels.** The best moments from each episode, playing right off the YouTube episode at the right second. Muse can also cut them as clips for the Facebook page and YouTube Shorts.
 - **The store** at `/store`. Four original pieces are listed as coming soon: the How Bout Wow Hoodie, the Their Era Was An Aura Tee, the WOW Cap and the Bring The Wow Crewneck. The full store guide is in `STORE.md`, and `GAVIN-MERCH.md` walks through turning on sales.
 - **Mike Irvin's Punchout** at `/mike-irvin-punchout/`. Play as 88 against a 14-fight Cowboys villain ladder with Coach Jimmy in the corner. The game file, design record, and Muse guardrails are in Section 15.
-- **DraftCaster** lives at [https://nfldraftcaster.com/](https://nfldraftcaster.com/). howboutwow.com links out in a new tab to `https://nfldraftcaster.com/?from=howboutwow` and 301-redirects `/draftcaster/` and `/mock-draft/` there. The simulator is maintained solely in `ADABoyGD/nfldraftcaster`.
+- **DraftCaster** lives at [https://nfldraftcaster.com/](https://nfldraftcaster.com/). howboutwow.com links out in a new tab to `https://nfldraftcaster.com/` and 301-redirects `/draftcaster/` and `/mock-draft/` there. The simulator is maintained solely in `ADABoyGD/nfldraftcaster`.
 - **Talent, About and Team Up pages**, the newsletter signup in the footer, an RSS feed at `/feed.xml` and a sitemap.
 
 ## SEO and Click-Through (Google Search) Mission
@@ -55,20 +70,20 @@ Every commit rebuilds the site on Vercel in about a minute. If Muse can't commit
 
 You are the agent for Gavin Dawson and Newbear Lesniewski and their daily Dallas Cowboys YouTube podcast, HowBoutWow (youtube.com/@HowBoutWow). This repo, `howboutwow-site`, is the website. You work in this repo, on the `main` branch.
 
-The site is live now at https://howboutwow-site.vercel.app/ . Next week it moves to howboutwow.com. Until the move is verified live, publish and check everything at the Vercel address. After howboutwow.com is verified live, that is the address you publish to, link to, and check. Every commit to `main` rebuilds the site on Vercel in about a minute.
+The site is live at https://howboutwow.com/ on Vercel (How Bout Wow Pro team), deployed from ADABoyGD/howboutwow-site main. Every commit to `main` rebuilds the site on Vercel in about a minute.
 
 Every day a new episode drops, do all of this, in this order, without waiting to be asked:
 
 1. **Put the daily episode on the site.** Find the newest full episode on the HowBoutWow YouTube channel (the latest long upload, not a Short). The video wall pulls new uploads from YouTube by itself, so your job is to confirm today's episode is actually showing on the site's home page, playing in YouTube's player so the view counts on the channel. Never commit a video file to this repo. If the episode is not showing, fix the cause (check `content/videos.json`, the backup list) and re-check the live page.
 2. **Turn the episode into text.** Get the full transcript with timestamps and work from the words they actually said. Never invent a quote, a stat, or a take. Keep who said what straight: Gavin's takes are Gavin's, Newbear's takes are Newbear's.
 3. **Make 3 to 5 reels.** Pick the best moments: a hot take, an argument, a laugh, a mic drop. Each one 20 to 60 seconds, starting right on the hook. Cut each one vertical 9:16 with big burned-in captions that match the words exactly. Record the picks in `content/reels/YYYY-MM-DD.json` with start and end seconds.
-4. **Repost every reel to YouTube as a Short.** Same day, no approval wait. Title, description, and caption are keyword-rich and built to convert: name the player, coach, or topic fans are searching for, put Dallas Cowboys / Cowboys in the phrasing naturally, open with the fight or the curiosity gap, and end with a question that makes fans argue in the comments plus a call to watch the full episode and subscribe. Hashtags include #HowBoutWow and #DallasCowboys. Check each Short is live on the channel and keep the link.
+4. **Repost every reel to YouTube as a Short.** Only after Gavin approves the batch (approval gate above). Title, description, and caption are keyword-rich and built to convert: name the player, coach, or topic fans are searching for, put Dallas Cowboys / Cowboys in the phrasing naturally, open with the fight or the curiosity gap, and end with a question that makes fans argue in the comments plus a call to watch the full episode and subscribe. Hashtags include #HowBoutWow and #DallasCowboys. Check each Short is live on the channel and keep the link.
 5. **Write staff show blogs.** Gavin rule Dec 16, 2026: do not credit anything to Newbear's timeline (Newbear's Den) that he did not personally write, ever. No Newbear-authored blog unless Newbear personally writes it. Show blogs use `author: "How Bout Wow Staff"`, open with "This blog is a recap of the recent episode of How Bout Wow.", summarize Gavin and Newbear viewpoints separately, embed the episode, and land in Blog after every show. Newbear's Den only lists his personally written non-episode posts. Follow the SEO and Click-Through (Google Search) Mission above: sharp `title`, 120 to 155 character `summary`, player or Cowboys hook first.
-6. **Post each blog immediately.** Commit both posts, the reels file, and the day's headlines (`content/headlines/YYYY-MM-DD.json`, five headlines for the ribbon board) to `main` the same day. No drafts folder, no waiting for approval. Then open the live site and verify both blog posts and the episode are actually up, and report the live links.
+6. **Post blogs after approval.** Long-form episode blog drafts go to Gavin for approval before publishing or tweeting. Verify live and report the live links.
 
 Rules that never bend: only ever cut clips from HowBoutWow's own episodes. Never claim anything is posted until you have seen it live and can show the link. If an upload, a commit, or a deploy fails, say what failed and what you tried, in plain words, and bring the next option. Do not touch the store, merch, money, or account settings unless Gavin or Newbear brings that job to you directly; `STORE.md` and `GAVIN-MERCH.md` cover that side.
 
-**DraftCaster lives in another repo.** Muse and every other contributor: DraftCaster is maintained solely in `ADABoyGD/nfldraftcaster` and is live at https://nfldraftcaster.com/. Do not rebuild, host, or edit a duplicate DraftCaster game in this repo. howboutwow.com links out to https://nfldraftcaster.com/?from=howboutwow in a new tab (`target="_blank" rel="noopener"`) and 301-redirects `/draftcaster/`, `/mock-draft/`, and the old wrapper routes there. Drop `noreferrer` on those DraftCaster links so the browser also sends the howboutwow.com referrer. draft stories mixed into the howboutwow.com news feed still read `public/mock-draft/news_hub_feed.json` in this repo, and those story links open News Central on nfldraftcaster.com with `?from=howboutwow`.
+**DraftCaster lives in another repo.** Muse and every other contributor: DraftCaster is maintained solely in `ADABoyGD/nfldraftcaster` and is live at https://nfldraftcaster.com/. Do not rebuild, host, or edit a duplicate DraftCaster game in this repo. howboutwow.com links out to https://nfldraftcaster.com/ in a new tab (`target="_blank" rel="noopener noreferrer"`) and 301-redirects `/draftcaster/`, `/mock-draft/`, and the old wrapper routes there. draft stories mixed into the howboutwow.com news feed still read `public/mock-draft/news_hub_feed.json` in this repo, and those story links open News Central on nfldraftcaster.com with `?from=howboutwow`.
 
 ## Turning things on
 
@@ -102,7 +117,7 @@ Content lives in `content/`: `site.json` has the hosts, socials, About text and 
 
 This repo is the canonical How Bout Wow home.
 
-- `public/`: the live site. DraftCaster is not hosted here. Old `/draftcaster/` and `/mock-draft/` page routes 301 to https://nfldraftcaster.com/?from=howboutwow. `public/mock-draft/news_hub_feed.json` still feeds draft stories into the howboutwow.com news mix.
+- `public/`: the live site. DraftCaster is not hosted here. Old `/draftcaster/` and `/mock-draft/` page routes 301 to https://nfldraftcaster.com/. `public/mock-draft/news_hub_feed.json` still feeds draft stories into the howboutwow.com news mix.
 - `tools/`: site build, store checks, and local preview
 - `pipelines/draftcaster/`: historical DraftCaster pipeline notes. Live DraftCaster work belongs in `ADABoyGD/nfldraftcaster`.
 - `pipelines/shorts/`: shorts clipping, edit, QA scripts, assets, and playbook
@@ -151,7 +166,7 @@ For Tier A, write the story, link the original, publish, verify live, and send G
 
 
 ### Tweet breaking stories
-When a Cowboys News Feed story breaks and is live on the website, tweet it from @gavindawson with headline, short hook, and link to our story. Credit original source in story, link original there. Posting needs X user-context OAuth for @gavindawson, bearer token alone is read only. Do not tweet until story URL is verified live. No em dashes, no emojis unless Gavin changes rule.
+When a Cowboys News Feed story is live, post it @howboutwow via its Buffer account in the two-post format above (cliffhanger main ending "Link in replies.", link in reply). @gavindawson retweets only the strongest story main once per CT day, evening pick. Do not post until the story URL is verified live. No em dashes, no emojis.
 
 ### Embed recent show when relevant
 If a recent How Bout Wow episode addresses the story topic, embed that show in the Cowboys News Feed story and cue it to the timestamp where Gavin and Newbear talk about it, using the episode transcript to find the exact start. Use YouTube embed with start time, label it clearly, like Watch Gavin and Newbear on this at 12:34. Never guess a timestamp, verify it in transcript or video.
@@ -160,7 +175,7 @@ If a recent How Bout Wow episode addresses the story topic, embed that show in t
 Cowboys News Feed articles use byline "HBW Staff". Source is credited in the story and original post is linked. Gavin quotes are labeled Gavin Dawson inside the story. Daily episode blogs use How Bout Wow Staff byline and recap line; never credit staff writing to Gavin or Newbear. Newbear's Den is only for writing Newbear personally wrote.
 
 ### Daily volume
-Aim for 5 to 7 new Cowboys News Feed news stories a day on the blog. Slow days can be as few as 2. Big days can be more than 8. Do not pad with weak stories to hit a number, and do not hold verified Tier A news to stay under a number.
+No daily story limit. Publish real news, dedupe, no padding. Do not hold verified Tier A news to stay under a number.
 
 ### Tier B: ask Gavin first
 Stories Muse is not sure of: unclear significance, single shaky source, rumor without a credible name behind it, viral clip with unclear context, opponent news outside game week, or anything that might be parody, satire, or fake. Send Gavin the source link, a two line summary, and ask: story or not. Do not publish until he answers.

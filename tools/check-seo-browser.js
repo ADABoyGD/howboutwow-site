@@ -119,8 +119,8 @@ try {
           rel: a.getAttribute('rel')
         })),
         arcadeHasDraftcaster: /DraftCaster|nfldraftcaster\\.com/.test(document.querySelector('main')?.innerHTML || ''),
-        homeNavDraftcaster: !!document.querySelector('#nav a[href="https://nfldraftcaster.com/?from=howboutwow"]'),
-        homeTabDraftcaster: !!document.querySelector('.feed-tab-link[href="https://nfldraftcaster.com/?from=howboutwow"]')
+        homeNavDraftcaster: !!document.querySelector('#nav a[href="https://nfldraftcaster.com/"]'),
+        homeTabDraftcaster: !!document.querySelector('.feed-tab-link[href="https://nfldraftcaster.com/"]')
       })`,
       returnByValue: true,
     });
@@ -146,8 +146,8 @@ try {
         if (!/^https:\/\/nfldraftcaster\.com\//.test(link.href || '')) {
           errors.push(`${spec.path} DraftCaster link is not https://nfldraftcaster.com/: ${link.href}`);
         }
-        if (!/[?&]from=howboutwow(?:&|#|$)/.test(link.href || '')) {
-          errors.push(`${spec.path} DraftCaster link missing ?from=howboutwow: ${link.href}`);
+        if (/[?&]from=howboutwow(?:&|#|$)/.test(link.href || '')) {
+          errors.push(`${spec.path} DraftCaster link must be neutral, no ?from=howboutwow: ${link.href}`);
         }
         if (link.target !== '_blank') errors.push(`${spec.path} DraftCaster link missing target="_blank": ${link.href}`);
         if (link.rel !== 'noopener') errors.push(`${spec.path} DraftCaster link missing rel="noopener": ${link.href}`);

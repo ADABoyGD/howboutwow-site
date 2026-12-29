@@ -26,9 +26,9 @@ const fmtDate = d => {
 const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const absUrl = u => !u ? u : /^https?:\/\//.test(u) ? u : site.url.replace(/\/$/, '') + (u.startsWith('/') ? u : '/' + u);
 const ORIGIN = site.url.replace(/\/$/, '');
-const DRAFTCASTER_URL = 'https://nfldraftcaster.com/?from=howboutwow';
-const DRAFTCASTER_NEWS = 'https://nfldraftcaster.com/?from=howboutwow#news';
-const DRAFTCASTER_EXT = ' target="_blank" rel="noopener"';
+const DRAFTCASTER_URL = 'https://nfldraftcaster.com/';
+const DRAFTCASTER_NEWS = 'https://nfldraftcaster.com/news/';
+const DRAFTCASTER_EXT = ' target="_blank" rel="noopener noreferrer"';
 const brandOg = site.og_image ? absUrl(site.og_image) : ORIGIN + '/img/hbw-og.png';
 const localOgPath = u => {
   if (!u) return '';
@@ -92,7 +92,7 @@ function inline(s) {
   out = out.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, a, u) => `<img src="${u}" alt="${a}" loading="lazy">`);
   out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
     const ext = /^https?:/.test(u) && !u.includes('howboutwow.com');
-    return `<a href="${u}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`;
+    return `<a href="${u}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${t}</a>`;
   });
   out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/__([^_]+)__/g, '<strong>$1</strong>');
   out = out.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g, '$1<em>$2</em>').replace(/(^|[\s(])_([^_\n]+)_(?=[\s).,!?:;]|$)/g, '$1<em>$2</em>');
@@ -227,9 +227,9 @@ ${schema ? ld(schema) : ''}
   <a class="brand" href="/" aria-label="How Bout Wow home"><img src="${esc(site.logo)}" alt="How Bout Wow" width="92" height="92"></a>
   <a class="host-header host-header-newbear" href="/talent/#newbear-lesniewski"><img src="/img/hosts/newbear-lesniewski-header.webp" alt="Newbear Lesniewski" width="545" height="320"></a>
   <nav id="nav">${NAV.map(item => navLink(path, item)).join('')}
-  <a class="sub sub-menu" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe</a></nav>
+  <a class="sub sub-menu" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener noreferrer">Subscribe</a></nav>
   <a class="host-header host-header-gavin" href="/talent/#gavin-dawson"><img src="/img/hosts/gavin-dawson-header.webp" alt="Gavin Dawson" width="402" height="320"></a>
-  <a class="sub sub-bar" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe</a>
+  <a class="sub sub-bar" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener noreferrer">Subscribe</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 ${ticker([{tag:'RSS',title:'Podcast RSS',link:site.podcast?.rss||'/feed.xml'},{tag:'♪ TikTok',title:'@howboutwowcowboys',link:'https://www.tiktok.com/@howboutwowcowboys'},{tag:'𝕏',title:'@howboutwow',link:'https://x.com/howboutwow'}])}
@@ -242,7 +242,7 @@ ${ticker([{tag:'RSS',title:'Podcast RSS',link:site.podcast?.rss||'/feed.xml'},{t
     <form class="signup" data-signup><label for="foot-email">Get the daily Wow in your inbox</label>
       <div><input id="foot-email" type="email" name="email" placeholder="you@email.com" required autocomplete="email"><button type="submit">Sign up</button></div>
       <p class="signup-msg" role="status"></p></form>
-    <ul class="socials">${site.socials.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul>
+    <ul class="socials">${site.socials.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a></li>`).join('')}</ul>
   </div>
   <p class="fine">${esc(fine || `© ${new Date().getFullYear()} How Bout Wow. Independent fan show, not affiliated with the Dallas Cowboys or the NFL.`)}</p>
 </footer>
@@ -288,7 +288,7 @@ const renderEmbeds = embeds => {
   const tweetHtml = tweets.map(t => {
     const url = t.url || '';
     if (!/^https:\/\/(x|twitter)\.com\/[^/]+\/status\/\d+/.test(url)) return '';
-    return `<div class="hbw-embed hbw-tweet">${t.caption ? `<p class="hbw-embed-cap">${esc(t.caption)}</p>` : ''}<blockquote class="twitter-tweet" data-theme="dark"><a href="${esc(url)}">${esc(t.author || 'View post on X')}</a></blockquote><div class="hbw-tweet-fallback" hidden><a href="${esc(url)}" target="_blank" rel="noopener"><b>${esc(t.author || 'Post on X')}</b><span>Open this post on X</span></a></div></div>`;
+    return `<div class="hbw-embed hbw-tweet">${t.caption ? `<p class="hbw-embed-cap">${esc(t.caption)}</p>` : ''}<blockquote class="twitter-tweet" data-theme="dark"><a href="${esc(url)}">${esc(t.author || 'View post on X')}</a></blockquote><div class="hbw-tweet-fallback" hidden><a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><b>${esc(t.author || 'Post on X')}</b><span>Open this post on X</span></a></div></div>`;
   }).join('');
   return `<div class="hbw-embeds">${videoHtml}${tweetHtml}</div>`;
 };
@@ -324,7 +324,7 @@ write('index.html', page({
 <section class="stadium">
   <div class="jumbotron"><div class="bezel"><p class="live"><span></span> Newest episode</p>
     ${latest ? player(latest, { big: true }) : ''}
-    <h1 class="now">${esc(latest?.title || 'How Bout Wow')}</h1><p><a class="btn" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener">Subscribe on YouTube</a></p></div>
+    <h1 class="now">${esc(latest?.title || 'How Bout Wow')}</h1><p><a class="btn" href="${esc(site.youtube.subscribe_url)}" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a></p></div>
     <div class="legs" aria-hidden="true"></div></div>
   <div class="hero-copy hero-news" data-feed-tabs>
     <div class="feed-tabbar">
@@ -382,7 +382,7 @@ ${section('cards-band', 'Blog', `<ul class="cards">${ep.slice(0,6).map(postCard)
 </a></section>
 <section class="band game-band"><a class="game-promo" href="${DRAFTCASTER_URL}"${DRAFTCASTER_EXT} aria-label="Play DraftCaster: The Ultimate NFL Draft Simulator">
   <img class="wide-art" src="/img/draftcaster-card.jpg" alt="DraftCaster: The Ultimate NFL Draft Simulator" width="1200" height="500" loading="lazy">
-  <span class="game-promo-copy"><span class="kicker">DraftCaster</span><strong>DraftCaster: The Ultimate NFL Draft Simulator. Be the GM.</strong><span>300 prospects, team needs, GM tendencies, trade offers with real chart math and historical comps, grades and shareable results.</span><span class="btn">Start DraftCaster</span></span>
+  <span class="game-promo-copy"><span class="kicker">DraftCaster</span><strong>DraftCaster: The Ultimate NFL Draft Simulator. Be the GM.</strong><span>500+ prospects, team needs, GM tendencies, trade offers with real chart math and historical comps, grades and shareable results.</span><span class="btn">Start DraftCaster</span></span>
 </a></section>
 <section class="band game-band"><a class="game-promo" href="/howbout-runner/" aria-label="Play HOWBOUT RUNNER">
   <img src="/img/howbout-runner.svg" alt="HOWBOUT RUNNER art" width="240" height="240" loading="lazy">
@@ -392,7 +392,7 @@ ${section('cards-band', 'Blog', `<ul class="cards">${ep.slice(0,6).map(postCard)
   <img src="/img/howbout-word.svg" alt="HOWBOUT WORD letter tiles" width="240" height="240" loading="lazy">
   <span class="game-promo-copy"><span class="kicker">Daily game</span><strong>HOWBOUT WORD. One Cowboys word. Six guesses.</strong><span>A new 5-letter Cowboys word every day, with a category clue. Blue means right spot, gold means wrong spot. Keep your streak alive and share your grid.</span><span class="btn">Play today</span></span>
 </a></section>
-${section('listen-band','Listen to the podcast',`<p><a class="btn" href="${esc(site.podcast?.spotify||'#')}" target="_blank" rel="noopener">Spotify</a> <a class="btn ghost" href="${esc(site.podcast?.rss||'/feed.xml')}">RSS Feed</a></p>`)}
+${section('listen-band','Listen to the podcast',`<p><a class="btn" href="${esc(site.podcast?.spotify||'#')}" target="_blank" rel="noopener noreferrer">Spotify</a> <a class="btn ghost" href="${esc(site.podcast?.rss||'/feed.xml')}">RSS Feed</a></p>`)}
 ${section('wall-band', 'The Video Wall', `<ul class="wall" data-wall="episodes" data-limit="8">${videos.episodes.slice(1, 9).map(wallTile).join('')}</ul>`, ['/watch/', 'Every episode'])}
 ${reels.length ? section('reels-band', 'Show Highlights', `<ul class="reels">${reels.slice(0, 4).map(reelTile).join('')}</ul>`, ['/reels/', 'All show highlights']) : ''}
 <section class="band shop-band"><div class="shop-promo"><p class="kicker">The Store</p><h2>Game day gear for the How Bout Wow crew.</h2><p>Original designs, printed to order.</p><a class="btn" href="/store/">Shop the drop</a></div></section>
@@ -402,7 +402,7 @@ ${wallJson}` }));
 write('watch/index.html', page({ title: 'Watch the Dallas Cowboys Podcast', path: '/watch/', desc: 'Watch every How Bout Wow episode on one wall, straight from the Dallas Cowboys podcast YouTube channel.', og: '/img/hbw-og.png', schema: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Watch How Bout Wow', url: ORIGIN + '/watch/', description: 'Every How Bout Wow Dallas Cowboys podcast episode.', isPartOf: { '@id': ORIGIN + '/#website' } }, body: `
 <header class="page-head"><p class="kicker">The Video Wall</p><h1>Every episode. Fresh off YouTube.</h1><p>New uploads land here on their own. Every play counts as a view on the How Bout Wow channel.</p></header>
 <section class="band"><ul class="wall big" data-wall="episodes" data-limit="24">${videos.episodes.slice(0, 24).map(wallTile).join('')}</ul></section>
-<section class="band"><div class="band-head"><h2>Shorts</h2><a class="more" href="${esc(site.youtube.url)}/shorts" target="_blank" rel="noopener">On YouTube</a></div>
+<section class="band"><div class="band-head"><h2>Shorts</h2><a class="more" href="${esc(site.youtube.url)}/shorts" target="_blank" rel="noopener noreferrer">On YouTube</a></div>
 <ul class="wall shorts" data-wall="shorts" data-limit="12">${videos.shorts.slice(0, 12).map(wallTile).join('')}</ul></section>
 ${wallJson}` }));
 
@@ -425,8 +425,8 @@ for (const p of posts) {
   <p class="byline">${esc(p.author)} · ${esc(fmtDate(p.date))}</p></header>
   ${p.video ? player({ id: p.video, title: p.title }, { big: true }) : ''}
   <div class="prose">${embedTweetsInHtml(p.html)}${p.tweet ? tweetEmbed(p.tweet) : ''}${renderEmbeds(p.embeds)}</div>
-  <p class="share"><a href="https://x.com/intent/post?url=${encodeURIComponent(site.url + '/blog/' + p.slug + '/')}&text=${encodeURIComponent(p.title)}" target="_blank" rel="noopener">Share on X</a>
-  <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(site.url + '/blog/' + p.slug + '/')}" target="_blank" rel="noopener">Share on Facebook</a></p>
+  <p class="share"><a href="https://x.com/intent/post?url=${encodeURIComponent(site.url + '/blog/' + p.slug + '/')}&text=${encodeURIComponent(p.title)}" target="_blank" rel="noopener noreferrer">Share on X</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(site.url + '/blog/' + p.slug + '/')}" target="_blank" rel="noopener noreferrer">Share on Facebook</a></p>
 </article>
 ${more.length ? section('cards-band', 'Keep reading', `<ul class="cards">${more.map(postCard).join('')}</ul>`) : ''}` }));
   void idx;
@@ -622,7 +622,7 @@ write('talent/index.html', page({ title: 'Talent', path: '/talent/', desc: 'Meet
 <header class="page-head"><p class="kicker">The Crew</p><h1>Talent</h1></header>
 <section class="band">${site.hosts.map(h => `<article class="bio" id="${h.slug}"><img src="${esc(h.photo)}" alt="${esc(h.name)}" loading="lazy" width="320" height="320">
 <div><h2>${esc(h.name)}</h2><p class="line">${esc(h.line)}</p><p>${esc(h.bio)}</p>
-<ul class="socials">${h.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a></li>`).join('')}</ul></div></article>`).join('')}</section>` }));
+<ul class="socials">${h.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.name)}</a></li>`).join('')}</ul></div></article>`).join('')}</section>` }));
 
 write('about/index.html', page({ title: 'About How Bout Wow', path: '/about/', desc: 'How Bout Wow is the Dallas Cowboys podcast from Gavin Dawson and Newbear Lesniewski. Their era was an aura. We are here to talk about how they get it back.', og: '/img/hbw-og.png', schema: { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About How Bout Wow', url: ORIGIN + '/about/', description: site.about.paragraphs[0] }, body: `
 <section class="about"><img src="${esc(site.hero_image)}" alt="Emmitt Smith, Troy Aikman and Michael Irvin" loading="eager">
@@ -652,7 +652,7 @@ write('howbouthoward/index.html', page({ title: 'Howard Boutwow', path: '/howbou
 <header class="page-head"><p class="kicker">Site Host And News Reporter</p><h1>Talk Cowboys with Howard Boutwow.</h1>
 <p>Tap <strong>Talk to Howard Boutwow</strong> and ask him anything. Rather type? Use the box under the button.</p></header>
 <section class="band howard-stage">${howardArt(...HOWARD_ART[0])}${howardPanel('hp-page-input', true)}</section>
-<p class="band fine">Got a take so hot it has to reach the show? For $100, Howard Boutwow will pass your message to Gavin and Newbear within 3 business days. No guarantee it is read on air or answered. Say it how you want to say it: abusive or profane messages are fine and will be passed on as paid. Only truly illegal or threatening content may be handled for safety or legal reasons if required. <a href="https://buy.stripe.com/dRm3cv9BN3QT6tS2L714400" target="_blank" rel="noopener">Howard Boutwow Message Pass, $100</a></p>
+<p class="band fine">Got a take so hot it has to reach the show? For $100, Howard Boutwow will pass your message to Gavin and Newbear within 3 business days. No guarantee it is read on air or answered. Say it how you want to say it: abusive or profane messages are fine and will be passed on as paid. Only truly illegal or threatening content may be handled for safety or legal reasons if required. <a href="https://buy.stripe.com/dRm3cv9BN3QT6tS2L714400" target="_blank" rel="noopener noreferrer">Howard Boutwow Message Pass, $100</a></p>
 <p class="band fine">Howard Boutwow is an AI voice, not a real person. How Bout Wow is an independent fan show, not affiliated with the Dallas Cowboys or the NFL.</p>` }));
 
 write('404.html', page({ title: 'Not found', path: '/404', robots: 'noindex, follow', desc: 'That How Bout Wow page fumbled. Head back to the Dallas Cowboys podcast home page.', og: '/img/hbw-og.png', body: `<header class="page-head"><p class="kicker">Flag on the play</p><h1>That page fumbled.</h1><p><a class="btn" href="/">Back to the 50</a> <a class="btn ghost" href="/watch/">Watch the wall</a></p></header>` }));
