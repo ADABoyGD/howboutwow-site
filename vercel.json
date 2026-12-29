@@ -17,6 +17,11 @@
   },
   "redirects": [
     {
+      "source": "/favicon.ico",
+      "destination": "https://static.wixstatic.com/media/f2d2ef_68b9a599691a4191bbdc55ab238ed505~mv2.png",
+      "permanent": true
+    },
+    {
       "source": "/post/:slug",
       "destination": "/blog/:slug/",
       "permanent": true
