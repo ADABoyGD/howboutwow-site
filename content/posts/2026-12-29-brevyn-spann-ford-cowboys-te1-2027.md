@@ -7,6 +7,7 @@ category: "news"
 summary: "Brevyn Spann-Ford caught all six targets for 93 yards and a touchdown against Jacksonville, and Dak Prescott sounded like a quarterback who has already decided who he trusts."
 source: "https://cowboyswire.usatoday.com/story/sports/nfl/cowboys/2026/12/29/dallas-cowboys-brevyn-spann-ford-jake-ferguson-starter-passes-test-possibly-clinches-job-2027/93396960007/"
 embeds: {"tweets":[],"videos":[]}
+og_image: "/img/previews/2026-12-29-brevyn-spann-ford-cowboys-te1-2027.png"
 ---
 
 Welcome in, friends. The Cowboys lost again Sunday night, 30-24 to Jacksonville, and nobody around here is dressing that up as progress. But in the wreckage, Brevyn Spann-Ford did something Dallas has needed somebody to do all season. He showed up, every single time Dak Prescott looked his way.

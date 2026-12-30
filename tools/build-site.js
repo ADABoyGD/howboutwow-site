@@ -30,6 +30,8 @@ const DRAFTCASTER_URL = 'https://nfldraftcaster.com/';
 const DRAFTCASTER_NEWS = 'https://nfldraftcaster.com/news/';
 const DRAFTCASTER_EXT = ' target="_blank" rel="noopener noreferrer"';
 const brandOg = site.og_image ? absUrl(site.og_image) : ORIGIN + '/img/hbw-og.png';
+// Story subject previews are committed as .png.b64 (connector-safe text) and decoded at build.
+try { for (const f of readdirSync(join(OUT,'img/previews')).filter(f=>f.endsWith('.png.b64'))) writeFileSync(join(OUT,'img/previews',f.slice(0,-4)), Buffer.from(readFileSync(join(OUT,'img/previews',f),'utf8'),'base64')); } catch {}
 const localOgPath = u => {
   if (!u) return '';
   const raw = String(u).split('?')[0];
@@ -41,8 +43,11 @@ const ogFileExists = u => {
   const p = localOgPath(u);
   return p && existsSync(join(OUT, p.replace(/^\//, '')));
 };
-const safeOg = u => ogFileExists(u) ? absUrl(localOgPath(u) || u) : brandOg;
-const postOg = p => safeOg(p.og_image || p.image || brandOg);
+const safeOg = u => ogFileExists(u) ? absUrl(localOgPath(u) || u) : (/^https:\/\/i\.ytimg\.com\//.test(String(u||'')) ? u : brandOg);
+const postVideoId = p => p.video || ((p.embeds && p.embeds.videos && p.embeds.videos[0] && (p.embeds.videos[0].youtube_id || '')) || '');
+const postOg = p => safeOg(p.og_image || p.image || (postVideoId(p) ? thumb(postVideoId(p)) : brandOg));
+const postCardImg = p => (p.og_image || p.image) ? absUrl(p.og_image || p.image) : (postVideoId(p) ? thumb(postVideoId(p)) : '');
+const subjectInitials = p => { const names=['George Pickens','Dak Prescott','Jerry Jones','Brian Schottenheimer','CeeDee Lamb','Micah Parsons','Jason Witten','Darren Woodson']; const hit=names.find(n=>String(p.title||'').toLowerCase().includes(n.toLowerCase())); const src=hit||String(p.title||'Cowboys'); return src.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase(); };
 const isoDay = d => {
   const v = String(d || '').slice(0, 10);
   return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : new Date().toISOString().slice(0, 10);
@@ -260,7 +265,7 @@ const player = (v, { big = false, start, end } = {}) => {
 };
 const wallTile = v => `<li class="tile">${player(v)}<p class="tile-title">${esc(v.title)}</p><p class="tile-date">${esc(fmtDate(v.published || ''))}</p></li>`;
 const postCard = p => `<li class="card" data-news-kind="site" data-date="${esc(p.published || p.date)}"><a href="/blog/${p.slug}/">
-  ${(p.og_image || p.image) ? `<img src="${esc(absUrl(p.og_image || p.image))}" alt="" loading="lazy">` : p.category === 'episode' && p.video ? `<img src="${thumb(p.video)}" alt="" loading="lazy" width="480" height="360">` : `<span class="card-mark" aria-hidden="true">WOW</span>`}
+  ${postCardImg(p) ? `<img src="${esc(postCardImg(p))}" alt="${esc(p.title)}" loading="lazy" width="1200" height="630">` : `<span class="card-mark" aria-hidden="true">${esc(subjectInitials(p))}</span>`}
   <span class="card-cat">${p.category === 'episode' ? 'Episode' : p.category === 'feature' ? 'Feature' : 'News'}</span>
   <span class="card-title">${esc(p.title)}</span>
   <span class="card-meta">${esc(p.author)} · ${esc(fmtDate(p.date))}</span></a></li>`;

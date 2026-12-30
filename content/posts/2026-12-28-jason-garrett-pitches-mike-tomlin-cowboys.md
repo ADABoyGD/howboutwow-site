@@ -7,6 +7,7 @@ category: "news"
 summary: "Former Cowboys head coach Jason Garrett told Jerry Jones on NBC to go hire a veteran winner and give him autonomy, naming Mike Tomlin first while Tomlin sat beside him."
 source: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jason-garrett-suggests-that-jerry-jones-should-hire-mike-tomlin"
 embeds: {"tweets":[{"url":"https://x.com/ProFootballTalk/status/2137573371957387349","author":"@ProFootballTalk","caption":"Pro Football Talk reports Jason Garrett suggesting Jerry Jones should hire Mike Tomlin."}],"videos":[]}
+og_image: "/img/previews/2026-12-28-jason-garrett-pitches-mike-tomlin-cowboys.png"
 ---
 
 Jason Garrett has a name for Jerry Jones, and he said it with the man sitting right beside him.

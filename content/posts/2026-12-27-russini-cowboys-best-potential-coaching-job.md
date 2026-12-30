@@ -7,6 +7,7 @@ category: "news"
 summary: "Dianna Russini says Dallas would be the best potential head coaching opening if Jerry Jones fires Brian Schottenheimer, citing the roster and drafting."
 source: "https://www.si.com/nfl/cowboys/onsi/nfl-insider-calls-potential-cowboys-head-coaching-job-best-opening"
 embeds: {"tweets":[],"videos":[]}
+og_image: "/img/previews/2026-12-27-russini-cowboys-best-potential-coaching-job.png"
 ---
 
 Welcome in, friends. Here is the delicious contradiction of Dallas football in one sentence. The job everybody warns you about is also the job everybody would want.

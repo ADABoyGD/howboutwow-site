@@ -7,6 +7,7 @@ category: "news"
 summary: "NFL Network insider Ian Rapoport reported Sunday that change appears inevitable for Cowboys head coach Brian Schottenheimer, with no firm and final decision expected until after the season."
 source: "https://www.bloggingtheboys.com/dallas-cowboys-rumors/231785/brian-schottenheimer-rumor-change-head-coach-status"
 embeds: {"tweets":[],"videos":[]}
+og_image: "/img/previews/2026-12-27-rapoport-change-coming-schottenheimer.png"
 ---
 
 Change is coming to the Dallas Cowboys, according to NFL Network insider Ian Rapoport.

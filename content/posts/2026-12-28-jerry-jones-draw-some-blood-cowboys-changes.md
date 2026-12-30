@@ -7,6 +7,7 @@ category: "news"
 summary: "After the loss to Jacksonville, Jerry Jones said the Cowboys will correct their repeated mistakes in substantive ways and draw some blood making changes, while refusing to detail what that means for Brian Schottenheimer."
 source: "https://x.com/jonmachota/status/2137547886204526647"
 embeds: {"tweets":[{"url":"https://x.com/jonmachota/status/2137547886204526647","author":"@jonmachota","caption":"Jon Machota quotes Jerry Jones promising substantive changes and saying the Cowboys will draw some blood."},{"url":"https://x.com/clarencehilljr/status/2137551323545702604","author":"@clarencehilljr","caption":"Clarence Hill Jr. reports Jerry Jones remains mum on Brian Schottenheimer while saying blood change is coming."}],"videos":[]}
+og_image: "/img/previews/2026-12-28-jerry-jones-draw-some-blood-cowboys-changes.png"
 ---
 
 Welcome in, friends. Jerry Jones has chosen his words, and the words are not gentle.

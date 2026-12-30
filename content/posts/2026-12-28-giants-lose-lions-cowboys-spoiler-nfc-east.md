@@ -7,6 +7,7 @@ category: "news"
 summary: "The Giants lost 17-10 to the Lions on Monday night, trimming their NFC East lead over Washington to one game before Sunday's trip to face the eliminated Cowboys."
 source: "https://www.sportingnews.com/us/nfl/news/nfc-playoff-standings-lions-giants/13cf9e0deef1eb4d08a7216d"
 embeds: {"tweets":[{"url":"https://x.com/ProFootballTalk/status/2137769231353831729","author":"@ProFootballTalk","caption":"Pro Football Talk posts on the NFC picture after the Lions beat the Giants on Monday night."},{"url":"https://x.com/VoiceOfTheStar/status/2137767081139433629","author":"@VoiceOfTheStar","caption":"Patrik Walker posts on what the Lions win over the Giants means for Dallas."}],"videos":[]}
+og_image: "/img/previews/2026-12-28-giants-lose-lions-cowboys-spoiler-nfc-east.png"
 ---
 
 The Dallas Cowboys are eliminated, but they can still decide who wins the NFC East.

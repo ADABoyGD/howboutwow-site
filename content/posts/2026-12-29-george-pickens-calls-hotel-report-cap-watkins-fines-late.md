@@ -7,6 +7,7 @@ category: "news"
 summary: "George Pickens called the claim that he tried to bring women into the team hotel cap on Instagram, while Calvin Watkins reported the Cowboys benched him for missing a bus and being late to meetings, and have fined him for lateness."
 source: "https://x.com/calvinwatkins/status/2138025878366151105"
 embeds: {"tweets":[{"url":"https://x.com/calvinwatkins/status/2138025878366151105","author":"@calvinwatkins","caption":"Calvin Watkins reports Pickens shot down the hotel rumor and gives the Cowboys account of both benchings."},{"url":"https://x.com/clarencehilljr/status/2138027887706177832","author":"@clarencehilljr","caption":"Clarence Hill Jr. notes Pickens called the report cap."}],"videos":[{"youtube_id":"LQigabMVEWQ","title":"NFL Network's Jane Slater: Cowboys Players Have Quit on Brian Schottenheimer","channel":"The Rich Eisen Show"}]}
+og_image: "/img/previews/2026-12-29-george-pickens-calls-hotel-report-cap-watkins-fines-late.png"
 ---
 
 George Pickens has answered the hotel story in one word.

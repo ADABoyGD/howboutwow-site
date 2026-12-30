@@ -5,6 +5,7 @@ author: "How Bout Wow Staff"
 category: "episode"
 video: "-wKlTtY0a50"
 summary: "Newbear Lesniewski said Mike Tomlin in Dallas would be nuclear, Dak had to rip the final throw to George Pickens, and Arians would let Dak attack."
+og_image: "/img/previews/2026-12-28-newbear-tomlin-nuclear-dak-rip-pickens.png"
 ---
 
 This blog is a recap of the recent episode of How Bout Wow.

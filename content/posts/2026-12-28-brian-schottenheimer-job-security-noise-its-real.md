@@ -7,6 +7,7 @@ category: "news"
 summary: "Cowboys coach Brian Schottenheimer called the noise about his job security real Monday, saying speculation comes with the business especially when you win five games."
 source: "https://x.com/jonmachota/status/2137682023280238755"
 embeds: {"tweets":[{"url":"https://x.com/jonmachota/status/2137682023280238755","author":"@jonmachota","caption":"Jon Machota quotes Brian Schottenheimer on the noise about his job security."}],"videos":[]}
+og_image: "/img/previews/2026-12-28-brian-schottenheimer-job-security-noise-its-real.png"
 ---
 
 Brian Schottenheimer is not pretending he cannot hear it.

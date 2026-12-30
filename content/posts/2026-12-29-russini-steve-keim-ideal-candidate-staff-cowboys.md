@@ -7,6 +7,7 @@ category: "news"
 summary: "Dianna Russini teased Tuesday that former NFL general manager Steve Keim has an ideal candidate and staff for the Dallas Cowboys, with the reveal coming Wednesday at noon ET on The Russini Report."
 source: "https://x.com/DMRussini/status/2138015825491632239"
 embeds: {"tweets":[{"url":"https://x.com/DMRussini/status/2138015825491632239","author":"@DMRussini","caption":"Dianna Russini teases that he has an ideal candidate and staff for the Dallas Cowboys, tomorrow at noon."},{"url":"https://x.com/RussiniReport/status/2138013136149975182","author":"@RussiniReport","caption":"The Russini Report promo identifies Wednesday guest Steve Keim, former NFL general manager, at 12 PM ET."}],"videos":[]}
+og_image: "/img/previews/2026-12-29-russini-steve-keim-ideal-candidate-staff-cowboys.png"
 ---
 
 Dianna Russini just put a name and a clock on the Cowboys coaching conversation.

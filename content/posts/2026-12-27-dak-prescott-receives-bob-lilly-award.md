@@ -7,6 +7,7 @@ category: "news"
 summary: "Bob Lilly presented Dak Prescott with the fan-voted Bob Lilly Award prior to kickoff Sunday night against Jacksonville."
 source: "https://x.com/toddarcher/status/2137351806972055879"
 embeds: {"tweets":[{"url":"https://x.com/toddarcher/status/2137351806972055879","author":"@toddarcher","caption":"Todd Archer reports Bob Lilly presenting the Bob Lilly Award to Dak Prescott."}],"videos":[]}
+og_image: "/img/previews/2026-12-27-dak-prescott-receives-bob-lilly-award.png"
 ---
 
 Dak Prescott got a pregame honor from Mr. Cowboy himself.

@@ -7,6 +7,7 @@ category: "news"
 summary: "Cowboys cornerback Shavon Revel Jr. was carted off Sunday night against Jacksonville and ruled out with a left ankle injury."
 source: "https://x.com/toddarcher/status/2137370195295699419"
 embeds: {"tweets":[{"url":"https://x.com/toddarcher/status/2137370195295699419","author":"@toddarcher","caption":"Todd Archer reports Shavon Revel Jr. carted off with a left leg injury."},{"url":"https://x.com/NickHarrisFWST/status/2137370854250217907","author":"@NickHarrisFWST","caption":"Nick Harris reports Revel officially ruled out with an ankle injury."},{"url":"https://x.com/tommy_yarrish/status/2137370254250565952","author":"@tommy_yarrish","caption":"Tommy Yarrish describes the cart coming out for Revel with his left leg in an air cast."}],"videos":[]}
+og_image: "/img/previews/2026-12-27-shavon-revel-jr-carted-off-ruled-out-ankle-jaguars.png"
 ---
 
 Cowboys cornerback Shavon Revel Jr. was carted off the field Sunday night against the Jacksonville Jaguars and ruled out with a left ankle injury.

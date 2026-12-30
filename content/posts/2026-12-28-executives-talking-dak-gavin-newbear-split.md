@@ -5,6 +5,7 @@ author: "How Bout Wow Staff"
 category: "episode"
 video: "-wKlTtY0a50"
 summary: "Gavin Dawson and Newbear Lesniewski debated Dak Prescott trade talk, Bruce Arians and Todd Bowles, and why Mike Tomlin in Dallas would be nuclear."
+og_image: "/img/previews/2026-12-28-executives-talking-dak-gavin-newbear-split.png"
 ---
 
 This blog is a recap of the recent episode of How Bout Wow.

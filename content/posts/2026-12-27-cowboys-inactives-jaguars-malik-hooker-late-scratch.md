@@ -7,6 +7,7 @@ category: "news"
 summary: "Safety Malik Hooker was ruled out with a back injury as a late scratch for Sunday night against Jacksonville, and Jaguars two-way star Travis Hunter is inactive as well."
 source: "https://x.com/toddarcher/status/2137335949394616406"
 embeds: {"tweets":[{"url":"https://x.com/toddarcher/status/2137335949394616406","author":"@toddarcher","caption":"Todd Archer reports Malik Hooker is a late scratch with a back injury."},{"url":"https://x.com/NickHarrisFWST/status/2137335888288063869","author":"@NickHarrisFWST","caption":"Nick Harris lists the full Cowboys inactive group against Jacksonville."},{"url":"https://x.com/AdamSchefter/status/2137334192010609051","author":"@AdamSchefter","caption":"Adam Schefter reports Travis Hunter will be inactive Sunday night."}],"videos":[]}
+og_image: "/img/previews/2026-12-27-cowboys-inactives-jaguars-malik-hooker-late-scratch.png"
 ---
 
 The Cowboys will be without safety Malik Hooker on Sunday night.

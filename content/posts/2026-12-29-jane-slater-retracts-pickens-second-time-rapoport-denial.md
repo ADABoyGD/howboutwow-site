@@ -7,6 +7,7 @@ category: "news"
 summary: "Jane Slater retracted one detail of her Rich Eisen Show segment on George Pickens, saying she got the second part wrong and apologizing to Pickens, while Ian Rapoport reported Cowboys and Pickens sources say he was never disciplined over women and team rules."
 source: "https://x.com/SlaterNFL/status/2138049044702232943"
 embeds: {"tweets":[{"url":"https://x.com/SlaterNFL/status/2138049044702232943","author":"@SlaterNFL","caption":"Jane Slater retracts one detail of her Pickens segment and apologizes to George Pickens."},{"url":"https://x.com/RapSheet/status/2138052938946027798","author":"@RapSheet","caption":"Ian Rapoport reports Cowboys and Pickens sources say reports of discipline over women and team rules are false."}],"videos":[{"youtube_id":"LQigabMVEWQ","title":"NFL Network's Jane Slater: Cowboys Players Have Quit on Brian Schottenheimer","channel":"The Rich Eisen Show"}]}
+og_image: "/img/previews/2026-12-29-jane-slater-retracts-pickens-second-time-rapoport-denial.png"
 ---
 
 Jane Slater has walked back part of what she said Tuesday about George Pickens.

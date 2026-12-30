@@ -7,6 +7,7 @@ category: "news"
 summary: "Brian Schottenheimer said CeeDee Lamb has a concussion and is in concussion protocol after Sunday night's loss to Jacksonville."
 source: "https://x.com/tommy_yarrish/status/2137412863253967023"
 embeds: {"tweets":[{"url":"https://x.com/tommy_yarrish/status/2137412863253967023","author":"@tommy_yarrish","caption":"Tommy Yarrish reports Brian Schottenheimer says CeeDee Lamb has a concussion and is in concussion protocol."},{"url":"https://x.com/JoeJHoyt/status/2137411391539515705","author":"@JoeJHoyt","caption":"Joseph Hoyt reports Jerry Jones visited Lamb after the game and said Lamb was fine."},{"url":"https://x.com/calvinwatkins/status/2137419389339156894","author":"@calvinwatkins","caption":"Calvin Watkins also reports Brian Schottenheimer said CeeDee Lamb suffered a concussion."}],"videos":[]}
+og_image: "/img/previews/2026-12-27-ceedee-lamb-concussion-protocol-cowboys.png"
 ---
 
 Cowboys coach Brian Schottenheimer said wide receiver CeeDee Lamb has a concussion and is in concussion protocol, Tommy Yarrish of dallascowboys.com reported late Sunday night after Dallas lost 30-24 to the Jacksonville Jaguars.

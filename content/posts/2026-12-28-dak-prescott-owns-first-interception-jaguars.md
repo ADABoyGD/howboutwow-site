@@ -7,6 +7,7 @@ category: "news"
 summary: "Dak Prescott took his first interception against Jacksonville on himself, called it a terrible decision, and broke down the fourth-and-1 stop by Jourdan Lewis."
 source: "https://x.com/tommy_yarrish/status/2137625030594814280"
 embeds: {"tweets":[{"url":"https://x.com/tommy_yarrish/status/2137625030594814280","author":"@tommy_yarrish","caption":"Tommy Yarrish posts Dak Prescott breaking down his two interceptions against Jacksonville."},{"url":"https://x.com/tommy_yarrish/status/2137623842444955899","author":"@tommy_yarrish","caption":"Tommy Yarrish posts Prescott and Brian Schottenheimer explaining the fourth-and-1 play."}],"videos":[]}
+og_image: "/img/previews/2026-12-28-dak-prescott-owns-first-interception-jaguars.png"
 ---
 
 Dak Prescott did not hide from the throw that started Sunday night wrong.

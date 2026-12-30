@@ -7,6 +7,7 @@ category: "news"
 summary: "Cowboys coach Brian Schottenheimer said he does not wish Jerry Jones would stop talking to the media after games, and said Dallas wants to spoil the playoff hopes of its final two division rivals."
 source: "https://x.com/NickHarrisFWST/status/2137680251756921022"
 embeds: {"tweets":[{"url":"https://x.com/NickHarrisFWST/status/2137680251756921022","author":"@NickHarrisFWST","caption":"Nick Harris reports Brian Schottenheimer on Jerry Jones talking to the media after games."},{"url":"https://x.com/NickHarrisFWST/status/2137679512414679336","author":"@NickHarrisFWST","caption":"Nick Harris reports Schottenheimer on the final two games against the Giants and Washington."}],"videos":[]}
+og_image: "/img/previews/2026-12-28-schottenheimer-jerry-jones-can-say-whatever-he-wants.png"
 ---
 
 Brian Schottenheimer was asked Monday if he wished Jerry Jones would not talk to the media after games.

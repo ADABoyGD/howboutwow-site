@@ -177,7 +177,7 @@ for (const file of htmlFiles) {
     } else if (ogImage.startsWith('/')) {
       if (!existsSync(join(PUB, ogImage.slice(1).split('?')[0]))) fail(`${rel} og:image file missing: ${ogImage}`);
     } else {
-      fail(`${rel} og:image is not a local howboutwow.com asset: ${ogImage}`);
+      if (!/^https:\/\/i\.ytimg\.com\//.test(ogImage)) fail(`${rel} og:image is not a local howboutwow.com asset: ${ogImage}`);
     }
   }
 

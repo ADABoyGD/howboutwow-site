@@ -7,6 +7,7 @@ category: "news"
 summary: "Adam Schefter reports other NFL executives have noticed Dak Prescott looking increasingly frustrated in Dallas and have wondered about his future ahead of a busy quarterback offseason."
 source: "https://www.espn.com/nfl/story/_/id/50885832/nfl-braces-historically-busy-offseason-qbs"
 embeds: {"tweets":[{"url":"https://x.com/AdamSchefter/status/2137168629879722324","author":"@AdamSchefter","caption":"Adam Schefter reports NFL front offices are bracing for an offseason full of quarterback activity."}],"videos":[]}
+og_image: "/img/previews/2026-12-27-schefter-rival-execs-monitoring-dak-prescott-frustration.png"
 ---
 
 Rival NFL executives are watching Dak Prescott, according to Adam Schefter.

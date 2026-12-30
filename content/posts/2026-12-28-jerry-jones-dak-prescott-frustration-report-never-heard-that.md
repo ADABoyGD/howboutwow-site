@@ -7,6 +7,7 @@ category: "news"
 summary: "After the loss to Jacksonville, Jerry Jones dismissed a report that rival executives think Dak Prescott may be frustrated and could look elsewhere, pointing to the years left on Prescott's contract."
 source: "https://x.com/tommy_yarrish/status/2137431045729341729"
 embeds: {"tweets":[{"url":"https://x.com/tommy_yarrish/status/2137431045729341729","author":"@tommy_yarrish","caption":"Tommy Yarrish quotes Jerry Jones answering the Dak Prescott frustration report."}],"videos":[]}
+og_image: "/img/previews/2026-12-28-jerry-jones-dak-prescott-frustration-report-never-heard-that.png"
 ---
 
 Jerry Jones is not buying the idea that Dak Prescott wants out of Dallas.

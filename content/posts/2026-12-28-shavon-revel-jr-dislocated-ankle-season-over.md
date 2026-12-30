@@ -7,6 +7,7 @@ category: "news"
 summary: "Cowboys cornerback Shavon Revel Jr. suffered a dislocated ankle against Jacksonville, Jerry Jones said after the game, and his season is over."
 source: "https://x.com/RapSheet/status/2137510278359372124"
 embeds: {"tweets":[{"url":"https://x.com/RapSheet/status/2137510278359372124","author":"@RapSheet","caption":"Ian Rapoport reports Shavon Revel Jr. suffered a dislocated ankle, per Jerry Jones, and his season is over."}],"videos":[]}
+og_image: "/img/previews/2026-12-28-shavon-revel-jr-dislocated-ankle-season-over.png"
 ---
 
 Cowboys cornerback Shavon Revel Jr. suffered a dislocated ankle in Sunday night's 30-24 loss to the Jacksonville Jaguars, and his season is over.

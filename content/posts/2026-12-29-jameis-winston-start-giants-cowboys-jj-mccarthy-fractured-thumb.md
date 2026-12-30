@@ -7,6 +7,7 @@ category: "news"
 summary: "Giants quarterback J.J. McCarthy has a fractured thumb that will sideline him, so Jameis Winston will start Sunday in Dallas with the NFC East on the line for New York."
 source: "https://x.com/RapSheet/status/2137947951427383536"
 embeds: {"tweets":[{"url":"https://x.com/RapSheet/status/2137947951427383536","author":"@RapSheet","caption":"Ian Rapoport reports J.J. McCarthy has a fractured thumb and Jameis Winston will face the Cowboys."},{"url":"https://x.com/AdamSchefter/status/2137948465153888732","author":"@AdamSchefter","caption":"Adam Schefter notes the Giants can clinch the NFC East in Week 17, now with Winston back under center."},{"url":"https://x.com/NickHarrisFWST/status/2137949663076471123","author":"@NickHarrisFWST","caption":"Nick Harris reports Winston is expected to start for the Giants on Sunday in Arlington."}],"videos":[]}
+og_image: "/img/previews/2026-12-29-jameis-winston-start-giants-cowboys-jj-mccarthy-fractured-thumb.png"
 ---
 
 The Cowboys will not see J.J. McCarthy on Sunday. They will see Jameis Winston, with the NFC East hanging over the game.

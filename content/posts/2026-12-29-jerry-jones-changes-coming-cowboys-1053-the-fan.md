@@ -7,6 +7,7 @@ category: "news"
 summary: "Cowboys owner Jerry Jones said Tuesday on 105.3 The Fan that changes will be made this offseason, and that where he is right now, the Cowboys do need to make changes."
 source: "https://x.com/jonmachota/status/2137921907332690393"
 embeds: {"tweets":[{"url":"https://x.com/jonmachota/status/2137921907332690393","author":"@jonmachota","caption":"Jon Machota quotes Jerry Jones on 105.3 The Fan saying changes will be made this offseason."},{"url":"https://x.com/JoeJHoyt/status/2137924636356583786","author":"@JoeJHoyt","caption":"Joseph Hoyt notes Jerry Jones has reaffirmed multiple times that change needs to happen after this season."}],"videos":[]}
+og_image: "/img/previews/2026-12-29-jerry-jones-changes-coming-cowboys-1053-the-fan.png"
 ---
 
 Jerry Jones said it again Tuesday morning, and he did not soften it.

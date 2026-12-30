@@ -7,6 +7,7 @@ category: "news"
 summary: "After the loss to Jacksonville, Jerry Jones said he wants George Pickens in Dallas for a long time, Dak Prescott told the Cowboys to sign him, and Jones again ruled out coaching changes during the season."
 source: "https://x.com/NickHarrisFWST/status/2137412072791306312"
 embeds: {"tweets":[{"url":"https://x.com/NickHarrisFWST/status/2137412072791306312","author":"@NickHarrisFWST","caption":"Nick Harris quotes Jerry Jones on wanting George Pickens around for a long time."},{"url":"https://x.com/NickHarrisFWST/status/2137420693600084407","author":"@NickHarrisFWST","caption":"Nick Harris quotes Dak Prescott urging the Cowboys to sign George Pickens and keep him."},{"url":"https://x.com/JoeJHoyt/status/2137418783270559847","author":"@JoeJHoyt","caption":"Joseph Hoyt reports George Pickens declined to speak with reporters again."},{"url":"https://x.com/JoeJHoyt/status/2137411667826782679","author":"@JoeJHoyt","caption":"Joseph Hoyt reports Jerry Jones again confirmed no coaching changes during the season."},{"url":"https://x.com/JosinaAnderson/status/2137422573671436457","author":"@JosinaAnderson","caption":"Josina Anderson quotes Jerry Jones answering fans who want a big time head coach."}],"videos":[]}
+og_image: "/img/previews/2026-12-27-jerry-jones-george-pickens-long-time-no-coaching-changes.png"
 ---
 
 Cowboys owner Jerry Jones made his position on George Pickens plain after Sunday night's 30-24 loss to the Jacksonville Jaguars, and Dak Prescott backed him up.

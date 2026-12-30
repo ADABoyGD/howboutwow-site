@@ -7,6 +7,7 @@ category: "news"
 summary: "Brad Sham calls his 1,000th Cowboys game Sunday night, a 50-year run from Staubach to Dak that no Cowboys fan should take for granted."
 source: "https://www.dallascowboys.com/news/mick-shots-leave-it-to-brad-to-brighten-holidays"
 embeds: {"tweets":[{"url":"https://x.com/WerderEdNFL/status/2137225038268915857","author":"@WerderEdNFL","caption":"Ed Werder flags Brad Sham reaching a career milestone Sunday night."}],"videos":[]}
+og_image: "/img/previews/2026-12-27-brad-sham-1000th-cowboys-game.png"
 ---
 
 Friends, some nights the standings lie to you. This is one of them.

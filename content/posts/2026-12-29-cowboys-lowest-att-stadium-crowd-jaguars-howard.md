@@ -7,6 +7,7 @@ category: "news"
 summary: "The Cowboys drew 90,192 for the Jaguars loss, their lowest AT&T Stadium crowd since before the COVID-19 pandemic, and even that number tells you how deep the loyalty runs in Arlington."
 source: "https://www.jaguars.com/news/game-report-2026-week-16-jaguars-30-cowboys-24"
 embeds: {"tweets":[],"videos":[]}
+og_image: "/img/previews/2026-12-29-cowboys-lowest-att-stadium-crowd-jaguars-howard.png"
 ---
 
 Welcome in, friends. Let us talk about the most honest number in Arlington.

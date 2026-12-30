@@ -7,6 +7,7 @@ category: "news"
 summary: "Brian Schottenheimer does not buy the dirty ball kickoff theory for Brandon Aubrey's accuracy issues, calling his kicker elite before the Jaguars game."
 source: "https://x.com/JoeJHoyt/status/2137345419088642525"
 embeds: {"tweets":[{"url":"https://x.com/JoeJHoyt/status/2137345419088642525","author":"@JoeJHoyt","caption":"Joseph Hoyt relays Brian Schottenheimer on Brandon Aubrey and the dirty ball theory."}],"videos":[]}
+og_image: "/img/previews/2026-12-27-schottenheimer-does-not-buy-dirty-ball-theory.png"
 ---
 
 Brian Schottenheimer is not blaming the footballs.

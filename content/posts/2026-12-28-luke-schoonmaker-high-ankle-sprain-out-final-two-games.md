@@ -7,6 +7,7 @@ category: "news"
 summary: "Cowboys tight end Luke Schoonmaker suffered a high-ankle sprain and will miss the final two games, Ian Rapoport reported, with injured reserve likely."
 source: "https://x.com/RapSheet/status/2137674044518563857"
 embeds: {"tweets":[{"url":"https://x.com/RapSheet/status/2137674044518563857","author":"@RapSheet","caption":"Ian Rapoport reports Luke Schoonmaker suffered a high-ankle sprain and is out for the final two games."}],"videos":[]}
+og_image: "/img/previews/2026-12-28-luke-schoonmaker-high-ankle-sprain-out-final-two-games.png"
 ---
 
 Cowboys tight end Luke Schoonmaker is done for the season.

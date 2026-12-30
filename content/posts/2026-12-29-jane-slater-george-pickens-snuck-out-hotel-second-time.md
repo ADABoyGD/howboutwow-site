@@ -7,6 +7,7 @@ category: "news"
 summary: "NFL Network's Jane Slater said on The Rich Eisen Show that George Pickens has snuck out of the hotel a second time, and pointed to it as a sign of the Cowboys locker room culture under Brian Schottenheimer."
 source: "https://dallassportsjournal.com/george-pickens-hotel-jane-slater-cowboys-schottenheimer/"
 embeds: {"tweets":[],"videos":[{"youtube_id":"LQigabMVEWQ","title":"NFL Network's Jane Slater: Cowboys Players Have Quit on Brian Schottenheimer","channel":"The Rich Eisen Show"}]}
+og_image: "/img/previews/2026-12-29-jane-slater-george-pickens-snuck-out-hotel-second-time.png"
 ---
 
 Jane Slater did not tiptoe around it.

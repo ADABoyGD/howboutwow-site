@@ -7,6 +7,7 @@ category: "news"
 summary: "Cowboys cornerback Shavon Revel Jr. has a fractured ankle and will have surgery tomorrow, coach Brian Schottenheimer said Monday."
 source: "https://x.com/jonmachota/status/2137677489447051754"
 embeds: {"tweets":[{"url":"https://x.com/jonmachota/status/2137677489447051754","author":"@jonmachota","caption":"Jon Machota reports Shavon Revel Jr. has a fractured ankle and will have surgery tomorrow."},{"url":"https://x.com/NickHarrisFWST/status/2137677619328065693","author":"@NickHarrisFWST","caption":"Nick Harris reports Revel will have surgery tomorrow on a fractured ankle, per Brian Schottenheimer."}],"videos":[]}
+og_image: "/img/previews/2026-12-28-shavon-revel-jr-fractured-ankle-surgery-tomorrow.png"
 ---
 
 Cowboys cornerback Shavon Revel Jr. has a fractured ankle and will have surgery tomorrow.

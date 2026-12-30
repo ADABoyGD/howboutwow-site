@@ -5,6 +5,7 @@ author: "How Bout Wow Staff"
 category: "episode"
 video: "-wKlTtY0a50"
 summary: "Gavin Dawson said Adam Schefter would not float Dak Prescott frustration without something buzzing, and Bruce Arians plus Todd Bowles could excite him."
+og_image: "/img/previews/2026-12-28-gavin-dak-trade-talk-arians-bowles.png"
 ---
 
 This blog is a recap of the recent episode of How Bout Wow.
