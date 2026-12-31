@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T16:29:48-06:00",
+  "updated": "2026-12-30T17:30:50-06:00",
   "tweets": [
     {
       "rank": 1,
@@ -7,7 +7,7 @@
       "name": "Adam Schefter",
       "text": "Cowboys WR George Pickens has been fined $100,000 for violating the NFL's media policy for not speaking with reporters, as @NickHarrisFWST reported. Pickens hasn't spoken with the media since October.",
       "url": "https://x.com/AdamSchefter/status/2138383757304545678",
-      "engagement": 4663,
+      "engagement": 6172,
       "created_at": "2026-12-30T21:16:31.000Z"
     },
     {
@@ -16,20 +16,29 @@
       "name": "Ian Rapoport",
       "text": "This is true: #Cowboys sources and sources close to George Pickens confirmed that that any reports regarding him ever being disciplined for anything regarding women and team rules is false. https://t.co/LheqQqb2iw",
       "url": "https://x.com/RapSheet/status/2138052938946027798",
-      "engagement": 4549,
+      "engagement": 4598,
       "created_at": "2026-12-29T23:21:58.000Z"
     },
     {
       "rank": 3,
+      "handle": "SlaterNFL",
+      "name": "Jane Slater",
+      "text": "I would like to provide a retraction on one detail of my Cowboys segment on The Rich Eisen Show today after talking to people close to the situation. While George Pickens did break curfew to leave the team hotel and invite women to a room on a sister property in Las Vegas once, my sources say this new punishment was separate entirely.",
+      "url": "https://x.com/SlaterNFL/status/2138049044702232943",
+      "engagement": 1502,
+      "created_at": "2026-12-29T23:06:29.000Z"
+    },
+    {
+      "rank": 4,
       "handle": "AdamSchefter",
       "name": "Adam Schefter",
       "text": "Jameis Winston knows it\u2019s possible he could be starting Sunday in Dallas in place of the injured J.J. McCarthy. \u201cWhatever\u2019s required for this team to do what we set out to do at the very beginning of the year. That time is now,\u201d Winston said.",
       "url": "https://x.com/AdamSchefter/status/2137888960252723357",
-      "engagement": 6951,
+      "engagement": 6962,
       "created_at": "2026-12-29T12:30:22.000Z"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "handle": "RapSheet",
       "name": "Ian Rapoport",
       "text": "#Giants QB JJ McCarthy has a fractured thumb that will sideline him and could require surgery, sources tell ESPN and NFL Network.\n\nMedical evaluations are still ongoing, but it\u2019s Jameis Winston vs the #Cowboys and moving forward. https://t.co/dd7kFJeBlU",
@@ -38,21 +47,12 @@
       "created_at": "2026-12-29T16:24:47.000Z"
     },
     {
-      "rank": 5,
-      "handle": "SlaterNFL",
-      "name": "Jane Slater",
-      "text": "I would like to provide a retraction on one detail of my Cowboys segment on The Rich Eisen Show today after talking to people close to the situation. While George Pickens did break curfew to leave the team hotel and invite women to a room on a sister property in Las Vegas once, my sources say this new punishment was separate entirely.",
-      "url": "https://x.com/SlaterNFL/status/2138049044702232943",
-      "engagement": 1482,
-      "created_at": "2026-12-29T23:06:29.000Z"
-    },
-    {
       "rank": 6,
       "handle": "jonmachota",
       "name": "Jon Machota",
       "text": "Cowboys owner Jerry Jones on @1053thefan: \"There will be some changes made (this offseason) and that's as far as I'm going to go with it. But where I am right now, we do need to make changes.\"",
       "url": "https://x.com/jonmachota/status/2137921907332690393",
-      "engagement": 1155,
+      "engagement": 1156,
       "created_at": "2026-12-29T14:41:18.000Z"
     },
     {
@@ -79,7 +79,7 @@
       "name": "Joseph Hoyt",
       "text": "Cowboys WR George Pickens declined to speak with reporters again. He hasn\u2019t spoken to reporters in over a month. He said that we have to be like squirrels looking for nuts and be more persistent as we try to get him to do an interview.",
       "url": "https://x.com/JoeJHoyt/status/2137418783270559847",
-      "engagement": 1495,
+      "engagement": 1496,
       "created_at": "2026-12-28T05:22:03.000Z"
     },
     {
