@@ -2,6 +2,12 @@
   "note": "Fallback list, refreshed by the daily content check. The live site pulls the newest uploads from YouTube on its own; this only shows if YouTube can't be reached. Keep the newest full episode first.",
   "videos": [
     {
+      "id": "15StOiuBhQs",
+      "title": "The Cowboys Might Be Desperate Enough to Do This",
+      "published": "2027-01-01T18:00:15Z",
+      "kind": "episode"
+    },
+    {
       "id": "-wKlTtY0a50",
       "title": "Why NFL Executives Are Suddenly Talking About Dak Prescott",
       "published": "2026-12-28T19:30:09Z",
@@ -75,7 +81,7 @@
     },
     {
       "id": "FlyUZFwkeyU",
-      "title": "Is Jason Witten Ready To Take Brian Schottenheimer\u2019s Job?",
+      "title": "Is Jason Witten Ready To Take Brian Schottenheimer’s Job?",
       "published": "2026-11-30T16:30:00Z",
       "kind": "episode"
     },
@@ -93,7 +99,7 @@
     },
     {
       "id": "fSOsDoD9ys4",
-      "title": "Doubters Can\u2019t Admit How Much Better The Cowboys Have Become",
+      "title": "Doubters Can’t Admit How Much Better The Cowboys Have Become",
       "published": "2026-11-23T16:30:00Z",
       "kind": "episode"
     },
@@ -111,7 +117,7 @@
     },
     {
       "id": "_WAzziPZ6QI",
-      "title": "Breaking: Mike Pettine Takes Over\u2026 Cowboys Can Be EXCITED About This",
+      "title": "Breaking: Mike Pettine Takes Over… Cowboys Can Be EXCITED About This",
       "published": "2026-11-18T16:30:00Z",
       "kind": "episode"
     },
@@ -123,7 +129,7 @@
     },
     {
       "id": "QD1oREluKvU",
-      "title": "Dak\u2019s 5 TDs Look Different When You See The Split",
+      "title": "Dak’s 5 TDs Look Different When You See The Split",
       "published": "2026-11-17T16:30:00Z",
       "kind": "episode"
     },
